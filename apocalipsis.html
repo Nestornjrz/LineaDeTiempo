@@ -1011,7 +1011,8 @@ const CAPS_OTROS = CAPS_ANTES[65];   // capítulos de Génesis a Judas
 let filtroX = {cap:null, libro:null}, selX = null;
 const visiblesX = () => CONEX.filter(c => c.tipo === 'palabras' || VER_INT);
 const pasaX = c => (!filtroX.cap || c.ac === filtroX.cap) && (!filtroX.libro || c.n === filtroX.libro);
-const refOtro = c => `${c.libro === 'Salmos' ? 'Salmo' : c.libro} ${c.r}`;
+// «Salmo 2:9»; en los libros de un solo capítulo, solo el versículo («Judas 9»)
+const refOtro = c => `${c.libro === 'Salmos' ? 'Salmo' : c.libro} ${LIBROS[c.n - 1][2] === 1 ? c.r.split(':')[1] : c.r}`;
 const aOtro = c => el('a', {className:'ref', href:TNMB(c.n, c.oc, c.ov), target:'_blank', rel:'noopener', textContent:refOtro(c), title:`Leer ${refOtro(c)} en la Traducción del Nuevo Mundo`});
 
 function pintarConex(){
