@@ -1,0 +1,132 @@
+// Comprueba los datos de apocalipsis.js («Apocalipsis en gráficos»).
+// Uso: node herramientas/validar-apocalipsis.cjs        (desde la carpeta del proyecto)
+// Comprueba que las referencias existan, que las partes del libro cubran de 1:1 a 22:21 sin huecos
+// ni solapes, que las series tengan sus siete elementos en orden, y que lo que se presenta como
+// bíblico (b, bx) no lleve interpretación de las publicaciones (fechas modernas, nombres de
+// organizaciones, «representa»/«simboliza»…), que va siempre en «i», con su fuente.
+// Termina con código 1 si encuentra errores.
+const fs = require('fs');
+const path = require('path');
+
+const src = fs.readFileSync(path.join(__dirname, '..', 'apocalipsis.js'), 'utf8');
+const D = new Function(src + '\nreturn {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS};')();
+const {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS} = D;
+const errores = [], avisos = [];
+const error = m => errores.push(m), aviso = m => avisos.push(m);
+
+// ---------- Referencias ----------
+if (AP_CAPS.length !== 22) error(`AP_CAPS debe tener 22 capítulos (tiene ${AP_CAPS.length})`);
+const total = AP_CAPS.reduce((a, b) => a + b, 0);
+if (total !== 404) error(`Apocalipsis tiene 404 versículos; AP_CAPS suma ${total}`);
+const INICIO = [0]; AP_CAPS.forEach((n, i) => INICIO.push(INICIO[i] + n));
+const valida = ([c, v]) => Number.isInteger(c) && Number.isInteger(v) && c >= 1 && c <= 22 && v >= 1 && v <= AP_CAPS[c - 1];
+const pos = ([c, v]) => INICIO[c - 1] + v - 1;
+const txt = r => `${r[0]}:${r[1]}`;
+function pasaje(de, a, quien){
+  if (!valida(de)) return error(`${quien}: la referencia ${txt(de)} no existe`), false;
+  if (!valida(a)) return error(`${quien}: la referencia ${txt(a)} no existe`), false;
+  if (pos(a) < pos(de)) return error(`${quien}: el pasaje termina (${txt(a)}) antes de empezar (${txt(de)})`), false;
+  return true;
+}
+// Cadena «6:1-8; 19:11, 12; 21:9–22:5» (la misma gramática que apocalipsis.html)
+function tramos(s, quien){
+  const out = [];
+  for (const parte of String(s).split(';')){
+    const m = parte.trim().match(/^(\d+):(.+)$/);
+    if (!m){ error(`${quien}: no se entiende la referencia «${parte.trim()}»`); continue; }
+    const c = +m[1];
+    for (const t of m[2].split(',')){
+      const x = t.trim().match(/^(\d+)(?:\s*[-–]\s*(?:(\d+):)?(\d+))?$/);
+      if (!x){ error(`${quien}: no se entiende «${t.trim()}» en «${parte.trim()}»`); continue; }
+      const de = [c, +x[1]], a = x[3] ? [x[2] ? +x[2] : c, +x[3]] : de;
+      if (pasaje(de, a, quien)) out.push({de, a});
+    }
+  }
+  if (!out.length) error(`${quien}: no tiene referencias`);
+  return out;
+}
+
+// ---------- Lo bíblico no debe llevar interpretación ----------
+const INTERPRETA = /\b(1914|1918|1919|1922|1935|1945|cristiandad|ONU|Naciones Unidas|Sociedad de Naciones|angloamericana|ungidos?|Milenio|potencias? mundial|Armagedón es|simboliza|significa que|se cumpl)/i;
+function biblico(t, quien){
+  if (!t || !String(t).trim()) return error(`${quien}: falta el texto bíblico (b)`);
+  const m = String(t).match(INTERPRETA);
+  if (m) error(`${quien}: lo bíblico (b/bx) contiene «${m[0]}», que parece interpretación; pásalo a «i»`);
+  if (/\brepresenta/i.test(t) && !/«[^»]*represent[^»]*»/i.test(t)) error(`${quien}: «representa» fuera de una cita bíblica; si es interpretación, va en «i»`);
+}
+function interpretacion(i, quien){
+  for (const x of [].concat(i)){
+    if (!x || !x.t) { error(`${quien}: interpretación sin texto (t)`); continue; }
+    if (!x.f) error(`${quien}: la interpretación no dice de qué publicación sale (f)`);
+    if (!x.u) error(`${quien}: la interpretación no tiene enlace a wol.jw.org (u)`);
+    else if (/^https?:/.test(x.u) && !/^https:\/\/(wol\.jw\.org|www\.jw\.org)\//.test(x.u)) error(`${quien}: la fuente debe ser jw.org o wol.jw.org (${x.u})`);
+    if (x.cambio && !/\d{4}/.test(x.cambio)) aviso(`${quien}: el ajuste (cambio) no dice desde qué año`);
+  }
+}
+
+// ---------- Datos generales ----------
+AP_LIBRO.b.forEach((x, k) => { biblico(x.t, `AP_LIBRO.b[${k}]`); tramos(x.r, `AP_LIBRO.b[${k}]`); });
+interpretacion(AP_LIBRO.i, 'AP_LIBRO.i');
+
+// ---------- Partes del libro ----------
+const ids = new Set();
+let siguiente = [1, 1], num = 0;
+for (const v of VISIONES){
+  const q = `VISIONES «${v.id}»`;
+  if (ids.has(v.id)) error(`${q}: id repetido`); ids.add(v.id);
+  if (!pasaje(v.de, v.a, q)) continue;
+  if (pos(v.de) !== pos(siguiente)) error(`${q}: empieza en ${txt(v.de)}, pero la parte anterior termina justo antes de ${txt(siguiente)} (hueco o solape)`);
+  const p = pos(v.a) + 1;
+  siguiente = p < total ? (() => { let c = 1; while (INICIO[c] <= p) c++; return [c, p - INICIO[c - 1] + 1]; })() : [23, 1];
+  if (v.num !== undefined){ num++; if (v.num !== num) error(`${q}: es la visión ${v.num}, pero le toca el número ${num}`); }
+  if (!v.n) error(`${q}: falta el título (n)`);
+  biblico(v.b, q);
+  if (!v.cl || !v.ct || !v.cc) error(`${q}: faltan los datos de «Clímax» (cl, cc, ct)`);
+  if (v.i) interpretacion(v.i, q);
+}
+if (siguiente[0] !== 23) error(`Las partes del libro no llegan hasta 22:21 (terminan antes de ${txt(siguiente)})`);
+if (num !== 16) error(`Debe haber 16 visiones numeradas (hay ${num})`);
+
+// ---------- Series de siete ----------
+for (const s of SERIES){
+  const q = `SERIES «${s.id}»`;
+  if (s.items.length !== 7) error(`${q}: debe tener 7 elementos (tiene ${s.items.length})`);
+  biblico(s.b, q);
+  let fin = -1;
+  s.items.forEach((it, k) => {
+    const qi = `${q} ${it.k}`;
+    if (it.k !== k + 1) error(`${qi}: número fuera de orden (le toca ${k + 1})`);
+    if (!pasaje(it.de, it.a, qi)) return;
+    if (pos(it.de) <= fin) error(`${qi}: empieza antes de que termine el anterior`);
+    fin = pos(it.a);
+    if (it.b) biblico(it.b, qi);
+    if (it.i) interpretacion(it.i, qi);
+  });
+}
+
+// ---------- Símbolos ----------
+const sid = new Set(), snom = new Set();
+for (const s of SIMBOLOS){
+  const q = `SIMBOLOS «${s.id}»`;
+  if (!s.id || !/^[a-z0-9-]+$/.test(s.id)) error(`${q}: el id debe ir en minúsculas, sin acentos ni espacios`);
+  if (sid.has(s.id)) error(`${q}: id repetido`); sid.add(s.id);
+  if (!s.n) error(`${q}: falta el nombre (n)`);
+  else if (snom.has(s.n)) error(`${q}: nombre repetido «${s.n}»`); snom.add(s.n);
+  tramos(s.r, q);
+  biblico(s.b, q);
+  if (s.bx){
+    biblico(s.bx.t, `${q} (bx)`);
+    if (!/«/.test(s.bx.t)) error(`${q} (bx): lo que explica la propia Biblia debe ir citado entre comillas («»)`);
+    tramos(s.bx.r, `${q} (bx)`);
+  }
+  if (s.i) interpretacion(s.i, q);
+  if (!s.bx && !s.i) aviso(`${q}: no tiene explicación (ni bíblica ni de las publicaciones)`);
+}
+
+// ---------- Resultado ----------
+const n = SIMBOLOS.length, nbx = SIMBOLOS.filter(s => s.bx).length;
+console.log(`${VISIONES.length} partes (${num} visiones), ${SERIES.length} series, ${n} símbolos (${nbx} los explica la propia Biblia).`);
+for (const a of avisos) console.log('Aviso: ' + a);
+for (const e of errores) console.log('ERROR: ' + e);
+if (errores.length){ console.log(`\n${errores.length} error(es).`); process.exit(1); }
+console.log('Todo bien.');

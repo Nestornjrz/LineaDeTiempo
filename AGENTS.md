@@ -53,7 +53,7 @@ se marca como tal y no se mezcla con lo bíblico:
 
 - Es una PWA sin compilación (HTML, CSS y JavaScript sueltos):
   - `index.html`: portada, el menú de inicio con las secciones de la app
-    (línea de tiempo, árbol genealógico y juegos).
+    (línea de tiempo, árbol genealógico, Apocalipsis en gráficos y juegos).
   - `linea.html`: la línea de tiempo (código de dibujo, filtros y fichas). Tiene un
     modo «Linaje» (`verLinaje`): una persona y sus antepasados con fechas, unidos por
     conectores (`linea.html#linaje=<id>&l=<pa|ma|pl|su>`).
@@ -75,6 +75,20 @@ se marca como tal y no se mezcla con lo bíblico:
     copista avanza solo por una época (nivel) y salta; las plataformas son las barras de los
     personajes (PEOPLE), los acontecimientos (EVENTS) son puntos de control y los rollos llevan la
     primera frase de la descripción de cada personaje. Todo sale de `datos.js`.
+  - `apocalipsis.html` y `apocalipsis.js`: «Apocalipsis en gráficos». La pestaña «Estructura»
+    muestra el libro como una franja de capítulos (alto según los versículos), con sus partes
+    (introducción, 16 visiones y conclusión, según *Apocalipsis... ¡se acerca su magnífica
+    culminación!* y *Toda Escritura*) y las series de
+    siete (congregaciones, sellos, trompetas y tazones); la pestaña «Símbolos» es un diccionario.
+    Cada dato separa lo que dice el texto (`b`), lo que explica la propia Biblia (`bx`, p. ej. 1:20
+    o 17:18) y la interpretación de las publicaciones (`i`, con su fuente y, si se ajustó después
+    de ese libro, el campo `cambio`). La interpretación solo se ve con «Mostrar lo que no está en la
+    Biblia». Usa siempre la explicación más reciente de las publicaciones (p. ej., *La Atalaya* de
+    2014, 2022 y 2025) y el vocabulario y las cifras de la TNM actual («tazones», «seres vivientes», «gran
+    prostituta», «rollo pequeño», «Las 7 cabezas»), no el de las citas de ese libro, que usa la
+    TNM antigua. Después de cambiar `apocalipsis.js`, ejecuta
+    `node herramientas/validar-apocalipsis.cjs`: comprueba las referencias y que lo bíblico no
+    lleve interpretación.
   - `datos.js`: los datos que comparten las secciones (`CATS`, `GRUPOS`,
     `PEOPLE`, `JUICIO`, `EVENTS` y `JW`). Cada entrada de `PEOPLE` tiene un `id`
     estable (minúsculas, sin acentos ni artículos, p. ej. `abrahan`,

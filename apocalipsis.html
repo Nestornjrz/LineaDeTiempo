@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apocalipsis en gráficos · Personajes de la Biblia</title>
+<meta name="description" content="El libro de Apocalipsis en gráficos: sus visiones, las series de siete (sellos, trompetas y tazones) y sus símbolos, separando lo que dice la Biblia de su interpretación.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16140f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Personajes">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* Colores de lo que dice la Biblia (azul y verde azulado, borde lleno) y de la interpretación
+   de las publicaciones (naranja, borde punteado). Son los mismos en toda la página. */
+:root{ --bib:var(--c-profp); --bibx:var(--c-israel); --int:var(--c-cristo); }
+
+/* ---------- Encabezado ---------- */
+header{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  padding:10px 16px; background:var(--bg); border-bottom:1px solid var(--line);
+}
+header h1{margin:0; font-size:20px; font-weight:700; margin-right:auto}
+.home{
+  display:grid; place-items:center; width:34px; height:34px; flex:none;
+  color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:9px;
+}
+.home:hover{border-color:var(--accent)}
+.home svg{width:18px; height:18px}
+.tabs{display:flex; gap:4px; padding:3px; background:var(--grid); border-radius:10px}
+.tabs button{
+  font:inherit; font-size:14px; font-weight:600; padding:6px 14px; cursor:pointer; border:0; border-radius:8px;
+  color:var(--muted); background:none;
+}
+.tabs button[aria-selected="true"]{color:var(--text); background:var(--surface); box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.nobib{
+  font:inherit; font-size:14px; padding:6px 12px; cursor:pointer; border-radius:8px;
+  color:var(--text); background:var(--surface); border:1.5px solid var(--line);
+}
+.nobib::before{content:''; display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:-1px;
+  border:1.5px solid currentColor; border-radius:3px}
+.nobib[aria-pressed="true"]{border-color:var(--int); color:var(--int)}
+.nobib[aria-pressed="true"]::before{background:currentColor; box-shadow:inset 0 0 0 2px var(--surface)}
+[hidden]{display:none !important}
+
+main{max-width:1180px; margin:0 auto; padding:16px 16px 56px}
+
+/* ---------- Aviso del modo y leyenda ---------- */
+.modo{
+  display:flex; gap:12px; align-items:flex-start; padding:12px 14px; margin-bottom:14px;
+  background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--bib); border-radius:10px;
+}
+.modo.con{border-left-color:var(--int)}
+.modo .ic{font-size:22px; line-height:1}
+.modo p{margin:0}
+.modo p + p{margin-top:4px; font-size:13.5px; color:var(--muted)}
+.modo button{font:inherit; font-size:13.5px; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px}
+.leyenda{display:flex; flex-wrap:wrap; gap:8px 18px; margin:0 0 16px; font-size:13px; color:var(--muted)}
+.leyenda span{display:inline-flex; align-items:center; gap:6px}
+.leyenda i{width:22px; height:12px; border-radius:3px; flex:none}
+.sw-bib{background:color-mix(in srgb, var(--bib) 14%, var(--surface)); border:1.5px solid var(--bib)}
+.sw-bibx{background:color-mix(in srgb, var(--bibx) 14%, var(--surface)); border:1.5px solid var(--bibx)}
+.sw-int{background:color-mix(in srgb, var(--int) 10%, var(--surface)); border:1.5px dashed var(--int)}
+
+/* ---------- Recuadros: lo que dice la Biblia / la Biblia lo explica / interpretación ---------- */
+.caja{margin:10px 0 0; padding:9px 11px; border-radius:9px; font-size:14.5px}
+.caja h4{margin:0 0 3px; font-size:11.5px; text-transform:uppercase; letter-spacing:.5px}
+.caja h4 .nb{font-weight:400; text-transform:none; letter-spacing:0; white-space:nowrap}
+.caja p{margin:0}
+.caja p + p{margin-top:6px}
+.caja.bib{background:color-mix(in srgb, var(--bib) 8%, var(--surface)); border:1.5px solid color-mix(in srgb, var(--bib) 55%, transparent)}
+.caja.bib h4{color:var(--bib)}
+.caja.bibx{background:color-mix(in srgb, var(--bibx) 9%, var(--surface)); border:1.5px solid color-mix(in srgb, var(--bibx) 60%, transparent)}
+.caja.bibx h4{color:var(--bibx)}
+.caja.int{background:color-mix(in srgb, var(--int) 7%, var(--surface)); border:1.5px dashed var(--int)}
+.caja.int h4{color:var(--int)}
+.caja .fuente{display:block; margin-top:6px; font-size:12.5px; color:var(--muted)}
+.caja .fuente a, .caja a{color:inherit; text-underline-offset:2px}
+.caja .cambio{margin-top:6px; padding:6px 8px; font-size:13px; border-radius:6px; background:color-mix(in srgb, var(--int) 10%, transparent)}
+.cuando{display:inline-block; margin-left:4px; padding:0 7px; border-radius:10px; font-size:12px; font-weight:700;
+  color:var(--int); border:1px solid var(--int); white-space:nowrap}
+.oculta{margin:8px 0 0; font-size:13px; color:var(--muted)}
+.oculta button{font:inherit; color:var(--int); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px}
+
+/* Referencias: enlaces a la Traducción del Nuevo Mundo en wol.jw.org */
+a.ref{color:var(--bib); font-weight:600; text-decoration:none; white-space:nowrap}
+a.ref:hover{text-decoration:underline; text-underline-offset:2px}
+
+/* ---------- Datos generales del libro ---------- */
+.libro{margin:0 0 18px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:4px 14px 14px}
+.libro summary{cursor:pointer; padding:10px 0 4px; font-weight:700}
+.libro ul{margin:0; padding-left:20px}
+.libro li + li{margin-top:3px}
+
+/* ---------- Pestaña «Estructura»: diagrama y ficha ---------- */
+.estructura{display:grid; grid-template-columns:minmax(0, 1fr); gap:20px}
+@media (min-width: 980px){ .estructura{grid-template-columns:minmax(0, 1fr) 380px} }
+.ayuda{margin:0 0 12px; font-size:14px; color:var(--muted)}
+#diagrama{position:relative; user-select:none}
+#diagrama .cab{position:sticky; top:var(--head, 56px); z-index:6; height:44px; background:var(--bg)}
+#diagrama .cab span{position:absolute; bottom:4px; font-size:11px; font-weight:700; color:var(--muted); text-align:center; line-height:1.15}
+#diagrama .cab span b{display:block; font-size:16px}
+#lienzo{position:relative}
+#lienzo svg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible}
+.capl{position:absolute; left:0; width:26px; font-size:11px; font-weight:700; color:var(--muted); text-align:right}
+.capl a{color:inherit; text-decoration:none}
+.capl a:hover{color:var(--bib)}
+.vis{
+  position:absolute; overflow:hidden; cursor:pointer; padding:4px 8px; text-align:left; font:inherit;
+  color:var(--text); background:color-mix(in srgb, var(--col) 13%, var(--surface));
+  border:1px solid color-mix(in srgb, var(--col) 40%, transparent); border-left:5px solid var(--col); border-radius:7px;
+  transition:box-shadow .15s, background .15s;
+}
+.vis:hover{background:color-mix(in srgb, var(--col) 22%, var(--surface))}
+.vis.sel{box-shadow:0 0 0 2.5px var(--col); z-index:2}
+.vis small{display:block; font-size:11px; color:var(--muted); white-space:nowrap}
+.vis span{display:block; font-size:13.5px; font-weight:650; line-height:1.2}
+.vis.marco{--col:var(--axis)}
+/* Partes cortas: sin la línea pequeña; el número va delante del título */
+.vis.corta{padding:2px 8px}
+.vis.corta span{font-size:12.5px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.pill{
+  position:absolute; display:flex; align-items:center; justify-content:center; gap:2px; cursor:pointer; padding:0;
+  font:inherit; font-size:12.5px; font-weight:800; color:var(--text);
+  background:var(--surface); border:1.5px solid var(--col); border-radius:6px;
+}
+.pill:hover, .pill.sel{background:var(--col); color:var(--surface)}
+.pill sup{font-size:8.5px; font-weight:700; color:var(--bad)}
+.pill:hover sup, .pill.sel sup{color:inherit}
+.tramo{position:absolute; width:3px; border-radius:2px; background:var(--col); opacity:.55}
+svg .guia{stroke:var(--grid); stroke-width:1}
+svg .une{stroke:var(--axis); stroke-width:1; stroke-dasharray:2 3; fill:none}
+svg .lleva{stroke:var(--col); stroke-width:1.2; fill:none}
+svg .cadena{stroke:var(--accent); stroke-width:1.8; fill:none}
+svg .cadena-t{fill:var(--accent); font-size:10.5px; font-weight:700}
+
+/* Ficha (a la derecha en la PC; abajo, como hoja, en el celular) */
+#ficha{
+  background:var(--surface); border:1px solid var(--line); border-top:5px solid var(--col, var(--accent)); border-radius:12px;
+  padding:14px 16px 16px;
+}
+@media (min-width: 980px){ #ficha{position:sticky; top:calc(var(--head, 56px) + 12px); max-height:calc(100vh - var(--head, 56px) - 28px); overflow-y:auto} }
+@media (max-width: 979px){
+  #ficha{position:fixed; z-index:40; left:10px; right:10px; bottom:10px; max-height:72vh; overflow-y:auto; overscroll-behavior:contain;
+    box-shadow:var(--shadow); display:none}
+  #ficha.open{display:block}
+}
+#ficha .cerrar{float:right; width:30px; height:30px; margin:-4px -6px 0 8px; font-size:18px; cursor:pointer; color:var(--muted);
+  background:none; border:0; border-radius:8px}
+#ficha .cerrar:hover{background:var(--grid)}
+@media (min-width: 980px){ #ficha .cerrar{display:none} }
+#ficha .sup{margin:0; font-size:12.5px; color:var(--muted)}
+#ficha h2{margin:2px 0 4px; font-size:19px; line-height:1.25}
+#ficha h3{margin:14px 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted)}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{
+  font:inherit; font-size:13px; padding:3px 9px; cursor:pointer; border-radius:14px;
+  color:var(--text); background:var(--bg); border:1px solid var(--line);
+}
+.chip:hover{border-color:var(--accent)}
+.chip b{color:var(--muted); font-weight:700; margin-right:3px}
+.navv{display:flex; justify-content:space-between; gap:8px; margin-top:16px}
+.navv button{font:inherit; font-size:13.5px; padding:6px 10px; cursor:pointer; border-radius:8px; color:var(--text); background:var(--bg); border:1px solid var(--line)}
+.navv button:hover:not(:disabled){border-color:var(--accent)}
+.navv button:disabled{opacity:.4; cursor:default}
+.leer{display:inline-block; margin-top:10px; font-size:13.5px; color:var(--accent); font-weight:600; text-underline-offset:2px}
+
+/* ---------- Pestaña «Símbolos» ---------- */
+.filtros{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px}
+.filtros input[type=search], .filtros select{
+  font:inherit; font-size:15px; height:38px; padding:0 10px; color:var(--text); background:var(--surface);
+  border:1px solid var(--line); border-radius:9px;
+}
+.filtros input[type=search]{flex:1; min-width:200px}
+.filtros select{max-width:100%; min-width:0}
+@media (max-width: 559px){ .filtros input[type=search], .filtros select{flex:1 1 100%} }
+.filtros label{display:flex; align-items:center; gap:6px; font-size:14px; color:var(--muted)}
+#cuenta{font-size:13px; color:var(--muted); margin:0 0 10px}
+#simbolos{display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:14px; align-items:start}
+@media (max-width: 400px){ #simbolos{grid-template-columns:minmax(0, 1fr)} }
+.sim{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px 14px; scroll-margin-top:calc(var(--head, 56px) + 12px)}
+.sim.foco{animation:foco 1.6s}
+@keyframes foco{0%,40%{box-shadow:0 0 0 3px var(--accent)} 100%{box-shadow:none}}
+.sim h3{margin:0; font-size:17px; line-height:1.25}
+.sim .meta{display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center; margin-top:4px; font-size:13px; color:var(--muted)}
+.sim .meta .chip{font-size:12px; padding:1px 8px}
+/* Tira de capítulos: en qué capítulos aparece el símbolo */
+.tira{display:grid; grid-template-columns:repeat(22, 1fr); gap:2px; margin-top:8px}
+.tira i{height:8px; border-radius:2px; background:var(--grid)}
+.tira i.si{background:var(--bib)}
+.tira-n{display:flex; justify-content:space-between; font-size:10px; color:var(--muted); margin-top:1px}
+.vacio{padding:30px; text-align:center; color:var(--muted)}
+
+footer{max-width:1180px; margin:0 auto; padding:0 16px 28px; font-size:13px; color:var(--muted)}
+footer a{color:inherit; text-underline-offset:2px}
+@media (max-width: 559px){
+  header h1{font-size:17px}
+  .tabs button{padding:6px 10px}
+}
+</style>
+</head>
+<body>
+<header id="head">
+  <a class="home" href="index.html" title="Inicio" aria-label="Inicio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>
+  </a>
+  <h1>Apocalipsis en gráficos</h1>
+  <nav class="tabs" role="tablist" aria-label="Vistas">
+    <button role="tab" id="tab-estructura" aria-selected="true" aria-controls="p-estructura">Estructura</button>
+    <button role="tab" id="tab-simbolos" aria-selected="false" aria-controls="p-simbolos">Símbolos</button>
+  </nav>
+  <button id="noBib" class="nobib" type="button" aria-pressed="false"
+    title="Muestra también la explicación de las publicaciones de los testigos de Jehová, que no está en la Biblia">Mostrar lo que no está en la Biblia</button>
+</header>
+
+<main>
+  <div class="modo" id="modo" role="status"></div>
+  <div class="leyenda" aria-label="Leyenda">
+    <span><i class="sw-bib"></i>📖 Lo que dice la Biblia</span>
+    <span><i class="sw-bibx"></i>📖 La propia Biblia lo explica</span>
+    <span><i class="sw-int"></i>💡 Interpretación de las publicaciones (no está en la Biblia)</span>
+  </div>
+
+  <details class="libro" id="libro">
+    <summary>Sobre el libro de Apocalipsis</summary>
+    <div id="libroTxt"></div>
+  </details>
+
+  <!-- Estructura: el libro como una franja de capítulos, con sus visiones y las series de siete -->
+  <section id="p-estructura" role="tabpanel" aria-labelledby="tab-estructura">
+    <div class="estructura">
+      <div>
+        <p class="ayuda">El libro, de arriba abajo: cada capítulo ocupa según sus versículos. A la izquierda, las partes del libro; a la derecha, las series de siete: las congregaciones, los sellos, las trompetas y los tazones (la barrita fina marca su pasaje). Toca una parte o un número para ver su ficha. La Biblia no numera las visiones: la división en 16 es la de las publicaciones y sirve para orientarse.</p>
+        <div id="diagrama"><div class="cab" id="cab"></div><div id="lienzo"></div></div>
+      </div>
+      <aside id="ficha" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- Símbolos: diccionario -->
+  <section id="p-simbolos" role="tabpanel" aria-labelledby="tab-simbolos" hidden>
+    <div class="filtros">
+      <input type="search" id="buscar" placeholder="Buscar un símbolo (p. ej., bestia, Babilonia, 144.000)" aria-label="Buscar un símbolo">
+      <select id="filtroVis" aria-label="Parte del libro"></select>
+      <label><input type="checkbox" id="soloBx"> Solo los que explica la propia Biblia</label>
+    </div>
+    <p id="cuenta"></p>
+    <div id="simbolos"></div>
+  </section>
+</main>
+
+<footer>
+  Texto bíblico según la Traducción del Nuevo Mundo. Las interpretaciones, según las publicaciones de los testigos de Jehová
+  (<a href="https://wol.jw.org/es/" target="_blank" rel="noopener">wol.jw.org</a>), sobre todo el libro
+  <a href="https://wol.jw.org/es/wol/publication/r4/lp-s/re" target="_blank" rel="noopener">Apocalipsis... ¡se acerca su magnífica culminación!</a>
+  (abreviado «Magnífica culminación») y los ajustes posteriores de La Atalaya.
+</footer>
+
+<script src="apocalipsis.js"></script>
+<script>
+/* ===================== APOCALIPSIS EN GRÁFICOS =====================
+   Dos vistas con los datos de apocalipsis.js:
+   - Estructura: el libro como una franja vertical (alto = versículos), con sus partes y las series
+     de siete en carriles; al tocar algo se abre su ficha.
+   - Símbolos: un diccionario con lo que dice la Biblia, lo que la propia Biblia explica y la
+     interpretación de las publicaciones.
+   La interpretación solo se ve con «Mostrar lo que no está en la Biblia», la misma preferencia
+   (localStorage «noBiblico») del árbol y de los juegos. Aquí no hace falta recargar la página. */
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.flat().filter(k => k != null && k !== false)); return e; };
+let VER_INT = (() => { try { return localStorage.getItem('noBiblico') === '1'; } catch (e) { return false; } })();
+
+/* ---------- Referencias ---------- */
+const INICIO = [0]; AP_CAPS.forEach((n, i) => INICIO.push(INICIO[i] + n));   // versículos antes de cada capítulo
+const TOTAL = INICIO[22];
+const pos = ([c, v]) => INICIO[c - 1] + v - 1;                               // 0 … TOTAL-1
+const txtRef = (de, a) => de[0] === a[0] ? (de[1] === a[1] ? `${de[0]}:${de[1]}` : `${de[0]}:${de[1]}-${a[1]}`) : `${de[0]}:${de[1]}–${a[0]}:${a[1]}`;
+// Enlace a la TNM en wol.jw.org (al capítulo del primer versículo)
+const aRef = (texto, c, v) => el('a', {className:'ref', href:TNM(c, v), target:'_blank', rel:'noopener', textContent:texto, title:`Leer Apocalipsis ${texto} en la Traducción del Nuevo Mundo`});
+
+/* Una cadena de referencias («6:1-8; 19:11, 12; 21:9–22:5») → tramos [{de, a}] */
+function tramos(s){
+  const out = [];
+  for (const parte of String(s).split(';')){
+    const m = parte.trim().match(/^(\d+):(.+)$/);
+    if (!m) continue;
+    const c = +m[1];
+    for (const t of m[2].split(',')){
+      const x = t.trim().match(/^(\d+)(?:\s*[-–]\s*(?:(\d+):)?(\d+))?$/);
+      if (!x) continue;
+      const de = [c, +x[1]], a = x[3] ? [x[2] ? +x[2] : c, +x[3]] : de;
+      out.push({de, a});
+    }
+  }
+  return out;
+}
+// Referencias como enlaces, una por grupo de capítulo
+function refsEnlazadas(s){
+  const out = [];
+  String(s).split(';').map(x => x.trim()).filter(Boolean).forEach((p, i) => {
+    if (i) out.push('; ');
+    const m = p.match(/^(\d+):(\d+)/);
+    out.push(m ? aRef(p, +m[1], +m[2]) : p);
+  });
+  return out;
+}
+const capitulosDe = s => new Set(tramos(s).flatMap(({de, a}) => { const r = []; for (let c = de[0]; c <= a[0]; c++) r.push(c); return r; }));
+const visionDe = ref => VISIONES.find(v => pos(v.de) <= pos(ref) && pos(ref) <= pos(v.a));
+const nombreVision = v => v.num ? `Visión ${v.num}` : v.n;
+const COLORES = ['--c-profp', '--c-israel', '--c-patri', '--c-reyes', '--c-prof', '--c-apost', '--c-cristo', '--c-juda', '--c-gob', '--c-profm', '--c-epat', '--c-ante'];
+const colorVision = v => v.num ? `var(${COLORES[(v.num - 1) % COLORES.length]})` : 'var(--axis)';
+const COLOR_SERIE = {congregaciones:'var(--c-gob)', sellos:'var(--c-reyes)', trompetas:'var(--c-prof)', tazones:'var(--c-cristo)'};
+const SIMS = typeof SIMBOLOS === 'undefined' ? [] : SIMBOLOS;
+SIMS.forEach(s => { s.tr = tramos(s.r); s.vis = visionDe(s.tr[0].de); s.caps = capitulosDe(s.r); });
+
+/* ---------- Recuadros de las tres clases ---------- */
+const cajaBib = (texto, titulo = 'Lo que dice la Biblia') =>
+  el('div', {className:'caja bib'}, el('h4', {textContent:'📖 ' + titulo}), el('p', {}, texto));
+const cajaBibx = bx =>
+  el('div', {className:'caja bibx'}, el('h4', {textContent:'📖 La propia Biblia lo explica'}),
+     el('p', {}, bx.t, ' ', '(', ...refsEnlazadas(bx.r), ')'));
+// Interpretación: una o varias explicaciones {t, f, u, cambio, cuando}
+function cajaInt(lista, titulo = 'Interpretación de las publicaciones'){
+  lista = [].concat(lista).filter(Boolean);
+  if (!lista.length) return null;
+  if (!VER_INT) return el('p', {className:'oculta'}, '💡 Hay una interpretación de las publicaciones. ',
+    el('button', {type:'button', textContent:'Mostrarla', onclick:() => ponerInt(true)}), ' (no está en la Biblia).');
+  return el('div', {className:'caja int'},
+    el('h4', {}, '💡 ' + titulo + ' ', el('span', {className:'nb'}, '· no está en la Biblia')),
+    lista.map(i => el('div', {style:'margin-top:4px'},
+      el('p', {}, i.t, i.cuando ? el('span', {className:'cuando', textContent:i.cuando}) : null),
+      i.cambio ? el('div', {className:'cambio'}, el('b', {textContent:'Ajuste: '}), i.cambio) : null,
+      el('span', {className:'fuente'}, 'Fuente: ', i.u ? el('a', {href:WOL(i.u), target:'_blank', rel:'noopener', textContent:i.f}) : i.f))));
+}
+
+/* ---------- Aviso del modo ---------- */
+function pintarModo(){
+  const m = $('modo');
+  m.classList.toggle('con', VER_INT);
+  $('noBib').setAttribute('aria-pressed', VER_INT);
+  m.replaceChildren(
+    el('span', {className:'ic', textContent:VER_INT ? '💡' : '📖'}),
+    el('div', {},
+      VER_INT
+        ? [el('p', {}, el('b', {textContent:'Ves lo que dice la Biblia y también su interpretación.'})),
+           el('p', {}, 'La interpretación de las publicaciones va siempre en recuadros punteados naranjas («💡 Interpretación»), con su fuente. No la dice la Biblia. ',
+              el('button', {type:'button', textContent:'Ocultarla', onclick:() => ponerInt(false)}))]
+        : [el('p', {}, el('b', {textContent:'Ves solo lo que dice la Biblia.'})),
+           el('p', {}, 'Las explicaciones de los símbolos según las publicaciones de los testigos de Jehová están ocultas. ',
+              el('button', {type:'button', textContent:'Mostrar también la interpretación', onclick:() => ponerInt(true)}))]));
+}
+function ponerInt(v){
+  VER_INT = v;
+  try { v ? localStorage.setItem('noBiblico', '1') : localStorage.removeItem('noBiblico'); } catch (e) {}
+  pintarTodo();
+}
+$('noBib').addEventListener('click', () => ponerInt(!VER_INT));
+
+/* ---------- Datos generales ---------- */
+function pintarLibro(){
+  $('libroTxt').replaceChildren(
+    cajaBib(el('ul', {}, AP_LIBRO.b.map(x => el('li', {}, x.t, ' (', ...refsEnlazadas(x.r), ')')))),
+    cajaInt(AP_LIBRO.i, 'Según las publicaciones'),
+    el('p', {className:'oculta', textContent:'El libro tiene 22 capítulos y 404 versículos.'}));
+}
+
+/* ===================== ESTRUCTURA ===================== */
+const LANE = () => innerWidth < 560 ? 34 : 42;   // ancho de cada carril de las series
+let sel = {tipo:'vision', id:'v1'};
+
+function pintarDiagrama(){
+  const lienzo = $('lienzo'), cab = $('cab');
+  const W = $('diagrama').clientWidth, LW = LANE();
+  const K = innerWidth < 560 ? 3.6 : 4.2;          // píxeles por versículo
+  const xVis = 30, xLanes = W - SERIES.length * LW, wVis = xLanes - xVis - 8;
+  const y = p => p * K;
+  const H = y(TOTAL);
+  lienzo.style.height = H + 'px';
+  const kids = [], svg = [];
+
+  // Capítulos: número y línea guía
+  AP_CAPS.forEach((_, i) => {
+    const yy = y(INICIO[i]);
+    svg.push(`<line class="guia" x1="0" x2="${W}" y1="${yy}" y2="${yy}"/>`);
+    kids.push(el('span', {className:'capl', style:`top:${yy + 1}px`}, el('a', {href:TNM(i + 1), target:'_blank', rel:'noopener', textContent:i + 1, title:`Leer Apocalipsis ${i + 1} (wol.jw.org)`})));
+  });
+
+  // Partes del libro
+  for (const v of VISIONES){
+    const top = y(pos(v.de)), h = y(pos(v.a) + 1) - top - 2;
+    const corta = v.num && h < 56;
+    const b = el('button', {type:'button', className:'vis' + (v.num ? '' : ' marco') + (corta ? ' corta' : '') + (sel.tipo === 'vision' && sel.id === v.id ? ' sel' : ''),
+      style:`top:${top}px; left:${xVis}px; width:${wVis}px; height:${h}px; --col:${colorVision(v)}`,
+      title:`${nombreVision(v)} (${txtRef(v.de, v.a)}): ${v.n}`, onclick:() => elegir('vision', v.id)},
+      corta ? null : el('small', {textContent:(v.num ? `Visión ${v.num} · ` : `${v.n} · `) + txtRef(v.de, v.a)}),
+      v.num ? el('span', {textContent:(corta ? `${v.num} · ` : '') + v.n}) : null);
+    kids.push(b);
+  }
+
+  // Carriles de las series: barrita con el pasaje real y número (que baja si no cabe)
+  cab.replaceChildren(el('span', {style:`left:${xVis}px; text-align:left`}, 'Partes del libro'),
+    ...SERIES.map((s, j) => el('span', {style:`left:${xLanes + j * LW}px; width:${LW}px`, title:s.n}, el('b', {textContent:s.ico}), innerWidth < 560 ? '' : s.abr)));
+  const PH = 20, sitio = {};
+  SERIES.forEach((s, j) => {
+    const x0 = xLanes + j * LW, col = COLOR_SERIE[s.id];
+    let fondo = -1e9, prev = null;
+    for (const it of s.items){
+      const t0 = y(pos(it.de)), t1 = y(pos(it.a) + 1);
+      const top = Math.max(t0 + Math.max(0, (t1 - t0 - PH) / 2), fondo + 3);
+      kids.push(el('i', {className:'tramo', style:`top:${t0}px; height:${Math.max(t1 - t0 - 1, 3)}px; left:${x0 + 2}px; --col:${col}`}));
+      if (top > t0 + 2 && top + PH / 2 > t1) svg.push(`<path class="lleva" style="--col:${col}" d="M${x0 + 4} ${(t0 + t1) / 2}L${x0 + 9} ${top + PH / 2}"/>`);
+      if (prev) svg.push(`<line class="une" x1="${x0 + LW / 2 + 3}" x2="${x0 + LW / 2 + 3}" y1="${prev + PH}" y2="${top}"/>`);
+      const elegido = sel.tipo === 'item' && sel.id === `${s.id}-${it.k}`;
+      kids.push(el('button', {type:'button', className:'pill' + (elegido ? ' sel' : ''), style:`top:${top}px; left:${x0 + 9}px; width:${LW - 12}px; height:${PH}px; --col:${col}`,
+        title:`${s.n.replace(/^Las? (siete )?/, '')} ${it.k}: ${it.n} (${txtRef(it.de, it.a)})${it.ay ? ` · ${['', '1.er', '2.º', '3.er'][it.ay]} ay` : ''}`,
+        onclick:() => elegir('item', `${s.id}-${it.k}`)}, String(it.k), it.ay ? el('sup', {textContent:'ay'}) : null));
+      sitio[`${s.id}-${it.k}`] = {x:x0 + 9, y:top, w:LW - 12};
+      fondo = top + PH; prev = top;
+    }
+  });
+  // El séptimo sello da paso a las siete trompetas (8:1, 2)
+  const a = sitio['sellos-7'], b = sitio['trompetas-1'];
+  if (a && b){
+    const x1 = a.x + a.w, y1 = a.y + PH / 2, x2 = b.x + b.w / 2, y2 = b.y;
+    svg.push(`<path class="cadena" d="M${x1} ${y1}C${x2} ${y1} ${x2} ${y1} ${x2} ${y2 - 3}" marker-end="url(#flecha)"/>`);
+  }
+  lienzo.innerHTML = `<svg aria-hidden="true"><defs><marker id="flecha" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--accent)"/></marker></defs>${svg.join('')}</svg>`;
+  lienzo.append(...kids);
+}
+
+/* ---------- Ficha ---------- */
+const itemPorId = id => { const [s, k] = id.split('-'); const serie = SERIES.find(x => x.id === s); return {serie, it:serie.items.find(i => i.k === +k)}; };
+const enRango = (v, de, a) => pos(de) <= pos(v.a) && pos(a) >= pos(v.de);
+
+function fichaVision(v){
+  const i = VISIONES.indexOf(v);
+  const items = SERIES.flatMap(s => s.items.filter(it => enRango(v, it.de, it.a)).map(it => ({s, it})));
+  const sims = SIMS.filter(s => s.vis === v);
+  const interp = [{t:`En el libro «Apocalipsis... ¡se acerca su magnífica culminación!», esta parte se trata en ${v.cc.includes('-') ? 'los capítulos' : 'el capítulo'} ${v.cc}, que empieza con el título «${v.ct}».`,
+                   f:`Magnífica culminación, cap. ${v.cl}`, u:CULMINACION(v.cl)}, ...(v.i ? [].concat(v.i) : [])];
+  return [
+    el('p', {className:'sup'}, (v.num ? `Visión ${v.num} de 16 · ` : '') + 'Apocalipsis ', aRef(txtRef(v.de, v.a), v.de[0], v.de[1])),
+    el('h2', {textContent:v.n}),
+    cajaBib(v.b),
+    items.length ? [el('h3', {textContent:'Las series de siete en esta parte'}),
+      el('div', {className:'chips'}, items.map(({s, it}) => el('button', {type:'button', className:'chip', onclick:() => elegir('item', `${s.id}-${it.k}`)},
+        el('b', {textContent:`${s.ico} ${it.k}`}), it.n)))] : null,
+    sims.length ? [el('h3', {textContent:'Símbolos'}),
+      el('div', {className:'chips'}, sims.map(s => el('button', {type:'button', className:'chip', textContent:s.n, onclick:() => verSimbolo(s.id)})))] : null,
+    cajaInt(interp),
+    el('div', {className:'navv'},
+      el('button', {type:'button', disabled:i === 0, textContent:'← Anterior', onclick:() => elegir('vision', VISIONES[i - 1].id)}),
+      el('button', {type:'button', disabled:i === VISIONES.length - 1, textContent:'Siguiente →', onclick:() => elegir('vision', VISIONES[i + 1].id)})),
+  ];
+}
+function fichaItem(id){
+  const {serie, it} = itemPorId(id);
+  const v = visionDe(it.de), idx = serie.items.indexOf(it);
+  const nombre = {congregaciones:'Congregación', sellos:'Sello', trompetas:'Trompeta', tazones:'Tazón'}[serie.id];
+  return [
+    el('p', {className:'sup'}, `${serie.ico} ${nombre} ${it.k} de 7 · Apocalipsis `, aRef(txtRef(it.de, it.a), it.de[0], it.de[1]), it.ay ? ` · ${['', '1.er', '2.º', '3.er'][it.ay]} ay` : ''),
+    el('h2', {textContent:serie.id === 'congregaciones' ? `Mensaje a ${it.n}` : it.n}),
+    it.b ? cajaBib(it.b) : cajaBib(`Jesús le dicta a Juan un mensaje para la congregación de ${it.n}.`),
+    it.ay ? cajaBib(`Es el ${['', 'primero', 'segundo', 'tercero'][it.ay]} de los tres «ayes» que anuncia el águila (8:13; 9:12; 11:14).`, 'La Biblia lo llama') : null,
+    cajaBib(serie.b, serie.n),
+    cajaInt(it.i),
+    el('h3', {textContent:'Está en'}),
+    el('div', {className:'chips'}, el('button', {type:'button', className:'chip', onclick:() => elegir('vision', v.id)}, el('b', {textContent:nombreVision(v)}), v.num ? v.n : '')),
+    el('div', {className:'navv'},
+      el('button', {type:'button', disabled:idx === 0, textContent:'← Anterior', onclick:() => elegir('item', `${serie.id}-${it.k - 1}`)}),
+      el('button', {type:'button', disabled:idx === 6, textContent:'Siguiente →', onclick:() => elegir('item', `${serie.id}-${it.k + 1}`)})),
+  ];
+}
+function pintarFicha(){
+  const f = $('ficha');
+  let col, cont;
+  if (sel.tipo === 'item'){ const {serie} = itemPorId(sel.id); col = COLOR_SERIE[serie.id]; cont = fichaItem(sel.id); }
+  else { const v = VISIONES.find(x => x.id === sel.id); col = colorVision(v); cont = fichaVision(v); }
+  f.style.setProperty('--col', col);
+  f.replaceChildren(el('button', {type:'button', className:'cerrar', 'aria-label':'Cerrar', textContent:'✕', onclick:() => f.classList.remove('open')}), ...cont.flat(2).filter(Boolean));
+}
+function elegir(tipo, id, abrir = true){
+  sel = {tipo, id};
+  pintarDiagrama(); pintarFicha();
+  if (abrir) $('ficha').classList.add('open');
+  $('ficha').scrollTop = 0;
+  history.replaceState(null, '', tipo === 'vision' ? `#v=${id}` : `#i=${id}`);
+}
+
+/* ===================== SÍMBOLOS ===================== */
+const normal = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function pintarFiltroVis(){
+  $('filtroVis').replaceChildren(el('option', {value:'', textContent:'Todo el libro'}),
+    ...VISIONES.filter(v => SIMS.some(s => s.vis === v)).map(v => el('option', {value:v.id, textContent:`${nombreVision(v)}: ${v.num ? v.n : txtRef(v.de, v.a)}`})));
+}
+function tarjeta(s){
+  const tira = el('div', {className:'tira', title:'Capítulos en los que aparece'},
+    AP_CAPS.map((_, i) => el('i', {className:s.caps.has(i + 1) ? 'si' : '', title:`Capítulo ${i + 1}`})));
+  return el('article', {className:'sim', id:'s-' + s.id},
+    el('h3', {textContent:s.n}),
+    el('div', {className:'meta'}, el('span', {}, 'Apocalipsis ', ...refsEnlazadas(s.r)),
+      el('button', {type:'button', className:'chip', textContent:nombreVision(s.vis), title:'Verla en la estructura', onclick:() => { verPestana('estructura'); elegir('vision', s.vis.id); }})),
+    tira, el('div', {className:'tira-n'}, el('span', {textContent:'cap. 1'}), el('span', {textContent:'22'})),
+    cajaBib(s.b),
+    s.bx ? cajaBibx(s.bx) : null,
+    cajaInt(s.i));
+}
+function pintarSimbolos(){
+  const q = normal($('buscar').value.trim()), vis = $('filtroVis').value, soloBx = $('soloBx').checked;
+  const lista = SIMS.filter(s => (!vis || s.vis.id === vis) && (!soloBx || s.bx) &&
+    (!q || normal([s.n, s.b, s.bx?.t, VER_INT ? s.i?.t : ''].filter(Boolean).join(' ')).includes(q)));
+  $('cuenta').textContent = `${lista.length} de ${SIMS.length} símbolos` + (SIMS.some(s => s.bx) ? ` · ${SIMS.filter(s => s.bx).length} los explica la propia Biblia` : '');
+  $('simbolos').replaceChildren(...(lista.length ? lista.map(tarjeta) : [el('p', {className:'vacio', textContent:'No hay símbolos con esa búsqueda.'})]));
+}
+['buscar', 'filtroVis', 'soloBx'].forEach(id => $(id).addEventListener('input', pintarSimbolos));
+function verSimbolo(id){
+  verPestana('simbolos');
+  $('buscar').value = ''; $('filtroVis').value = ''; $('soloBx').checked = false;
+  pintarSimbolos();
+  const c = $('s-' + id);
+  if (c){ c.scrollIntoView({behavior:'smooth', block:'start'}); c.classList.remove('foco'); void c.offsetWidth; c.classList.add('foco'); }
+  history.replaceState(null, '', `#s=${id}`);
+}
+
+/* ===================== PESTAÑAS E INICIO ===================== */
+function verPestana(t){
+  for (const x of ['estructura', 'simbolos']){
+    $('tab-' + x).setAttribute('aria-selected', x === t);
+    $('p-' + x).hidden = x !== t;
+  }
+  $('ficha').classList.remove('open');
+  if (t === 'estructura') pintarDiagrama();
+}
+$('tab-estructura').addEventListener('click', () => { verPestana('estructura'); history.replaceState(null, '', `#${sel.tipo === 'vision' ? 'v' : 'i'}=${sel.id}`); });
+$('tab-simbolos').addEventListener('click', () => { verPestana('simbolos'); history.replaceState(null, '', '#simbolos'); });
+
+function pintarTodo(){
+  pintarModo(); pintarLibro(); pintarFicha(); pintarSimbolos();
+  if (!$('p-estructura').hidden) pintarDiagrama();
+}
+const ponerCab = () => document.documentElement.style.setProperty('--head', $('head').offsetHeight + 'px');
+let anchoPrevio = 0;
+addEventListener('resize', () => { ponerCab(); if (innerWidth !== anchoPrevio){ anchoPrevio = innerWidth; if (!$('p-estructura').hidden) pintarDiagrama(); } });
+
+pintarFiltroVis();
+(function leerHash(){
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('v') && VISIONES.some(v => v.id === h.get('v'))) sel = {tipo:'vision', id:h.get('v')};
+  else if (h.get('i') && /^(congregaciones|sellos|trompetas|tazones)-[1-7]$/.test(h.get('i'))) sel = {tipo:'item', id:h.get('i')};
+  ponerCab(); anchoPrevio = innerWidth;
+  pintarTodo(); pintarDiagrama();
+  if (h.get('s') && SIMS.some(s => s.id === h.get('s'))) verSimbolo(h.get('s'));
+  else if (h.has('simbolos')) verPestana('simbolos');
+})();
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:'){
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
