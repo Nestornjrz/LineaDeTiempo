@@ -83,7 +83,10 @@ se marca como tal y no se mezcla con lo bíblico:
     la pestaña «Cuándo» muestra lo que dice el texto sobre el tiempo y sus plazos (`AP_CUANDO`,
     `PLAZOS`, bíblico) y, solo con «Mostrar lo que no está en la Biblia», el cumplimiento según las
     publicaciones: lo ya cumplido con su año (`CUMPLIDO`; desde 1914, en una línea) y lo que falta en
-    el orden de las publicaciones, sin fechas (`FUTURO`, por etapas).
+    el orden de las publicaciones, sin fechas (`FUTURO`, por etapas). La pestaña «Quién aparece» es
+    una cuadrícula de personajes por capítulos (`QUIEN`): cada fila lleva el nombre que da el texto y
+    los versículos en los que aparece; dos figuras que el texto no identifica entre sí van en filas
+    distintas, y juntarlas según las publicaciones (`QUIEN_IP`) es interpretación.
     Cada dato separa lo que dice el texto (`b`), lo que explica la propia Biblia (`bx`, p. ej. 1:20
     o 17:18) y la interpretación de las publicaciones (`i`, con su fuente y, si se ajustó después
     de ese libro, el campo `cambio`). La interpretación solo se ve con «Mostrar lo que no está en la

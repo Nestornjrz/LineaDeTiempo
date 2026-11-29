@@ -540,3 +540,124 @@ const FUTURO = [
    t:'Satanás, los demonios y los que se rebelan son destruidos para siempre.',
    r:'20:10', sims:['lago-fuego', 'dragon'], f:'La Atalaya, mayo de 2022; Magnífica culminación, cap. 40', u:CULMINACION(40)},
 ];
+
+/* ===================== QUIÉN APARECE EN CADA CAPÍTULO =====================
+   Pestaña «Quién aparece»: una cuadrícula de personajes (filas) por capítulos (columnas).
+   Las filas son BÍBLICAS: cada personaje con el nombre que le da el texto, y v son los versículos
+   en los que el texto lo nombra o habla de él (también con pronombres). Se sacaron buscando en el
+   texto de la TNM y se repasaron a mano. Dos figuras que el texto no identifica entre sí van en
+   filas distintas, aunque las publicaciones digan que son la misma (eso es interpretación).
+     g    grupo (QUIEN_GRUPOS)
+     b    cómo lo presenta el texto
+     bx   {t, r} si la propia Biblia dice quién es
+     sims símbolos del diccionario con su explicación
+     ip   grupo de la interpretación (QUIEN_IP): con «Mostrar lo que no está en la Biblia» se pueden
+          juntar las filas que las publicaciones identifican como la misma persona o cosa */
+const QUIEN_GRUPOS = [
+  {id:'cielo', n:'Dios y los que están en el cielo'},
+  {id:'siervos', n:'Los siervos de Dios'},
+  {id:'otros', n:'Otras figuras de las visiones'},
+  {id:'contra', n:'Los que se oponen a Dios'},
+];
+const QUIEN = [
+  {id:'dios', g:'cielo', n:'Dios (Jehová), el que está sentado en el trono', v:'1:1-2, 6, 8-9; 2:7, 18; 3:1-2, 12, 14; 4:2-3, 5, 8-11; 5:1, 6-7, 9-10, 13; 6:9, 16; 7:2-3, 10-12, 15, 17; 8:2, 4; 9:4, 13; 10:7; 11:1, 11, 13, 16-17, 19; 12:5-6, 10, 17; 13:6; 14:4, 7, 10, 12, 19; 15:1-4, 7-8; 16:1, 7, 9, 11, 14, 19, 21; 17:17; 18:5, 8, 20; 19:1, 3-6, 9-10, 13, 15, 17; 20:4, 6, 11; 21:2-3, 5-7, 10-11, 22-23; 22:1, 3, 5-6, 9, 18-19',
+   b:'El texto lo llama Dios, Jehová, Jah, el Todopoderoso y «el que está sentado en el trono».'},
+  {id:'jesus', g:'cielo', n:'Jesús, el Cristo (por su nombre)', v:'1:1-2, 5, 9; 11:15; 12:10, 17; 14:12; 17:6; 19:10; 20:4, 6; 22:16, 20-21',
+   b:'Los versículos en los que el texto lo llama Jesús, Cristo o Jesucristo.', ip:'jesus'},
+  {id:'hijo-hombre', g:'cielo', n:'Alguien como un hijo del hombre', v:'1:13-20; 2:1, 8, 12, 18; 3:1; 14:14-16',
+   b:'Juan lo ve entre los siete candelabros (1:13). En los capítulos 2 y 3, el que dicta los mensajes repite rasgos de esa visión: las siete estrellas, «el Primero y el Último», la espada de dos filos y los ojos como una llama de fuego. En 14:14 aparece otra vez alguien «parecido a un hijo del hombre» con una hoz.',
+   sims:['siete-estrellas', 'siete-candelabros', 'cosecha-tierra'], ip:'jesus'},
+  {id:'cordero', g:'cielo', n:'El Cordero', v:'5:6-8, 12-13; 6:1, 3, 5, 7, 9, 12, 16; 7:9-10, 14, 17; 8:1; 12:11; 13:8; 14:1, 4, 10; 15:3; 17:14; 19:7, 9; 21:9, 14, 22-23, 27; 22:1, 3',
+   b:'Un cordero que parece haber sido sacrificado, que abre los sellos y al que se adora junto con Dios.', sims:['cordero'], ip:'jesus'},
+  {id:'leon', g:'cielo', n:'El León de la tribu de Judá', v:'5:5',
+   b:'Uno de los ancianos dice que «el León de la tribu de Judá, la raíz de David» ha vencido y puede abrir el rollo.', sims:['leon-juda'], ip:'jesus'},
+  {id:'jinete-blanco', g:'cielo', n:'El jinete del caballo blanco (cap. 6)', v:'6:2',
+   b:'El primer jinete: tiene un arco, recibe una corona y sale venciendo.', sims:['caballo-blanco'], ip:'jesus'},
+  {id:'fiel-verdadero', g:'cielo', n:'Fiel y Verdadero, la Palabra de Dios (cap. 19)', v:'19:11-16, 19, 21',
+   b:'El jinete de un caballo blanco que guerrea con justicia al frente de los ejércitos del cielo.',
+   bx:{t:'El propio texto da sus nombres: «Fiel y Verdadero», «La Palabra de Dios» y «Rey de reyes y Señor de señores».', r:'19:11, 13, 16'},
+   sims:['jinete-caballo-blanco'], ip:'jesus'},
+  {id:'miguel', g:'cielo', n:'Miguel', v:'12:7',
+   b:'Miguel y sus ángeles luchan contra el dragón.', sims:['miguel'], ip:'jesus'},
+  {id:'angeles', g:'cielo', n:'Ángeles', v:'1:1, 20; 2:1, 8, 12, 18; 3:1, 5, 7, 14; 5:2, 11; 7:1-2, 11; 8:2-6, 8, 10, 12-13; 9:1, 11, 13-15; 10:1, 5, 7-10; 11:15; 12:7, 9; 14:6, 8-10, 15, 17-19; 15:1, 6-8; 16:1-5, 8, 10, 12, 17; 17:1, 7; 18:1, 21; 19:9, 17; 20:1; 21:9, 12, 17; 22:6, 8, 16',
+   b:'Los versículos en los que el texto menciona a uno o más ángeles.'},
+  {id:'ancianos', g:'cielo', n:'Los 24 ancianos', v:'4:4, 10; 5:5-6, 8, 11, 14; 7:11, 13; 11:16; 14:3; 19:4',
+   b:'Sentados en 24 tronos alrededor del trono de Dios, con ropa blanca y coronas de oro.', sims:['veinticuatro-ancianos'], ip:'ungidos'},
+  {id:'seres', g:'cielo', n:'Los cuatro seres vivientes', v:'4:6-9; 5:6, 8, 11, 14; 6:1, 3, 5-7; 7:11; 14:3; 15:7; 19:4',
+   b:'Rodean el trono: uno parece un león; otro, un toro joven; otro tiene cara de hombre, y otro parece un águila en vuelo.', sims:['seres-vivientes']},
+
+  {id:'juan', g:'siervos', n:'Juan (por su nombre)', v:'1:1, 4, 9; 22:8',
+   b:'Juan cuenta todo el libro («vi», «oí»); aquí van los versículos en los que dice su nombre.'},
+  {id:'congregaciones', g:'siervos', n:'Las siete congregaciones', v:'1:4, 11, 20; 2:1-29; 3:1-22; 22:16',
+   b:'Las congregaciones de Éfeso, Esmirna, Pérgamo, Tiatira, Sardis, Filadelfia y Laodicea, a las que va dirigido el libro.', sims:['siete-candelabros']},
+  {id:'ciento-cuarenta-cuatro-mil', g:'siervos', n:'Los 144.000', v:'7:3-8; 14:1-5',
+   b:'Los esclavos de Dios sellados en la frente, 12.000 de cada tribu; después, de pie con el Cordero sobre el monte Sion.', sims:['ciento-cuarenta-cuatro-mil'], ip:'ungidos'},
+  {id:'gran-muchedumbre', g:'siervos', n:'La gran muchedumbre', v:'7:9-17',
+   b:'Una gran muchedumbre de todas las naciones, de pie delante del trono y del Cordero.',
+   bx:{t:'Uno de los ancianos dice: «Ellos son los que salen de la gran tribulación».', r:'7:14'}, sims:['gran-muchedumbre']},
+  {id:'dos-testigos', g:'siervos', n:'Los dos testigos', v:'11:3-12',
+   b:'Profetizan 1.260 días; la bestia del abismo los mata y, después de tres días y medio, vuelven a vivir.', sims:['dos-testigos']},
+  {id:'novia', g:'siervos', n:'La novia, la esposa del Cordero', v:'19:7-8; 21:2, 9; 22:17',
+   b:'La esposa que se prepara para la boda del Cordero, vestida de lino de calidad.',
+   bx:{t:'El ángel le dice a Juan: «te voy a mostrar a la novia, la esposa del Cordero», y le muestra la ciudad santa, Jerusalén.', r:'21:9, 10'},
+   sims:['bodas-cordero'], ip:'ungidos'},
+  {id:'nueva-jerusalen', g:'siervos', n:'La ciudad santa, la Nueva Jerusalén', v:'3:12; 21:2, 9-27; 22:14, 19',
+   b:'La ciudad que baja del cielo, de Dios, con 12 puertas y 12 cimientos. (En 11:2 se habla también de «la ciudad santa», que las naciones pisotean.)',
+   bx:{t:'El ángel le dice a Juan: «te voy a mostrar a la novia, la esposa del Cordero», y le muestra la ciudad santa, Jerusalén.', r:'21:9, 10'},
+   sims:['nueva-jerusalen'], ip:'ungidos'},
+
+  {id:'mujer-cielo', g:'otros', n:'La mujer vestida con el sol', v:'12:1-2, 4-6, 13-17',
+   b:'Una gran señal en el cielo: da a luz un hijo varón y huye al desierto, donde el dragón la persigue.', sims:['mujer-cielo']},
+  {id:'hijo-varon', g:'otros', n:'El hijo varón', v:'12:4-5, 13',
+   b:'El hijo de la mujer, que pastoreará a las naciones con vara de hierro y es llevado hasta Dios y su trono.', sims:['hijo-varon']},
+  {id:'jinetes', g:'otros', n:'Los jinetes de los caballos de fuego, negro y pálido', v:'6:3-8',
+   b:'Salen al abrirse el segundo, el tercero y el cuarto sello.', sims:['caballo-fuego', 'caballo-negro', 'caballo-palido']},
+  {id:'langostas', g:'otros', n:'Las langostas', v:'9:3-11',
+   b:'Salen del humo del abismo y atormentan cinco meses a los que no tienen el sello de Dios.', sims:['langostas']},
+  {id:'abadon', g:'otros', n:'Abadón (Apolión), el ángel del abismo', v:'9:11',
+   b:'El rey de las langostas.', bx:{t:'Su rey es «el ángel del abismo», que en hebreo se llama Abadón y en griego, Apolión.', r:'9:11'},
+   sims:['langostas'], ip:'jesus'},
+  {id:'caballeria', g:'otros', n:'Los ejércitos de caballería', v:'9:16-19',
+   b:'Son «dos miríadas de miríadas»; los caballos echan fuego, humo y azufre por la boca.', sims:['caballeria']},
+  {id:'muerte-tumba', g:'otros', n:'La Muerte y la Tumba', v:'1:18; 6:8; 20:13-14',
+   b:'El jinete del caballo pálido «se llamaba Muerte», y la Tumba lo seguía (6:8). Al final, la muerte y la Tumba son arrojadas al lago de fuego (20:14).', sims:['caballo-palido', 'lago-fuego']},
+
+  {id:'dragon', g:'contra', n:'El dragón (Satanás, el Diablo)', v:'2:9-10, 13, 24; 3:9; 12:3-4, 7-17; 13:2, 4; 16:13; 20:2-3, 7-10',
+   b:'Un gran dragón de color de fuego que persigue a la mujer y le da su autoridad a la bestia del mar.',
+   bx:{t:'Es «el gran dragón, la serpiente original, al que llaman Diablo y Satanás».', r:'12:9; 20:2'}, sims:['dragon']},
+  {id:'bestia-abismo', g:'contra', n:'La bestia salvaje que sube del abismo (cap. 11)', v:'11:7',
+   b:'Lucha contra los dos testigos, los vence y los mata.', sims:['dos-testigos']},
+  {id:'bestia-mar', g:'contra', n:'La bestia salvaje que sube del mar', v:'13:1-8, 12, 14-15, 17-18; 14:9, 11; 15:2; 16:2, 10, 13; 19:19-20; 20:4, 10',
+   b:'Tiene diez cuernos y siete cabezas, y el dragón le da su autoridad. Desde el capítulo 14, el texto la sigue llamando «la bestia salvaje» y la relaciona con su imagen y su marca.',
+   sims:['bestia-mar', 'herida-muerte', 'marca-bestia', 'seiscientos-sesenta-seis']},
+  {id:'dos-cuernos', g:'contra', n:'La bestia de dos cuernos', v:'13:11-17',
+   b:'Sube de la tierra, tiene dos cuernos como de cordero y habla como un dragón; hace señales y manda hacer una imagen a la primera bestia.', sims:['bestia-dos-cuernos'], ip:'angloamericana'},
+  {id:'falso-profeta', g:'contra', n:'El falso profeta', v:'16:13; 19:20; 20:10',
+   b:'Hizo señales delante de la bestia salvaje y, junto con ella, es arrojado vivo al lago de fuego (19:20).', ip:'angloamericana'},
+  {id:'imagen', g:'contra', n:'La imagen de la bestia', v:'13:14-15; 14:9, 11; 15:2; 16:2; 19:20; 20:4',
+   b:'La imagen que se le hace a la bestia salvaje y a la que se obliga a adorar.', sims:['imagen-bestia'], ip:'onu'},
+  {id:'babilonia', g:'contra', n:'Babilonia la Grande, la gran prostituta', v:'14:8; 16:19; 17:1-7, 9, 15-16, 18; 18:2-24; 19:2-3',
+   b:'Una mujer sentada sobre una bestia de color escarlata; su caída y su destrucción ocupan los capítulos 17 y 18.',
+   bx:{t:'El ángel le dice a Juan que «la mujer que viste representa a la gran ciudad que gobierna como reina sobre los reyes de la tierra».', r:'17:18'}, sims:['babilonia', 'aguas']},
+  {id:'bestia-escarlata', g:'contra', n:'La bestia salvaje de color escarlata', v:'17:3, 7-8, 11-13, 16-17',
+   b:'La bestia sobre la que va sentada la prostituta: «era pero ya no es», y va a subir del abismo.', sims:['bestia-escarlata', 'siete-cabezas', 'octavo-rey'], ip:'onu'},
+  {id:'diez-cuernos', g:'contra', n:'Los diez cuernos', v:'17:3, 7, 12-14, 16',
+   b:'Reciben autoridad como reyes una hora junto con la bestia y destruyen a la prostituta.',
+   bx:{t:'«Los 10 cuernos que viste representan 10 reyes».', r:'17:12'}, sims:['diez-cuernos']},
+  {id:'reyes-tierra', g:'contra', n:'Los reyes de la tierra', v:'1:5; 6:15; 16:14; 17:2, 18; 18:3, 9; 19:19; 21:24',
+   b:'Los versículos en los que el texto habla de «los reyes de la tierra».'},
+  {id:'gog-magog', g:'contra', n:'Gog y Magog', v:'20:8-9',
+   b:'Las naciones que Satanás engaña al final de los 1.000 años y reúne para la guerra.', sims:['gog-magog']},
+];
+/* Interpretación: las filas que las publicaciones identifican como la misma persona o cosa.
+   Solo se muestra con «Mostrar lo que no está en la Biblia». */
+const QUIEN_IP = {
+  jesus:{n:'Jesús', t:'Las publicaciones explican que el Cordero, el hijo del hombre, el León de Judá, los dos jinetes de caballos blancos, Miguel y Abadón son Jesús.',
+         f:'Magnífica culminación, caps. 5, 15, 16, 22, 27 y 39', u:CULMINACION(15)},
+  ungidos:{n:'Los cristianos ungidos (los 144.000)', t:'Las publicaciones explican que los 24 ancianos, la novia del Cordero y la Nueva Jerusalén son los 144.000 cristianos ungidos (en el cielo).',
+         f:'Magnífica culminación, caps. 14 y 42; La Atalaya, mayo de 2022', u:W22B},
+  angloamericana:{n:'La potencia mundial angloamericana', t:'Las publicaciones explican que la bestia de dos cuernos y el falso profeta son la potencia mundial angloamericana.',
+         f:'La Atalaya, mayo de 2022', u:W22},
+  onu:{n:'La Sociedad de Naciones y la ONU', t:'Las publicaciones explican que la imagen de la bestia y la bestia de color escarlata son la misma: la Sociedad de Naciones y, después, la Organización de las Naciones Unidas.',
+         f:'La Atalaya, mayo de 2022; Magnífica culminación, cap. 34', u:W22},
+};

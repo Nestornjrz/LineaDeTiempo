@@ -10,9 +10,9 @@ const path = require('path');
 
 const src = fs.readFileSync(path.join(__dirname, '..', 'apocalipsis.js'), 'utf8');
 const D = new Function(src + `
-return {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS,
+return {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, QUIEN, QUIEN_GRUPOS, QUIEN_IP,
         CUMPLIDO: typeof CUMPLIDO === 'undefined' ? [] : CUMPLIDO, FUTURO: typeof FUTURO === 'undefined' ? [] : FUTURO};`)();
-const {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, CUMPLIDO, FUTURO} = D;
+const {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, CUMPLIDO, FUTURO, QUIEN, QUIEN_GRUPOS, QUIEN_IP} = D;
 const errores = [], avisos = [];
 const error = m => errores.push(m), aviso = m => avisos.push(m);
 
@@ -172,9 +172,32 @@ for (const c of FUTURO){
   }
 }
 
+// ---------- Quién aparece en cada capítulo ----------
+const gids = new Set(QUIEN_GRUPOS.map(g => g.id)), qid = new Set(), qnom = new Set();
+for (const p of QUIEN){
+  const q = `QUIEN «${p.id}»`;
+  if (!p.id || !/^[a-z0-9-]+$/.test(p.id)) error(`${q}: id no válido`);
+  if (qid.has(p.id)) error(`${q}: id repetido`); qid.add(p.id);
+  if (qnom.has(p.n)) error(`${q}: nombre repetido «${p.n}»`); qnom.add(p.n);
+  if (!gids.has(p.g)) error(`${q}: el grupo «${p.g}» no existe`);
+  const tr = tramos(p.v, q);
+  // Los versículos no se deben repetir ni ir fuera de orden
+  let ult = -1;
+  for (const {de, a} of tr){ if (pos(de) <= ult) error(`${q}: versículos repetidos o fuera de orden en ${txt(de)}`); ult = pos(a); }
+  biblico(p.b, q);
+  if (p.bx){ biblico(p.bx.t, `${q} (bx)`); tramos(p.bx.r, `${q} (bx)`); }
+  for (const s of p.sims || []) if (!sid.has(s)) error(`${q}: el símbolo «${s}» no existe`);
+  if (p.ip && !QUIEN_IP[p.ip]) error(`${q}: el grupo de interpretación «${p.ip}» no existe`);
+}
+for (const [k, x] of Object.entries(QUIEN_IP)){
+  if (!x.n) error(`QUIEN_IP «${k}»: falta el nombre`);
+  if (QUIEN.filter(p => p.ip === k).length < 2) error(`QUIEN_IP «${k}»: junta menos de dos filas`);
+  interpretacion(x, `QUIEN_IP «${k}»`);
+}
+
 // ---------- Resultado ----------
 const n = SIMBOLOS.length, nbx = SIMBOLOS.filter(s => s.bx).length;
-console.log(`${VISIONES.length} partes (${num} visiones), ${SERIES.length} series, ${n} símbolos (${nbx} los explica la propia Biblia).`);
+console.log(`${VISIONES.length} partes (${num} visiones), ${SERIES.length} series, ${n} símbolos (${nbx} los explica la propia Biblia), ${PLAZOS.length} plazos, ${CUMPLIDO.length + FUTURO.length} pasos del cumplimiento y ${QUIEN.length} personajes en la cuadrícula.`);
 for (const a of avisos) console.log('Aviso: ' + a);
 for (const e of errores) console.log('ERROR: ' + e);
 if (errores.length){ console.log(`\n${errores.length} error(es).`); process.exit(1); }

@@ -258,6 +258,51 @@ svg .sigue{stroke:var(--int); stroke-width:2; stroke-dasharray:4 4}
 button.cuando{cursor:pointer; background:none; font:inherit; font-size:12px; font-weight:700}
 button.cuando:hover{background:color-mix(in srgb, var(--int) 15%, transparent)}
 
+/* ---------- Pestaña «Quién aparece»: cuadrícula de personajes por capítulos ---------- */
+#quienCtl{margin:0 0 10px}
+.juntar{display:flex; gap:8px; align-items:flex-start; font-size:14px; color:var(--int); cursor:pointer}
+.juntar input{margin-top:3px; accent-color:var(--int)}
+.juntar i{color:var(--muted)}
+#quienTabla{overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:12px; margin-bottom:14px}
+.rejilla{border-collapse:separate; border-spacing:0; font-size:13px; min-width:100%}
+.rejilla th, .rejilla td{padding:0}
+.rejilla thead th{position:sticky; top:0; background:var(--surface); z-index:2; padding:6px 0 4px}
+.rejilla th.esq{left:0; z-index:3; text-align:left; padding-left:12px; font-size:11px; color:var(--muted); font-weight:600}
+.rejilla tbody th{position:sticky; left:0; z-index:1; background:var(--surface); text-align:left; border-right:1px solid var(--line)}
+.rejilla tr.grupo th{position:static; padding:12px 12px 4px; font-size:11.5px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); border-right:0}
+.rejilla tr.grupo th{position:sticky; left:0}
+.fila{display:block; width:270px; padding:4px 10px 4px 12px; font:inherit; font-size:13px; text-align:left; cursor:pointer; color:var(--text); background:none; border:0;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.fila:hover, .fila.sel{color:var(--accent)}
+.fila.sel{font-weight:700}
+.colb{width:100%; min-width:24px; padding:2px 0; font:inherit; font-size:12px; font-weight:700; cursor:pointer; color:var(--muted); background:none; border:0; border-radius:5px}
+.colb:hover, .colb.sel{color:var(--surface); background:var(--accent)}
+.rejilla td{text-align:center; border-bottom:1px solid var(--grid); min-width:24px}
+.cel{display:block; width:18px; height:18px; margin:3px auto; padding:0; cursor:pointer; border-radius:4px; border:1.5px solid var(--bib);
+  background:color-mix(in srgb, var(--bib) var(--pct), var(--surface))}
+.cel.n1{--pct:6%; border-color:color-mix(in srgb, var(--bib) 55%, transparent)} .cel.n2{--pct:32%} .cel.n3{--pct:62%} .cel.n4{--pct:100%}
+tr.int .cel.n1{border-color:color-mix(in srgb, var(--int) 60%, transparent)}
+.cel:hover{transform:scale(1.2)}
+.cel.sel{outline:2.5px solid var(--accent); outline-offset:1px}
+tr.int .cel{border:1.5px dashed var(--int); background:color-mix(in srgb, var(--int) var(--pct), var(--surface))}
+tr.int .fila{color:var(--int)}
+.leyenda-q{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; margin:0 0 10px; font-size:12.5px; color:var(--muted)}
+.leyenda-q span{display:inline-flex; align-items:center; gap:5px}
+.leyenda-q .cel{display:inline-block; margin:0; cursor:default; width:14px; height:14px}
+.leyenda-q .cel:hover{transform:none}
+#quienDet h3{margin:0 0 6px; font-size:17px}
+#quienDet h3 small{font-weight:400; font-size:13px; color:var(--muted)}
+#quienDet h4{margin:14px 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted)}
+.quien-lista{margin:0; padding-left:18px}
+.quien-lista li + li{margin-top:5px}
+.chip-int{color:var(--int); border-style:dashed; border-color:var(--int)}
+@media (max-width: 559px){
+  .fila{width:124px; font-size:12.5px; padding-left:8px; white-space:normal; line-height:1.15}
+  .rejilla td{min-width:21px} .colb{min-width:21px}
+  .cel{width:15px; height:15px}
+  .tl{display:none}
+}
+
 footer{max-width:1180px; margin:0 auto; padding:0 16px 28px; font-size:13px; color:var(--muted)}
 footer a{color:inherit; text-underline-offset:2px}
 @media (max-width: 559px){
@@ -276,6 +321,7 @@ footer a{color:inherit; text-underline-offset:2px}
     <button role="tab" id="tab-estructura" aria-selected="true" aria-controls="p-estructura">Estructura</button>
     <button role="tab" id="tab-simbolos" aria-selected="false" aria-controls="p-simbolos">Símbolos</button>
     <button role="tab" id="tab-cuando" aria-selected="false" aria-controls="p-cuando">Cuándo</button>
+    <button role="tab" id="tab-quien" aria-selected="false" aria-controls="p-quien">Quién<span class="tl"> aparece</span></button>
   </nav>
   <button id="noBib" class="nobib" type="button" aria-pressed="false"
     title="Muestra también la explicación de las publicaciones de los testigos de Jehová, que no está en la Biblia">Mostrar lo que no está en la Biblia</button>
@@ -320,6 +366,17 @@ footer a{color:inherit; text-underline-offset:2px}
   <section id="p-cuando" role="tabpanel" aria-labelledby="tab-cuando" hidden>
     <div class="bloque" id="cuandoBib"></div>
     <div id="cumpl"></div>
+  </section>
+
+  <!-- Quién aparece: cuadrícula de personajes por capítulos (filas bíblicas; juntarlas es interpretación) -->
+  <section id="p-quien" role="tabpanel" aria-labelledby="tab-quien" hidden>
+    <p class="ayuda">Cada fila es un personaje con el nombre que le da el texto; cada columna, un capítulo. Cuanto más llena la casilla, más versículos hablan de él en ese capítulo. Dos figuras que el texto no identifica entre sí van en filas distintas. Toca un nombre, una casilla o el número de un capítulo.</p>
+    <div class="leyenda-q" aria-hidden="true">
+      <span><i class="cel n1"></i>1 versículo</span><span><i class="cel n2"></i>2-3</span><span><i class="cel n3"></i>4-7</span><span><i class="cel n4"></i>8 o más</span>
+    </div>
+    <div id="quienCtl"></div>
+    <div id="quienTabla"></div>
+    <div class="bloque" id="quienDet"></div>
   </section>
 </main>
 
@@ -767,9 +824,120 @@ function verCumplimiento(id){
   history.replaceState(null, '', `#c=${id}`);
 }
 
+/* ===================== QUIÉN APARECE =====================
+   Cuadrícula de personajes (filas, con el nombre que les da el texto) por capítulos (columnas).
+   La intensidad de cada casilla es el número de versículos que hablan de él en ese capítulo.
+   Con «Mostrar lo que no está en la Biblia» se pueden juntar las filas que las publicaciones
+   identifican como la misma persona (QUIEN_IP): esas filas van en naranja y punteadas. */
+const QUIEN_ = typeof QUIEN === 'undefined' ? [] : QUIEN;
+// Versículos de cada fila, por capítulo: {5:[6,7,8,12,13], …}
+const versosDe = s => {
+  const por = {};
+  for (const {de, a} of tramos(s)) for (let p = pos(de); p <= pos(a); p++){
+    let c = 1; while (INICIO[c] <= p) c++;
+    (por[c] = por[c] || []).push(p - INICIO[c - 1] + 1);
+  }
+  return por;
+};
+QUIEN_.forEach(p => { p.por = versosDe(p.v); p.total = Object.values(p.por).reduce((a, x) => a + x.length, 0); });
+let juntar = (() => { try { return localStorage.getItem('apJuntar') === '1'; } catch (e) { return false; } })();
+let selQ = null;   // {fila, cap} lo elegido en la cuadrícula
+
+// Filas que se muestran: las del texto o, si se juntan, las de la interpretación en lugar de sus miembros
+function filasQuien(){
+  if (!(VER_INT && juntar)) return QUIEN_.map(p => ({...p, miembros:null}));
+  const out = [], hechos = new Set();
+  for (const p of QUIEN_){
+    if (!p.ip){ out.push({...p, miembros:null}); continue; }
+    if (hechos.has(p.ip)) continue;
+    hechos.add(p.ip);
+    const m = QUIEN_.filter(x => x.ip === p.ip), por = {};
+    for (const x of m) for (const [c, vs] of Object.entries(x.por)) por[c] = [...new Set([...(por[c] || []), ...vs])].sort((a, b) => a - b);
+    out.push({id:'ip-' + p.ip, ip:p.ip, g:p.g, n:QUIEN_IP[p.ip].n, por, miembros:m,
+              total:Object.values(por).reduce((a, x) => a + x.length, 0)});
+  }
+  return out;
+}
+// Versículos de un capítulo como texto («6-8, 12, 13») y como enlaces
+const rangos = vs => { const r = []; let a = vs[0], b = vs[0];
+  for (const v of vs.slice(1)){ if (v === b + 1) b = v; else { r.push(a === b ? `${a}` : `${a}-${b}`); a = b = v; } }
+  r.push(a === b ? `${a}` : `${a}-${b}`); return r; };
+const enlacesCap = (c, vs) => rangos(vs).flatMap((r, i) => [i ? ', ' : '', aRef(r, c, +r.split('-')[0])]).filter(Boolean);
+const nivel = n => n >= 8 ? 4 : n >= 4 ? 3 : n >= 2 ? 2 : 1;
+
+function pintarQuien(){
+  const filas = filasQuien();
+  $('quienCtl').replaceChildren(VER_INT
+    ? el('label', {className:'juntar'}, el('input', {type:'checkbox', checked:juntar, onchange:e => {
+        juntar = e.target.checked; try { localStorage.setItem('apJuntar', juntar ? '1' : '0'); } catch (x) {}
+        selQ = null; pintarQuien(); }}),
+        el('span', {}, '💡 Juntar las filas que las publicaciones identifican como la misma persona o cosa ', el('i', {textContent:'(interpretación, no está en la Biblia)'})))
+    : el('p', {className:'oculta', style:'margin:0'}, 'Con ', el('button', {type:'button', textContent:'«Mostrar lo que no está en la Biblia»', onclick:() => ponerInt(true)}),
+        ' podrás juntar las filas que las publicaciones identifican como la misma persona (por ejemplo, el Cordero y Miguel).'));
+  const head = el('tr', {}, el('th', {className:'esq', textContent:'Capítulo'}),
+    AP_CAPS.map((_, i) => el('th', {}, el('button', {type:'button', className:'colb' + (selQ && !selQ.fila && selQ.cap === i + 1 ? ' sel' : ''), textContent:i + 1,
+      title:`¿Quién aparece en el capítulo ${i + 1}?`, onclick:() => elegirQ(null, i + 1)}))));
+  const cuerpo = [];
+  for (const g of QUIEN_GRUPOS){
+    const fs = filas.filter(p => p.g === g.id);
+    if (!fs.length) continue;
+    cuerpo.push(el('tr', {className:'grupo'}, el('th', {colSpan:23, textContent:g.n})));
+    for (const p of fs){
+      const int = !!p.miembros;
+      cuerpo.push(el('tr', {className:int ? 'int' : ''},
+        el('th', {}, el('button', {type:'button', className:'fila' + (selQ && selQ.fila === p.id && !selQ.cap ? ' sel' : ''), title:`${p.n}: ${p.total} versículos`, onclick:() => elegirQ(p.id)},
+          int ? '💡 ' : '', p.n)),
+        AP_CAPS.map((_, i) => {
+          const vs = p.por[i + 1];
+          if (!vs) return el('td');
+          return el('td', {}, el('button', {type:'button', className:`cel n${nivel(vs.length)}` + (selQ && selQ.fila === p.id && selQ.cap === i + 1 ? ' sel' : ''),
+            title:`${p.n} · capítulo ${i + 1}: ${rangos(vs).join(', ')} (${vs.length} vers.)`, 'aria-label':`${p.n}, capítulo ${i + 1}`,
+            onclick:() => elegirQ(p.id, i + 1)}));
+        })));
+    }
+  }
+  $('quienTabla').replaceChildren(el('table', {className:'rejilla'}, el('thead', {}, head), el('tbody', {}, cuerpo)));
+  pintarQuienDet(filas);
+}
+function elegirQ(fila, cap){
+  selQ = {fila, cap};
+  pintarQuien();
+  $('quienDet').scrollIntoView({behavior:'smooth', block:'nearest'});
+  history.replaceState(null, '', '#' + [fila && `q=${fila}`, cap && `cap=${cap}`].filter(Boolean).join('&'));
+}
+function pintarQuienDet(filas){
+  const box = $('quienDet');
+  if (!selQ){ box.replaceChildren(el('p', {className:'oculta', style:'margin:0', textContent:'Toca un nombre, una casilla o el número de un capítulo para ver los versículos.'})); return; }
+  // Un capítulo: quién aparece en él
+  if (!selQ.fila){
+    const c = selQ.cap, hay = filas.filter(p => p.por[c]);
+    box.replaceChildren(
+      el('h3', {}, `Capítulo ${c}: ${hay.length} personajes · `, aRef('leer el capítulo', c)),
+      el('ul', {className:'quien-lista'}, hay.map(p => el('li', {}, el('button', {type:'button', className:'chip' + (p.miembros ? ' chip-int' : ''), textContent:(p.miembros ? '💡 ' : '') + p.n, onclick:() => elegirQ(p.id, c)}), ' ', ...enlacesCap(c, p.por[c])))));
+    return;
+  }
+  const p = filas.find(x => x.id === selQ.fila);
+  if (!p){ selQ = null; return pintarQuienDet(filas); }
+  const caps = Object.keys(p.por).map(Number).sort((a, b) => a - b);
+  const listaCaps = (selQ.cap ? [selQ.cap] : caps).filter(c => p.por[c]);
+  const sims = [...new Set((p.miembros || [p]).flatMap(x => x.sims || []))].map(id => SIMS.find(s => s.id === id)).filter(Boolean);
+  box.replaceChildren(...[
+    el('h3', {}, (p.miembros ? '💡 ' : '') + p.n, el('small', {textContent:` · ${p.total} versículos en ${caps.length} capítulos`})),
+    p.miembros
+      ? cajaInt({...QUIEN_IP[p.ip], t:QUIEN_IP[p.ip].t + ' Aquí se juntan: ' + p.miembros.map(m => m.n).join('; ') + '.'}, 'Fila de la interpretación')
+      : [cajaBib(p.b, 'Cómo lo presenta el texto'), p.bx ? cajaBibx(p.bx) : null,
+         p.ip ? cajaInt(QUIEN_IP[p.ip], 'Quién es, según las publicaciones') : null],
+    el('h4', {textContent:selQ.cap ? `En el capítulo ${selQ.cap}` : 'Dónde aparece'}),
+    el('ul', {className:'quien-lista'}, listaCaps.map(c => el('li', {}, el('b', {textContent:`Cap. ${c}: `}), ...enlacesCap(c, p.por[c]),
+      p.miembros ? el('small', {textContent:' (' + p.miembros.filter(m => m.por[c]).map(m => m.n).join('; ') + ')'}) : null))),
+    selQ.cap ? el('button', {type:'button', className:'chip', textContent:'Ver todos los capítulos', onclick:() => elegirQ(p.id)}) : null,
+    sims.length ? [el('h4', {textContent:'En el diccionario de símbolos'}), el('div', {className:'chips'}, sims.map(s => el('button', {type:'button', className:'chip', textContent:s.n, onclick:() => verSimbolo(s.id)})))] : null,
+  ].flat(2).filter(Boolean));
+}
+
 /* ===================== PESTAÑAS E INICIO ===================== */
 function verPestana(t){
-  for (const x of ['estructura', 'simbolos', 'cuando']){
+  for (const x of ['estructura', 'simbolos', 'cuando', 'quien']){
     $('tab-' + x).setAttribute('aria-selected', x === t);
     $('p-' + x).hidden = x !== t;
   }
@@ -780,9 +948,10 @@ function verPestana(t){
 $('tab-estructura').addEventListener('click', () => { verPestana('estructura'); history.replaceState(null, '', `#${sel.tipo === 'vision' ? 'v' : 'i'}=${sel.id}`); });
 $('tab-simbolos').addEventListener('click', () => { verPestana('simbolos'); history.replaceState(null, '', '#simbolos'); });
 $('tab-cuando').addEventListener('click', () => { verPestana('cuando'); history.replaceState(null, '', '#cuando'); });
+$('tab-quien').addEventListener('click', () => { verPestana('quien'); history.replaceState(null, '', '#quien'); });
 
 function pintarTodo(){
-  pintarModo(); pintarLibro(); pintarFicha(); pintarSimbolos(); pintarCuando();
+  pintarModo(); pintarLibro(); pintarFicha(); pintarSimbolos(); pintarCuando(); pintarQuien();
   if (!$('p-estructura').hidden) pintarDiagrama();
   if (!$('p-cuando').hidden) colocarLinea();
 }
@@ -801,6 +970,11 @@ pintarFiltroVis();
   else if (h.has('simbolos')) verPestana('simbolos');
   else if (h.get('c') && CUMPL.some(c => c.id === h.get('c'))) verCumplimiento(h.get('c'));
   else if (h.has('cuando')) verPestana('cuando');
+  else if (h.has('quien') || h.get('q') || h.get('cap')){
+    const f = h.get('q'), c = +h.get('cap');
+    if ((f && filasQuien().some(p => p.id === f)) || (c >= 1 && c <= 22)) selQ = {fila:f || null, cap:c >= 1 && c <= 22 ? c : undefined};
+    verPestana('quien'); pintarQuien();
+  }
 })();
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:'){
