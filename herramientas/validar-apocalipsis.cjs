@@ -223,7 +223,7 @@ for (const c of CONEXIONES){
 
 // ---------- Referencias de la TNM (referencias-tnm.js) ----------
 // [versículo de Apocalipsis, palabras marcadas, [[libro, referencia, texto], …]]
-let nTnm = 0;
+let nTnm = 0, nInternas = 0;
 const vistasTnm = new Set();
 REFERENCIAS_TNM.forEach((fila, k) => {
   const q = `REFERENCIAS_TNM[${k}]`;
@@ -235,11 +235,16 @@ REFERENCIAS_TNM.forEach((fila, k) => {
   if (!Array.isArray(destinos) || !destinos.length) return error(`${q}: no tiene destinos`);
   for (const [n, r, texto] of destinos){
     const qq = `${q} (Apocalipsis ${ap} → ${n} ${r})`;
-    nTnm++;
-    if (!Number.isInteger(n) || n < 1 || n > 65) { error(`${qq}: el libro debe ser un número de 1 a 65 (sin el propio Apocalipsis)`); continue; }
+    if (!Number.isInteger(n) || n < 1 || n > 66) { error(`${qq}: el libro debe ser un número de 1 a 66`); continue; }
+    if (n === 66) nInternas++; else nTnm++;
     const x = String(r).match(/^(\d+):(\d+)(?:[-–](?:(\d+):)?(\d+))?(?:, \d+)*$/);
     if (!x) error(`${qq}: no se entiende la referencia «${r}»`);
     else if (+x[1] > LIBROS[n - 1][2]) error(`${qq}: ${LIBROS[n - 1][0]} no tiene capítulo ${x[1]}`);
+    else if (n === 66){
+      // Dentro de Apocalipsis: el versículo tiene que existir y no ser el mismo de la marca
+      if (!valida([+x[1], +x[2]])) error(`${qq}: Apocalipsis ${x[1]}:${x[2]} no existe`);
+      if (`${x[1]}:${x[2]}` === ap) error(`${qq}: la referencia lleva al mismo versículo`);
+    }
     if (!String(texto || '').trim()) error(`${qq}: falta el texto de la TNM`);
     const clave = `${ap}|${n}|${r}`;
     if (vistasTnm.has(clave)) aviso(`${qq}: el mismo destino sale en dos marcas del versículo (se muestra una vez)`);
@@ -268,7 +273,7 @@ for (const [id, j] of Object.entries(JUEGO_SIMBOLOS)){
 
 // ---------- Resultado ----------
 const n = SIMBOLOS.length, nbx = SIMBOLOS.filter(s => s.bx).length;
-console.log(`${VISIONES.length} partes (${num} visiones), ${SERIES.length} series, ${n} símbolos (${nbx} los explica la propia Biblia), ${PLAZOS.length} plazos, ${CUMPLIDO.length + FUTURO.length} pasos del cumplimiento, ${QUIEN.length} personajes en la cuadrícula, ${CONEXIONES.length} conexiones con otros libros y ${nTnm} referencias de la TNM.`);
+console.log(`${VISIONES.length} partes (${num} visiones), ${SERIES.length} series, ${n} símbolos (${nbx} los explica la propia Biblia), ${PLAZOS.length} plazos, ${CUMPLIDO.length + FUTURO.length} pasos del cumplimiento, ${QUIEN.length} personajes en la cuadrícula, ${CONEXIONES.length} conexiones con otros libros, ${nTnm} referencias de la TNM a otros libros y ${nInternas} dentro de Apocalipsis.`);
 for (const a of avisos) console.log('Aviso: ' + a);
 for (const e of errores) console.log('ERROR: ' + e);
 if (errores.length){ console.log(`\n${errores.length} error(es).`); process.exit(1); }

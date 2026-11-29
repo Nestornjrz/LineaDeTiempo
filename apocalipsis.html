@@ -17,7 +17,7 @@
 <style>
 /* Colores de lo que dice la Biblia (azul y verde azulado, borde lleno) y de la interpretación
    de las publicaciones (naranja, borde punteado). Son los mismos en toda la página. */
-:root{ --bib:var(--c-profp); --bibx:var(--c-israel); --int:var(--c-cristo); --tnm:var(--c-apost); }
+:root{ --bib:var(--c-profp); --bibx:var(--c-israel); --int:var(--c-cristo); --tnm:var(--c-apost); --tnmi:var(--c-disc); }
 
 /* ---------- Encabezado ---------- */
 header{
@@ -309,6 +309,15 @@ tr.int .fila{color:var(--int)}
 .lx{display:inline-block; width:26px; height:0; border-top:2.5px solid var(--bib)}
 .lx.explica{border-top:2.5px dashed var(--int)}
 .lx.tnm{border-top:2px solid var(--tnm)}
+.lx.interna{border-top:2px solid var(--tnmi)}
+/* Recorrer las conexiones: primera, anterior, siguiente y última */
+.nav-x{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:0 0 12px; padding-bottom:10px; border-bottom:1px solid var(--line)}
+.nav-x button{font:inherit; font-size:13px; padding:5px 10px; cursor:pointer; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:8px}
+.nav-x button:hover:not(:disabled){border-color:var(--accent)}
+.nav-x button:disabled{opacity:.4; cursor:default}
+.nav-x .pos{flex:1; min-width:120px; text-align:center; font-size:13px; color:var(--muted)}
+.nav-x .pos b{color:var(--text)}
+@media (max-width: 559px){ .nav-x .txt{display:none} .nav-x .pos{order:-1; flex-basis:100%} .nav-x button{flex:1} }
 /* Filtro por tipo: «Todas» o un solo tipo */
 .tipos-x{display:flex; flex-wrap:wrap; gap:6px}
 .tipo-x{display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:13px; padding:5px 11px; cursor:pointer;
@@ -338,6 +347,7 @@ tr.int .fila{color:var(--int)}
 #conexGraf .curva .vis{fill:none; stroke:var(--bib); stroke-width:1.4; opacity:.38}
 #conexGraf .curva.explica .vis{stroke:var(--int); stroke-dasharray:5 4}
 #conexGraf .curva.tnm .vis{stroke:var(--tnm); stroke-width:1; opacity:.22}
+#conexGraf .curva.interna .vis{stroke:var(--tnmi); stroke-width:1; opacity:.3}
 #conexGraf .curva .toque{fill:none; stroke:transparent; stroke-width:11}
 #conexGraf .curva:hover .vis{opacity:1; stroke-width:2.6}
 #conexGraf .curva.apagada .vis{opacity:.06}
@@ -355,10 +365,12 @@ tr.int .fila{color:var(--int)}
   color:var(--text); background:none; border:0; border-left:3px solid var(--bib); border-radius:0 6px 6px 0}
 .fila-x.explica{border-left:3px dashed var(--int)}
 .fila-x.tnm{border-left-color:var(--tnm)}
+.fila-x.interna{border-left-color:var(--tnmi)}
 .fila-x:hover, .fila-x.sel{background:var(--grid)}
 .fila-x .otro{color:var(--bib); font-weight:600}
 .fila-x.explica .otro{color:var(--int)}
 .fila-x.tnm .otro{color:var(--tnm)}
+.fila-x.interna .otro{color:var(--tnmi)}
 @media (max-width: 559px){ .tabs{flex-wrap:wrap} .tabs button{white-space:nowrap; padding:6px 9px} }
 .nota a{color:inherit; text-underline-offset:2px}
 
@@ -441,7 +453,7 @@ footer a{color:inherit; text-underline-offset:2px}
 
   <!-- Conexiones: Apocalipsis y textos de otros libros (las mismas palabras y las referencias de la TNM; lo que explican: interpretación) -->
   <section id="p-conex" role="tabpanel" aria-labelledby="tab-conex" hidden>
-    <p class="ayuda">Arriba, los 22 capítulos de Apocalipsis; abajo, la Biblia de Génesis a Judas, cada libro según sus capítulos. Cada curva une un pasaje de Apocalipsis con un texto de otro libro. Las azules unen textos que usan las mismas palabras, nombres o imágenes; las verdes son las referencias que trae la Traducción del Nuevo Mundo en cada versículo (el «+»), y las naranjas punteadas, textos que las publicaciones usan para explicar un símbolo (interpretación). Con los botones puedes verlas todas o solo las de un tipo. Toca una curva, un capítulo o un libro.</p>
+    <p class="ayuda">Arriba, los 22 capítulos de Apocalipsis; abajo, la Biblia de Génesis a Judas, cada libro según sus capítulos. Cada curva une un pasaje de Apocalipsis con un texto de otro libro. Las azules unen textos que usan las mismas palabras, nombres o imágenes; las verdes son las referencias que trae la Traducción del Nuevo Mundo en cada versículo (el «+»); las violetas, bajo los capítulos, son las referencias que llevan a otro versículo del propio Apocalipsis, y las naranjas punteadas, textos que las publicaciones usan para explicar un símbolo (interpretación). Con los botones puedes verlas todas o solo las de un tipo. Toca una curva, un capítulo o un libro, y recorre sus conexiones con «Anterior» y «Siguiente» (o con las flechas ← → del teclado).</p>
     <div id="conexCtl"></div>
     <div id="conexGraf"></div>
     <div class="bloque" id="conexDet"></div>
@@ -1008,12 +1020,15 @@ function pintarQuienDet(filas){
 /* ===================== CONEXIONES =====================
    Relaciones entre pasajes de Apocalipsis y textos de otros libros, en dos ejes paralelos:
    arriba, Apocalipsis 1-22; abajo, la Biblia de Génesis a Judas (cada libro según sus capítulos).
-   Tres tipos, que se pueden ver juntos o cada uno por separado (TIPOS_X):
+   Cuatro tipos, que se pueden ver juntos o cada uno por separado (TIPOS_X):
      «palabras»  el texto usa las mismas palabras, nombres o imágenes que el otro libro: bíblico,
                  azul y lleno, siempre visible (de CONEXIONES)
      «tnm»       las referencias que trae la Traducción del Nuevo Mundo en cada versículo (las
-                 marcas «+»): las ponen los traductores para relacionar textos y no explican nada;
-                 verdes, siempre visibles (de REFERENCIAS_TNM, en referencias-tnm.js)
+                 marcas «+») y que llevan a otro libro: las ponen los traductores para relacionar
+                 textos y no explican nada; verdes, siempre visibles (de REFERENCIAS_TNM, en
+                 referencias-tnm.js)
+     «interna»   las referencias de la TNM que llevan a otro versículo del propio Apocalipsis;
+                 violetas, dibujadas como arcos bajo la fila de capítulos, siempre visibles
      «explica»   las publicaciones usan el otro texto para explicar un símbolo: interpretación,
                  naranja y punteado, solo con «Mostrar lo que no está en la Biblia» (de CONEXIONES) */
 const CONEX = (typeof CONEXIONES === 'undefined' ? [] : CONEXIONES).map(c => {
@@ -1030,12 +1045,13 @@ for (const [ap, marcado, destinos] of (typeof REFERENCIAS_TNM === 'undefined' ? 
     const [oc, ov] = r.split(/[:–-]/).map(x => parseInt(x, 10));
     const id = `t-${ac}-${av}-${n}-${r.replace(/[^0-9]+/g, '-')}`;
     if (CONEX.some(c => c.id === id)) continue;   // el mismo destino en dos marcas del versículo
-    CONEX.push({id, tipo:'tnm', ap, ac, av, n, oc, ov, libro:LIBROS[n - 1][0], r, el:cortaX(marcado), ba:marcado, bo:texto});
+    CONEX.push({id, tipo:n === 66 ? 'interna' : 'tnm', ap, ac, av, n, oc, ov, libro:LIBROS[n - 1][0], r, el:cortaX(marcado), ba:marcado, bo:texto});
   }
 }
 const TIPOS_X = {
   palabras:{n:'Mismas palabras', largo:'Mismas palabras, nombres o imágenes', ico:'📖'},
   tnm:     {n:'Referencias de la TNM', largo:'Referencia de la Traducción del Nuevo Mundo', ico:'🔗'},
+  interna: {n:'Dentro de Apocalipsis', largo:'Referencia de la Traducción del Nuevo Mundo dentro de Apocalipsis', ico:'🔁'},
   explica: {n:'Explican las publicaciones', largo:'Las publicaciones lo usan para explicar el símbolo', ico:'💡'},
 };
 const CAPS_ANTES = [0]; LIBROS.forEach((l, i) => CAPS_ANTES.push(CAPS_ANTES[i] + l[2]));
@@ -1096,8 +1112,15 @@ function dibujarConex(vis){
   // Curvas
   const lista = [...vis].sort((a, b) => (a.id === selX) - (b.id === selX));
   for (const c of lista){
-    const x1 = xAp(c.ac, c.av), x2 = xLib(c.n, c.oc), ym = (yT + yB) / 2;
-    const d = `M${x1} ${yT + 2}C${x1} ${ym} ${x2} ${ym} ${x2} ${yB - 1}`;
+    let d;
+    if (c.tipo === 'interna'){
+      // Dentro de Apocalipsis: un arco bajo la fila de capítulos, más hondo cuanto más lejos
+      const x1 = xAp(c.ac, c.av), x2 = xAp(c.oc, c.ov), y = yT + 2, h = Math.min((yB - yT) * 0.62, 14 + Math.abs(x2 - x1) * 0.42);
+      d = `M${x1} ${y}C${x1} ${y + h} ${x2} ${y + h} ${x2} ${y}`;
+    } else {
+      const x1 = xAp(c.ac, c.av), x2 = xLib(c.n, c.oc), ym = (yT + yB) / 2;
+      d = `M${x1} ${yT + 2}C${x1} ${ym} ${x2} ${ym} ${x2} ${yB - 1}`;
+    }
     const cls = ['curva', c.tipo, pasaX(c) ? '' : 'apagada', c.id === selX ? 'sel' : ''].join(' ');
     s.push(`<g class="${cls}" data-x="${c.id}"><title>Apocalipsis ${c.ap} → ${refOtro(c)}: ${c.el}</title><path class="vis" d="${d}"/><path class="toque" d="${d}"/></g>`);
   }
@@ -1125,27 +1148,65 @@ function elegirX(id){
   $('conexDet').scrollIntoView({behavior:'smooth', block:'nearest'});
   history.replaceState(null, '', `#x=${id}`);
 }
+const esRefTnm = c => c.tipo === 'tnm' || c.tipo === 'interna';
+// Las conexiones que se ven ahora (tipo, capítulo y libro), en el orden de la lista
+const ordenX = () => visiblesX().filter(pasaX).sort((a, b) => a.ac - b.ac || a.av - b.av);
+// Ir a la primera, la anterior, la siguiente o la última conexión del filtro
+function moverX(a){
+  const l = ordenX();
+  if (!l.length) return;
+  const i = l.findIndex(c => c.id === selX);
+  const j = a === 'primera' ? 0 : a === 'ultima' ? l.length - 1 : a === 'anterior' ? (i < 0 ? 0 : Math.max(0, i - 1)) : (i < 0 ? 0 : Math.min(l.length - 1, i + 1));
+  if (l[j].id === selX) return;
+  elegirX(l[j].id);
+  $('conexDet').querySelector(`[data-nav="${a}"]:not(:disabled)`)?.focus({preventScroll:true});
+}
+function navX(c){
+  const l = ordenX();
+  if (!l.length) return null;
+  const i = c ? l.findIndex(x => x.id === c.id) : -1;
+  const donde = filtroX.cap && filtroX.libro ? ` entre Apocalipsis ${filtroX.cap} y ${LIBROS[filtroX.libro - 1][0]}`
+    : filtroX.cap ? ` en Apocalipsis ${filtroX.cap}` : filtroX.libro ? ` con ${LIBROS[filtroX.libro - 1][0]}` : '';
+  const b = (a, ico, txt, off, titulo) => el('button', {type:'button', disabled:off, title:titulo, ariaLabel:titulo, onclick:() => moverX(a)}, ico, el('span', {className:'txt', textContent:' ' + txt}));
+  const caja = el('div', {className:'nav-x', role:'group', ariaLabel:'Recorrer las conexiones'},
+    b('primera', '⏮', 'Primera', i === 0, 'Primera conexión'),
+    b('anterior', '◀', 'Anterior', i <= 0, 'Conexión anterior'),
+    el('span', {className:'pos'}, i < 0 ? `${l.length} ${l.length === 1 ? 'conexión' : 'conexiones'}${donde}` : [el('b', {textContent:`${i + 1} de ${l.length}`}), donde]),
+    b('siguiente', '', 'Siguiente', i === l.length - 1, 'Conexión siguiente'),
+    b('ultima', '', 'Última', i === l.length - 1, 'Última conexión'));
+  // El icono va después del texto en «Siguiente» y «Última»
+  caja.querySelectorAll('button').forEach((x, k) => x.dataset.nav = ['primera', 'anterior', 'siguiente', 'ultima'][k]);
+  caja.querySelector('[data-nav="siguiente"]').append(' ▶');
+  caja.querySelector('[data-nav="ultima"]').append(' ⏭');
+  return caja;
+}
+// Flechas ← → del teclado en la pestaña «Conexiones»
+addEventListener('keydown', ev => {
+  if ($('p-conex').hidden || ev.altKey || ev.ctrlKey || ev.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return;
+  if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft'){ ev.preventDefault(); moverX(ev.key === 'ArrowRight' ? 'siguiente' : 'anterior'); }
+});
 function pintarConexDet(){
   const box = $('conexDet'), c = selX && visiblesX().find(x => x.id === selX);
-  if (!c){ box.replaceChildren(el('p', {className:'oculta', style:'margin:0', textContent:'Toca una curva, un capítulo de Apocalipsis, un libro o una relación de la lista.'})); return; }
+  if (!c){ box.replaceChildren(...[navX(null), el('p', {className:'oculta', style:'margin:0', textContent:'Toca una curva, un capítulo de Apocalipsis, un libro o una relación de la lista, o usa los botones para recorrerlas.'})].filter(Boolean)); return; }
   const sims = SIMS.filter(s => s.tr.some(t => pos(t.de) <= pos([c.ac, c.av]) && pos([c.ac, c.av]) <= pos(t.a)));
   // La misma relación en otro tipo (p. ej., una referencia de la TNM que el libro también comenta)
   const otras = CONEX.filter(x => x !== c && x.tipo !== c.tipo && tipoVisible(x.tipo) && x.ac === c.ac && x.av === c.av && x.n === c.n && x.oc === c.oc && x.ov === c.ov);
   const verOtra = x => el('button', {type:'button', className:'chip', textContent:`${TIPOS_X[x.tipo].ico} ${TIPOS_X[x.tipo].n}`,
     onclick:() => { if (tipoX !== 'todas') tipoX = x.tipo; elegirX(x.id); }});
   box.replaceChildren(...[
+    navX(c),
     el('p', {className:'sup'}, c.tipo === 'explica' ? '💡 Relación que explican las publicaciones' : `${TIPOS_X[c.tipo].ico} ${TIPOS_X[c.tipo].largo}`),
     el('h3', {}, aRef(`Apocalipsis ${c.ap}`, c.ac, c.av), ' ⟶ ', aOtro(c)),
-    c.tipo === 'tnm'
+    esRefTnm(c)
       ? [cajaBib(`«${c.ba}»`, `Apocalipsis ${c.ap} (las palabras que llevan la referencia)`),
          cajaBib(`«${c.bo}»`, refOtro(c)),
-         el('p', {className:'nota'}, `En la Traducción del Nuevo Mundo, la referencia («+») que hay en Apocalipsis ${c.ap} después de estas palabras lleva a ${refOtro(c)}. `,
+         el('p', {className:'nota'}, `En la Traducción del Nuevo Mundo, la referencia («+») que hay en Apocalipsis ${c.ap} después de estas palabras lleva a ${refOtro(c)}${c.tipo === 'interna' ? ', en el mismo libro' : ''}. `,
            'Las referencias las ponen los traductores para relacionar textos parecidos; no explican lo que significan.')]
       : [el('p', {className:'el-x'}, 'Lo que se relaciona: ', el('b', {textContent:c.el})),
          cajaBib(c.ba, `Apocalipsis ${c.ap}`),
          cajaBib(c.bo, refOtro(c))],
     otras.length ? [el('h4', {textContent:'Esta misma relación también está en'}), el('div', {className:'chips'}, otras.map(verOtra))] : null,
-    c.tipo === 'tnm' ? null : c.tipo === 'palabras'
+    esRefTnm(c) ? null : c.tipo === 'palabras'
       ? [cajaBib(c.comun, 'Lo que tienen en común'), el('p', {className:'nota'}, 'Relación señalada en: ', el('a', {href:WOL(c.u), target:'_blank', rel:'noopener', textContent:c.f}), '.'),
          cajaInt({t:c.t, f:c.f, u:c.u}, 'Cómo lo explican las publicaciones')]
       : cajaInt({t:c.t, f:c.f, u:c.u}, 'Cómo lo relacionan las publicaciones'),

@@ -95,9 +95,11 @@ se marca como tal y no se mezcla con lo bíblico:
     textos usan las mismas palabras, nombres o imágenes) son bíblicas; las de tipo «explica» (la
     publicación usa el otro texto para explicar un símbolo) son interpretación. Hay un tercer tipo,
     «Referencias de la TNM» (`REFERENCIAS_TNM`, en `referencias-tnm.js`): las marcas «+» de cada
-    versículo de Apocalipsis en la TNM de wol.jw.org que llevan a otro libro, con el texto literal
-    de los dos versículos; las ponen los traductores, no explican nada y se ven siempre. Los tres
-    tipos se pueden ver juntos o cada uno por separado. Las citas cortas
+    versículo de Apocalipsis en la TNM de wol.jw.org, con el texto literal de los dos versículos;
+    las ponen los traductores, no explican nada y se ven siempre. Las que llevan a otro versículo
+    del propio Apocalipsis (libro 66) son otro tipo, «Dentro de Apocalipsis». Los tipos se pueden
+    ver juntos o cada uno por separado, y las conexiones del filtro se recorren con «Primera»,
+    «Anterior», «Siguiente» y «Última» (o con las flechas del teclado). Las citas cortas
     (`ba`, `bo`) deben ser literales de la TNM 2019.
     Cada dato separa lo que dice el texto (`b`), lo que explica la propia Biblia (`bx`, p. ej. 1:20
     o 17:18) y la interpretación de las publicaciones (`i`, con su fuente y, si se ajustó después
