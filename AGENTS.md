@@ -93,7 +93,11 @@ se marca como tal y no se mezcla con lo bíblico:
     «Conexiones» une pasajes de Apocalipsis con textos de otros libros (`CONEXIONES`, sobre los 66
     `LIBROS`), según los textos que cita «Magnífica culminación»: las de tipo «palabras» (los dos
     textos usan las mismas palabras, nombres o imágenes) son bíblicas; las de tipo «explica» (la
-    publicación usa el otro texto para explicar un símbolo) son interpretación. Las citas cortas
+    publicación usa el otro texto para explicar un símbolo) son interpretación. Hay un tercer tipo,
+    «Referencias de la TNM» (`REFERENCIAS_TNM`, en `referencias-tnm.js`): las marcas «+» de cada
+    versículo de Apocalipsis en la TNM de wol.jw.org que llevan a otro libro, con el texto literal
+    de los dos versículos; las ponen los traductores, no explican nada y se ven siempre. Los tres
+    tipos se pueden ver juntos o cada uno por separado. Las citas cortas
     (`ba`, `bo`) deben ser literales de la TNM 2019.
     Cada dato separa lo que dice el texto (`b`), lo que explica la propia Biblia (`bx`, p. ej. 1:20
     o 17:18) y la interpretación de las publicaciones (`i`, con su fuente y, si se ajustó después
