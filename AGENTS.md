@@ -97,7 +97,8 @@ se marca como tal y no se mezcla con lo bíblico:
     «Referencias de la TNM» (`REFERENCIAS_TNM`, en `referencias-tnm.js`): las marcas «+» de cada
     versículo de Apocalipsis en la TNM de wol.jw.org, con el texto literal de los dos versículos;
     las ponen los traductores, no explican nada y se ven siempre. Las que llevan a otro versículo
-    del propio Apocalipsis (libro 66) son otro tipo, «Dentro de Apocalipsis». Los tipos se pueden
+    del propio Apocalipsis (libro 66) son otro tipo, «Dentro de Apocalipsis»; al elegir un capítulo
+    se ven las que salen de él y, aparte, las que llegan a él desde otros capítulos. Los tipos se pueden
     ver juntos o cada uno por separado, y las conexiones del filtro se recorren con «Primera»,
     «Anterior», «Siguiente» y «Última» (o con las flechas del teclado). Las citas cortas
     (`ba`, `bo`) deben ser literales de la TNM 2019.

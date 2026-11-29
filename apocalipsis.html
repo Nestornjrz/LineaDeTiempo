@@ -1059,7 +1059,11 @@ const CAPS_OTROS = CAPS_ANTES[65];   // capítulos de Génesis a Judas
 let filtroX = {cap:null, libro:null}, selX = null, tipoX = 'todas';
 const tipoVisible = t => t !== 'explica' || VER_INT;
 const visiblesX = () => CONEX.filter(c => tipoVisible(c.tipo) && (tipoX === 'todas' || c.tipo === tipoX));
-const pasaX = c => (!filtroX.cap || c.ac === filtroX.cap) && (!filtroX.libro || c.n === filtroX.libro);
+// Con un capítulo elegido, las referencias «Dentro de Apocalipsis» que llegan a él desde otro capítulo
+// también pasan el filtro (llegaX); en la lista y al recorrerlas van después de las que salen de él
+const llegaX = c => !!filtroX.cap && c.tipo === 'interna' && c.ac !== filtroX.cap && c.oc === filtroX.cap;
+const pasaX = c => (!filtroX.cap || c.ac === filtroX.cap || llegaX(c)) && (!filtroX.libro || c.n === filtroX.libro);
+const ordenListaX = (a, b) => llegaX(a) - llegaX(b) || a.ac - b.ac || a.av - b.av;
 // «Salmo 2:9»; en los libros de un solo capítulo, solo el versículo («Judas 9»)
 const refOtro = c => `${c.libro === 'Salmos' ? 'Salmo' : c.libro} ${LIBROS[c.n - 1][2] === 1 ? c.r.split(':')[1] : c.r}`;
 const aOtro = c => el('a', {className:'ref', href:TNMB(c.n, c.oc, c.ov), target:'_blank', rel:'noopener', textContent:refOtro(c), title:`Leer ${refOtro(c)} en la Traducción del Nuevo Mundo`});
@@ -1096,7 +1100,7 @@ function dibujarConex(vis){
   // Eje de Apocalipsis (arriba)
   s.push(`<text class="eje-t" x="${L}" y="11">Apocalipsis</text>`);
   for (let c = 1; c <= 22; c++){
-    const x = L + (c - 1) * slot, on = filtroX.cap === c, hay = vis.some(k => k.ac === c);
+    const x = L + (c - 1) * slot, on = filtroX.cap === c, hay = vis.some(k => k.ac === c || (k.tipo === 'interna' && k.oc === c));
     s.push(`<g class="capx${on ? ' on' : ''}${hay ? '' : ' vacio'}" data-cap="${c}"><rect x="${x + 0.5}" y="${yT - 13}" width="${slot - 1}" height="14" rx="3"/><text x="${x + slot / 2}" y="${yT - 3}">${c}</text></g>`);
   }
   // Eje de la Biblia (abajo): libros, con la línea de las Escrituras Hebreas y Arameas y las Griegas Cristianas
@@ -1132,13 +1136,19 @@ function dibujarConex(vis){
   caja.querySelectorAll('[data-x]').forEach(g => g.addEventListener('click', () => elegirX(g.dataset.x)));
 }
 function pintarConexLista(vis){
-  const f = vis.filter(pasaX), por = {};
-  f.forEach(c => (por[c.ac] = por[c.ac] || []).push(c));
+  const f = vis.filter(pasaX).sort(ordenListaX), grupos = [];
+  // Un grupo por capítulo de Apocalipsis; las que llegan al capítulo elegido, en un grupo al final
+  for (const c of f){
+    const clave = llegaX(c) ? 'llega' : c.ac;
+    if (!grupos.length || grupos[grupos.length - 1].clave !== clave)
+      grupos.push({clave, titulo:clave === 'llega' ? `Llegan a Apocalipsis ${filtroX.cap} desde otros capítulos` : `Apocalipsis ${c.ac}`, filas:[]});
+    grupos[grupos.length - 1].filas.push(c);
+  }
   $('conexLista').replaceChildren(
     el('h3', {textContent:`${f.length} relaciones` + (filtroX.cap || filtroX.libro ? ' con este filtro' : '')}),
-    ...Object.keys(por).map(Number).sort((a, b) => a - b).map(cap => el('div', {className:'grupo-x'},
-      el('h4', {textContent:`Apocalipsis ${cap}`}),
-      por[cap].sort((a, b) => a.av - b.av).map(c => el('button', {type:'button', className:'fila-x ' + c.tipo + (c.id === selX ? ' sel' : ''), onclick:() => elegirX(c.id)},
+    ...grupos.map(g => el('div', {className:'grupo-x'},
+      el('h4', {textContent:g.titulo}),
+      g.filas.map(c => el('button', {type:'button', className:'fila-x ' + c.tipo + (c.id === selX ? ' sel' : ''), onclick:() => elegirX(c.id)},
         el('span', {className:'ico', textContent:TIPOS_X[c.tipo].ico}),
         el('b', {textContent:c.ap}), ` ${c.el} → `, el('span', {className:'otro', textContent:refOtro(c)}))))));
 }
@@ -1150,7 +1160,7 @@ function elegirX(id){
 }
 const esRefTnm = c => c.tipo === 'tnm' || c.tipo === 'interna';
 // Las conexiones que se ven ahora (tipo, capítulo y libro), en el orden de la lista
-const ordenX = () => visiblesX().filter(pasaX).sort((a, b) => a.ac - b.ac || a.av - b.av);
+const ordenX = () => visiblesX().filter(pasaX).sort(ordenListaX);
 // Ir a la primera, la anterior, la siguiente o la última conexión del filtro
 function moverX(a){
   const l = ordenX();
