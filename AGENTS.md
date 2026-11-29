@@ -67,13 +67,15 @@ se marca como tal y no se mezcla con lo bíblico:
   - `parentesco.js`: las personas (PEOPLE + FAMILIA), sus vínculos y el cálculo de
     «¿Qué parentesco tienen?» (`parentesco`, `sangre`, `termino`…). Lo usan el árbol y los
     juegos; se carga después de `datos.js`.
-  - `juegos.html`: los juegos («¿Quién vino primero?», «¿Qué parentesco tienen?» y, con Apocalipsis,
+  - `juegos.html`: los juegos («¿Quién vino primero?», «¿Qué parentesco tienen?», «¿Quién soy?» y, con Apocalipsis,
     «Ordena el Apocalipsis» y «Los símbolos de Apocalipsis»), con niveles fácil, medio y difícil. Las
     preguntas se generan con los datos (fechas de PEOPLE y EVENTS, el parentesco de FAMILIA y las
     visiones, series y símbolos de `apocalipsis.js`), así que no hay que escribirlas a mano; respetan
     «Mostrar lo que no está en la Biblia». En los símbolos, lo bíblico sale de `JUEGO_SIMBOLOS`
     (`q` + `a`, con `a` copiado literalmente de `bx`), y la explicación de las publicaciones (`ic`,
-    resumen de `i`) solo sale con esa opción, en rondas aparte.
+    resumen de `i`) solo sale con esa opción, en rondas aparte. En «¿Quién soy?» las pistas salen de la
+    ficha (fecha, grupo, un pariente de FAMILIA y la descripción con el nombre tapado); si el
+    parentesco es una deducción, la pista lo dice.
   - `viaje.html`: «Viaje por la línea de tiempo», juego de plataformas en `<canvas>`: un joven
     copista avanza solo por una época (nivel) y salta; las plataformas son las barras de los
     personajes (PEOPLE), los acontecimientos (EVENTS) son puntos de control y los rollos llevan la
