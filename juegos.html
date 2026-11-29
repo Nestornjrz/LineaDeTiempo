@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juegos · Personajes de la Biblia</title>
-<meta name="description" content="Juegos con los personajes de la Biblia: ordénalos en el tiempo y une cada uno con su parentesco.">
+<meta name="description" content="Juegos con los personajes de la Biblia y con Apocalipsis: ordénalos en el tiempo, une cada uno con su parentesco y descubre qué representan los símbolos.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
@@ -58,6 +58,7 @@ a.juego-op{text-decoration:none}
 .juego-op h2{margin:0; font-size:19px}
 .juego-op p{margin:0; color:var(--muted); font-size:14.5px}
 .juego-op .rec{margin-top:6px; font-size:13px; font-weight:600; color:var(--accent)}
+.grupo{margin:26px 0 12px; font-size:15px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px}
 .nob{display:flex; gap:8px; align-items:flex-start; margin-top:22px; font-size:14px; color:var(--muted)}
 .nob input{margin-top:3px}
 
@@ -98,7 +99,7 @@ a.juego-op{text-decoration:none}
 .carta.arrastrando{cursor:grabbing; z-index:5; transition:box-shadow .2s; box-shadow:var(--shadow); border-color:var(--accent)}
 .carta .asa{color:var(--muted); font-size:18px; line-height:1; letter-spacing:-2px}
 .carta .txt{display:flex; flex-direction:column; min-width:0; flex:1}
-.carta .txt span{font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.carta .txt span{font-weight:600; line-height:1.2; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2}
 .carta small{color:var(--muted); font-size:12.5px}
 .carta .mover{display:flex; flex-direction:column; gap:2px}
 .carta .mover button{
@@ -150,6 +151,9 @@ a.juego-op{text-decoration:none}
 .nodo.bien{border-color:var(--good); background:color-mix(in srgb, var(--good) 12%, var(--surface))}
 .nodo.mal{border-color:var(--bad); background:color-mix(in srgb, var(--bad) 12%, var(--surface)); animation:sacude .45s}
 .nodo:disabled{cursor:default}
+/* Respuestas largas (símbolos de Apocalipsis): dos columnas iguales y texto a la izquierda */
+.unir.textos{grid-template-columns:minmax(0, 1fr) minmax(0, 1fr)}
+.unir.textos .nodo.der{justify-content:flex-start; font-weight:600; line-height:1.3}
 
 /* ---------- Resultado de la ronda ---------- */
 #resultado{margin-top:18px; padding:14px 16px; border-radius:12px; background:var(--grid); font-size:15px; animation:entra .35s both}
@@ -217,7 +221,7 @@ a.juego-op{text-decoration:none}
 <main>
   <!-- Menú: nivel y juego -->
   <section id="menu">
-    <p class="intro">Las preguntas salen de los datos de la línea de tiempo y del árbol genealógico. Al responder verás la explicación, con los textos bíblicos.</p>
+    <p class="intro">Las preguntas salen de los datos de la línea de tiempo, del árbol genealógico y de «Apocalipsis en gráficos». Al responder verás la explicación, con los textos bíblicos.</p>
     <div class="niveles" id="niveles" role="group" aria-label="Nivel"></div>
     <p class="nivel-desc" id="nivelDesc"></p>
     <div class="juegos">
@@ -240,8 +244,23 @@ a.juego-op{text-decoration:none}
         <span class="rec">Juego de plataformas · 6 épocas</span>
       </a>
     </div>
+    <h2 class="grupo">Con Apocalipsis</h2>
+    <div class="juegos">
+      <button class="juego-op" data-juego="apOrden">
+        <span class="ico" aria-hidden="true">📜</span>
+        <h2>Ordena el Apocalipsis</h2>
+        <p>Pon las visiones, los sellos, las trompetas y los tazones en el orden en que aparecen en el libro.</p>
+        <span class="rec"></span>
+      </button>
+      <button class="juego-op" data-juego="apSimbolos">
+        <span class="ico" aria-hidden="true">🕯</span>
+        <h2>Los símbolos de Apocalipsis</h2>
+        <p>Completa lo que la propia Biblia dice que representan las estrellas, los candelabros, los cuernos…</p>
+        <span class="rec"></span>
+      </button>
+    </div>
     <label class="nob"><input type="checkbox" id="noBib">
-      <span>Incluir lo que no está en la Biblia: parentescos que se deducen (según «Perspicacia») y personajes históricos. Es la misma opción del árbol genealógico.</span></label>
+      <span>Incluir lo que no está en la Biblia: parentescos que se deducen (según «Perspicacia»), personajes históricos y, en los símbolos de Apocalipsis, la explicación de las publicaciones. Es la misma opción del árbol genealógico.</span></label>
   </section>
 
   <!-- Una partida -->
@@ -278,6 +297,7 @@ a.juego-op{text-decoration:none}
 
 <script src="datos.js"></script>
 <script src="parentesco.js"></script>
+<script src="apocalipsis.js"></script>
 <script>
 /* Juegos. Las preguntas se generan con los datos de datos.js (fechas de PEOPLE y EVENTS) y con el
    cálculo de parentesco de parentesco.js, así que todo lo que preguntan está en los datos.
@@ -290,7 +310,8 @@ const NIVELES = {
   medio:   {n:'Medio',   d:'Todos los personajes, más tarjetas y parentescos un poco más lejanos.'},
   dificil: {n:'Difícil', d:'Todos los personajes, fechas cercanas entre sí, parentescos lejanos y por matrimonio (suegro, yerno, cuñado).'},
 };
-const JUEGOS = {orden:{n:'¿Quién vino primero?', rondas:8}, parentesco:{n:'¿Qué parentesco tienen?', rondas:5}};
+const JUEGOS = {orden:{n:'¿Quién vino primero?', rondas:8}, parentesco:{n:'¿Qué parentesco tienen?', rondas:5},
+  apOrden:{n:'Ordena el Apocalipsis', rondas:8}, apSimbolos:{n:'Los símbolos de Apocalipsis', rondas:6}};
 const BONO = 2;   // puntos extra por una ronda perfecta
 
 // Preferencias del dispositivo (con try: en modo privado puede fallar el almacenamiento)
@@ -348,9 +369,9 @@ function elementosOrden(){
   const personas = PEOPLE.filter(p => !esCapa(p) && !esExtra(p) && p.s !== undefined && p.s <= 100)
     .filter(p => nivel !== 'facil' || FAMOSOS_LINEA.includes(p.id))
     .map(p => ({id:p.id, n:p.n, y:p.s, a:(p.a || '').includes('s'), col:`var(${CATS[p.c].v})`,
-                tipo:p.k === 'vida' ? 'nació' : 'aparece en el relato'}));
+                tipo:p.k === 'vida' ? 'nació' : 'aparece en el relato', etq:'Persona', etqFin:p.k === 'vida' ? 'Nació' : 'Aparece en el relato'}));
   const eventos = EVENTS.filter(ev => ev.y <= 100)
-    .map(ev => ({n:ev.n, y:ev.y, a:!!ev.a, t:ev.t, col:'var(--event)', tipo:'acontecimiento'}));
+    .map(ev => ({n:ev.n, y:ev.y, a:!!ev.a, t:ev.t, col:'var(--event)', tipo:'acontecimiento', etq:'Acontecimiento', etqFin:'Acontecimiento'}));
   return [...personas, ...eventos];
 }
 function rondaOrden(){
@@ -373,15 +394,38 @@ const fechaDe = e => e.t || (e.a ? 'c. ' : '') + fmtY(e.y);
 // Años entre dos fechas (no hay año 0)
 const anios = (a, b) => b - a - (a < 0 && b > 0 ? 1 : 0);
 
-function preguntaOrden(){
-  const elementos = rondaOrden();
+// Cómo se juega «¿Quién vino primero?» con las personas y los acontecimientos de la línea de tiempo
+const MODO_LINEA = {
+  ronda: rondaOrden,
+  pregunta: '¿Quién vino primero?',
+  ayuda: 'Arrastra las tarjetas para ponerlas en orden, del más antiguo (arriba) al más reciente (abajo). Para las personas cuenta cuándo nacieron o, si no se sabe, cuándo aparecen por primera vez en el relato.',
+  dato: fechaDe,
+  hueco: (ant, e) => { const n = anios(ant.y, e.y); return `${ant.a || e.a ? 'unos ' : ''}${n} ${n === 1 ? 'año' : 'años'} después`; },
+  fin(r, correcto){
+    const enl = correcto.filter(e => e.id);
+    if (enl.length){
+      const p = el('p', 'camino', 'Verlos en la línea de tiempo: ');
+      enl.forEach((e, i) => {
+        const a = el('a', '', e.n);
+        a.href = 'linea.html#p=' + e.id;
+        p.append(...(i ? [', '] : []), a);
+      });
+      r.append(p);
+    }
+    if (correcto.some(e => e.a)) r.append(el('p', 'camino', '«c.» y «unos» indican una fecha aproximada: la Biblia no da el año exacto.'));
+  },
+};
+
+// Tarjetas que se arrastran hasta ponerlas en orden. El modo (m) da las tarjetas y los textos.
+function preguntaOrden(m){
+  const elementos = m.ronda();
   const correcto = [...elementos].sort((a, b) => a.y - b.y);
   let orden = [...elementos];   // tarjetas en el orden en que están ahora
   let bloqueado = false;
   const H = 60;
   let S = H + 10;               // alto de un puesto (tarjeta + separación)
-  $('pregunta').textContent = '¿Quién vino primero?';
-  $('ayuda').textContent = 'Arrastra las tarjetas para ponerlas en orden, del más antiguo (arriba) al más reciente (abajo). Para las personas cuenta cuándo nacieron o, si no se sabe, cuándo aparecen por primera vez en el relato.';
+  $('pregunta').textContent = m.pregunta;
+  $('ayuda').textContent = m.ayuda;
   const tablero = $('tablero');
   const flecha = el('div', 'flecha');
   flecha.append(el('span', '', 'Antes'), el('i'), el('span', '', 'Después'));
@@ -408,7 +452,7 @@ function preguntaOrden(){
     c.style.animationDelay = n * 70 + 'ms';
     c.setAttribute('role', 'listitem');
     const txt = el('span', 'txt');
-    txt.append(el('span', '', e.n), el('small', '', e.tipo === 'acontecimiento' ? 'Acontecimiento' : 'Persona'));
+    txt.append(el('span', '', e.n), el('small', '', e.etq));
     const mov = el('span', 'mover');
     const sube = el('button', '', '▲'), baja = el('button', '', '▼');
     sube.type = baja.type = 'button';
@@ -463,9 +507,9 @@ function preguntaOrden(){
       const ok = correcto[i] === e;
       if (ok) aciertos++;
       c.classList.add(ok ? 'bien' : 'mal', 'sacude');
-      c.querySelector('.mover').replaceWith(el('span', 'anio', fechaDe(e)));
+      c.querySelector('.mover').replaceWith(el('span', 'anio', m.dato(e)));
       c.append(el('span', 'marca', ok ? '✓' : '✗'));
-      c.querySelector('small').textContent = e.tipo === 'acontecimiento' ? 'Acontecimiento' : mayus(e.tipo);
+      c.querySelector('small').textContent = e.etqFin;
       c.style.cursor = 'default';
     });
     const perfecta = aciertos === orden.length;
@@ -476,8 +520,7 @@ function preguntaOrden(){
       // Cuánto tiempo pasó entre una tarjeta y la siguiente
       correcto.forEach((e, i) => {
         if (!i) return;
-        const ant = correcto[i - 1], n = anios(ant.y, e.y);
-        const h = el('div', 'hueco', `${ant.a || e.a ? 'unos ' : ''}${n} ${n === 1 ? 'año' : 'años'} después`);
+        const h = el('div', 'hueco', m.hueco(correcto[i - 1], e));
         h.style.top = (i * S - 26) + 'px';
         h.style.animationDelay = '.25s';
         pila.append(h);
@@ -486,17 +529,7 @@ function preguntaOrden(){
     const r = $('resultado');
     r.replaceChildren(el('span', 'titulo ' + (perfecta ? 'bien' : 'mal'),
       perfecta ? '¡Perfecto! Todas en su lugar.' : `${aciertos} de ${orden.length} en su lugar. Así es el orden correcto:`));
-    const enl = correcto.filter(e => e.id);
-    if (enl.length){
-      const p = el('p', 'camino', 'Verlos en la línea de tiempo: ');
-      enl.forEach((e, i) => {
-        const a = el('a', '', e.n);
-        a.href = 'linea.html#p=' + e.id;
-        p.append(...(i ? [', '] : []), a);
-      });
-      r.append(p);
-    }
-    if (correcto.some(e => e.a)) r.append(el('p', 'camino', '«c.» y «unos» indican una fecha aproximada: la Biblia no da el año exacto.'));
+    m.fin(r, correcto);
     return {puntos:aciertos + (perfecta ? BONO : 0), perfecta};
   };
 }
@@ -593,11 +626,35 @@ const claro = id => CORTOS.get(corto(id)) > 1 ? get(id).n : enFrase(id);
 const COLORES = ['--c-profp', '--c-patri', '--c-juda', '--c-israel', '--c-cristo'];
 
 function preguntaParentesco(){
-  const qs = rondaParentesco();
-  $('pregunta').textContent = '¿Qué parentesco tienen?';
-  $('ayuda').textContent = 'Une cada pregunta con su respuesta: arrastra desde el punto de una pregunta hasta un parentesco (o toca una y después la otra).';
+  return preguntaUnir({
+    qs: rondaParentesco(),
+    pregunta: '¿Qué parentesco tienen?',
+    ayuda: 'Une cada pregunta con su respuesta: arrastra desde el punto de una pregunta hasta un parentesco (o toca una y después la otra).',
+    izq: q => { const s = el('span', 'q'); s.append('¿Qué es ', el('b', '', claro(q.a)), ' de ', el('b', '', claro(q.b)), '?'); return s; },
+    der: t => mayus(t),
+    explicar(q){
+      const cuerpo = el('div');
+      cuerpo.append(el('p', '', q.r.frases[0]));
+      for (const x of q.r.exp) cuerpo.append(el('p', 'camino', x));
+      if (q.r.camino && q.r.camino.length > 2)
+        cuerpo.append(el('p', 'camino', 'Camino: ' + q.r.camino.filter(x => !String(x).startsWith('hm:')).map(claro).join(' → ')));
+      const a = el('a', '', 'Ver en el árbol');
+      a.href = 'arbol.html#p=' + q.a;
+      cuerpo.append(a);
+      return cuerpo;
+    },
+  });
+}
+
+/* Unir cada pregunta (izquierda) con su respuesta (derecha) con líneas. El modo (m) da:
+   qs (cada una con su respuesta en «t», distinta en cada pregunta), los textos, cómo se escribe cada
+   lado (izq, der), la explicación de cada respuesta (explicar) y, si hace falta, una clase (clase). */
+function preguntaUnir(m){
+  const qs = m.qs;
+  $('pregunta').textContent = m.pregunta;
+  $('ayuda').textContent = m.ayuda;
   const tablero = $('tablero');
-  const unir = el('div', 'unir');
+  const unir = el('div', 'unir' + (m.clase ? ' ' + m.clase : ''));
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   const izq = el('div', 'col'), der = el('div', 'col');
   unir.append(svg, izq, der);
@@ -609,15 +666,13 @@ function preguntaParentesco(){
     b.type = 'button';
     b.dataset.i = i;
     b.style.animationDelay = i * 60 + 'ms';
-    const texto = el('span', 'q');
-    texto.append('¿Qué es ', el('b', '', claro(q.a)), ' de ', el('b', '', claro(q.b)), '?');
-    b.append(texto, el('span', 'dot'));
+    b.append(m.izq(q), el('span', 'dot'));
     izq.append(b);
     return b;
   });
   const terminos = barajar(qs.map(q => q.t));
   const nodosD = terminos.map((t, i) => {
-    const b = el('button', 'nodo der', mayus(t));
+    const b = el('button', 'nodo der', m.der(t));
     b.type = 'button';
     b.dataset.t = t;
     b.style.animationDelay = (i * 60 + 120) + 'ms';
@@ -732,15 +787,7 @@ function preguntaParentesco(){
     qs.forEach((q, i) => {
       const ok = uniones.get(i) === q.t;
       const li = el('li');
-      const cuerpo = el('div');
-      cuerpo.append(el('p', '', q.r.frases[0]));
-      for (const x of q.r.exp) cuerpo.append(el('p', 'camino', x));
-      if (q.r.camino && q.r.camino.length > 2)
-        cuerpo.append(el('p', 'camino', 'Camino: ' + q.r.camino.filter(x => !String(x).startsWith('hm:')).map(claro).join(' → ')));
-      const a = el('a', '', 'Ver en el árbol');
-      a.href = 'arbol.html#p=' + q.a;
-      cuerpo.append(a);
-      li.append(el('span', 'm ' + (ok ? 'bien' : 'mal'), ok ? '✓' : '✗'), cuerpo);
+      li.append(el('span', 'm ' + (ok ? 'bien' : 'mal'), ok ? '✓' : '✗'), m.explicar(q));
       ul.append(li);
     });
     r.append(ul);
@@ -748,11 +795,136 @@ function preguntaParentesco(){
   };
 }
 
+/* ===================== JUEGO 3: ORDENA EL APOCALIPSIS =====================
+   Las visiones, los mensajes a las congregaciones, los sellos, las trompetas, los tazones y los
+   símbolos se ordenan según el lugar del libro donde aparecen (lo que dice el texto). Cada tarjeta
+   es un pasaje (de, a); dos tarjetas de una ronda no se solapan (un sello no sale junto con la
+   visión que lo contiene) y, según el nivel, están más o menos separadas.
+   Las 16 visiones son la división de «Magnífica culminación»: la Biblia no las numera. */
+const AP_INICIO = [0]; AP_CAPS.forEach((n, i) => AP_INICIO.push(AP_INICIO[i] + n));
+const apPos = ([c, v]) => AP_INICIO[c - 1] + v - 1;   // número de versículo dentro del libro
+const apRef = (de, a) => de[0] !== a[0] ? `${de[0]}:${de[1]}–${a[0]}:${a[1]}` :
+  de[1] === a[1] ? `${de[0]}:${de[1]}` : `${de[0]}:${de[1]}${a[1] - de[1] === 1 ? ', ' : '-'}${a[1]}`;
+const ORDINAL = (k, f) => `${k}.${f ? 'ª' : (k === 1 || k === 3 ? 'er' : 'º')}`;
+const AP_SERIE = {
+  congregaciones: {etq:'Mensaje a una congregación', fin:k => `${ORDINAL(k, true)} congregación`, nombre:n => `Mensaje a ${n}`, col:'var(--c-gob)'},
+  sellos:         {etq:'Se abre un sello', fin:k => `${ORDINAL(k)} sello`, nombre:n => n, col:'var(--c-reyes)'},
+  trompetas:      {etq:'Suena una trompeta', fin:k => `${ORDINAL(k, true)} trompeta`, nombre:n => n, col:'var(--c-prof)'},
+  tazones:        {etq:'Se derrama un tazón', fin:k => `${ORDINAL(k)} tazón`, nombre:n => n, col:'var(--c-cristo)'},
+};
+// Primer pasaje de una cadena de referencias («6:1, 2; 19:11» → 6:1-2)
+function apPrimero(r){
+  const m = String(r).split(';')[0].trim().match(/^(\d+):(.+)$/);
+  const c = +m[1], vs = m[2].split(',').map(t => t.trim().match(/^(\d+)(?:-(\d+))?$/));
+  // Los versículos seguidos del primer tramo (6:1, 2 → 6:1-2; 12:3, 4, 7-9 → 12:3-4)
+  let de = +vs[0][1], a = +(vs[0][2] || vs[0][1]);
+  for (const x of vs.slice(1)){ if (+x[1] !== a + 1) break; a = +(x[2] || x[1]); }
+  return [[c, de], [c, a]];
+}
+const AP_TARJETAS = [
+  ...VISIONES.filter(v => v.num).map(v => ({tipo:'vision', n:v.n, de:v.de, a:v.a, etq:'Visión', etqFin:`Visión ${v.num}`,
+    col:'var(--c-profp)', url:'apocalipsis.html#v=' + v.id})),
+  ...SERIES.flatMap(s => s.items.map(it => ({tipo:'serie', n:AP_SERIE[s.id].nombre(it.n), de:it.de, a:it.a, etq:AP_SERIE[s.id].etq,
+    etqFin:AP_SERIE[s.id].fin(it.k), col:AP_SERIE[s.id].col, url:`apocalipsis.html#i=${s.id}-${it.k}`}))),
+  ...SIMBOLOS.map(s => { const [de, a] = apPrimero(s.r); return {tipo:'simbolo', n:s.n, de, a, etq:'Símbolo',
+    etqFin:'Aparece por primera vez', col:'var(--c-israel)', url:'apocalipsis.html#s=' + s.id}; }),
+].map(e => ({...e, y:apPos(e.de), z:apPos(e.a)}));
+// k tarjetas; gap: versículos que hay, como mínimo, entre el final de una y el comienzo de la siguiente
+const AP_ORDEN = {facil:{k:3, gap:40, tipos:['vision']}, medio:{k:4, gap:12, tipos:['vision', 'serie']}, dificil:{k:5, gap:1, tipos:['vision', 'serie', 'simbolo']}};
+function rondaApOrden(){
+  const {k, gap, tipos} = AP_ORDEN[nivel];
+  const todos = AP_TARJETAS.filter(e => tipos.includes(e.tipo));
+  const separados = (x, y) => x.y < y.y ? y.y - x.z > gap : x.y - y.z > gap;
+  for (let intento = 0; intento < 400; intento++){
+    const elegidos = [];
+    for (const e of barajar(todos)){
+      if (elegidos.every(o => o.n !== e.n && separados(o, e))) elegidos.push(e);
+      if (elegidos.length === k) break;
+    }
+    // Que no estén ya en orden y, desde el nivel medio, que no sean todas visiones
+    if (elegidos.length === k && elegidos.some((e, i) => i && e.y < elegidos[i - 1].y) &&
+        (nivel === 'facil' || elegidos.some(e => e.tipo !== 'vision'))) return elegidos;
+  }
+  return null;
+}
+const MODO_AP = {
+  ronda: rondaApOrden,
+  pregunta: '¿Qué aparece antes en el libro?',
+  ayuda: 'Arrastra las tarjetas para ponerlas en el orden en que aparecen en Apocalipsis, del capítulo 1 (arriba) al 22 (abajo).',
+  dato: e => apRef(e.de, e.a),
+  hueco: (ant, e) => e.de[0] === ant.a[0] ? 'más adelante en el mismo capítulo' : `más adelante: capítulo ${e.de[0]}`,
+  fin(r, correcto){
+    const p = el('p', 'camino', 'Verlas en «Apocalipsis en gráficos»: ');
+    correcto.forEach((e, i) => {
+      const a = el('a', '', `${e.n} (${apRef(e.de, e.a)})`);
+      a.href = e.url;
+      p.append(...(i ? [', '] : []), a);
+    });
+    r.append(p);
+    if (correcto.some(e => e.tipo === 'vision'))
+      r.append(el('p', 'camino', 'La Biblia no numera las visiones: la división del libro en 16 visiones es la de «Magnífica culminación» y «Toda Escritura».'));
+  },
+};
+const preguntaApOrden = () => preguntaOrden(MODO_AP);
+
+/* ===================== JUEGO 4: LOS SÍMBOLOS DE APOCALIPSIS =====================
+   Rondas «¿Qué dice la Biblia?»: se completa lo que la propia Biblia dice de un símbolo
+   (JUEGO_SIMBOLOS: q + a, con a sacado literalmente de bx). Es bíblico y siempre sale.
+   Rondas «Según las publicaciones»: cada símbolo con su explicación (ic, resumen de «i»). No está en
+   la Biblia: solo salen con «Mostrar lo que no está en la Biblia», y entonces se alternan con las
+   otras. En una ronda no se juntan dos respuestas iguales ni dos símbolos del mismo grupo (ig). */
+const SIM_POR_ID = new Map(SIMBOLOS.map(s => [s.id, s]));
+const SIM_JUEGO = Object.entries(JUEGO_SIMBOLOS).map(([id, j]) => ({id, s:SIM_POR_ID.get(id), ...j})).filter(x => x.s);
+const SIM_PARES = {facil:3, medio:4, dificil:5};
+const normal = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const esRondaPub = () => NO_BIBLICO && ronda % 2 === 0;
+function rondaSimbolos(pub){
+  const n = SIM_PARES[nivel];
+  const pool = barajar(SIM_JUEGO.filter(x => pub ? x.ic : x.a)), out = [];
+  for (const x of pool){
+    const t = pub ? x.ic : x.a;
+    if (out.some(o => normal(o.t) === normal(t) || (pub && x.ig && o.ig === x.ig))) continue;
+    out.push({...x, t});
+    if (out.length === n) break;
+  }
+  return out;
+}
+const enlace = (txt, href, cls) => { const a = el('a', cls || '', txt); a.href = href; if (/^https?:/.test(href)){ a.target = '_blank'; a.rel = 'noopener'; } return a; };
+function preguntaSimbolos(){
+  const pub = esRondaPub();
+  return preguntaUnir({
+    qs: rondaSimbolos(pub),
+    clase: 'textos',
+    pregunta: pub ? '¿Qué representa, según las publicaciones?' : '¿Qué dice la Biblia?',
+    ayuda: pub ? 'Esto no está en la Biblia: es la explicación de las publicaciones de los testigos de Jehová (sobre todo «Magnífica culminación»). Une cada símbolo con su explicación.'
+               : 'La propia Biblia explica algunos símbolos de Apocalipsis. Une cada frase con las palabras que la completan.',
+    izq: q => el('span', 'q', pub ? q.s.n : q.q + '…'),
+    der: t => pub ? t : `«${t}»`,
+    explicar(q){
+      const cuerpo = el('div');
+      if (pub){
+        cuerpo.append(el('p', '', `${q.s.n}: ${q.s.i.t}`));
+        if (q.s.i.cambio) cuerpo.append(el('p', 'camino', 'Ajuste posterior: ' + q.s.i.cambio));
+        const f = el('p', 'camino', 'Fuente: ');
+        f.append(enlace(q.s.i.f, WOL(q.s.i.u)));
+        cuerpo.append(f);
+      } else {
+        cuerpo.append(el('p', '', `${q.s.n}: ${q.s.bx.t}`));
+        const [c, v] = q.s.bx.r.split(/[;,]/)[0].split(':').map(x => parseInt(x));
+        cuerpo.append(enlace(`Apocalipsis ${q.s.bx.r}`, TNM(c, v)), ' · ');
+      }
+      cuerpo.append(enlace('Ver el símbolo', 'apocalipsis.html#s=' + q.id));
+      return cuerpo;
+    },
+  });
+}
+
 /* ===================== PARTIDA ===================== */
 let juego = null, ronda = 0, puntos = 0, racha = 0, perfectas = 0, comprobar = null, respondida = false;
-const GENERADORES = {orden:preguntaOrden, parentesco:preguntaParentesco};
+const GENERADORES = {orden:() => preguntaOrden(MODO_LINEA), parentesco:preguntaParentesco, apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos};
 // Puntos máximos de una partida: cada tarjeta o unión vale 1, y cada ronda perfecta suma el bono
-const maximo = j => JUEGOS[j].rondas * ((j === 'orden' ? ORDEN[nivel].k : PARENT[nivel].pares) + BONO);
+const POR_RONDA = {orden:() => ORDEN[nivel].k, parentesco:() => PARENT[nivel].pares, apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel]};
+const maximo = j => JUEGOS[j].rondas * (POR_RONDA[j]() + BONO);
 
 function empezar(j){
   juego = j; ronda = 0; puntos = 0; racha = 0; perfectas = 0;

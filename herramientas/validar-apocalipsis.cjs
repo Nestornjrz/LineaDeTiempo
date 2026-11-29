@@ -12,8 +12,9 @@ const src = fs.readFileSync(path.join(__dirname, '..', 'apocalipsis.js'), 'utf8'
 const D = new Function(src + `
 return {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, QUIEN, QUIEN_GRUPOS, QUIEN_IP, LIBROS,
         CONEXIONES: typeof CONEXIONES === 'undefined' ? [] : CONEXIONES,
+        JUEGO_SIMBOLOS: typeof JUEGO_SIMBOLOS === 'undefined' ? {} : JUEGO_SIMBOLOS,
         CUMPLIDO: typeof CUMPLIDO === 'undefined' ? [] : CUMPLIDO, FUTURO: typeof FUTURO === 'undefined' ? [] : FUTURO};`)();
-const {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, CUMPLIDO, FUTURO, QUIEN, QUIEN_GRUPOS, QUIEN_IP, LIBROS, CONEXIONES} = D;
+const {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, CUMPLIDO, FUTURO, QUIEN, QUIEN_GRUPOS, QUIEN_IP, LIBROS, CONEXIONES, JUEGO_SIMBOLOS} = D;
 const errores = [], avisos = [];
 const error = m => errores.push(m), aviso = m => avisos.push(m);
 
@@ -215,6 +216,25 @@ for (const c of CONEXIONES){
   if (c.tipo === 'palabras'){ if (!c.comun) error(`${q}: falta lo que tienen en común (comun)`); else biblico(c.comun, `${q} (comun)`); }
   else if (c.comun) error(`${q}: «comun» solo va en las relaciones de tipo «palabras»`);
   interpretacion(c, q);
+}
+
+// ---------- Juego «¿Qué representa?» (juegos.html) ----------
+// Lo bíblico (q, a) no lleva interpretación, y la respuesta (a) es un trozo literal de bx
+const sinTildes = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+for (const [id, j] of Object.entries(JUEGO_SIMBOLOS)){
+  const q = `JUEGO_SIMBOLOS «${id}»`, s = SIMBOLOS.find(x => x.id === id);
+  if (!s){ error(`${q}: no hay ningún símbolo con ese id`); continue; }
+  if (!!j.q !== !!j.a) error(`${q}: la pregunta bíblica necesita las dos partes (q y a)`);
+  if (j.a){
+    if (!s.bx) error(`${q}: la respuesta bíblica (a) solo vale si la propia Biblia explica el símbolo (bx)`);
+    else if (!sinTildes(s.bx.t).includes(sinTildes(j.a))) error(`${q}: «${j.a}» no está, letra por letra, en lo que explica la Biblia (bx): «${s.bx.t}»`);
+    // Si la pregunta dice «representa», la frase entera (desde «represent…» hasta la respuesta) es cita literal
+    const m = String(j.q).match(/represent.*$/i);
+    if (m && !sinTildes(s.bx.t).includes(sinTildes(`${m[0]} ${j.a}`))) error(`${q}: «${m[0]} ${j.a}» no está, letra por letra, en lo que explica la Biblia (bx)`);
+    biblico(String(j.q).replace(/represent.*$/i, ''), `${q} (q)`); biblico(j.a, `${q} (a)`);
+  }
+  if (j.ic && !s.i) error(`${q}: tiene explicación de las publicaciones (ic), pero el símbolo no tiene «i»`);
+  if (j.ig && !/^[a-z]+$/.test(j.ig)) error(`${q}: el grupo (ig) debe ir en minúsculas`);
 }
 
 // ---------- Resultado ----------
