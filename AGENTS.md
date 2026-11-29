@@ -79,7 +79,11 @@ se marca como tal y no se mezcla con lo bíblico:
     muestra el libro como una franja de capítulos (alto según los versículos), con sus partes
     (introducción, 16 visiones y conclusión, según *Apocalipsis... ¡se acerca su magnífica
     culminación!* y *Toda Escritura*) y las series de
-    siete (congregaciones, sellos, trompetas y tazones); la pestaña «Símbolos» es un diccionario.
+    siete (congregaciones, sellos, trompetas y tazones); la pestaña «Símbolos» es un diccionario, y
+    la pestaña «Cuándo» muestra lo que dice el texto sobre el tiempo y sus plazos (`AP_CUANDO`,
+    `PLAZOS`, bíblico) y, solo con «Mostrar lo que no está en la Biblia», el cumplimiento según las
+    publicaciones: lo ya cumplido con su año (`CUMPLIDO`; desde 1914, en una línea) y lo que falta en
+    el orden de las publicaciones, sin fechas (`FUTURO`, por etapas).
     Cada dato separa lo que dice el texto (`b`), lo que explica la propia Biblia (`bx`, p. ej. 1:20
     o 17:18) y la interpretación de las publicaciones (`i`, con su fuente y, si se ajustó después
     de ese libro, el campo `cambio`). La interpretación solo se ve con «Mostrar lo que no está en la

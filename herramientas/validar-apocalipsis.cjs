@@ -9,8 +9,10 @@ const fs = require('fs');
 const path = require('path');
 
 const src = fs.readFileSync(path.join(__dirname, '..', 'apocalipsis.js'), 'utf8');
-const D = new Function(src + '\nreturn {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS};')();
-const {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS} = D;
+const D = new Function(src + `
+return {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS,
+        CUMPLIDO: typeof CUMPLIDO === 'undefined' ? [] : CUMPLIDO, FUTURO: typeof FUTURO === 'undefined' ? [] : FUTURO};`)();
+const {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, CUMPLIDO, FUTURO} = D;
 const errores = [], avisos = [];
 const error = m => errores.push(m), aviso = m => avisos.push(m);
 
@@ -121,6 +123,53 @@ for (const s of SIMBOLOS){
   }
   if (s.i) interpretacion(s.i, q);
   if (!s.bx && !s.i) aviso(`${q}: no tiene explicación (ni bíblica ni de las publicaciones)`);
+}
+
+// ---------- Cuándo: lo que dice el texto (bíblico) ----------
+AP_CUANDO.forEach((x, k) => { biblico(x.t, `AP_CUANDO[${k}]`); tramos(x.r, `AP_CUANDO[${k}]`); });
+const pid = new Set();
+for (const p of PLAZOS){
+  const q = `PLAZOS «${p.id}»`;
+  if (pid.has(p.id)) error(`${q}: id repetido`); pid.add(p.id);
+  if (p.h !== null && !(p.h > 0)) error(`${q}: la duración (h) debe ser un número de horas o null`);
+  biblico(p.b, q); tramos(p.r, q);
+}
+
+// ---------- Cumplimiento según las publicaciones (interpretación) ----------
+const cid = new Set();
+const itemExiste = id => { const [s, k] = String(id).split('-'); const se = SERIES.find(x => x.id === s); return se && se.items.some(i => i.k === +k); };
+function cumplimiento(c, q){
+  if (!c.id || !/^[a-z0-9-]+$/.test(c.id)) error(`${q}: id no válido`);
+  if (cid.has(c.id)) error(`${q}: id repetido`); cid.add(c.id);
+  if (!c.n || !c.t) error(`${q}: falta el título (n) o la explicación (t)`);
+  if (c.r) tramos(c.r, q);
+  for (const s of c.sims || []) if (!sid.has(s)) error(`${q}: el símbolo «${s}» no existe`);
+  for (const i of c.items || []) if (!itemExiste(i)) error(`${q}: el elemento de serie «${i}» no existe`);
+  interpretacion(c, q);
+}
+let anterior = -Infinity;
+for (const c of CUMPLIDO){
+  const q = `CUMPLIDO «${c.id}»`;
+  if (!Number.isInteger(c.de)) error(`${q}: el año de inicio (de) debe ser un número entero`);
+  else if (c.de < anterior) error(`${q}: fuera de orden (los años deben ir de menor a mayor)`);
+  else anterior = c.de;
+  if (c.a !== undefined && c.a !== 'hoy' && !(Number.isInteger(c.a) && c.a >= c.de)) error(`${q}: el año final (a) debe ser «hoy» o un año igual o posterior a ${c.de}`);
+  if (Number.isInteger(c.de) && c.de > new Date().getFullYear()) error(`${q}: es futuro; va en FUTURO, sin fecha`);
+  cumplimiento(c, q);
+}
+for (const c of FUTURO){
+  const q = `FUTURO «${c.id}»`;
+  if (!c.fase) error(`${q}: falta la etapa (fase)`);
+  if (c.de !== undefined) error(`${q}: lo que falta no lleva año: las publicaciones dan el orden, no las fechas`);
+  cumplimiento(c, q);
+}
+// Las etapas de FUTURO deben ir seguidas (el orden importa)
+const fasesVistas = [];
+for (const c of FUTURO){
+  if (fasesVistas[fasesVistas.length - 1] !== c.fase){
+    if (fasesVistas.includes(c.fase)) error(`FUTURO «${c.id}»: la etapa «${c.fase}» aparece separada; junta sus pasos`);
+    fasesVistas.push(c.fase);
+  }
 }
 
 // ---------- Resultado ----------
