@@ -10,9 +10,10 @@ const path = require('path');
 
 const src = fs.readFileSync(path.join(__dirname, '..', 'apocalipsis.js'), 'utf8');
 const D = new Function(src + `
-return {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, QUIEN, QUIEN_GRUPOS, QUIEN_IP,
+return {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, QUIEN, QUIEN_GRUPOS, QUIEN_IP, LIBROS,
+        CONEXIONES: typeof CONEXIONES === 'undefined' ? [] : CONEXIONES,
         CUMPLIDO: typeof CUMPLIDO === 'undefined' ? [] : CUMPLIDO, FUTURO: typeof FUTURO === 'undefined' ? [] : FUTURO};`)();
-const {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, CUMPLIDO, FUTURO, QUIEN, QUIEN_GRUPOS, QUIEN_IP} = D;
+const {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, CUMPLIDO, FUTURO, QUIEN, QUIEN_GRUPOS, QUIEN_IP, LIBROS, CONEXIONES} = D;
 const errores = [], avisos = [];
 const error = m => errores.push(m), aviso = m => avisos.push(m);
 
@@ -52,7 +53,7 @@ function tramos(s, quien){
 const INTERPRETA = /\b(1914|1918|1919|1922|1935|1945|cristiandad|ONU|Naciones Unidas|Sociedad de Naciones|angloamericana|ungidos?|Milenio|potencias? mundial|Armagedón es|simboliza|significa que|se cumpl)/i;
 function biblico(t, quien){
   if (!t || !String(t).trim()) return error(`${quien}: falta el texto bíblico (b)`);
-  const m = String(t).match(INTERPRETA);
+  const m = String(t).replace(/«[^»]*»/g, "").match(INTERPRETA);   // lo que va entre «» es cita literal de la Biblia
   if (m) error(`${quien}: lo bíblico (b/bx) contiene «${m[0]}», que parece interpretación; pásalo a «i»`);
   if (/\brepresenta/i.test(t) && !/«[^»]*represent[^»]*»/i.test(t)) error(`${quien}: «representa» fuera de una cita bíblica; si es interpretación, va en «i»`);
 }
@@ -195,9 +196,30 @@ for (const [k, x] of Object.entries(QUIEN_IP)){
   interpretacion(x, `QUIEN_IP «${k}»`);
 }
 
+// ---------- Conexiones con otros libros ----------
+if (LIBROS.length !== 66 || LIBROS.reduce((a, l) => a + l[2], 0) !== 1189) error('LIBROS: deben ser 66 libros y 1.189 capítulos');
+const xid = new Set();
+for (const c of CONEXIONES){
+  const q = `CONEXIONES «${c.id}»`;
+  if (!c.id || !/^[a-z0-9-]+$/.test(c.id)) error(`${q}: id no válido`);
+  if (xid.has(c.id)) error(`${q}: id repetido`); xid.add(c.id);
+  if (!/^\d+:\d+(-\d+)?$/.test(c.ap) || !valida(c.ap.split('-')[0].split(':').map(Number))) error(`${q}: la referencia de Apocalipsis «${c.ap}» no es un versículo válido`);
+  const lib = LIBROS.findIndex(l => l[0] === c.libro);
+  if (lib < 0 || lib === 65) error(`${q}: el libro «${c.libro}» no existe o es el mismo Apocalipsis`);
+  const m = String(c.r).match(/^(\d+):(\d+)(?:-(\d+))?$/);
+  if (!m) error(`${q}: la referencia «${c.r}» debe ser capítulo:versículo (o un rango en el mismo capítulo)`);
+  else if (lib >= 0 && +m[1] > LIBROS[lib][2]) error(`${q}: ${c.libro} no tiene capítulo ${m[1]}`);
+  if (!['palabras', 'explica'].includes(c.tipo)) error(`${q}: el tipo debe ser «palabras» o «explica»`);
+  if (!c.el) error(`${q}: falta lo que se relaciona (el)`);
+  for (const k of ['ba', 'bo']){ if (!/«[^»]+»/.test(c[k] || '')) error(`${q}: ${k} debe citar el texto entre comillas («»)`); biblico(c[k], `${q} (${k})`); }
+  if (c.tipo === 'palabras'){ if (!c.comun) error(`${q}: falta lo que tienen en común (comun)`); else biblico(c.comun, `${q} (comun)`); }
+  else if (c.comun) error(`${q}: «comun» solo va en las relaciones de tipo «palabras»`);
+  interpretacion(c, q);
+}
+
 // ---------- Resultado ----------
 const n = SIMBOLOS.length, nbx = SIMBOLOS.filter(s => s.bx).length;
-console.log(`${VISIONES.length} partes (${num} visiones), ${SERIES.length} series, ${n} símbolos (${nbx} los explica la propia Biblia), ${PLAZOS.length} plazos, ${CUMPLIDO.length + FUTURO.length} pasos del cumplimiento y ${QUIEN.length} personajes en la cuadrícula.`);
+console.log(`${VISIONES.length} partes (${num} visiones), ${SERIES.length} series, ${n} símbolos (${nbx} los explica la propia Biblia), ${PLAZOS.length} plazos, ${CUMPLIDO.length + FUTURO.length} pasos del cumplimiento, ${QUIEN.length} personajes en la cuadrícula y ${CONEXIONES.length} conexiones con otros libros.`);
 for (const a of avisos) console.log('Aviso: ' + a);
 for (const e of errores) console.log('ERROR: ' + e);
 if (errores.length){ console.log(`\n${errores.length} error(es).`); process.exit(1); }

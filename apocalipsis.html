@@ -303,6 +303,54 @@ tr.int .fila{color:var(--int)}
   .tl{display:none}
 }
 
+/* ---------- Pestaña «Conexiones»: Apocalipsis (arriba) y el resto de la Biblia (abajo) ---------- */
+.leyenda-x{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--muted)}
+.leyenda-x span{display:inline-flex; align-items:center; gap:6px}
+.lx{display:inline-block; width:26px; height:0; border-top:2.5px solid var(--bib)}
+.lx.explica{border-top:2.5px dashed var(--int)}
+.filtro-x{margin:8px 0 0; font-size:14px}
+#conexGraf{margin:10px 0 14px; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+#conexGraf svg{display:block}
+#conexGraf .eje-t{font-size:11px; font-weight:700; fill:var(--muted)}
+#conexGraf .capx{cursor:pointer}
+#conexGraf .capx rect{fill:var(--grid); stroke:none}
+#conexGraf .capx text{font-size:10px; font-weight:700; text-anchor:middle; fill:var(--text)}
+#conexGraf .capx.vacio text{fill:var(--muted); opacity:.5}
+#conexGraf .capx:hover rect, #conexGraf .capx.on rect{fill:var(--accent)}
+#conexGraf .capx.on text, #conexGraf .capx:hover text{fill:var(--surface)}
+#conexGraf .libx{cursor:pointer}
+#conexGraf .libx rect{fill:var(--axis); opacity:.45}
+#conexGraf .libx.par rect{opacity:.28}
+#conexGraf .libx.hay rect{fill:var(--bib); opacity:.7}
+#conexGraf .libx:hover rect, #conexGraf .libx.on rect{fill:var(--accent); opacity:1}
+#conexGraf .libx text{font-size:9.5px; text-anchor:middle; fill:var(--muted)}
+#conexGraf .libx.on text{fill:var(--accent); font-weight:700}
+#conexGraf .sep{stroke:var(--axis); stroke-width:1}
+#conexGraf .curva{cursor:pointer}
+#conexGraf .curva .vis{fill:none; stroke:var(--bib); stroke-width:1.4; opacity:.38}
+#conexGraf .curva.explica .vis{stroke:var(--int); stroke-dasharray:5 4}
+#conexGraf .curva .toque{fill:none; stroke:transparent; stroke-width:11}
+#conexGraf .curva:hover .vis{opacity:1; stroke-width:2.6}
+#conexGraf .curva.apagada .vis{opacity:.06}
+#conexGraf.filtrado .curva:not(.apagada) .vis{opacity:.9; stroke-width:2}
+#conexGraf .curva.sel .vis{opacity:1; stroke-width:3.4; stroke:var(--accent)}
+#conexDet .sup{margin:0; font-size:12.5px; color:var(--muted)}
+#conexDet h3{margin:2px 0 4px; font-size:18px}
+#conexDet h4{margin:14px 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted)}
+#conexDet .el-x{margin:0; font-size:14px}
+#conexLista{margin-top:16px}
+#conexLista h3{margin:0 0 8px; font-size:15px; color:var(--muted)}
+.grupo-x{margin-bottom:10px}
+.grupo-x h4{margin:0 0 4px; font-size:13px}
+.fila-x{display:flex; gap:6px; align-items:baseline; width:100%; padding:5px 8px; font:inherit; font-size:14px; text-align:left; cursor:pointer;
+  color:var(--text); background:none; border:0; border-left:3px solid var(--bib); border-radius:0 6px 6px 0}
+.fila-x.explica{border-left:3px dashed var(--int)}
+.fila-x:hover, .fila-x.sel{background:var(--grid)}
+.fila-x .otro{color:var(--bib); font-weight:600}
+.fila-x.explica .otro{color:var(--int)}
+@media (max-width: 559px){ .tabs{flex-wrap:wrap} .tabs button{white-space:nowrap; padding:6px 9px} }
+.nota a{color:inherit; text-underline-offset:2px}
+
 footer{max-width:1180px; margin:0 auto; padding:0 16px 28px; font-size:13px; color:var(--muted)}
 footer a{color:inherit; text-underline-offset:2px}
 @media (max-width: 559px){
@@ -322,6 +370,7 @@ footer a{color:inherit; text-underline-offset:2px}
     <button role="tab" id="tab-simbolos" aria-selected="false" aria-controls="p-simbolos">Símbolos</button>
     <button role="tab" id="tab-cuando" aria-selected="false" aria-controls="p-cuando">Cuándo</button>
     <button role="tab" id="tab-quien" aria-selected="false" aria-controls="p-quien">Quién<span class="tl"> aparece</span></button>
+    <button role="tab" id="tab-conex" aria-selected="false" aria-controls="p-conex">Conexiones</button>
   </nav>
   <button id="noBib" class="nobib" type="button" aria-pressed="false"
     title="Muestra también la explicación de las publicaciones de los testigos de Jehová, que no está en la Biblia">Mostrar lo que no está en la Biblia</button>
@@ -377,6 +426,15 @@ footer a{color:inherit; text-underline-offset:2px}
     <div id="quienCtl"></div>
     <div id="quienTabla"></div>
     <div class="bloque" id="quienDet"></div>
+  </section>
+
+  <!-- Conexiones: Apocalipsis y textos de otros libros (las mismas palabras: bíblico; lo que explican: interpretación) -->
+  <section id="p-conex" role="tabpanel" aria-labelledby="tab-conex" hidden>
+    <p class="ayuda">Arriba, los 22 capítulos de Apocalipsis; abajo, la Biblia de Génesis a Judas, cada libro según sus capítulos. Cada curva une un pasaje de Apocalipsis con un texto de otro libro. Las azules unen textos que usan las mismas palabras, nombres o imágenes; las naranjas punteadas son textos que las publicaciones usan para explicar un símbolo (interpretación). Toca una curva, un capítulo o un libro.</p>
+    <div id="conexCtl"></div>
+    <div id="conexGraf"></div>
+    <div class="bloque" id="conexDet"></div>
+    <div id="conexLista"></div>
   </section>
 </main>
 
@@ -935,29 +993,142 @@ function pintarQuienDet(filas){
   ].flat(2).filter(Boolean));
 }
 
+/* ===================== CONEXIONES =====================
+   Relaciones entre pasajes de Apocalipsis y textos de otros libros, en dos ejes paralelos:
+   arriba, Apocalipsis 1-22; abajo, la Biblia de Génesis a Judas (cada libro según sus capítulos).
+   Dos tipos: «palabras» (el texto usa las mismas palabras, nombres o imágenes que el otro libro:
+   bíblico, azul y lleno, siempre visible) y «explica» (las publicaciones usan el otro texto para
+   explicar un símbolo: interpretación, naranja y punteado, solo con «Mostrar lo que no está en la
+   Biblia»). */
+const CONEX = (typeof CONEXIONES === 'undefined' ? [] : CONEXIONES).map(c => {
+  const [ac, av] = c.ap.split(':').map(x => parseInt(x, 10));
+  const n = LIBROS.findIndex(l => l[0] === c.libro) + 1;
+  const [oc, ov] = c.r.split(':').map(x => parseInt(x, 10));
+  return {...c, ac, av, n, oc, ov};
+});
+const CAPS_ANTES = [0]; LIBROS.forEach((l, i) => CAPS_ANTES.push(CAPS_ANTES[i] + l[2]));
+const CAPS_OTROS = CAPS_ANTES[65];   // capítulos de Génesis a Judas
+let filtroX = {cap:null, libro:null}, selX = null;
+const visiblesX = () => CONEX.filter(c => c.tipo === 'palabras' || VER_INT);
+const pasaX = c => (!filtroX.cap || c.ac === filtroX.cap) && (!filtroX.libro || c.n === filtroX.libro);
+const refOtro = c => `${c.libro === 'Salmos' ? 'Salmo' : c.libro} ${c.r}`;
+const aOtro = c => el('a', {className:'ref', href:TNMB(c.n, c.oc, c.ov), target:'_blank', rel:'noopener', textContent:refOtro(c), title:`Leer ${refOtro(c)} en la Traducción del Nuevo Mundo`});
+
+function pintarConex(){
+  const vis = visiblesX(), ocultas = CONEX.length - vis.length;
+  $('conexCtl').replaceChildren(...[
+    el('div', {className:'leyenda-x'},
+      el('span', {}, el('i', {className:'lx palabras'}), `📖 Mismas palabras, nombres o imágenes (${CONEX.filter(c => c.tipo === 'palabras').length})`),
+      VER_INT ? el('span', {}, el('i', {className:'lx explica'}), `💡 Las publicaciones lo usan para explicar el símbolo (${CONEX.length - CONEX.filter(c => c.tipo === 'palabras').length})`) : null),
+    !VER_INT && ocultas ? el('p', {className:'oculta', style:'margin:4px 0 0'}, `💡 Hay ${ocultas} relaciones más que son interpretación (por ejemplo, el mar y la humanidad). `,
+      el('button', {type:'button', textContent:'Mostrarlas', onclick:() => ponerInt(true)}), ' (no están en la Biblia).') : null,
+    filtroX.cap || filtroX.libro ? el('p', {className:'filtro-x'}, 'Solo: ',
+      el('b', {textContent:[filtroX.cap && `Apocalipsis ${filtroX.cap}`, filtroX.libro && LIBROS[filtroX.libro - 1][0]].filter(Boolean).join(' y ')}), ' ',
+      el('button', {type:'button', className:'chip', textContent:'✕ Ver todas', onclick:() => { filtroX = {cap:null, libro:null}; pintarConex(); }})) : null,
+  ].filter(Boolean));
+  dibujarConex(vis);
+  pintarConexLista(vis);
+  pintarConexDet();
+}
+function dibujarConex(vis){
+  const caja = $('conexGraf');
+  if ($('p-conex').hidden) return;
+  const W = caja.clientWidth, estrecho = W < 560, L = 6, A = W - 2 * L, yT = 30, H = estrecho ? 300 : 360, yB = H - 46;
+  const slot = A / 22;
+  const xAp = (c, v) => L + (c - 1 + (v - 0.5) / AP_CAPS[c - 1]) * slot;
+  const xLib = (n, c) => L + (CAPS_ANTES[n - 1] + c - 0.5) / CAPS_OTROS * A;
+  const s = [`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Relaciones entre Apocalipsis y otros libros de la Biblia">`];
+  // Eje de Apocalipsis (arriba)
+  s.push(`<text class="eje-t" x="${L}" y="11">Apocalipsis</text>`);
+  for (let c = 1; c <= 22; c++){
+    const x = L + (c - 1) * slot, on = filtroX.cap === c, hay = vis.some(k => k.ac === c);
+    s.push(`<g class="capx${on ? ' on' : ''}${hay ? '' : ' vacio'}" data-cap="${c}"><rect x="${x + 0.5}" y="${yT - 13}" width="${slot - 1}" height="14" rx="3"/><text x="${x + slot / 2}" y="${yT - 3}">${c}</text></g>`);
+  }
+  // Eje de la Biblia (abajo): libros, con la línea de las Escrituras Hebreas y Arameas y las Griegas Cristianas
+  for (let n = 1; n <= 65; n++){
+    const x0 = xLib(n, 0.5), x1 = xLib(n, LIBROS[n - 1][2] + 0.5), w = x1 - x0, on = filtroX.libro === n, hay = vis.some(k => k.n === n);
+    s.push(`<g class="libx${on ? ' on' : ''}${hay ? ' hay' : ''}${n % 2 ? '' : ' par'}" data-libro="${n}"><title>${LIBROS[n - 1][0]}</title><rect x="${x0}" y="${yB}" width="${Math.max(w - 0.6, 0.6)}" height="12"/>` +
+      (w >= (estrecho ? 15 : 19) ? `<text x="${x0 + w / 2}" y="${yB + 25}">${LIBROS[n - 1][1]}</text>` : '') + '</g>');
+  }
+  const xNT = xLib(40, 0.5);
+  s.push(`<text class="eje-t" x="${L}" y="${H - 4}">Escrituras Hebreas y Arameas</text>`,
+         `<text class="eje-t" x="${L + A}" y="${H - 4}" text-anchor="end">Escrituras Griegas Cristianas</text>`,
+         `<line class="sep" x1="${xNT - 1}" x2="${xNT - 1}" y1="${yB - 4}" y2="${H - 2}"/>`);
+  // Curvas
+  const lista = [...vis].sort((a, b) => (a.id === selX) - (b.id === selX));
+  for (const c of lista){
+    const x1 = xAp(c.ac, c.av), x2 = xLib(c.n, c.oc), ym = (yT + yB) / 2;
+    const d = `M${x1} ${yT + 2}C${x1} ${ym} ${x2} ${ym} ${x2} ${yB - 1}`;
+    const cls = ['curva', c.tipo, pasaX(c) ? '' : 'apagada', c.id === selX ? 'sel' : ''].join(' ');
+    s.push(`<g class="${cls}" data-x="${c.id}"><title>Apocalipsis ${c.ap} → ${refOtro(c)}: ${c.el}</title><path class="vis" d="${d}"/><path class="toque" d="${d}"/></g>`);
+  }
+  s.push('</svg>');
+  caja.innerHTML = s.join('');
+  caja.classList.toggle('filtrado', !!(filtroX.cap || filtroX.libro));
+  caja.querySelectorAll('[data-cap]').forEach(g => g.addEventListener('click', () => { const c = +g.dataset.cap; filtroX.cap = filtroX.cap === c ? null : c; pintarConex(); }));
+  caja.querySelectorAll('[data-libro]').forEach(g => g.addEventListener('click', () => { const n = +g.dataset.libro; filtroX.libro = filtroX.libro === n ? null : n; pintarConex(); }));
+  caja.querySelectorAll('[data-x]').forEach(g => g.addEventListener('click', () => elegirX(g.dataset.x)));
+}
+function pintarConexLista(vis){
+  const f = vis.filter(pasaX), por = {};
+  f.forEach(c => (por[c.ac] = por[c.ac] || []).push(c));
+  $('conexLista').replaceChildren(
+    el('h3', {textContent:`${f.length} relaciones` + (filtroX.cap || filtroX.libro ? ' con este filtro' : '')}),
+    ...Object.keys(por).map(Number).sort((a, b) => a - b).map(cap => el('div', {className:'grupo-x'},
+      el('h4', {textContent:`Apocalipsis ${cap}`}),
+      por[cap].sort((a, b) => a.av - b.av).map(c => el('button', {type:'button', className:'fila-x ' + c.tipo + (c.id === selX ? ' sel' : ''), onclick:() => elegirX(c.id)},
+        el('span', {className:'ico', textContent:c.tipo === 'palabras' ? '📖' : '💡'}),
+        el('b', {textContent:c.ap}), ` ${c.el} → `, el('span', {className:'otro', textContent:refOtro(c)}))))));
+}
+function elegirX(id){
+  selX = id;
+  pintarConex();
+  $('conexDet').scrollIntoView({behavior:'smooth', block:'nearest'});
+  history.replaceState(null, '', `#x=${id}`);
+}
+function pintarConexDet(){
+  const box = $('conexDet'), c = selX && visiblesX().find(x => x.id === selX);
+  if (!c){ box.replaceChildren(el('p', {className:'oculta', style:'margin:0', textContent:'Toca una curva, un capítulo de Apocalipsis, un libro o una relación de la lista.'})); return; }
+  const sims = SIMS.filter(s => s.tr.some(t => pos(t.de) <= pos([c.ac, c.av]) && pos([c.ac, c.av]) <= pos(t.a)));
+  box.replaceChildren(...[
+    el('p', {className:'sup'}, c.tipo === 'palabras' ? '📖 Mismas palabras, nombres o imágenes' : '💡 Relación que explican las publicaciones'),
+    el('h3', {}, aRef(`Apocalipsis ${c.ap}`, c.ac, c.av), ' ⟶ ', aOtro(c)),
+    el('p', {className:'el-x'}, 'Lo que se relaciona: ', el('b', {textContent:c.el})),
+    cajaBib(c.ba, `Apocalipsis ${c.ap}`),
+    cajaBib(c.bo, refOtro(c)),
+    c.tipo === 'palabras'
+      ? [cajaBib(c.comun, 'Lo que tienen en común'), el('p', {className:'nota'}, 'Relación señalada en: ', el('a', {href:WOL(c.u), target:'_blank', rel:'noopener', textContent:c.f}), '.'),
+         cajaInt({t:c.t, f:c.f, u:c.u}, 'Cómo lo explican las publicaciones')]
+      : cajaInt({t:c.t, f:c.f, u:c.u}, 'Cómo lo relacionan las publicaciones'),
+    sims.length ? [el('h4', {textContent:'En el diccionario de símbolos'}), el('div', {className:'chips'}, sims.map(s => el('button', {type:'button', className:'chip', textContent:s.n, onclick:() => verSimbolo(s.id)})))] : null,
+  ].flat(2).filter(Boolean));
+}
+
 /* ===================== PESTAÑAS E INICIO ===================== */
 function verPestana(t){
-  for (const x of ['estructura', 'simbolos', 'cuando', 'quien']){
+  for (const x of ['estructura', 'simbolos', 'cuando', 'quien', 'conex']){
     $('tab-' + x).setAttribute('aria-selected', x === t);
     $('p-' + x).hidden = x !== t;
   }
   $('ficha').classList.remove('open');
   if (t === 'estructura') pintarDiagrama();
   if (t === 'cuando') colocarLinea();
+  if (t === 'conex') pintarConex();
 }
 $('tab-estructura').addEventListener('click', () => { verPestana('estructura'); history.replaceState(null, '', `#${sel.tipo === 'vision' ? 'v' : 'i'}=${sel.id}`); });
 $('tab-simbolos').addEventListener('click', () => { verPestana('simbolos'); history.replaceState(null, '', '#simbolos'); });
 $('tab-cuando').addEventListener('click', () => { verPestana('cuando'); history.replaceState(null, '', '#cuando'); });
 $('tab-quien').addEventListener('click', () => { verPestana('quien'); history.replaceState(null, '', '#quien'); });
+$('tab-conex').addEventListener('click', () => { verPestana('conex'); history.replaceState(null, '', '#conexiones'); });
 
 function pintarTodo(){
-  pintarModo(); pintarLibro(); pintarFicha(); pintarSimbolos(); pintarCuando(); pintarQuien();
+  pintarModo(); pintarLibro(); pintarFicha(); pintarSimbolos(); pintarCuando(); pintarQuien(); pintarConex();
   if (!$('p-estructura').hidden) pintarDiagrama();
   if (!$('p-cuando').hidden) colocarLinea();
 }
 const ponerCab = () => document.documentElement.style.setProperty('--head', $('head').offsetHeight + 'px');
 let anchoPrevio = 0;
-addEventListener('resize', () => { ponerCab(); if (innerWidth !== anchoPrevio){ anchoPrevio = innerWidth; if (!$('p-estructura').hidden) pintarDiagrama(); if (!$('p-cuando').hidden) colocarLinea(); } });
+addEventListener('resize', () => { ponerCab(); if (innerWidth !== anchoPrevio){ anchoPrevio = innerWidth; if (!$('p-estructura').hidden) pintarDiagrama(); if (!$('p-cuando').hidden) colocarLinea(); if (!$('p-conex').hidden) pintarConex(); } });
 
 pintarFiltroVis();
 (function leerHash(){
@@ -970,6 +1141,10 @@ pintarFiltroVis();
   else if (h.has('simbolos')) verPestana('simbolos');
   else if (h.get('c') && CUMPL.some(c => c.id === h.get('c'))) verCumplimiento(h.get('c'));
   else if (h.has('cuando')) verPestana('cuando');
+  else if (h.has('conexiones') || h.get('x')){
+    if (h.get('x') && CONEX.some(c => c.id === h.get('x'))) selX = h.get('x');
+    verPestana('conex');
+  }
   else if (h.has('quien') || h.get('q') || h.get('cap')){
     const f = h.get('q'), c = +h.get('cap');
     if ((f && filasQuien().some(p => p.id === f)) || (c >= 1 && c <= 22)) selQ = {fila:f || null, cap:c >= 1 && c <= 22 ? c : undefined};

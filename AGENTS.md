@@ -86,7 +86,12 @@ se marca como tal y no se mezcla con lo bíblico:
     el orden de las publicaciones, sin fechas (`FUTURO`, por etapas). La pestaña «Quién aparece» es
     una cuadrícula de personajes por capítulos (`QUIEN`): cada fila lleva el nombre que da el texto y
     los versículos en los que aparece; dos figuras que el texto no identifica entre sí van en filas
-    distintas, y juntarlas según las publicaciones (`QUIEN_IP`) es interpretación.
+    distintas, y juntarlas según las publicaciones (`QUIEN_IP`) es interpretación. La pestaña
+    «Conexiones» une pasajes de Apocalipsis con textos de otros libros (`CONEXIONES`, sobre los 66
+    `LIBROS`), según los textos que cita «Magnífica culminación»: las de tipo «palabras» (los dos
+    textos usan las mismas palabras, nombres o imágenes) son bíblicas; las de tipo «explica» (la
+    publicación usa el otro texto para explicar un símbolo) son interpretación. Las citas cortas
+    (`ba`, `bo`) deben ser literales de la TNM 2019.
     Cada dato separa lo que dice el texto (`b`), lo que explica la propia Biblia (`bx`, p. ej. 1:20
     o 17:18) y la interpretación de las publicaciones (`i`, con su fuente y, si se ajustó después
     de ese libro, el campo `cambio`). La interpretación solo se ve con «Mostrar lo que no está en la
