@@ -16,8 +16,9 @@ const D = new Function(src + `
 return {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, QUIEN, QUIEN_GRUPOS, QUIEN_IP, LIBROS,
         CONEXIONES: typeof CONEXIONES === 'undefined' ? [] : CONEXIONES,
         JUEGO_SIMBOLOS: typeof JUEGO_SIMBOLOS === 'undefined' ? {} : JUEGO_SIMBOLOS,
-        CUMPLIDO: typeof CUMPLIDO === 'undefined' ? [] : CUMPLIDO, FUTURO: typeof FUTURO === 'undefined' ? [] : FUTURO};`)();
-const {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, CUMPLIDO, FUTURO, QUIEN, QUIEN_GRUPOS, QUIEN_IP, LIBROS, CONEXIONES, JUEGO_SIMBOLOS} = D;
+        CUMPLIDO: typeof CUMPLIDO === 'undefined' ? [] : CUMPLIDO, FUTURO: typeof FUTURO === 'undefined' ? [] : FUTURO,
+        COMPARAR: typeof COMPARAR === 'undefined' ? [] : COMPARAR};`)();
+const {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, CUMPLIDO, FUTURO, QUIEN, QUIEN_GRUPOS, QUIEN_IP, LIBROS, CONEXIONES, JUEGO_SIMBOLOS, COMPARAR} = D;
 const errores = [], avisos = [];
 const error = m => errores.push(m), aviso = m => avisos.push(m);
 
@@ -114,12 +115,30 @@ for (const s of SERIES){
       if (it.m.map(x => x.p).join() !== PARTES.join()) error(`${qi}: el mensaje (m) debe tener, en orden, las partes ${PARTES.join(', ')}`);
       for (const x of it.m){
         biblico(x.t, `${qi} (${x.p})`);
+        biblico(x.c, `${qi} (${x.p}, resumen c)`);
         if (x.r) for (const t of tramos(x.r, `${qi} (${x.p})`))
           if (pos(t.de) < pos(it.de) || pos(t.a) > pos(it.a)) error(`${qi} (${x.p}): ${x.r} está fuera del pasaje del mensaje`);
+        for (const e of x.eco || []){ biblico(e.t, `${qi} (${x.p}, eco)`); tramos(e.r, `${qi} (${x.p}, eco)`); }
       }
+      if (!it.i || ![].concat(it.i)[0].c) error(`${qi}: falta la lección corta (c) de la primera interpretación, que usa «Comparar»`);
     }
   });
   if (s.i) interpretacion(s.i, q);
+}
+
+// ---------- Comparaciones (pestaña «Comparar») ----------
+for (const c of COMPARAR){
+  const q = `COMPARAR «${c.id}»`;
+  for (const id of c.series) if (!SERIES.some(s => s.id === id)) error(`${q}: no existe la serie «${id}»`);
+  biblico(c.b, q);
+  c.comun.forEach((x, k) => { biblico(x.t, `${q} comun[${k}]`); tramos(x.r, `${q} comun[${k}]`); });
+  if (c.filas){
+    if (c.filas.length !== 7) error(`${q}: debe tener 7 filas (tiene ${c.filas.length})`);
+    c.filas.forEach((x, k) => { biblico(x.t, `${q} fila ${k + 1}`); tramos(x.r, `${q} fila ${k + 1}`); });
+    for (const id of c.series) for (const it of SERIES.find(s => s.id === id)?.items || [])
+      if (it.i && !it.i.c) error(`${q}: ${id} ${it.k} no tiene la explicación corta (i.c) que se muestra en la tabla`);
+  }
+  if (c.i) interpretacion(c.i, q);
 }
 
 // ---------- Símbolos ----------

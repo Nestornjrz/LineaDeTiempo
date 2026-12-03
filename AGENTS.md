@@ -89,7 +89,13 @@ se marca como tal y no se mezcla con lo bíblico:
     muestra el libro como una franja de capítulos (alto según los versículos), con sus partes
     (introducción, 16 visiones y conclusión, según *Apocalipsis... ¡se acerca su magnífica
     culminación!* y *Toda Escritura*) y las series de
-    siete (congregaciones, sellos, trompetas y tazones); la pestaña «Símbolos» es un diccionario, y
+    siete (congregaciones, sellos, trompetas y tazones); la ficha de cada congregación trae el
+    mensaje de Jesús por partes (`m`: cómo se presenta, lo que alaba, reprocha, aconseja y promete).
+    La pestaña «Comparar» (`COMPARAR`) pone las series una al lado de la otra: los siete mensajes en
+    una tabla (con `c`, resumen corto de cada parte, y `eco`, dónde vuelve a aparecer en el libro) y
+    las trompetas frente a los tazones (lo que tienen en común, en `filas`); lo que se repite
+    (`comun`) es bíblico y la interpretación solo sale con «Mostrar lo que no está en la Biblia».
+    La pestaña «Símbolos» es un diccionario, y
     la pestaña «Cuándo» muestra lo que dice el texto sobre el tiempo y sus plazos (`AP_CUANDO`,
     `PLAZOS`, bíblico) y, solo con «Mostrar lo que no está en la Biblia», el cumplimiento según las
     publicaciones: lo ya cumplido con su año (`CUMPLIDO`; desde 1914, en una línea) y lo que falta en

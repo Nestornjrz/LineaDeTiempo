@@ -172,6 +172,73 @@ svg .cadena-t{fill:var(--accent); font-size:10.5px; font-weight:700}
 .navv button:disabled{opacity:.4; cursor:default}
 .leer{display:inline-block; margin-top:10px; font-size:13.5px; color:var(--accent); font-weight:600; text-underline-offset:2px}
 
+/* ---------- Pestaña «Comparar»: las series de siete, una al lado de la otra ---------- */
+#cmpCtl{margin:0 0 12px}
+.cmp-sub{margin:0 0 12px; font-size:14.5px}
+.cmp-comun{margin:4px 0 0; padding-left:18px}
+.cmp-comun li + li{margin-top:5px}
+.cmp-tabla-caja{overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:12px; margin:14px 0}
+.cmp-tabla{border-collapse:separate; border-spacing:4px; width:100%; min-width:960px; table-layout:fixed; font-size:13px}
+.cmp-tabla th, .cmp-tabla td{padding:0; vertical-align:top}
+.cmp-tabla td{height:1px}   /* para que las casillas de una fila tengan el mismo alto */
+.cmp-tabla .esq{width:112px}
+.cmp-tabla tbody th{position:sticky; left:0; z-index:1; background:var(--surface); text-align:left; padding:8px 6px 8px 8px; font-size:12px; line-height:1.25; color:var(--bib)}
+.cmp-tabla tr.int th{color:var(--int)}
+.cmp-col{display:block; width:100%; padding:6px 7px; font:inherit; font-size:14px; font-weight:700; text-align:left; cursor:pointer; color:var(--text); background:none; border:0; border-radius:7px}
+.cmp-col small{display:block; font-size:11.5px; font-weight:400; color:var(--muted)}
+.cmp-col:hover{color:var(--accent); background:var(--grid)}
+.cmp-cel{display:block; width:100%; height:100%; min-height:58px; padding:6px 7px; font:inherit; font-size:13px; line-height:1.35; text-align:left; cursor:pointer; color:var(--text);
+  border-radius:7px; border:1.5px solid color-mix(in srgb, var(--bib) 40%, transparent); background:color-mix(in srgb, var(--bib) 6%, var(--surface))}
+.cmp-cel:hover{border-color:var(--bib)}
+.cmp-cel.sel{outline:2.5px solid var(--accent); outline-offset:1px}
+.cmp-cel.nada{color:var(--muted); font-style:italic; border-style:dashed; background:none; text-align:center}
+.cmp-cel .eco, .cmp-tarjeta .eco-r{display:block; margin-top:5px; font-size:11.5px; color:var(--bib)}
+.cmp-int{height:100%; min-height:40px; padding:6px 7px; font-size:12.5px; line-height:1.35; border-radius:7px; border:1.5px dashed var(--int); background:color-mix(in srgb, var(--int) 7%, var(--surface))}
+.cmp-movil{display:none}
+@media (max-width: 759px){ .cmp-ancho{display:none} .cmp-movil{display:block} }
+.cmp-partes{margin:14px 0 4px}
+.cmp-tarjeta{margin-top:8px; padding:9px 11px; border-radius:9px; border:1.5px solid color-mix(in srgb, var(--bib) 45%, transparent); background:var(--surface)}
+.cmp-tarjeta h4{margin:0 0 3px; font-size:14.5px}
+.cmp-tarjeta h4 small{font-weight:400; font-size:12.5px; color:var(--muted)}
+.cmp-tarjeta p{margin:0; font-size:14px}
+.cmp-tarjeta.nada{border-style:dashed} .cmp-tarjeta.nada p{color:var(--muted); font-style:italic}
+.cmp-tarjeta .eco{margin:7px 0 0; padding:6px 0 0; border-top:1px solid var(--grid); font-size:13px; color:var(--muted)}
+.cmp-tarjeta .eco p + p{margin-top:4px}
+.cmp-tarjeta.int{border:1.5px dashed var(--int); background:color-mix(in srgb, var(--int) 6%, var(--surface))}
+.cmp-tarjeta.int .fuente{display:block; margin-top:4px; font-size:12px; color:var(--muted)}
+#cmpDet{margin-top:4px}
+#cmpDet h3{margin:0 0 4px; font-size:18px}
+#cmpDet .sup{margin:0; font-size:13px; color:var(--muted)}
+#cmpDet .ir{margin-top:12px; font:inherit; font-size:13.5px; padding:6px 10px; cursor:pointer; border-radius:8px; color:var(--text); background:var(--bg); border:1px solid var(--line)}
+#cmpDet .ir:hover{border-color:var(--accent)}
+/* Trompetas y tazones: la trompeta, lo que tienen en común y el tazón, en una fila */
+.tt{display:grid; gap:8px; margin:14px 0}
+.tt-cab, .tt-fila{display:grid; grid-template-columns:minmax(0, 1fr) 170px minmax(0, 1fr); grid-template-areas:"tr co ta"; gap:6px 10px}
+.tt-fila.ci{grid-template-areas:"tr co ta" "itr . ita"}
+.tt-cab{padding:0 9px; font-size:13px; font-weight:700; color:var(--muted)}
+.tt-cab .g-co{text-align:center}
+.tt-fila{padding:8px; background:var(--surface); border:1px solid var(--line); border-radius:12px}
+.g-tr{grid-area:tr} .g-ta{grid-area:ta} .g-co{grid-area:co} .g-itr{grid-area:itr} .g-ita{grid-area:ita}
+.tt-co{display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; padding:6px; text-align:center; border-radius:8px;
+  font-size:13.5px; font-weight:700; color:var(--bib); background:color-mix(in srgb, var(--bib) 10%, transparent)}
+.tt-co .num{font-size:20px; line-height:1; color:var(--text)}
+.tt-co .refs{font-size:11.5px; font-weight:400}
+.tt-cel{display:block; width:100%; padding:7px 9px; font:inherit; font-size:13px; line-height:1.35; text-align:left; cursor:pointer; color:var(--text);
+  border-radius:8px; border:1.5px solid color-mix(in srgb, var(--c) 55%, transparent); background:color-mix(in srgb, var(--c) 7%, var(--surface))}
+.tt-cel:hover{border-color:var(--c)}
+.tt-cel.sel{outline:2.5px solid var(--accent); outline-offset:1px}
+.tt-cel b{display:block; font-size:13.5px}
+.tt-cel .rf{display:block; margin-top:3px; font-size:11.5px; color:var(--muted)}
+.tt-cel .ay{display:inline-block; margin-left:5px; padding:0 6px; border-radius:9px; font-size:11px; font-weight:700; color:var(--c-reyes); border:1px solid var(--c-reyes)}
+.tt-int{padding:6px 8px; font-size:12.5px; line-height:1.35; border-radius:8px; border:1.5px dashed var(--int); background:color-mix(in srgb, var(--int) 7%, var(--surface))}
+@media (max-width: 639px){
+  .tt-cab, .tt-fila{grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); grid-template-areas:"co co" "tr ta"}
+  .tt-fila.ci{grid-template-areas:"co co" "tr ta" "itr ita"}
+  .tt-cab{grid-template-areas:"tr ta"} .tt-cab .g-co{display:none}
+  .tt-co{flex-direction:row; flex-wrap:wrap; gap:4px 8px}
+  .tt-co .num{font-size:16px}
+}
+
 /* ---------- Pestaña «Símbolos» ---------- */
 .filtros{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px}
 .filtros input[type=search], .filtros select{
@@ -393,6 +460,7 @@ footer a{color:inherit; text-underline-offset:2px}
   <h1>Apocalipsis en gráficos</h1>
   <nav class="tabs" role="tablist" aria-label="Vistas">
     <button role="tab" id="tab-estructura" aria-selected="true" aria-controls="p-estructura">Estructura</button>
+    <button role="tab" id="tab-comparar" aria-selected="false" aria-controls="p-comparar">Comparar</button>
     <button role="tab" id="tab-simbolos" aria-selected="false" aria-controls="p-simbolos">Símbolos</button>
     <button role="tab" id="tab-cuando" aria-selected="false" aria-controls="p-cuando">Cuándo</button>
     <button role="tab" id="tab-quien" aria-selected="false" aria-controls="p-quien">Quién<span class="tl"> aparece</span></button>
@@ -424,6 +492,13 @@ footer a{color:inherit; text-underline-offset:2px}
       </div>
       <aside id="ficha" aria-live="polite"></aside>
     </div>
+  </section>
+
+  <!-- Comparar: las series de siete, una al lado de la otra (lo que dice el texto; la interpretación, aparte) -->
+  <section id="p-comparar" role="tabpanel" aria-labelledby="tab-comparar" hidden>
+    <p class="ayuda">Las series de siete, una al lado de la otra, para ver en qué se parecen y en qué se diferencian. Elige qué comparar y toca una casilla para leerla completa.</p>
+    <div id="cmpCtl"></div>
+    <div id="cmpCuerpo"></div>
   </section>
 
   <!-- Símbolos: diccionario -->
@@ -1236,9 +1311,122 @@ function pintarConexDet(){
   ].flat(2).filter(Boolean));
 }
 
+/* ===================== COMPARAR =====================
+   Las series de siete, una al lado de la otra (COMPARAR en apocalipsis.js). Lo bíblico en azul;
+   la interpretación (lección corta, explicación corta) solo con «Mostrar lo que no está en la Biblia». */
+let selC = COMPARAR[0].id, selCel = null, parteMovil = 'presenta';
+const serieDe = id => SERIES.find(s => s.id === id);
+const parteDe = (it, p) => it.m.find(x => x.p === p);
+const primeraInt = it => [].concat(it.i || [])[0];
+// Ir a la ficha de un elemento en «Estructura»
+function verEnEstructura(id){ verPestana('estructura'); elegir('item', id); }
+function elegirCel(c){
+  selCel = c;
+  pintarComparar();
+  $('cmpDet').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function pintarComparar(){
+  const c = COMPARAR.find(x => x.id === selC) || COMPARAR[0];
+  $('cmpCtl').replaceChildren(el('div', {className:'tipos-x', role:'group', ariaLabel:'Qué comparar'},
+    COMPARAR.map(x => el('button', {type:'button', className:'tipo-x', ariaPressed:String(x.id === c.id), textContent:`${x.ico} ${x.n}`,
+      onclick:() => { selC = x.id; selCel = null; pintarComparar(); history.replaceState(null, '', '#comparar=' + x.id); }}))));
+  $('cmpCuerpo').replaceChildren(...[
+    el('p', {className:'cmp-sub', textContent:c.b}),
+    el('div', {className:'caja bib'}, el('h4', {textContent:'📖 Lo que se repite'}),
+      el('ul', {className:'cmp-comun'}, c.comun.map(x => el('li', {}, x.t, ' (', ...refsEnlazadas(x.r), ')')))),
+    c.id === 'mensajes' ? cmpMensajes() : cmpTrompetasTazones(c),
+    // En el celular, los mensajes se leen completos en la lista: el detalle solo hace falta con la tabla
+    el('div', {className:'bloque' + (c.id === 'mensajes' ? ' cmp-ancho' : ''), id:'cmpDet'}, cmpDetalle(c)),
+    cajaInt(c.id === 'mensajes' ? serieDe('congregaciones').i : c.i, 'Interpretación de las publicaciones sobre la comparación'),
+  ].flat(3).filter(Boolean));
+}
+
+/* ---------- Los siete mensajes: una tabla (en el celular, una parte por vez) ---------- */
+function cmpMensajes(){
+  const its = serieDe('congregaciones').items, partes = Object.keys(PARTES_MENSAJE);
+  const ecoRefs = x => x.eco ? el('span', {className:'eco'}, '↔ ' + x.eco.map(e => e.r).join('; ')) : null;
+  const tabla = el('div', {className:'cmp-tabla-caja cmp-ancho'}, el('table', {className:'cmp-tabla'},
+    el('thead', {}, el('tr', {}, el('th', {className:'esq'}),
+      its.map(it => el('th', {}, el('button', {type:'button', className:'cmp-col', title:`Ver el mensaje a ${it.n} en «Estructura»`, onclick:() => verEnEstructura('congregaciones-' + it.k)},
+        it.n, el('small', {textContent:txtRef(it.de, it.a)})))))),
+    el('tbody', {},
+      partes.map(p => el('tr', {}, el('th', {scope:'row', textContent:PARTES_MENSAJE[p]}),
+        its.map(it => { const x = parteDe(it, p), on = selCel && selCel.k === it.k && selCel.p === p;
+          return el('td', {}, el('button', {type:'button', className:'cmp-cel' + (x.r ? '' : ' nada') + (on ? ' sel' : ''), 'aria-label':`${it.n}, ${PARTES_MENSAJE[p]}`,
+            onclick:() => elegirCel({k:it.k, p})}, x.c, ecoRefs(x))); }))),
+      VER_INT ? el('tr', {className:'int'}, el('th', {scope:'row'}, '💡 Lección para hoy'),
+        its.map(it => el('td', {}, el('div', {className:'cmp-int', textContent:primeraInt(it).c})))) : null)));
+  // Celular: una parte por vez, con el texto completo de las siete congregaciones
+  const opciones = [...partes.map(p => [p, PARTES_MENSAJE[p]]), ...(VER_INT ? [['leccion', '💡 Lección para hoy']] : [])];
+  if (!opciones.some(([p]) => p === parteMovil)) parteMovil = 'presenta';
+  const movil = el('div', {className:'cmp-movil'},
+    el('div', {className:'chips cmp-partes', role:'group', ariaLabel:'Qué parte del mensaje comparar'},
+      opciones.map(([p, n]) => el('button', {type:'button', className:'tipo-x', ariaPressed:String(p === parteMovil), textContent:n,
+        onclick:() => { parteMovil = p; pintarComparar(); }}))),
+    its.map(it => {
+      const cab = el('h4', {}, it.n, ' ', el('small', {textContent:txtRef(it.de, it.a)}));
+      if (parteMovil === 'leccion'){ const i = primeraInt(it);
+        return el('div', {className:'cmp-tarjeta int'}, cab, el('p', {textContent:i.c}),
+          el('span', {className:'fuente'}, 'Fuente: ', el('a', {href:WOL(i.u), target:'_blank', rel:'noopener', textContent:i.f}))); }
+      const x = parteDe(it, parteMovil);
+      return el('div', {className:'cmp-tarjeta' + (x.r ? '' : ' nada')}, cab,
+        el('p', {}, x.t, ...(x.r ? [' (', ...refsEnlazadas(x.r), ')'] : [])),
+        x.eco ? el('div', {className:'eco'}, x.eco.map(e => el('p', {}, '↔ ', e.t, ' (', ...refsEnlazadas(e.r), ')'))) : null);
+    }));
+  return [tabla, movil];
+}
+
+/* ---------- Trompetas y tazones: una fila por número ---------- */
+function cmpTrompetasTazones(c){
+  const [sT, sZ] = c.series.map(serieDe);
+  const celda = (s, it, area) => el('button', {type:'button', className:`tt-cel ${area}` + (selCel && selCel.s === s.id && selCel.k === it.k ? ' sel' : ''),
+    style:`--c:${COLOR_SERIE[s.id]}`, 'aria-label':`${s.corto} ${it.k}: ${it.n}`, onclick:() => elegirCel({s:s.id, k:it.k})},
+    el('b', {}, it.n, it.ay ? el('span', {className:'ay', textContent:`${['', '1.er', '2.º', '3.er'][it.ay]} ay`}) : null),
+    it.b, el('span', {className:'rf', textContent:'Apocalipsis ' + txtRef(it.de, it.a)}));
+  return el('div', {className:'tt'},
+    el('div', {className:'tt-cab'}, el('span', {className:'g-tr', textContent:`${sT.ico} ${sT.n}`}), el('span', {className:'g-co', textContent:'En común'}),
+      el('span', {className:'g-ta', textContent:`${sZ.ico} ${sZ.n}`})),
+    c.filas.map((f, j) => { const t = sT.items[j], z = sZ.items[j];
+      return el('div', {className:'tt-fila' + (VER_INT ? ' ci' : '')},
+        celda(sT, t, 'g-tr'),
+        el('div', {className:'tt-co g-co'}, el('span', {className:'num', textContent:j + 1}), el('span', {textContent:f.t}), el('span', {className:'refs'}, ...refsEnlazadas(f.r))),
+        celda(sZ, z, 'g-ta'),
+        VER_INT ? [el('div', {className:'tt-int g-itr'}, '💡 ', t.i ? t.i.c : 'Sin explicación'), el('div', {className:'tt-int g-ita'}, '💡 ', z.i ? z.i.c : 'Sin explicación')] : null);
+    }));
+}
+
+/* ---------- Detalle de la casilla elegida ---------- */
+function cmpDetalle(c){
+  const pista = el('p', {className:'oculta', style:'margin:0', textContent:'Toca una casilla para leerla completa, con sus versículos.'});
+  if (!selCel) return pista;
+  if (c.id === 'mensajes'){
+    if (selCel.p === undefined) return pista;
+    const it = serieDe('congregaciones').items.find(x => x.k === selCel.k), x = parteDe(it, selCel.p);
+    return [
+      el('p', {className:'sup'}, `🕯 Mensaje a ${it.n} · Apocalipsis `, aRef(txtRef(it.de, it.a), it.de[0], it.de[1])),
+      el('h3', {textContent:PARTES_MENSAJE[x.p]}),
+      el('div', {className:'caja bib'}, el('h4', {textContent:'📖 Lo que dice el mensaje'}), el('p', {}, x.t, ...(x.r ? [' (', ...refsEnlazadas(x.r), ')'] : []))),
+      x.eco ? el('div', {className:'caja bib'}, el('h4', {textContent:'📖 En otras partes de Apocalipsis'}),
+        x.eco.map(e => el('p', {}, e.t, ' (', ...refsEnlazadas(e.r), ')'))) : null,
+      cajaInt(it.i),
+      el('button', {type:'button', className:'ir', textContent:`Ver todo el mensaje a ${it.n} →`, onclick:() => verEnEstructura('congregaciones-' + it.k)}),
+    ];
+  }
+  if (!selCel.s) return pista;
+  const s = serieDe(selCel.s), it = s.items.find(x => x.k === selCel.k);
+  const nombre = {trompetas:'Trompeta', tazones:'Tazón'}[s.id];
+  return [
+    el('p', {className:'sup'}, `${s.ico} ${nombre} ${it.k} de 7 · Apocalipsis `, aRef(txtRef(it.de, it.a), it.de[0], it.de[1])),
+    el('h3', {textContent:it.n}),
+    cajaBib(it.b + '.'),
+    cajaInt(it.i),
+    el('button', {type:'button', className:'ir', textContent:'Verla en «Estructura» →', onclick:() => verEnEstructura(`${s.id}-${it.k}`)}),
+  ];
+}
+
 /* ===================== PESTAÑAS E INICIO ===================== */
 function verPestana(t){
-  for (const x of ['estructura', 'simbolos', 'cuando', 'quien', 'conex']){
+  for (const x of ['estructura', 'comparar', 'simbolos', 'cuando', 'quien', 'conex']){
     $('tab-' + x).setAttribute('aria-selected', x === t);
     $('p-' + x).hidden = x !== t;
   }
@@ -1246,15 +1434,17 @@ function verPestana(t){
   if (t === 'estructura') pintarDiagrama();
   if (t === 'cuando') colocarLinea();
   if (t === 'conex') pintarConex();
+  if (t === 'comparar') pintarComparar();
 }
 $('tab-estructura').addEventListener('click', () => { verPestana('estructura'); history.replaceState(null, '', `#${sel.tipo === 'vision' ? 'v' : 'i'}=${sel.id}`); });
+$('tab-comparar').addEventListener('click', () => { verPestana('comparar'); history.replaceState(null, '', '#comparar=' + selC); });
 $('tab-simbolos').addEventListener('click', () => { verPestana('simbolos'); history.replaceState(null, '', '#simbolos'); });
 $('tab-cuando').addEventListener('click', () => { verPestana('cuando'); history.replaceState(null, '', '#cuando'); });
 $('tab-quien').addEventListener('click', () => { verPestana('quien'); history.replaceState(null, '', '#quien'); });
 $('tab-conex').addEventListener('click', () => { verPestana('conex'); history.replaceState(null, '', '#conexiones'); });
 
 function pintarTodo(){
-  pintarModo(); pintarLibro(); pintarFicha(); pintarSimbolos(); pintarCuando(); pintarQuien(); pintarConex();
+  pintarModo(); pintarLibro(); pintarFicha(); pintarSimbolos(); pintarCuando(); pintarQuien(); pintarConex(); pintarComparar();
   if (!$('p-estructura').hidden) pintarDiagrama();
   if (!$('p-cuando').hidden) colocarLinea();
 }
@@ -1271,6 +1461,7 @@ pintarFiltroVis();
   pintarTodo(); pintarDiagrama();
   if (h.get('s') && SIMS.some(s => s.id === h.get('s'))) verSimbolo(h.get('s'));
   else if (h.has('simbolos')) verPestana('simbolos');
+  else if (h.has('comparar')){ if (COMPARAR.some(c => c.id === h.get('comparar'))) selC = h.get('comparar'); verPestana('comparar'); }
   else if (h.get('c') && CUMPL.some(c => c.id === h.get('c'))) verCumplimiento(h.get('c'));
   else if (h.has('cuando')) verPestana('cuando');
   else if (h.has('conexiones') || h.get('x')){
