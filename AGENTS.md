@@ -95,8 +95,11 @@ se marca como tal y no se mezcla con lo bíblico:
     con los versículos) y vuelve; la elección se recuerda (`localStorage` «apMensaje»).
     La pestaña «Comparar» (`COMPARAR`) pone las series una al lado de la otra: los siete mensajes en
     una tabla (con `c`, resumen corto de cada parte, y `eco`, dónde vuelve a aparecer en el libro) y
-    las trompetas frente a los tazones (lo que tienen en común, en `filas`); lo que se repite
-    (`comun`) es bíblico y la interpretación solo sale con «Mostrar lo que no está en la Biblia».
+    las trompetas frente a los tazones (lo que tienen en común, en `filas`), los siete sellos (el
+    patrón de 4 + 3, en `tabla`) y «Los séptimos» (`escala`: relámpagos, voces, truenos, terremoto y
+    granizo en 4:5, 8:5, 11:19 y 16:18-21; y una `tabla` del séptimo sello, trompeta y tazón); lo que
+    se repite (`comun`) y las celdas son bíblicos (citas literales de la TNM 2019), y la
+    interpretación (el `c` corto de cada `i`) solo sale con «Mostrar lo que no está en la Biblia».
     La pestaña «Símbolos» es un diccionario, y
     la pestaña «Cuándo» muestra lo que dice el texto sobre el tiempo y sus plazos (`AP_CUANDO`,
     `PLAZOS`, bíblico) y, solo con «Mostrar lo que no está en la Biblia», el cumplimiento según las

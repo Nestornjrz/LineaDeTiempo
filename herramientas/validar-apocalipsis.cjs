@@ -135,8 +135,23 @@ for (const c of COMPARAR){
   if (c.filas){
     if (c.filas.length !== 7) error(`${q}: debe tener 7 filas (tiene ${c.filas.length})`);
     c.filas.forEach((x, k) => { biblico(x.t, `${q} fila ${k + 1}`); tramos(x.r, `${q} fila ${k + 1}`); });
-    for (const id of c.series) for (const it of SERIES.find(s => s.id === id)?.items || [])
-      if (it.i && !it.i.c) error(`${q}: ${id} ${it.k} no tiene la explicación corta (i.c) que se muestra en la tabla`);
+  }
+  // La explicación corta (i.c) de cada elemento es la que se muestra en las tablas
+  for (const id of c.series) if (id !== 'congregaciones') for (const it of SERIES.find(s => s.id === id)?.items || [])
+    if (it.i && !it.i.c) error(`${q}: ${id} ${it.k} no tiene la explicación corta (i.c) que se muestra en la tabla`);
+  if (c.tabla){
+    for (const [s, k] of c.tabla.cols) if (!SERIES.find(x => x.id === s)?.items.some(i => i.k === k)) error(`${q}: la columna ${s}-${k} no existe`);
+    for (const f of c.tabla.filas){
+      const qf = `${q} «${f.n}»`;
+      biblico(f.n, qf);
+      if (f.celdas.length !== c.tabla.cols.length) error(`${qf}: tiene ${f.celdas.length} celdas y hay ${c.tabla.cols.length} columnas`);
+      f.celdas.forEach((x, k) => { if (x){ biblico(x.c, `${qf} [${k + 1}]`); tramos(x.r, `${qf} [${k + 1}]`); } });
+    }
+  }
+  if (c.escala) for (const f of c.escala.filas){
+    const qf = `${q} escala «${f.n}»`;
+    biblico(f.cita, qf); tramos(f.r, qf);
+    if (f.marcas.length !== c.escala.cols.length) error(`${qf}: tiene ${f.marcas.length} marcas y hay ${c.escala.cols.length} columnas`);
   }
   if (c.i) interpretacion(c.i, q);
 }

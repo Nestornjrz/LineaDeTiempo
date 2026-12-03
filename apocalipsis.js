@@ -168,7 +168,7 @@ const SERIES = [
        {p:'alaba', c:'Solo a unos pocos, que «no contaminaron sus ropas»', r:'3:4', t:'Solo a unos pocos: «en Sardis tienes a algunos que no contaminaron sus ropas», y caminarán con Jesús «con ropas blancas, porque se lo merecen».'},
        {p:'reprocha', c:'«Tienes fama de estar vivo, pero estás muerto»', r:'3:1, 2', t:'«Tienes fama de estar vivo, pero estás muerto». Y «no he visto que tus obras estén plenamente realizadas delante de mi Dios».'},
        {p:'consejo', c:'«Sé vigilante»; «arrepiéntete»', r:'3:2, 3', t:'«Sé vigilante y fortalece lo que queda y estaba a punto de morir». «Acuérdate siempre de lo que recibiste y oíste. No dejes de obedecerlo, y arrepiéntete». Si no se despierta, Jesús vendrá «como un ladrón».'},
-       {p:'promete', c:'«Ropas blancas»; su nombre sigue en «el libro de la vida»', r:'3:5', t:'El que venza irá vestido «con ropas blancas», y «jamás borraré su nombre del libro de la vida». Jesús reconocerá su nombre delante de su Padre y de sus ángeles.',
+       {p:'promete', c:'«Ropas blancas»; su nombre no se borrará «del libro de la vida»', r:'3:5', t:'El que venza irá vestido «con ropas blancas», y «jamás borraré su nombre del libro de la vida». Jesús reconocerá su nombre delante de su Padre y de sus ángeles.',
         eco:[{r:'20:12, 15', t:'En el juicio se abre «el rollo de la vida», y los que «no aparecían inscritos en el libro de la vida» son arrojados al lago de fuego.'}, {r:'21:27', t:'En la ciudad santa «solo entrarán los que estén inscritos en el rollo de la vida del Cordero».'}]},
      ], i:[{c:'Seguir despiertos y vigilantes', t:'Sigamos despiertos y vigilantes. Aunque antes habían estado activos en su servicio a Jehová, se habían relajado, y por eso Jesús les dijo que debían despertarse.', f:'La Atalaya, mayo de 2022, art. 19, párr. 7', u:W22H}, {t:'El mensaje se aplicó de forma especial a los cristianos que vivían al empezar el día del Señor: en 1919 el espíritu de Jehová despertó a los que se habían dormido. Las ropas blancas indican que uno es reconocido como justo, y el libro de la vida es el registro de los siervos de Jehová a quienes se dará vida eterna; un nombre se puede borrar. Todos debemos preguntarnos si nuestras obras están plenamente realizadas delante de Dios.', f:'Magnífica culminación, cap. 11', u:CULMINACION(11)}]},
      {k:6, n:'Filadelfia', de:[3,7],  a:[3,13], m:[
@@ -193,13 +193,13 @@ const SERIES = [
   {id:'sellos', n:'Los siete sellos', corto:'Sellos', abr:'Sellos', ico:'📜',
    b:'El rollo que está en la mano derecha de Dios tiene siete sellos, y solo el Cordero puede abrirlos (5:1-7).',
    items:[
-     {k:1, n:'Caballo blanco', de:[6,1], a:[6,2], b:'Aparece «un caballo blanco»; el jinete tiene un arco, recibe una corona y sale «venciendo»', i:{t:'Jesucristo, coronado Rey en el cielo en 1914, que sale a vencer.', f:'Magnífica culminación, cap. 16', u:CULMINACION(16), cuando:'desde 1914'}},
-     {k:2, n:'Caballo de color de fuego', de:[6,3], a:[6,4], b:'Al jinete se le concede «quitar la paz de la tierra» y se le da «una gran espada»', i:{t:'La guerra: la Primera Guerra Mundial y las que vinieron después.', f:'Magnífica culminación, cap. 16', u:CULMINACION(16), cuando:'desde 1914'}},
-     {k:3, n:'Caballo negro', de:[6,5], a:[6,6], b:'El jinete lleva una balanza; se oye: «Un litro de trigo por un denario»', i:{t:'El hambre.', f:'Magnífica culminación, cap. 16', u:CULMINACION(16), cuando:'desde 1914'}},
-     {k:4, n:'Caballo pálido', de:[6,7], a:[6,8], b:'El jinete «se llamaba Muerte», y la Tumba lo sigue de cerca', i:{t:'La muerte prematura por la guerra, el hambre, las epidemias (como la gripe de 1918 y 1919) y otras causas.', f:'Magnífica culminación, cap. 16', u:CULMINACION(16), cuando:'desde 1914'}},
-     {k:5, n:'Las almas debajo del altar', de:[6,9], a:[6,11], b:'Las almas de los que fueron asesinados por la palabra de Dios reciben una túnica larga blanca'},
+     {k:1, n:'Caballo blanco', de:[6,1], a:[6,2], b:'Aparece «un caballo blanco»; el jinete tiene un arco, recibe una corona y sale «venciendo»', i:{c:'Jesucristo, coronado Rey en 1914, que sale a vencer.', t:'Jesucristo, coronado Rey en el cielo en 1914, que sale a vencer.', f:'Magnífica culminación, cap. 16', u:CULMINACION(16), cuando:'desde 1914'}},
+     {k:2, n:'Caballo de color de fuego', de:[6,3], a:[6,4], b:'Al jinete se le concede «quitar la paz de la tierra» y se le da «una gran espada»', i:{c:'La guerra.', t:'La guerra: la Primera Guerra Mundial y las que vinieron después.', f:'Magnífica culminación, cap. 16', u:CULMINACION(16), cuando:'desde 1914'}},
+     {k:3, n:'Caballo negro', de:[6,5], a:[6,6], b:'El jinete lleva una balanza; se oye: «Un litro de trigo por un denario»', i:{c:'El hambre.', t:'El hambre.', f:'Magnífica culminación, cap. 16', u:CULMINACION(16), cuando:'desde 1914'}},
+     {k:4, n:'Caballo pálido', de:[6,7], a:[6,8], b:'El jinete «se llamaba Muerte», y la Tumba lo sigue de cerca', i:{c:'La muerte prematura: la guerra, el hambre, las epidemias y otras causas.', t:'La muerte prematura por la guerra, el hambre, las epidemias (como la gripe de 1918 y 1919) y otras causas.', f:'Magnífica culminación, cap. 16', u:CULMINACION(16), cuando:'desde 1914'}},
+     {k:5, n:'Las almas debajo del altar', de:[6,9], a:[6,11], b:'Las almas de los que habían sido «asesinados por ser fieles a la palabra de Dios» reciben «una túnica larga blanca»'},
      {k:6, n:'Un gran terremoto', de:[6,12], a:[6,17], b:'El sol se pone negro y la luna, roja como la sangre; la gente se pregunta quién podrá mantenerse en pie'},
-     {k:7, n:'Silencio en el cielo', de:[8,1], a:[8,1], b:'Hubo «silencio en el cielo durante una media hora»; luego, siete ángeles reciben siete trompetas (8:2)'},
+     {k:7, n:'Silencio en el cielo', de:[8,1], a:[8,1], b:'Hubo «silencio en el cielo durante una media hora»; luego, siete ángeles reciben siete trompetas (8:2)', i:{c:'El silencio se cumple en 1918 y 1919.', t:'El silencio que hay al abrirse el séptimo sello se cumple en 1918 y 1919.', f:'Magnífica culminación, cap. 21', u:CULMINACION(21), cuando:'1918-1919'}},
    ]},
   {id:'trompetas', n:'Las siete trompetas', corto:'Trompetas', abr:'Tromp.', ico:'📯',
    b:'Después de abrirse el séptimo sello, a los siete ángeles que están delante de Dios se les dan siete trompetas (8:1, 2). Un águila anuncia: «¡Ay! ¡Ay! ¡Ay de los habitantes de la tierra cuando suenen los toques de trompeta restantes» (8:13).',
@@ -229,6 +229,9 @@ const SERIES = [
    id, n nombre, ico, series (ids de SERIES que se comparan), b de qué se trata,
    comun  lo que se repite, según el texto: [{t, r}] (bíblico; las citas, literales de la TNM 2019)
    filas  (solo trompetas y tazones) lo que tienen en común la trompeta y el tazón del mismo número: [{t, r}]
+   tabla  una tabla de elementos de las series: cols [[serie, k]], filas [{n, vacio?, celdas:[{c, r, nada?} | null]}]
+          (null: no hay nada en ese elemento; se muestra vacio); corte: tras qué columna va una línea
+   escala (solo los séptimos) lo que se ve y se oye: cols, filas [{n, r, cita, marcas:[1 | texto | null]}]
    i      la interpretación de las publicaciones sobre la comparación (opcional).
    En los mensajes, cada parte (m de SERIES) lleva además c (resumen corto para la tabla) y, si lo
    que dice vuelve a aparecer en el libro, eco: [{t, r}]. La lección corta de las publicaciones es
@@ -267,6 +270,73 @@ const COMPARAR = [
      {t:'Relámpagos, voces, truenos, terremoto y granizo', r:'11:19; 16:18, 21'},
    ],
    i:{t:'Según «Magnífica culminación», cada tazón se parece a la trompeta del mismo número: por ejemplo, «la tierra» del primer tazón es, como la de la primera trompeta, el sistema político, que parece estable, que Satanás empezó a edificar. Pero el libro aclara que la quinta trompeta no es exactamente lo mismo que el quinto tazón. Las trompetas son mensajes de juicio contra la cristiandad, que es «la tercera parte».', f:'Magnífica culminación, cap. 32, párr. 2-20; cap. 21, párr. 14', u:CULMINACION(32)}},
+  {id:'sellos', n:'Los siete sellos', ico:'📜', series:['sellos'],
+   b:'Los siete sellos del rollo, uno al lado del otro. Los cuatro primeros siguen el mismo esquema, con un caballo y su jinete; los otros tres, no.',
+   comun:[
+     {t:'Los cuatro primeros siguen el mismo esquema: el Cordero abre el sello, un ser viviente dice «¡Adelante!» y sale un caballo con su jinete.', r:'6:1-8'},
+     {t:'Los colores de los caballos: «blanco», «de color de fuego», «negro» y «pálido».', r:'6:2, 4, 5, 8'},
+     {t:'Una y otra vez «se le dio» o «se les dio» algo: al primer jinete, «una corona»; al segundo, «una gran espada»; al cuarto y a la Tumba, «autoridad sobre la cuarta parte de la tierra»; y a las almas del quinto sello, «una túnica larga blanca».', r:'6:2, 4, 8, 11'},
+     {t:'Con los sellos quinto, sexto y séptimo ya no salen caballos: se ven las almas «debajo del altar», hay «un gran terremoto» y, al final, «silencio en el cielo durante una media hora».', r:'6:9, 12; 8:1'},
+     {t:'Entre el sexto y el séptimo sello, Juan ve a los «144.000 sellados» y a «una gran muchedumbre».', r:'7:1-17'},
+     {t:'El séptimo sello da paso a las trompetas: «a estos se les dieron siete trompetas».', r:'8:1, 2'},
+     {t:'Un caballo blanco vuelve a aparecer en el capítulo 19: «apareció un caballo blanco. Su jinete se llama Fiel y Verdadero».', r:'19:11'},
+   ],
+   tabla:{corte:4, cols:[['sellos', 1], ['sellos', 2], ['sellos', 3], ['sellos', 4], ['sellos', 5], ['sellos', 6], ['sellos', 7]],
+     filas:[
+       {n:'Quién dice «¡Adelante!»', vacio:'Nadie', celdas:[
+         {c:'Uno de los cuatro seres vivientes, «con voz de trueno»', r:'6:1'}, {c:'El «segundo ser viviente»', r:'6:3'},
+         {c:'El «tercer ser viviente»', r:'6:5'}, {c:'El «cuarto ser viviente»', r:'6:7'}, null, null, null]},
+       {n:'El caballo y su jinete', vacio:'No hay caballo', celdas:[
+         {c:'«Un caballo blanco»; el jinete «tenía un arco»', r:'6:2'}, {c:'Un caballo «de color de fuego»', r:'6:4'},
+         {c:'«Un caballo negro»; el jinete tiene «una balanza»', r:'6:5'}, {c:'«Un caballo pálido»; el jinete «se llamaba Muerte», y «la Tumba lo seguía de cerca»', r:'6:8'},
+         null, null, null]},
+       {n:'Lo que se da', vacio:'—', celdas:[
+         {c:'Al jinete, «una corona»', r:'6:2'}, {c:'Al jinete, «una gran espada»', r:'6:4'}, null,
+         {c:'«Autoridad sobre la cuarta parte de la tierra»', r:'6:8'}, {c:'A las almas, «una túnica larga blanca»', r:'6:11'}, null,
+         {c:'A los siete ángeles, «siete trompetas»', r:'8:2'}]},
+       {n:'Lo que se ve y se oye', celdas:[
+         {c:'El jinete sale «venciendo para completar su victoria»', r:'6:2'},
+         {c:'Quita «la paz de la tierra» para que la gente se mate «unos a otros»', r:'6:4'},
+         {c:'Se oye: «Un litro de trigo por un denario»', r:'6:6'},
+         {c:'Matan «con una espada larga, con hambre, con una plaga mortal y con los animales salvajes de la tierra»', r:'6:8'},
+         {c:'Las almas «debajo del altar» preguntan «hasta cuándo» Dios se va a contener de juzgar', r:'6:9, 10'},
+         {c:'«Un gran terremoto»; el sol se pone «negro» y la luna, «roja como la sangre»', r:'6:12-17'},
+         {c:'«Silencio en el cielo durante una media hora»', r:'8:1'}]},
+     ]}},
+  {id:'septimos', n:'Los séptimos', ico:'7️⃣', series:['sellos', 'trompetas', 'tazones'],
+   b:'Cómo acaba cada serie: el séptimo sello, la séptima trompeta y el séptimo tazón. Arriba, lo que se ve y se oye: cada vez hay algo más.',
+   comun:[
+     {t:'Del trono salen «relámpagos, voces y truenos», y vuelven a oírse después del séptimo sello, con la séptima trompeta y con el séptimo tazón.', r:'4:5; 8:5; 11:19; 16:18'},
+     {t:'Cada vez se añade algo: después del séptimo sello, «un terremoto»; con la séptima trompeta, también «granizo fuerte»; y con el séptimo tazón, «un gran terremoto como no había sucedido ninguno desde que el hombre llegó a existir en la tierra» y piedras de granizo de «alrededor de un talento».', r:'8:5; 11:19; 16:18, 21'},
+     {t:'Entre el sexto y el séptimo sello, y entre la sexta y la séptima trompeta, el texto cuenta otras visiones; entre el sexto y el séptimo tazón, no.', r:'7:1-17; 10:1–11:14; 16:12-17'},
+     {t:'El séptimo sello da paso a las siete trompetas: «a estos se les dieron siete trompetas».', r:'8:1, 2'},
+     {t:'Ya antes se anuncia la séptima trompeta: «en los días en que el séptimo ángel esté a punto de tocar su trompeta, sin falta quedará cumplido el secreto sagrado».', r:'10:7'},
+     {t:'La séptima trompeta y el séptimo tazón tienen que ver con el santuario: «se abrió el santuario del templo de Dios en el cielo», y «una voz fuerte salió del santuario, desde el trono».', r:'11:19; 16:17'},
+     {t:'Los tazones son las plagas «últimas», y con el séptimo se oye: «¡Ya está hecho!».', r:'15:1; 16:17'},
+   ],
+   escala:{cols:['Relámpagos', 'Voces', 'Truenos', 'Terremoto', 'Granizo'],
+     filas:[
+       {n:'Del trono', r:'4:5', cita:'«Del trono salían relámpagos, voces y truenos»', marcas:[1, 1, 1, null, null]},
+       {n:'Después del séptimo sello', r:'8:5', cita:'«Hubo truenos, voces, relámpagos y un terremoto»', marcas:[1, 1, 1, 'un terremoto', null]},
+       {n:'Con la séptima trompeta', r:'11:19', cita:'«Hubo relámpagos, voces, truenos, un terremoto y granizo fuerte»', marcas:[1, 1, 1, 'un terremoto', 'granizo fuerte']},
+       {n:'Con el séptimo tazón', r:'16:18, 21', cita:'«Hubo relámpagos, voces y truenos, y hubo un gran terremoto como no había sucedido ninguno desde que el hombre llegó a existir en la tierra»; y cayeron «grandes piedras de granizo»',
+        marcas:[1, 1, 1, 'un gran terremoto, como ninguno', 'piedras de un talento']},
+     ]},
+   tabla:{cols:[['sellos', 7], ['trompetas', 7], ['tazones', 7]],
+     filas:[
+       {n:'Entre el sexto y el séptimo', celdas:[
+         {c:'Juan ve a los «144.000 sellados» y a «una gran muchedumbre»', r:'7:1-17'},
+         {c:'Juan ve a un ángel con «un rollo pequeño» y a los «dos testigos»; luego se dice: «El segundo ay ya pasó»', r:'10:1–11:14'},
+         {c:'Nada: el séptimo tazón sigue al sexto. Dentro del sexto se oye: «¡Escucha! Vengo como un ladrón»', r:'16:15', nada:true}]},
+       {n:'Lo que se oye', celdas:[
+         {c:'«Silencio en el cielo durante una media hora»', r:'8:1'},
+         {c:'«Fuertes voces en el cielo»: «El reino del mundo ha llegado a ser el Reino de nuestro Señor y de su Cristo»', r:'11:15'},
+         {c:'Una voz «desde el trono»: «¡Ya está hecho!»', r:'16:17'}]},
+       {n:'Lo que pasa después', celdas:[
+         {c:'Los siete ángeles reciben «siete trompetas», y otro ángel ofrece incienso con «las oraciones de todos los santos»', r:'8:2-4'},
+         {c:'Los 24 ancianos adoran a Dios, y «se abrió el santuario del templo de Dios en el cielo»', r:'11:16-19'},
+         {c:'«La gran ciudad quedó dividida en tres partes», y Dios «se acordó de Babilonia la Grande»', r:'16:19, 20'}]},
+     ]}},
 ];
 
 /* Diccionario de símbolos. Cada símbolo:

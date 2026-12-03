@@ -222,6 +222,30 @@ svg .cadena-t{fill:var(--accent); font-size:10.5px; font-weight:700}
 #cmpDet .sup{margin:0; font-size:13px; color:var(--muted)}
 #cmpDet .ir{margin-top:12px; font:inherit; font-size:13.5px; padding:6px 10px; cursor:pointer; border-radius:8px; color:var(--text); background:var(--bg); border:1px solid var(--line)}
 #cmpDet .ir:hover{border-color:var(--accent)}
+.cmp-celda{height:100%; min-height:48px; padding:6px 7px; font-size:13px; line-height:1.35; border-radius:7px;
+  border:1.5px solid color-mix(in srgb, var(--bib) 40%, transparent); background:color-mix(in srgb, var(--bib) 6%, var(--surface))}
+.cmp-celda.nada{color:var(--muted); font-style:italic; border-style:dashed; background:none; text-align:center}
+.cmp-celda .rf{display:block; margin-top:4px; font-size:11.5px}
+.cmp-tabla .corte{border-left:2px dashed var(--line); padding-left:6px}
+.cmp-col.sel{color:var(--accent); background:var(--grid)}
+.cmp-dl{display:grid; grid-template-columns:minmax(0, 118px) minmax(0, 1fr); gap:6px 10px; margin:6px 0 0; font-size:13.5px}
+.cmp-dl dt{font-size:12px; font-weight:700; color:var(--bib)}
+.cmp-dl dd{margin:0}
+.cmp-dl dd.nada{color:var(--muted); font-style:italic}
+.cmp-dl dt.int, .cmp-dl dd.int{color:var(--int)}
+.cmp-tarjeta > .cmp-col{padding:0 0 2px}
+/* Escala de los séptimos */
+.cmp-escala{border-collapse:separate; border-spacing:4px; width:100%; table-layout:fixed; font-size:13px}
+.cmp-escala thead th{font-size:12px; color:var(--muted); font-weight:700; padding:4px}
+.cmp-escala .esq{width:40%; text-align:left; padding-left:8px}
+.cmp-escala tbody th{text-align:left; vertical-align:top; padding:6px 8px; font-weight:400}
+.cmp-escala tbody th .rf{font-size:12px}
+.cmp-escala .cita{display:block; margin-top:3px; font-size:12.5px; color:var(--muted)}
+.cmp-escala td{text-align:center; vertical-align:middle; padding:6px 4px; border-radius:7px; font-size:12.5px; line-height:1.25}
+.cmp-escala td.si{color:var(--bib); font-size:15px; background:color-mix(in srgb, var(--bib) 12%, var(--surface))}
+.cmp-escala td.mas{color:var(--text); font-weight:700; background:color-mix(in srgb, var(--bib) 30%, var(--surface)); border:1.5px solid var(--bib)}
+.cmp-escala td.no{color:var(--muted); border:1.5px dashed var(--line)}
+@media (max-width: 639px){ .cmp-escala .esq{width:32%} .cmp-escala .cita{display:none} .cmp-escala td{font-size:11.5px; padding:5px 2px} .cmp-escala thead th{font-size:10.5px; padding:2px} }
 /* Trompetas y tazones: la trompeta, lo que tienen en común y el tazón, en una fila */
 .tt{display:grid; gap:8px; margin:14px 0}
 .tt-cab, .tt-fila{display:grid; grid-template-columns:minmax(0, 1fr) 170px minmax(0, 1fr); grid-template-areas:"tr co ta"; gap:6px 10px}
@@ -1366,10 +1390,11 @@ function pintarComparar(){
     el('p', {className:'cmp-sub', textContent:c.b}),
     el('div', {className:'caja bib'}, el('h4', {textContent:'📖 Lo que se repite'}),
       el('ul', {className:'cmp-comun'}, c.comun.map(x => el('li', {}, x.t, ' (', ...refsEnlazadas(x.r), ')')))),
-    c.id === 'mensajes' ? cmpMensajes() : cmpTrompetasTazones(c),
+    c.id === 'mensajes' ? cmpMensajes() : c.filas ? cmpTrompetasTazones(c) : [c.escala ? cmpEscala(c.escala) : null, c.tabla ? cmpTabla(c.tabla) : null],
     // En el celular, los mensajes se leen completos en la lista: el detalle solo hace falta con la tabla
     el('div', {className:'bloque' + (c.id === 'mensajes' ? ' cmp-ancho' : ''), id:'cmpDet'}, cmpDetalle(c)),
-    cajaInt(c.id === 'mensajes' ? serieDe('congregaciones').i : c.i, 'Interpretación de las publicaciones sobre la comparación'),
+    c.id === 'mensajes' ? cajaInt(serieDe('congregaciones').i, 'Interpretación de las publicaciones sobre la comparación')
+      : c.i ? cajaInt(c.i, 'Interpretación de las publicaciones sobre la comparación') : null,
   ].flat(3).filter(Boolean));
 }
 
@@ -1427,6 +1452,42 @@ function cmpTrompetasTazones(c){
     }));
 }
 
+/* ---------- Tabla de elementos (sellos, séptimos): columnas = elementos; en el celular, una tarjeta por elemento ---------- */
+const NOMBRE_ITEM = {congregaciones:'Congregación', sellos:'Sello', trompetas:'Trompeta', tazones:'Tazón'};
+function cmpTabla(t){
+  const cols = t.cols.map(([s, k]) => { const se = serieDe(s); return {s:se, it:se.items.find(i => i.k === k)}; });
+  const on = ({s, it}) => selCel && selCel.s === s.id && selCel.k === it.k;
+  const cab = ({s, it}) => [`${s.ico} ${NOMBRE_ITEM[s.id]} ${it.k}`, el('small', {textContent:`${it.n} · ${txtRef(it.de, it.a)}`})];
+  const celda = (f, x) => x
+    ? el('div', {className:'cmp-celda' + (x.nada ? ' nada' : '')}, x.c, el('span', {className:'rf'}, ...refsEnlazadas(x.r)))
+    : el('div', {className:'cmp-celda nada', textContent:f.vacio || '—'});
+  const corte = j => t.corte && j === t.corte ? ' corte' : '';
+  const intDe = it => it.i ? it.i.c : null;
+  const hayInt = VER_INT && cols.some(({it}) => intDe(it));
+  const tabla = el('div', {className:'cmp-tabla-caja cmp-ancho'}, el('table', {className:'cmp-tabla', style:`min-width:${cols.length > 4 ? 960 : 640}px`},
+    el('thead', {}, el('tr', {}, el('th', {className:'esq'}),
+      cols.map((x, j) => el('th', {className:corte(j)}, el('button', {type:'button', className:'cmp-col' + (on(x) ? ' sel' : ''), onclick:() => elegirCel({s:x.s.id, k:x.it.k})}, ...cab(x)))))),
+    el('tbody', {},
+      t.filas.map(f => el('tr', {}, el('th', {scope:'row', textContent:f.n}), f.celdas.map((x, j) => el('td', {className:corte(j)}, celda(f, x))))),
+      hayInt ? el('tr', {className:'int'}, el('th', {scope:'row'}, '💡 Según las publicaciones'),
+        cols.map(({it}, j) => el('td', {className:corte(j)}, intDe(it) ? el('div', {className:'cmp-int', textContent:intDe(it)}) : el('div', {className:'cmp-celda nada', textContent:'—'})))) : null)));
+  const movil = el('div', {className:'cmp-movil'}, cols.map((x, j) => el('div', {className:'cmp-tarjeta'},
+    el('button', {type:'button', className:'cmp-col' + (on(x) ? ' sel' : ''), onclick:() => elegirCel({s:x.s.id, k:x.it.k})}, ...cab(x)),
+    el('dl', {className:'cmp-dl'}, t.filas.flatMap(f => { const v = f.celdas[j];
+      return [el('dt', {textContent:f.n}), el('dd', {className:v && !v.nada ? '' : 'nada'}, v ? [v.c, ' (', ...refsEnlazadas(v.r), ')'] : f.vacio || '—')]; }),
+      VER_INT && intDe(x.it) ? [el('dt', {className:'int', textContent:'💡 Según las publicaciones'}), el('dd', {className:'int', textContent:intDe(x.it)})] : null))));
+  return [tabla, movil];
+}
+/* ---------- Escala de los séptimos: relámpagos, voces, truenos, terremoto y granizo ---------- */
+function cmpEscala(e){
+  return el('div', {className:'cmp-tabla-caja'}, el('table', {className:'cmp-escala'},
+    el('thead', {}, el('tr', {}, el('th', {className:'esq', textContent:'Lo que se ve y se oye'}), e.cols.map(n => el('th', {textContent:n})))),
+    el('tbody', {}, e.filas.map(f => el('tr', {},
+      el('th', {scope:'row'}, el('b', {textContent:f.n}), ' ', el('span', {className:'rf'}, ...refsEnlazadas(f.r)), el('span', {className:'cita', textContent:f.cita})),
+      f.marcas.map((m, j) => el('td', {className:m ? (m === 1 ? 'si' : 'mas') : 'no', title:m ? `${e.cols[j]}: sí` : `${e.cols[j]}: no`},
+        m === 1 ? '●' : m || '—')))))));
+}
+
 /* ---------- Detalle de la casilla elegida ---------- */
 function cmpDetalle(c){
   const pista = el('p', {className:'oculta', style:'margin:0', textContent:'Toca una casilla para leerla completa, con sus versículos.'});
@@ -1446,13 +1507,13 @@ function cmpDetalle(c){
   }
   if (!selCel.s) return pista;
   const s = serieDe(selCel.s), it = s.items.find(x => x.k === selCel.k);
-  const nombre = {trompetas:'Trompeta', tazones:'Tazón'}[s.id];
+  const nombre = NOMBRE_ITEM[s.id];
   return [
     el('p', {className:'sup'}, `${s.ico} ${nombre} ${it.k} de 7 · Apocalipsis `, aRef(txtRef(it.de, it.a), it.de[0], it.de[1])),
     el('h3', {textContent:it.n}),
     cajaBib(it.b + '.'),
     cajaInt(it.i),
-    el('button', {type:'button', className:'ir', textContent:'Verla en «Estructura» →', onclick:() => verEnEstructura(`${s.id}-${it.k}`)}),
+    el('button', {type:'button', className:'ir', textContent:'Ver en «Estructura» →', onclick:() => verEnEstructura(`${s.id}-${it.k}`)}),
   ];
 }
 
