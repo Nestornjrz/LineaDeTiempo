@@ -67,11 +67,16 @@ se marca como tal y no se mezcla con lo bíblico:
   - `parentesco.js`: las personas (PEOPLE + FAMILIA), sus vínculos y el cálculo de
     «¿Qué parentesco tienen?» (`parentesco`, `sangre`, `termino`…). Lo usan el árbol y los
     juegos; se carga después de `datos.js`.
-  - `juegos.html`: los juegos («¿Quién vino primero?», «¿Qué parentesco tienen?», «¿Quién soy?» y, con Apocalipsis,
-    «Ordena el Apocalipsis» y «Los símbolos de Apocalipsis»), con niveles fácil, medio y difícil. Las
-    preguntas se generan con los datos (fechas de PEOPLE y EVENTS, el parentesco de FAMILIA y las
+  - `juegos.html`: los juegos («¿Quién vino primero?», «¿Qué parentesco tienen?», «¿Quién soy?»,
+    «¿De qué pueblo era?» y, con Apocalipsis, «Ordena el Apocalipsis» y «Los símbolos de Apocalipsis»),
+    con niveles fácil, medio y difícil. Las
+    preguntas se generan con los datos (fechas de PEOPLE y EVENTS, el parentesco de FAMILIA, los
+    miembros `mi` de los pueblos y las potencias mundiales, y las
     visiones, series y símbolos de `apocalipsis.js`), así que no hay que escribirlas a mano; respetan
-    «Mostrar lo que no está en la Biblia». En los símbolos, lo bíblico sale de `JUEGO_SIMBOLOS`
+    «Mostrar lo que no está en la Biblia». En «¿De qué pueblo era?» se une cada persona con su pueblo
+    (y, en las rondas 3 y 6, cada gobernante con su potencia); en el nombre y en la pista se tapan con
+    «…» las palabras que delatan la respuesta, y si una persona está en dos pueblos (Og), en una ronda
+    solo sale uno de los dos. En los símbolos, lo bíblico sale de `JUEGO_SIMBOLOS`
     (`q` + `a`, con `a` copiado literalmente de `bx`), y la explicación de las publicaciones (`ic`,
     resumen de `i`) solo sale con esa opción, en rondas aparte. En «¿Quién soy?» las pistas salen de la
     ficha (fecha, grupo, un pariente de FAMILIA y la descripción con el nombre tapado); si el

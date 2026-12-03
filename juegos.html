@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juegos · Personajes de la Biblia</title>
-<meta name="description" content="Juegos con los personajes de la Biblia y con Apocalipsis: ordénalos en el tiempo, une cada uno con su parentesco y descubre qué representan los símbolos.">
+<meta name="description" content="Juegos con los personajes de la Biblia y con Apocalipsis: ordénalos en el tiempo, une cada uno con su parentesco o con su pueblo y descubre qué representan los símbolos.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
@@ -51,6 +51,7 @@ main{max-width:760px; margin:0 auto; padding:20px 16px 48px}
 .juego-op:nth-child(2){animation-delay:.08s}
 .juego-op:nth-child(3){animation-delay:.16s}
 .juego-op:nth-child(4){animation-delay:.24s}
+.juego-op:nth-child(5){animation-delay:.32s}
 a.juego-op{text-decoration:none}
 .juego-op:hover{border-color:var(--accent); box-shadow:var(--shadow); transform:translateY(-3px)}
 .juego-op:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
@@ -155,6 +156,8 @@ a.juego-op{text-decoration:none}
 /* Respuestas largas (símbolos de Apocalipsis): dos columnas iguales y texto a la izquierda */
 .unir.textos{grid-template-columns:minmax(0, 1fr) minmax(0, 1fr)}
 .unir.textos .nodo.der{justify-content:flex-start; font-weight:600; line-height:1.3}
+/* Pista debajo del nombre (¿De qué pueblo era?) */
+.nodo .q .sub{display:block; margin-top:2px; font-size:12.5px; line-height:1.25; color:var(--muted)}
 
 /* ---------- Juego 5: ¿Quién soy? ---------- */
 .quien .pistas{list-style:none; margin:0; padding:0; display:grid; gap:8px}
@@ -261,6 +264,12 @@ a.juego-op{text-decoration:none}
         <p>Adivina el personaje con las menos pistas posibles: cuándo vivió, su familia, lo que hizo…</p>
         <span class="rec"></span>
       </button>
+      <button class="juego-op" data-juego="pueblos">
+        <span class="ico" aria-hidden="true">🏕</span>
+        <h2>¿De qué pueblo era?</h2>
+        <p>Une a cada persona con su pueblo (moabitas, filisteos, sirios…) y a cada rey con su potencia mundial: Egipto, Babilonia, Roma…</p>
+        <span class="rec"></span>
+      </button>
       <a class="juego-op" href="viaje.html">
         <span class="ico" aria-hidden="true">🏃</span>
         <h2>Viaje por la línea de tiempo</h2>
@@ -284,7 +293,7 @@ a.juego-op{text-decoration:none}
       </button>
     </div>
     <label class="nob"><input type="checkbox" id="noBib">
-      <span>Incluir lo que no está en la Biblia: parentescos que se deducen (según «Perspicacia»), personajes históricos y, en los símbolos de Apocalipsis, la explicación de las publicaciones. Es la misma opción del árbol genealógico.</span></label>
+      <span>Incluir lo que no está en la Biblia: parentescos y pueblos que se deducen (según «Perspicacia»), personajes históricos y, en los símbolos de Apocalipsis, la explicación de las publicaciones. Es la misma opción del árbol genealógico.</span></label>
   </section>
 
   <!-- Una partida -->
@@ -323,8 +332,9 @@ a.juego-op{text-decoration:none}
 <script src="parentesco.js"></script>
 <script src="apocalipsis.js"></script>
 <script>
-/* Juegos. Las preguntas se generan con los datos de datos.js (fechas de PEOPLE y EVENTS) y con el
-   cálculo de parentesco de parentesco.js, así que todo lo que preguntan está en los datos.
+/* Juegos. Las preguntas se generan con los datos de datos.js (fechas de PEOPLE y EVENTS, y los
+   miembros de los pueblos y las potencias) y con el cálculo de parentesco de parentesco.js, así que
+   todo lo que preguntan está en los datos.
    Respetan «Mostrar lo que no está en la Biblia» (NO_BIBLICO): sin esa opción, ni las deducciones
    ni los personajes extrabíblicos aparecen en las preguntas.
    Los dos juegos se juegan con el dedo o el ratón (Pointer Events): en «¿Quién vino primero?» se
@@ -335,7 +345,7 @@ const NIVELES = {
   dificil: {n:'Difícil', d:'Todos los personajes, fechas cercanas entre sí, parentescos lejanos y por matrimonio (suegro, yerno, cuñado).'},
 };
 const JUEGOS = {orden:{n:'¿Quién vino primero?', rondas:8}, parentesco:{n:'¿Qué parentesco tienen?', rondas:5}, quien:{n:'¿Quién soy?', rondas:8},
-  apOrden:{n:'Ordena el Apocalipsis', rondas:8}, apSimbolos:{n:'Los símbolos de Apocalipsis', rondas:6}};
+  pueblos:{n:'¿De qué pueblo era?', rondas:6}, apOrden:{n:'Ordena el Apocalipsis', rondas:8}, apSimbolos:{n:'Los símbolos de Apocalipsis', rondas:6}};
 const BONO = 2;   // puntos extra por una ronda perfecta
 
 // Preferencias del dispositivo (con try: en modo privado puede fallar el almacenamiento)
@@ -1074,11 +1084,135 @@ function preguntaQuien(){
   };
 }
 
+/* ===================== JUEGO 6: ¿DE QUÉ PUEBLO ERA? =====================
+   Se une cada persona con su pueblo (las listas «Personas de este pueblo» de la capa «Pueblos») y,
+   en las rondas 3 y 6, cada gobernante con su potencia mundial («Sus gobernantes en la Biblia»).
+   Los miembros por deducción (de) solo salen con «Mostrar lo que no está en la Biblia»: miembros()
+   ya los quita. Una persona puede estar en dos pueblos (Og: amorreos y refaím); entonces en una ronda
+   solo sale uno de los dos, para que haya una sola respuesta. En el nombre y en la pista se tapan con
+   «…» las palabras que delatan el pueblo («Urías el …», «rey de …»). */
+const PUEBLO_PARES = {facil:3, medio:4, dificil:5};
+const esRondaPotencia = () => ronda % 3 === 0;
+// Personas conocidas (nivel fácil): el id del miembro o, si no tiene, su nombre
+const FAMOSOS_PUEBLO = new Set(['rut', 'orpa', 'Goliat', 'Urías el hitita', 'Efrón', 'jezabel', 'Naamán', 'laban', 'betuel',
+  'Agag', 'jetro', 'zipora', 'Balac', 'Eglón', 'Mesá', 'Sehón', 'Og', 'Arauna (Ornán)', 'Hamor', 'Siquem',
+  'Abimélec, rey de Guerar', 'Tobías', 'Nahás', 'Doeg', 'Hazael', 'Ben-Hadad', 'Zébah y Zalmuná', 'Aquis, rey de Gat',
+  'La viuda de Sarepta', 'La mujer sirofenicia', 'Los gabaonitas', 'El joven amalequita',
+  'nabucodonosor', 'Belsasar', 'ciro', 'asuero', 'Darío el medo', 'cesar-augusto', 'tiberio', 'poncio-pilato',
+  'Senaquerib', 'El faraón de José', 'El faraón del éxodo']);
+// La misma persona, con otro nombre en la lista de otro pueblo
+const MISMA_PERSONA = {'La mujer fenicia':'La mujer sirofenicia'};
+// Palabras que delatan cada potencia (las de los pueblos salen de sus datos: nombre, q, al y antepasado)
+const DELATAN_POTENCIA = {'potencia-egipto':'Egipto egipcio', 'potencia-asiria':'Asiria asirio Nínive',
+  'potencia-babilonia':'Babilonia babilonio caldeo', 'potencia-medopersia':'Medopersia Persia persa medo',
+  'potencia-grecia':'Grecia griego', 'potencia-roma':'Roma romano'};
+const palabras = t => String(t || '').match(/[\p{L}-]+/gu) || [];
+// Raíz para comparar palabras: «moabitas» → «moabit», «cananeo» → «canane» (y así tapa «cananea»)
+const raiz = w => { let s = normal(w).replace(/s$/, ''); if (s.length > 4 && /[aeiou]$/.test(s)) s = s.slice(0, -1); return s; };
+const delatan = pu => [...new Set((pu.c === 'potencia' ? palabras(DELATAN_POTENCIA[pu.id])
+  : palabras([pu.n, pu.lb, pu.q, pu.al, pu.an && get(pu.an) ? corto(pu.an) : ''].join(' '))).map(raiz))];
+// Tapa las palabras que empiezan por una de las raíces (las raíces cortas, como «het», solo enteras)
+const tapar = (t, raices) => t.replace(/[\p{L}-]+/gu, w => {
+  const n = normal(w);
+  return raices.some(r => r.length >= 4 ? n.startsWith(r) : n === r || n === r + 's' || n === r + 'es') ? '…' : w;
+});
+const sinParentesis = n => n.replace(/\s*\(.*\)$/, '');
+const primeraFrase = t => (String(t).match(/^.*?\.(?=\s|$)/) || [t])[0];
+
+// Las preguntas: una por persona, con los pueblos (o potencias) en que está, su nombre y su pista
+const PUEBLO_POR_ID = new Map(), PREG_DE = new Map();   // id del pueblo → pueblo; → sus preguntas
+(() => {
+  const porClave = new Map();
+  for (const pu of PEOPLE){
+    if ((pu.c !== 'pueblo' && pu.c !== 'potencia') || (esExtra(pu) && !NO_BIBLICO)) continue;
+    const pot = pu.c === 'potencia';
+    for (const m of miembros(pu)){
+      if (m.id && !get(m.id)) continue;
+      const n0 = m.id ? get(m.id).n : m.n, n = MISMA_PERSONA[n0] || n0;
+      const clave = (pot ? 'potencia:' : '') + (m.id || n);
+      if (!porClave.has(clave)) porClave.set(clave, {clave, pot, n, id:m.id, validos:new Map(), famoso:FAMOSOS_PUEBLO.has(m.id || n)});
+      const q = porClave.get(clave);
+      q.validos.set(pu.id, {pu, m});
+      PUEBLO_POR_ID.set(pu.id, pu);
+      if (!PREG_DE.has(pu.id)) PREG_DE.set(pu.id, []);
+      PREG_DE.get(pu.id).push(q);
+    }
+  }
+  // Nombre breve (sin paréntesis), salvo que otra persona del juego se llame igual (hay tres Hadad)
+  const todas = [...porClave.values()], cuantos = new Map();
+  const breve = q => (q.pot ? 'potencia:' : '') + sinParentesis(q.n);
+  for (const q of todas) cuantos.set(breve(q), (cuantos.get(breve(q)) || 0) + 1);
+  for (const q of todas){
+    const v = [...q.validos.values()], raices = v.flatMap(x => delatan(x.pu));
+    const nombre = cuantos.get(breve(q)) > 1 ? q.n : sinParentesis(q.n);
+    const tapado = tapar(nombre, raices);
+    q.nombre = /^\p{L}/u.test(tapado) ? tapado : nombre;   // si se tapa el nombre entero (Seír), se deja
+    // Pista: la nota, sin lo que dicen «Perspicacia» o las publicaciones y sin pasar de unos 75
+    // caracteres. Si la persona está en dos pueblos, la de uno que no sea deducción y con menos
+    // palabras tapadas. Si no hay nota, el texto bíblico.
+    const pistas = v.map(x => {
+      const partes = (x.m.nt || '').split(';').map(t => tapar(t.trim(), raices))
+        .filter(t => /\p{L}{3}/u.test(t) && !/perspicacia|publicaciones|deducci|^según/i.test(t));
+      while (partes.length > 1 && partes.join('; ').length > 75) partes.pop();
+      return {t:partes.join('; '), de:x.m.de ? 1 : 0};
+    }).filter(x => x.t);
+    const tapadas = t => (t.match(/…/g) || []).length;
+    pistas.sort((a, b) => a.de - b.de || tapadas(a.t) - tapadas(b.t) || b.t.length - a.t.length);
+    q.pista = pistas.length ? pistas[0].t : String(v[0].m.r).split(';')[0].trim();
+  }
+})();
+
+// Una ronda: pueblos distintos (o potencias) y, de cada uno, una persona. Ninguna persona puede ser
+// también de otro pueblo de la ronda.
+function rondaPueblos(pot){
+  const n = PUEBLO_PARES[nivel], out = [];
+  for (const id of barajar([...PREG_DE.keys()].filter(id => (PUEBLO_POR_ID.get(id).c === 'potencia') === pot))){
+    const q = barajar(PREG_DE.get(id).filter(q => nivel !== 'facil' || q.famoso))
+      .find(q => !out.some(o => o.clave === q.clave || q.validos.has(o.t) || o.validos.has(id)));
+    if (q) out.push({...q, t:id});
+    if (out.length === n) break;
+  }
+  return out;
+}
+function preguntaPueblos(){
+  const pot = esRondaPotencia();
+  const enlaceA = (txt, href) => { const a = el('a', '', txt); a.href = href; return a; };
+  return preguntaUnir({
+    qs: rondaPueblos(pot),
+    pregunta: pot ? '¿De qué potencia mundial era?' : '¿De qué pueblo era?',
+    ayuda: (pot ? 'Une cada gobernante con su potencia mundial: arrastra desde el punto de uno hasta una potencia (o toca uno y después la otra). Son gobernantes que nombra la Biblia; las potencias mundiales son las de la profecía bíblica, según las publicaciones.'
+                : 'Une cada persona con su pueblo: arrastra desde el punto de una persona hasta un pueblo (o toca una y después el otro).') +
+      ' Las palabras que delatan la respuesta están tapadas con «…».',
+    izq: q => { const s = el('span', 'q'); s.append(el('b', '', q.nombre), el('small', 'sub', q.pista)); return s; },
+    der: t => PUEBLO_POR_ID.get(t).n,
+    explicar(q){
+      const {pu, m} = q.validos.get(q.t);
+      const cuerpo = el('div');
+      const p = el('p');
+      p.append(el('b', '', q.n), ' · ', pu.n);
+      cuerpo.append(p);
+      const nota = [m.nt ? mayus(m.nt) : '', m.r ? `(${m.r})` : ''].filter(Boolean).join(' ');
+      if (nota || m.de) cuerpo.append(el('p', 'camino', nota + (m.de ? ' Es una deducción: no lo dice la Biblia.' : '')));
+      const otros = [...q.validos.values()].filter(x => x.pu !== pu);
+      if (otros.length) cuerpo.append(el('p', 'camino', 'También está entre ' + otros.map(x => 'los ' + x.pu.n.toLowerCase() + (x.m.de ? ' (deducción)' : '')).join(' y ') + '.'));
+      if (!pot) cuerpo.append(el('p', 'camino', `${pu.n}: ${primeraFrase(pu.d)}`));
+      const enl = el('p', 'camino');
+      enl.append(enlaceA(pot ? 'Ver la potencia en la línea de tiempo' : 'Ver el pueblo en la línea de tiempo', 'linea.html#p=' + pu.id));
+      if (q.id && EN_ARBOL.has(q.id)) enl.append(' · ', enlaceA('Ver en el árbol', 'arbol.html#p=' + q.id));
+      else if (q.id && PEOPLE.some(x => x.id === q.id)) enl.append(' · ', enlaceA(`Ver a ${sinParentesis(q.n)}`, 'linea.html#p=' + q.id));
+      cuerpo.append(enl);
+      return cuerpo;
+    },
+  });
+}
+
 /* ===================== PARTIDA ===================== */
 let juego = null, ronda = 0, puntos = 0, racha = 0, perfectas = 0, comprobar = null, respondida = false;
-const GENERADORES = {orden:() => preguntaOrden(MODO_LINEA), parentesco:preguntaParentesco, quien:preguntaQuien, apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos};
+const GENERADORES = {orden:() => preguntaOrden(MODO_LINEA), parentesco:preguntaParentesco, quien:preguntaQuien, pueblos:preguntaPueblos,
+  apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos};
 // Puntos máximos de una partida: cada tarjeta o unión vale 1, y cada ronda perfecta suma el bono
-const POR_RONDA = {orden:() => ORDEN[nivel].k, parentesco:() => PARENT[nivel].pares, quien:() => QUIEN_PISTAS, apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel]};
+const POR_RONDA = {orden:() => ORDEN[nivel].k, parentesco:() => PARENT[nivel].pares, quien:() => QUIEN_PISTAS, pueblos:() => PUEBLO_PARES[nivel],
+  apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel]};
 const maximo = j => JUEGOS[j].rondas * (POR_RONDA[j]() + BONO);
 
 function empezar(j){
