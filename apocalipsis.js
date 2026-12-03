@@ -28,6 +28,7 @@ const AP_CAPS = [20, 29, 22, 11, 14, 17, 17, 13, 21, 11, 19, 17, 18, 20, 8, 21, 
 const CULMINACION = cap => `https://wol.jw.org/es/wol/d/r4/lp-s/${1101988000 + cap}`;   // capítulos de «Apocalipsis... ¡se acerca su magnífica culminación!»
 const WOL = doc => /^https?:/.test(doc) ? doc : `https://wol.jw.org/es/wol/d/r4/lp-s/${doc}`;
 const TNM = (c, v) => `https://wol.jw.org/es/wol/b/r4/lp-s/nwt/66/${c}` + (v ? `#v=66:${c}:${v}` : '');
+const W22H = '2022400';   // La Atalaya, mayo de 2022, art. 19: «El mensaje de Apocalipsis para usted hoy» (las siete congregaciones)
 const FUENTES_AP = {
   culminacion: {n:'Apocalipsis... ¡se acerca su magnífica culminación!', u:'https://wol.jw.org/es/wol/publication/r4/lp-s/re'},
   todaEscritura: {n:'Toda Escritura es inspirada de Dios y provechosa, «Libro bíblico número 66: Revelación»', u:WOL('1101990127')},
@@ -114,18 +115,66 @@ const VISIONES = [
 
 /* Las series de siete (y los mensajes a las siete congregaciones). Cada elemento:
    k número, de/a pasaje, n nombre corto, b lo que dice el texto, ay (trompetas) el «ay» que es,
-   i la explicación de las publicaciones (opcional). */
+   i la explicación de las publicaciones (opcional).
+   Las congregaciones llevan además m: el mensaje de Jesús por partes, [{p, t, r}], donde p es la
+   parte (presenta: cómo se presenta Jesús; alaba; reprocha; consejo; promete), t lo que dice el
+   texto (las citas entre «», literales de la TNM 2019) y r los versículos. Es bíblico. Si una parte
+   no está en el mensaje (p. ej., Esmirna no recibe reproches), se dice con r vacío. */
 const SERIES = [
   {id:'congregaciones', n:'Las siete congregaciones', corto:'Congregaciones', abr:'Cong.', ico:'🕯',
    b:'Jesús le dicta a Juan un mensaje para cada congregación (1:11, 19, 20).',
+   i:{t:'En estos mensajes, Jesús dio consejos concretos para que los cristianos del siglo primero estuvieran seguros de que Jehová aceptaba su adoración, y esos consejos también ayudan a todos los siervos de Dios de hoy: no perder el amor que se tenía al principio por Jehová, seguir despiertos y vigilantes, adorar a Jehová con entusiasmo y de corazón, rechazar las enseñanzas de los apóstatas, no practicar ni tolerar ningún tipo de inmoralidad sexual y no tenerle miedo a la persecución.', f:'La Atalaya, mayo de 2022, «El mensaje de Apocalipsis para usted hoy», párr. 5-12', u:W22H,
+      cambio:'«Magnífica culminación» (cap. 6, párr. 19) decía que los mensajes se aplican sobre todo desde 1914 y que las siete congregaciones representan a las congregaciones de cristianos ungidos del día del Señor (con un consejo que vale igual para la gran muchedumbre). La Atalaya de mayo de 2022 los presenta como consejos dados a congregaciones del siglo primero que ayudan a todos los siervos de Dios de hoy, sin anunciarlo como un cambio.'},
    items:[
-     {k:1, n:'Éfeso',      de:[2,1],  a:[2,7]},
-     {k:2, n:'Esmirna',    de:[2,8],  a:[2,11]},
-     {k:3, n:'Pérgamo',    de:[2,12], a:[2,17]},
-     {k:4, n:'Tiatira',    de:[2,18], a:[2,29]},
-     {k:5, n:'Sardis',     de:[3,1],  a:[3,6]},
-     {k:6, n:'Filadelfia', de:[3,7],  a:[3,13]},
-     {k:7, n:'Laodicea',   de:[3,14], a:[3,22]},
+     {k:1, n:'Éfeso',      de:[2,1],  a:[2,7], m:[
+       {p:'presenta', r:'2:1', t:'Es «el que tiene las siete estrellas en su mano derecha y camina entre los siete candelabros de oro».'},
+       {p:'alaba', r:'2:2, 3, 6', t:'«Conozco tus hechos, tu duro trabajo y tu aguante». No puede «tolerar a hombres malos», y puso a prueba a los que dicen ser apóstoles y descubrió que mentían. Ha «perseverado por causa de mi nombre» y no se ha cansado. Además, odia «las cosas que hace la secta de Nicolás».'},
+       {p:'reprocha', r:'2:4', t:'«Has perdido el amor que tenías al principio».'},
+       {p:'consejo', r:'2:5', t:'«Recuerda desde dónde has caído, arrepiéntete y haz las cosas que hacías al principio». Si no, Jesús le quitará su candelabro de su lugar.'},
+       {p:'promete', r:'2:7', t:'«Al que venza le concederé comer del árbol de la vida, que está en el paraíso de Dios».'},
+     ], i:[{t:'No perdamos el amor que sentíamos al principio por Jehová. No basta con aguantar: hay que hacerlo por los motivos correctos, porque Jehová se fija no solo en lo que hacemos, sino también en por qué lo hacemos.', f:'La Atalaya, mayo de 2022, art. 19, párr. 6', u:W22H}, {t:'Los cristianos de hoy deben estar alerta para no perder el primer amor: el amor a Jehová, a la verdad y a los hermanos. Que Jesús quite el candelabro significaría perder el privilegio de hacer brillar la verdad. En 1918 a muchos ungidos les faltaba ese amor, pero desde 1919 lo recuperaron. Comer del árbol de la vida es heredar la vida en el cielo, el «paraíso de Dios» de los ungidos que vencen.', f:'Magnífica culminación, cap. 7', u:CULMINACION(7)}]},
+     {k:2, n:'Esmirna',    de:[2,8],  a:[2,11], m:[
+       {p:'presenta', r:'2:8', t:'Es «el Primero y el Último, el que estuvo muerto y volvió a vivir».'},
+       {p:'alaba', r:'2:9', t:'«Conozco tu sufrimiento y pobreza, aunque eres rico». También conoce la blasfemia de los que dicen ser judíos y no lo son: «ellos son una sinagoga de Satanás».'},
+       {p:'reprocha', r:'', t:'Nada: a esta congregación Jesús no le reprocha nada.'},
+       {p:'consejo', r:'2:10', t:'«No tengas miedo de las cosas que vas a sufrir». El Diablo meterá a algunos en prisión, y «sufrirán persecución por 10 días». «Sé fiel hasta la muerte».'},
+       {p:'promete', r:'2:10, 11', t:'«Yo te daré la corona de la vida». Y «al que venza jamás le hará daño la muerte segunda».'},
+     ], i:[{t:'Jesús les dijo que no le tuvieran miedo a la persecución, porque Jehová los recompensaría por su fidelidad. La persecución es algo que debemos esperar y estar preparados para aguantar.', f:'La Atalaya, mayo de 2022, art. 19, párr. 12', u:W22H}, {t:'Este mensaje consoló al pueblo de Jehová poco después de empezar el día del Señor, cuando lo persiguieron (en 1918 encarcelaron a J. F. Rutherford y a siete compañeros) y también después. Los 10 días indican una prueba completa, y la corona de la vida es, para los ungidos, la vida inmortal en el cielo, que la muerte segunda no puede tocar. Para resistir, hay que estudiar y asimilar la Palabra de Dios.', f:'Magnífica culminación, cap. 8', u:CULMINACION(8)}]},
+     {k:3, n:'Pérgamo',    de:[2,12], a:[2,17], m:[
+       {p:'presenta', r:'2:12', t:'Es «el que tiene la espada de dos filos, larga y afilada».'},
+       {p:'alaba', r:'2:13', t:'Vive «ahí donde está el trono de Satanás». Aun así, «sigues aferrándote a mi nombre», y no renegó de su fe ni siquiera cuando Antipas, «mi testigo fiel», fue asesinado.'},
+       {p:'reprocha', r:'2:14, 15', t:'Tiene a algunos que se aferran «a las enseñanzas de Balaam», que llevó a los israelitas a comer «carne sacrificada a ídolos» y a caer «en la inmoralidad sexual», y a otros que se aferran «a las enseñanzas de la secta de Nicolás».'},
+       {p:'consejo', r:'2:16', t:'«Así que arrepiéntete». Si no, Jesús vendrá pronto y guerreará contra ellos «con la espada larga de mi boca».'},
+       {p:'promete', r:'2:17', t:'«Al que venza le daré del maná escondido y le daré una piedrecita blanca», con «un nombre nuevo que nadie conoce excepto el que lo recibe».'},
+     ], i:[{t:'Rechacemos las enseñanzas de los apóstatas: Jesús reprendió con firmeza a algunos de Pérgamo porque fomentaban divisiones y sectas. Y no practiquemos ni toleremos ningún tipo de inmoralidad sexual.', f:'La Atalaya, mayo de 2022, art. 19, párr. 9, 10', u:W22H}, {t:'El trono de Satanás es su gobierno sobre el mundo, que Dios le permite por un tiempo. Hay que odiar lo malo y rechazar como veneno la idolatría, la inmoralidad y el sectarismo, que pueden colarse en la congregación. El maná escondido es la inmortalidad que reciben los ungidos que vencen, y la piedrecita blanca quizás indique que se los admite a un lugar de honor en el cielo, en las bodas del Cordero; el nombre nuevo tiene que ver con el privilegio de estar con Jesús en el cielo.', f:'Magnífica culminación, cap. 9', u:CULMINACION(9)}]},
+     {k:4, n:'Tiatira',    de:[2,18], a:[2,29], m:[
+       {p:'presenta', r:'2:18', t:'Es «el Hijo de Dios, el que tiene los ojos como una llama de fuego y los pies como el cobre refinado».'},
+       {p:'alaba', r:'2:19', t:'«Conozco tus hechos, tu amor, tu fe, tu servicio y tu aguante». Y «tus últimos hechos son más que los del principio».'},
+       {p:'reprocha', r:'2:20-23', t:'Tolera «a esa mujer, Jezabel», que dice ser profetisa y engaña a los esclavos de Jesús para que caigan «en la inmoralidad sexual». Jesús le dio «tiempo para que se arrepintiera», pero ella no quiere; la hará caer enferma y hará sufrir a sus compañeros de adulterio, «a menos que se arrepientan». Así todas las congregaciones sabrán que él es «el que examina los pensamientos más íntimos y los corazones».'},
+       {p:'consejo', r:'2:24, 25', t:'A los que no siguen esas enseñanzas ni llegaron a conocer las llamadas «cosas profundas de Satanás», les dice: «Aférrense a lo que tienen hasta que yo venga».'},
+       {p:'promete', r:'2:26-28', t:'Al que venza y se mantenga en sus caminos hasta el fin le dará «autoridad sobre las naciones», y pastoreará a la gente «con vara de hierro». Además: «le daré la estrella de la mañana».'},
+     ], i:[{t:'Jesús felicitó a los de Tiatira que habían evitado las «cosas profundas de Satanás». No practiquemos ni toleremos ningún tipo de inmoralidad sexual: Jehová no la va a tolerar aunque llevemos años en la verdad y tengamos muchas responsabilidades.', f:'La Atalaya, mayo de 2022, art. 19, párr. 9, 10', u:W22H}, {t:'«Jezabel» puede ser una mujer o un grupo de mujeres que ejerce en la congregación una influencia que corrompe. Las «cosas profundas de Satanás» de hoy incluyen el espiritismo y la evolución. La autoridad sobre las naciones es participar con Jesús en la destrucción de las naciones rebeldes en Armagedón, y recibir la estrella de la mañana es recibir al propio Jesús, en la relación más estrecha con él. Jehová quiere que le sirvamos limpios y con toda el alma.', f:'Magnífica culminación, cap. 10', u:CULMINACION(10)}]},
+     {k:5, n:'Sardis',     de:[3,1],  a:[3,6], m:[
+       {p:'presenta', r:'3:1', t:'Es «el que tiene los siete espíritus de Dios y las siete estrellas».'},
+       {p:'alaba', r:'3:4', t:'Solo a unos pocos: «en Sardis tienes a algunos que no contaminaron sus ropas», y caminarán con Jesús «con ropas blancas, porque se lo merecen».'},
+       {p:'reprocha', r:'3:1, 2', t:'«Tienes fama de estar vivo, pero estás muerto». Y «no he visto que tus obras estén plenamente realizadas delante de mi Dios».'},
+       {p:'consejo', r:'3:2, 3', t:'«Sé vigilante y fortalece lo que queda y estaba a punto de morir». «Acuérdate siempre de lo que recibiste y oíste. No dejes de obedecerlo, y arrepiéntete». Si no se despierta, Jesús vendrá «como un ladrón».'},
+       {p:'promete', r:'3:5', t:'El que venza irá vestido «con ropas blancas», y «jamás borraré su nombre del libro de la vida». Jesús reconocerá su nombre delante de su Padre y de sus ángeles.'},
+     ], i:[{t:'Sigamos despiertos y vigilantes. Aunque antes habían estado activos en su servicio a Jehová, se habían relajado, y por eso Jesús les dijo que debían despertarse.', f:'La Atalaya, mayo de 2022, art. 19, párr. 7', u:W22H}, {t:'El mensaje se aplicó de forma especial a los cristianos que vivían al empezar el día del Señor: en 1919 el espíritu de Jehová despertó a los que se habían dormido. Las ropas blancas indican que uno es reconocido como justo, y el libro de la vida es el registro de los siervos de Jehová a quienes se dará vida eterna; un nombre se puede borrar. Todos debemos preguntarnos si nuestras obras están plenamente realizadas delante de Dios.', f:'Magnífica culminación, cap. 11', u:CULMINACION(11)}]},
+     {k:6, n:'Filadelfia', de:[3,7],  a:[3,13], m:[
+       {p:'presenta', r:'3:7', t:'Es «el que es santo, el que es verdadero, el que tiene la llave de David, el que abre sin que nadie pueda cerrar y cierra sin que nadie pueda abrir».'},
+       {p:'alaba', r:'3:8, 10', t:'«He puesto ante ti una puerta abierta». «Aunque tienes pocas fuerzas, obedeciste mis palabras y no fuiste desleal a mi nombre». Y guardó «las palabras acerca de mi aguante».'},
+       {p:'reprocha', r:'', t:'Nada: a esta congregación Jesús no le reprocha nada.'},
+       {p:'consejo', r:'3:11', t:'«Vengo pronto. Sigue aferrándote a lo que tienes para que nadie te quite tu corona».'},
+       {p:'promete', r:'3:9, 10, 12', t:'Los de «la sinagoga de Satanás» vendrán y se inclinarán a sus pies, y Jesús la guardará «en la hora de prueba» que viene sobre toda la tierra habitada. Al que venza lo hará «columna en el templo de mi Dios» y escribirá sobre él el nombre de Dios, el de «la Nueva Jerusalén que baja del cielo» y el nuevo nombre de Jesús.'},
+     ], i:[{t:'Jesús les dijo que no le tuvieran miedo a la persecución, porque Jehová los recompensaría por su fidelidad. La persecución es algo que debemos esperar y estar preparados para aguantar.', f:'La Atalaya, mayo de 2022, art. 19, párr. 12', u:W22H}, {t:'La hora de prueba llegó con el día del Señor, desde 1918. Con la llave de David, Jesús abre oportunidades relacionadas con el Reino de Dios; la puerta abierta es la oportunidad de predicar, que el resto ungido aprovecha desde 1919, y por ella han entrado muchísimas personas. Hoy, la «sinagoga de Satanás» es la cristiandad. Los ungidos que vencen llegan a ser apoyos firmes, como columnas, de la adoración de Jehová en el cielo.', f:'Magnífica culminación, cap. 12', u:CULMINACION(12)}]},
+     {k:7, n:'Laodicea',   de:[3,14], a:[3,22], m:[
+       {p:'presenta', r:'3:14', t:'Es «el Amén, el testigo fiel y verdadero, el principio de la creación de Dios».'},
+       {p:'alaba', r:'', t:'Nada: a esta congregación Jesús no la alaba en nada.'},
+       {p:'reprocha', r:'3:15-17', t:'«No eres ni frío ni caliente». Como es tibio, «te voy a vomitar de mi boca». Dice «soy rico», pero es «desdichado, digno de lástima, pobre y ciego», y está desnudo.'},
+       {p:'consejo', r:'3:18, 19', t:'Que le compre «oro refinado por el fuego», «ropas blancas» y «pomada para los ojos para que te la apliques y puedas ver». «Yo corrijo y disciplino a todos a los que les tengo cariño. Así que demuestra entusiasmo y arrepiéntete».'},
+       {p:'promete', r:'3:20, 21', t:'«Mira, estoy de pie llamando a la puerta». Si alguien le abre, «entraré en su casa y cenaré con él, y él conmigo». Y «al que venza le concederé sentarse conmigo en mi trono».'},
+     ], i:[{t:'Adoremos a Jehová con entusiasmo y de corazón. Eran tibios, apáticos en su adoración; no permitamos que el deseo de llevar una vida cómoda nos distraiga.', f:'La Atalaya, mayo de 2022, art. 19, párr. 8', u:W22H}, {t:'Al empezar el día del Señor, la cristiandad se mostró tibia, y algunos del pueblo de Jehová también se han engañado. No debemos dejar que el materialismo ni las riquezas nos entibien. El oro refinado es la verdadera riqueza ante Dios, y la pomada para los ojos es la ayuda espiritual para ver, que hoy llega, por ejemplo, con La Atalaya. Jesús se acerca a los que lo reciben con hospitalidad, y la cena futura es la de las bodas del Cordero.', f:'Magnífica culminación, cap. 13', u:CULMINACION(13)}]},
    ]},
   {id:'sellos', n:'Los siete sellos', corto:'Sellos', abr:'Sellos', ico:'📜',
    b:'El rollo que está en la mano derecha de Dios tiene siete sellos, y solo el Cordero puede abrirlos (5:1-7).',

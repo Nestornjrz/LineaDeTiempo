@@ -108,7 +108,18 @@ for (const s of SERIES){
     fin = pos(it.a);
     if (it.b) biblico(it.b, qi);
     if (it.i) interpretacion(it.i, qi);
+    // El mensaje a una congregación, por partes: bíblico, con versículos dentro de su pasaje
+    if (it.m){
+      const PARTES = ['presenta', 'alaba', 'reprocha', 'consejo', 'promete'];
+      if (it.m.map(x => x.p).join() !== PARTES.join()) error(`${qi}: el mensaje (m) debe tener, en orden, las partes ${PARTES.join(', ')}`);
+      for (const x of it.m){
+        biblico(x.t, `${qi} (${x.p})`);
+        if (x.r) for (const t of tramos(x.r, `${qi} (${x.p})`))
+          if (pos(t.de) < pos(it.de) || pos(t.a) > pos(it.a)) error(`${qi} (${x.p}): ${x.r} está fuera del pasaje del mensaje`);
+      }
+    }
   });
+  if (s.i) interpretacion(s.i, q);
 }
 
 // ---------- Símbolos ----------

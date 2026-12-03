@@ -76,6 +76,9 @@ main{max-width:1180px; margin:0 auto; padding:16px 16px 56px}
 .caja.bib h4{color:var(--bib)}
 .caja.bibx{background:color-mix(in srgb, var(--bibx) 9%, var(--surface)); border:1.5px solid color-mix(in srgb, var(--bibx) 60%, transparent)}
 .caja.bibx h4{color:var(--bibx)}
+.caja.mensaje .parte{margin-top:8px}
+.caja.mensaje .parte b{display:block; font-size:12.5px; color:var(--bib)}
+.caja.mensaje .oidos{margin-top:9px; padding-top:7px; border-top:1px solid color-mix(in srgb, var(--bib) 30%, transparent); font-size:13.5px; color:var(--muted)}
 .caja.int{background:color-mix(in srgb, var(--int) 7%, var(--surface)); border:1.5px dashed var(--int)}
 .caja.int h4{color:var(--int)}
 .caja .fuente{display:block; margin-top:6px; font-size:12.5px; color:var(--muted)}
@@ -532,6 +535,14 @@ const cajaBib = (texto, titulo = 'Lo que dice la Biblia') =>
 const cajaBibx = bx =>
   el('div', {className:'caja bibx'}, el('h4', {textContent:'📖 La propia Biblia lo explica'}),
      el('p', {}, bx.t, ' ', '(', ...refsEnlazadas(bx.r), ')'));
+// El mensaje de Jesús a una congregación, por partes (m en SERIES); al final, la frase con la que acaban todos (it.a)
+const PARTES_MENSAJE = {presenta:'Cómo se presenta Jesús', alaba:'Lo que alaba', reprocha:'Lo que le reprocha', consejo:'Lo que le aconseja', promete:'Lo que promete'};
+const cajaMensaje = it =>
+  el('div', {className:'caja bib mensaje'}, el('h4', {textContent:'📖 El mensaje de Jesús'}),
+     it.m.map(x => el('div', {className:'parte'}, el('b', {textContent:PARTES_MENSAJE[x.p]}),
+       el('p', {}, x.t, ...(x.r ? [' (', ...refsEnlazadas(x.r), ')'] : [])))),
+     el('p', {className:'oidos'}, 'Y acaba: «El que tenga oídos, que oiga lo que el espíritu les dice a las congregaciones» (',
+       aRef(`${it.a[0]}:${it.a[1]}`, it.a[0], it.a[1]), ').'));
 // Interpretación: una o varias explicaciones {t, f, u, cambio, cuando}
 function cajaInt(lista, titulo = 'Interpretación de las publicaciones'){
   lista = [].concat(lista).filter(Boolean);
@@ -677,8 +688,9 @@ function fichaItem(id){
     el('h2', {textContent:serie.id === 'congregaciones' ? `Mensaje a ${it.n}` : it.n}),
     it.b ? cajaBib(it.b) : cajaBib(`Jesús le dicta a Juan un mensaje para la congregación de ${it.n}.`),
     it.ay ? cajaBib(`Es el ${['', 'primero', 'segundo', 'tercero'][it.ay]} de los tres «ayes» que anuncia el águila (8:13; 9:12; 11:14).`, 'La Biblia lo llama') : null,
+    it.m ? cajaMensaje(it) : null,
     cajaBib(serie.b, serie.n),
-    cajaInt(it.i),
+    cajaInt([].concat(it.i || [], serie.i || [])),
     el('h3', {textContent:'Está en'}),
     el('div', {className:'chips'}, el('button', {type:'button', className:'chip', onclick:() => elegir('vision', v.id)}, el('b', {textContent:nombreVision(v)}), v.num ? v.n : '')),
     el('div', {className:'navv'},
