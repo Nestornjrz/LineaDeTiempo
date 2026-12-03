@@ -91,6 +91,8 @@ se marca como tal y no se mezcla con lo bíblico:
     culminación!* y *Toda Escritura*) y las series de
     siete (congregaciones, sellos, trompetas y tazones); la ficha de cada congregación trae el
     mensaje de Jesús por partes (`m`: cómo se presenta, lo que alaba, reprocha, aconseja y promete).
+    La tarjeta se abre en resumen (el `c` de cada parte, una línea) y un botón pasa al detalle (`t`,
+    con los versículos) y vuelve; la elección se recuerda (`localStorage` «apMensaje»).
     La pestaña «Comparar» (`COMPARAR`) pone las series una al lado de la otra: los siete mensajes en
     una tabla (con `c`, resumen corto de cada parte, y `eco`, dónde vuelve a aparecer en el libro) y
     las trompetas frente a los tazones (lo que tienen en común, en `filas`); lo que se repite

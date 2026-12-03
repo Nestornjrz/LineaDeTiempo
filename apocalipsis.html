@@ -79,6 +79,17 @@ main{max-width:1180px; margin:0 auto; padding:16px 16px 56px}
 .caja.mensaje .parte{margin-top:8px}
 .caja.mensaje .parte b{display:block; font-size:12.5px; color:var(--bib)}
 .caja.mensaje .oidos{margin-top:9px; padding-top:7px; border-top:1px solid color-mix(in srgb, var(--bib) 30%, transparent); font-size:13.5px; color:var(--muted)}
+/* Título con el botón «Ver el detalle» / «Ver el resumen» */
+.caja.mensaje .cab{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.caja.mensaje .cab h4{margin:0}
+.caja.mensaje .vista{flex:none; padding:3px 10px; font:inherit; font-size:12.5px; font-weight:600; cursor:pointer; white-space:nowrap;
+  color:var(--bib); background:var(--surface); border:1px solid color-mix(in srgb, var(--bib) 55%, transparent); border-radius:14px}
+.caja.mensaje .vista:hover{background:color-mix(in srgb, var(--bib) 12%, var(--surface))}
+/* Resumen: una línea por parte, con su nombre a la izquierda */
+.caja.mensaje .resumen{display:grid; grid-template-columns:auto 1fr; gap:5px 12px; margin:8px 0 0}
+.caja.mensaje .resumen dt{font-size:12.5px; font-weight:700; color:var(--bib); padding-top:1px}
+.caja.mensaje .resumen dd{margin:0; line-height:1.35}
+.caja.mensaje .resumen dd.nada{color:var(--muted)}
 .caja.int{background:color-mix(in srgb, var(--int) 7%, var(--surface)); border:1.5px dashed var(--int)}
 .caja.int h4{color:var(--int)}
 .caja .fuente{display:block; margin-top:6px; font-size:12.5px; color:var(--muted)}
@@ -611,13 +622,34 @@ const cajaBibx = bx =>
   el('div', {className:'caja bibx'}, el('h4', {textContent:'📖 La propia Biblia lo explica'}),
      el('p', {}, bx.t, ' ', '(', ...refsEnlazadas(bx.r), ')'));
 // El mensaje de Jesús a una congregación, por partes (m en SERIES); al final, la frase con la que acaban todos (it.a)
+// Se ve en resumen (c de cada parte, una línea) o en detalle (t, con los versículos); un botón pasa
+// de uno a otro y la elección se recuerda (localStorage «apMensaje») al cambiar de congregación.
 const PARTES_MENSAJE = {presenta:'Cómo se presenta Jesús', alaba:'Lo que alaba', reprocha:'Lo que le reprocha', consejo:'Lo que le aconseja', promete:'Lo que promete'};
-const cajaMensaje = it =>
-  el('div', {className:'caja bib mensaje'}, el('h4', {textContent:'📖 El mensaje de Jesús'}),
-     it.m.map(x => el('div', {className:'parte'}, el('b', {textContent:PARTES_MENSAJE[x.p]}),
-       el('p', {}, x.t, ...(x.r ? [' (', ...refsEnlazadas(x.r), ')'] : [])))),
-     el('p', {className:'oidos'}, 'Y acaba: «El que tenga oídos, que oiga lo que el espíritu les dice a las congregaciones» (',
-       aRef(`${it.a[0]}:${it.a[1]}`, it.a[0], it.a[1]), ').'));
+const PARTES_CORTAS = {presenta:'Se presenta', alaba:'Alaba', reprocha:'Reprocha', consejo:'Aconseja', promete:'Promete'};
+let mensajeDetalle = (() => { try { return localStorage.getItem('apMensaje') === 'detalle'; } catch (e) { return false; } })();
+function cajaMensaje(it){
+  const caja = el('div', {className:'caja bib mensaje'});
+  const pintar = () => {
+    const boton = el('button', {type:'button', className:'vista', textContent:mensajeDetalle ? 'Ver el resumen' : 'Ver el detalle',
+      onclick:() => {
+        mensajeDetalle = !mensajeDetalle;
+        try { localStorage.setItem('apMensaje', mensajeDetalle ? 'detalle' : 'resumen'); } catch (e) {}
+        pintar();
+        caja.querySelector('.vista').focus();
+      }});
+    boton.setAttribute('aria-expanded', mensajeDetalle);
+    const cuerpo = mensajeDetalle
+      ? [...it.m.map(x => el('div', {className:'parte'}, el('b', {textContent:PARTES_MENSAJE[x.p]}),
+           el('p', {}, x.t, ...(x.r ? [' (', ...refsEnlazadas(x.r), ')'] : [])))),
+         el('p', {className:'oidos'}, 'Y acaba: «El que tenga oídos, que oiga lo que el espíritu les dice a las congregaciones» (',
+           aRef(`${it.a[0]}:${it.a[1]}`, it.a[0], it.a[1]), ').')]
+      : [el('dl', {className:'resumen'}, it.m.flatMap(x => [el('dt', {textContent:PARTES_CORTAS[x.p]}),
+           el('dd', {className:x.r ? '' : 'nada', textContent:x.c || x.t})]))];
+    caja.replaceChildren(el('div', {className:'cab'}, el('h4', {textContent:'📖 El mensaje de Jesús'}), boton), ...cuerpo);
+  };
+  pintar();
+  return caja;
+}
 // Interpretación: una o varias explicaciones {t, f, u, cambio, cuando}
 function cajaInt(lista, titulo = 'Interpretación de las publicaciones'){
   lista = [].concat(lista).filter(Boolean);
