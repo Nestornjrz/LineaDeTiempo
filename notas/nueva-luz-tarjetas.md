@@ -75,11 +75,21 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
   muchos por medio de unos pocos; la inspección de 1914 a 1919 (Mal 3:1-4); y «al llegar» (Mt 24:46)
   es la venida futura de Jesús, como en Mt 24:30, 42, 44. *Fuente:* La Atalaya, 15/7/2013, párr. 8-19
   ([177/6](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/177/6)).
+- **Antes de 2013 (el «esclavo malo»)** — Una clase de ungidos que se rebelaron: «salió de entre los
+  componentes del esclavo fiel»; después de 1914, algunos se amargaron, atacaron a sus hermanos y se
+  unieron a grupos de la cristiandad: «Estos anteriores cristianos llegaron a asumir la identidad del
+  “esclavo malo”»; después los siguieron otros ungidos y «algunos de la clase de las “otras ovejas”».
+  *Fuentes:* La Atalaya, 1/3/2004, «¡“El esclavo fiel” supera la prueba!», párr. 2-4
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/2004168>); La Atalaya, 1/8/1965, «¿Quiénes serán resucitados
+  de entre los muertos?», párr. 32-33 («la clase del “esclavo malo” se hace rebelde»;
+  <https://wol.jw.org/es/wol/d/r4/lp-s/1965162>). No dan el año en que empezó esa explicación.
 - **2013 · Ahora (el «esclavo malo»)** — No es un grupo de los últimos días: es una advertencia al
-  esclavo fiel («si alguna vez…»). *Por qué:* la expresión plantea una hipótesis (Lu 12:45, 48).
+  esclavo fiel («si alguna vez…»): «¿Estaba prediciendo Jesús que habría un simbólico esclavo malo en
+  los últimos días? No.»; a los que muestran ese espíritu «se les podría llamar apóstatas», pero «no
+  componen un “esclavo malo”». *Por qué:* la expresión plantea una hipótesis (Lu 12:45, 48).
   *Fuente:* La Atalaya, 15/7/2013, recuadro de la pág. 24
-  ([178/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/178/0)). ⚠ Lo que se creía antes no está
-  dicho de forma directa.
+  ([178/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/178/0)). El recuadro no dice qué se creía
+  antes; sale de 2004 y 1965.
 
 ## 3. «Esta generación»
 **Textos:** Mateo 24:32-36; Marcos 13:30; Lucas 21:32.
@@ -178,8 +188,13 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
   liberaron de la religión falsa», párr. 2 ([20/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/20/0)).
 - **1963** — Babilonia la Grande es el conjunto de todas las religiones falsas, no solo la
   cristiandad. *Fuente:* ¡El Reino de Dios ya gobierna!, cap. 5, párr. 21
-  ([99/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/99/0)). ⚠ Que antes se limitaba a la
-  cristiandad se deduce de «no solo»; no está dicho directamente.
+  ([99/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/99/0)): The Watchtower lo mostró en 1963 y
+  La Atalaya en 1964. Proclamadores, cap. 10, «La luz se hace más brillante»
+  ([99/4](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/99/4)): «se amplió la aplicación del término
+  “Babilonia la Grande”», porque la influencia de la antigua Babilonia había penetrado «no solo en la
+  cristiandad, sino en todo lugar de la Tierra» (tras un repaso de la historia religiosa y seglar).
+  Ninguna dice con todas las letras «antes era solo la cristiandad», pero «se amplió» y el paso de 1879
+  (las iglesias) lo muestran.
 - **Hasta 2016** — El pueblo de Dios estuvo cautivo de Babilonia la Grande poco tiempo, en 1918-1919,
   en parte por haber predicado con poco entusiasmo durante la Primera Guerra Mundial.
   *Fuentes:* La Atalaya, marzo de 2016, «Preguntas de los lectores»; La Atalaya, noviembre de 2016,
@@ -459,9 +474,18 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
 ## 15. Gog de Magog 🔗
 **Textos:** Ezequiel 38 y 39; Daniel 11:40-45; Apocalipsis 19:19.
 
-- **1953** — En el discurso «La sociedad del nuevo mundo atacada desde el norte lejano» se explicó el
-  ataque de Gog. *Fuente:* Proclamadores, cap. 17
-  ([94/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/94/0)). ⚠ No se dice a quién se identificaba.
+- **1932** — El libro Vindicación (pág. 311) veía a Gog como «uno de los príncipes en la organización
+  de Satanás». *Fuente:* La Atalaya, 15/2/1954, «La sociedad del Nuevo Mundo atacada desde el Norte
+  lejano» (<https://wol.jw.org/es/wol/d/r4/lp-s/1953721>).
+- **1953** — En el discurso «La sociedad del nuevo mundo atacada desde el norte lejano» se identificó a
+  Gog con Satanás: «Gog es una representación profética del gobernante de todos los siete príncipes
+  demoníacos, a saber, Satanás el Diablo»; Magog, una «región degradada de la parte invisible».
+  *Fuentes:* La Atalaya, 15/2/1954, «El ataque por Gog de Magog», párr. 6-11
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/1953722>; no dice que reproduzca el discurso); La Atalaya,
+  1/2/1962, «Valerosos ante el Armagedón del mundo», párr. 20: en 1953 se «identificó a Gog de Magog
+  como el Diablo Satanás» (<https://wol.jw.org/es/wol/d/r4/lp-s/1961921>); Proclamadores, cap. 17
+  ([94/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/94/0)). En la app, este paso y el siguiente
+  van juntos.
 - **Hasta 2015** — Gog de Magog es Satanás después de ser expulsado del cielo. *Fuentes:* La Atalaya,
   1/11/1993, «La victoria final de Miguel, el gran príncipe», párr. 19; La adoración pura de Jehová
   restaurada al fin, págs. 238-240.
@@ -518,11 +542,18 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
 ## 17. Las «cosas valiosas» de las naciones
 **Textos:** Ageo 2:7-9; Isaías 2:2-4; Miqueas 4:1, 2.
 
-- **1953** — El discurso «Llenando la casa de gloria» se presentó como prueba del cumplimiento de
-  Ageo 2:7. *Fuente:* Proclamadores, cap. 17
-  ([93/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/93/0)). ⚠ No se dice qué eran las «cosas».
-- **1993-2006** — Las «cosas deseables» son personas de las naciones que vienen a adorar a Jehová.
-  *Fuentes:* La Atalaya, 1/11/1993, párr. 20; La Atalaya, 1/2/2006, párr. 19.
+- **1886 y 1931** — Publicaciones de esos años aplicaban «las cosas deseables» de Ageo 2:7 a Cristo.
+  *Fuente:* La Atalaya, 1/4/1954, «Llenando la Casa de gloria», párr. 22-24
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/1953766>).
+- **1953 · Ahora (quiénes son)** — En el discurso «Llenando la casa de gloria» (26/7/1953, estadio
+  Yanqui de Nueva York): las «cosas deseables» son las personas de buena voluntad de todas las
+  naciones, aunque sean pobres o humildes, que aceptan el mensaje del Reino y se unen al resto ungido:
+  «son las cosas más selectas que las naciones tienen»; «las cosas deseables de las naciones ya han
+  venido». *Fuentes:* La Atalaya, 1/4/1954, párr. 32-35 (el texto del discurso); Proclamadores, cap. 17
+  ([93/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/93/0)).
+- **1993-2006** — Se sigue explicando así: personas de las naciones que vienen a adorar a Jehová.
+  *Fuentes:* La Atalaya, 1/11/1993, párr. 20; La Atalaya, 1/2/2006, párr. 19. En la app va junto con
+  el paso de 1953.
 - **2006** — «Las personas de buen corazón se sienten atraídas a la adoración verdadera, pero no porque
   se meza a las naciones». La predicación del Reino «cumple un propósito doble»: sacude a las naciones
   y atrae a esas personas; «lo que las atrae a Jehová y a su adoración es la misma actividad que
@@ -558,6 +589,9 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
    aliados, identificados así por el Cuerpo Gobernante en 2018 (La Atalaya, mayo de 2020, párr. 9).
    El libro dp es «Prestemos atención a las profecías de Daniel» (como lo muestra wol.jw.org).
 9. ~~Ageo 2:7: qué dijo exactamente La Atalaya del 15/5/2006~~ — **resuelto** (4/12/2026).
+10. ~~Datos indirectos: el «esclavo malo» antes de 2013, Babilonia antes de 1963, Gog en 1953 y Ageo en
+    1953~~ — **resueltos** (4/12/2026). Gog y Ageo: lo de 1953 sale de La Atalaya de 1954 (en español,
+    wol.jw.org tiene La Atalaya desde 1950).
 
 **Comparación con `apocalipsis.js`** (4/12/2026): las tarjetas 🔗 dicen lo mismo que los campos
 `cambio`. El granizo (16:21) coincide con la tarjeta 5; el pensamiento de 17:17 y «paz y seguridad»
@@ -567,7 +601,7 @@ langostas de Joel 2, el fuego del cielo de 13:13 y las siete congregaciones) no 
 
 **Líneas del índice que no resultaron ser un cambio** (se pueden dejar fuera o como «se explicó»):
 2014 (limpieza del templo: confirma 2013), 2023 (Isaías 57:14: confirma 2016), 2024 (Mateo 24:40, 41),
-1953 (Gog: un discurso, sin identificar a Gog), 1961 (sangre: una medida de disciplina) y las fiestas
+1961 (sangre: una medida de disciplina) y las fiestas
 de 1928-1946 salvo la Navidad.
 
 **Fechas que no coinciden con el índice:** el índice pone 1972 para el templo espiritual; el artículo
