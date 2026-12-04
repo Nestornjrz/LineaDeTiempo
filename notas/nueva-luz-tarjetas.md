@@ -52,7 +52,16 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
 ## 2. El «esclavo fiel y prudente»
 **Textos:** Mateo 24:45-51; Lucas 12:42-48.
 
-- **Antes de 1927** — ⚠ No se encontró en lo leído qué se entendía.
+- **1881** — Russell (Watch Tower de octubre y noviembre de 1881): el «siervo fiel y prudente» es
+  colectivo, todo el cuerpo de Cristo ungido en la Tierra («Creemos que cada miembro de este cuerpo
+  de Cristo participa»).
+- **Antes de 1927** — Más de una década después de 1881, la esposa de Russell dijo en público que él
+  era el siervo fiel y prudente, y durante unos treinta años los Estudiantes de la Biblia en general
+  lo creyeron. Russell no rechazó esa opinión, pero evitó aplicarse el pasaje (Watch Tower,
+  15/7/1906: no afirmaba tener poder ni autoridad sobrenaturales). En la Watch Tower del 15/2/1927
+  «fue reafirmado» lo de 1881. *Fuente:* Proclamadores, cap. 10, «Cómo reciben instrucción los
+  siervos de Jehová» ([47/2](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/47/2);
+  <https://wol.jw.org/es/wol/d/r4/lp-s/1101993012>). No da la razón del cambio de 1927.
 - **1927** — El esclavo es el conjunto de cristianos ungidos que están en la Tierra. *Fuente:* La
   Atalaya, 1/2/1995, párr. 15 ([47/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/47/0)).
   Como se resume en 2013: Jesús lo nombró sobre sus domésticos en el Pentecostés del año 33; los
@@ -93,8 +102,17 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
   ungidos que vieron 1914 y los ungidos que verán el comienzo de la gran tribulación. Tuvo principio
   y tendrá fin, pero no se puede calcular cuánto dura. *Por qué:* el uso de la palabra en Éxodo 1:6.
   *Fuente:* La Atalaya, 15/4/2010, «El espíritu santo y el propósito de Jehová», párr. 13-14
-  ([154/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/154/0)). ⚠ No se encontró una explicación
-  posterior (p. ej., de 2014).
+  ([154/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/154/0)). (El texto de 2010 no dice
+  «dos grupos»: habla de vidas que se traslapan.)
+- **2014 · Ahora (la amplía)** — La generación «está compuesta por dos grupos de cristianos ungidos»:
+  los ungidos en 1914 o antes que vieron lo de ese año, y los ungidos mientras aún vivían algunos del
+  primer grupo; «no todos los ungidos de la actualidad forman parte de “esta generación”». La nota de
+  kr: los ungidos después de la muerte del último del primer grupo no forman parte; los del segundo
+  grupo ya son mayores, «aunque no todos morirán antes de que comience la gran tribulación».
+  *Fuentes:* La Atalaya, 15/1/2014, «¿Hasta cuándo pediremos “Venga tu reino”?», párr. 15-16
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/2014047>); ¡El Reino de Dios ya gobierna!, cap. 1, párr.
+  16-19 y nota c (<https://wol.jw.org/es/wol/d/r4/lp-s/1102014240>). El índice no tiene una línea
+  posterior a la de 2008; no se encontró nada que cambie la explicación de 2010.
 
 ## 4. La gran tribulación
 **Textos:** Mateo 24:8, 15-22, 29-31; Marcos 13:14; Lucas 21:20; Apocalipsis 17:16-18.
@@ -296,8 +314,12 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
 - **2013 · Ahora** — La inspección y limpieza empezó en 1914 y duró hasta principios de 1919: «Antes
   pensábamos que la inspección de Jesús había tenido lugar en 1918». *Fuente:* La Atalaya, 15/7/2013,
   «Estoy con ustedes todos los días», párr. 6 y nota
-  ([180/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/180/0)). ⚠ El artículo no dice por qué se
-  cambió de 1918 a 1914.
+  ([180/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/180/0)). La nota solo anuncia el cambio;
+  el artículo no explica por qué se dejó 1918. Lo que sí da (párr. 5-9): la inspección «abarcó un
+  espacio de tiempo» (Jesús limpió el templo dos veces: Mt 21:12, 13; Jn 2:14-17); la cosecha empezó
+  en 1914; y de 1914 a 1918 hubo pruebas y divisiones (muerte de Russell en 1916; en 1917, cuatro de
+  los siete miembros de la junta dejaron Betel), «una limpieza en toda regla». También «¿Quién es “el
+  esclavo fiel y discreto”?», párr. 7 y 12 ([177/6](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/177/6)).
 - **2014 · Ahora (Apocalipsis 11)** 🔗 — Los 1.260 días y los tres días y medio de Apocalipsis 11 caben
   en ese mismo periodo, entre 1914 y principios de 1919, sin fechas exactas (antes, «Magnífica
   culminación», cap. 25, los fechaba de diciembre de 1914 a junio de 1918). Los dos testigos son los
@@ -346,8 +368,11 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
 - **1886** — Russell: las «autoridades superiores» son las autoridades humanas; hay que obedecer las
   leyes y pagar impuestos, salvo cuando choquen con las leyes de Dios. *Fuente:* La Atalaya,
   1/5/1996, «Dios y el César», párr. 12 ([29/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/29/0)).
-- **1914-1915** — No se entendía bien la neutralidad: algunos se alistaron y otros pidieron servicio
-  no combatiente. En septiembre de 1915, The Watch Tower sugirió no alistarse. *Por qué:* «todos los
+- **1914-1915** — Los primeros Estudiantes de la Biblia pensaban que, si los reclutaban, debían
+  vestir el uniforme, llevar un arma e ir al frente y, «en el peor de los casos», «disparar al aire»
+  (La Atalaya, 15/5/1995, «Destellos de luz: grandes y pequeños (parte 2)», párr. 4,
+  <https://wol.jw.org/es/wol/d/r4/lp-s/1995365>). No se entendía bien la neutralidad: algunos se
+  alistaron y otros pidieron servicio no combatiente. En septiembre de 1915, The Watch Tower sugirió no alistarse. *Por qué:* «todos los
   que toman la espada perecerán por la espada» (Mt 26:52). *Fuentes:* La Atalaya, agosto de 2016,
   pág. 32, nota ([33/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/33/0)); ¡El Reino de Dios ya
   gobierna!, cap. 5, párr. 22.
@@ -368,7 +393,10 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
   ([98/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/98/0)).
 - **1996** — El servicio civil en lugar del militar es una decisión de conciencia de cada cristiano.
   *Fuente:* La Atalaya, 1/5/1996, «Paguemos al César las cosas del César», párr. 14-21
-  ([136/2](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/136/2)). ⚠ No se encontró qué se hacía antes.
+  ([136/2](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/136/2)). ⚠ No se encontró qué se hacía antes:
+  no lo dicen el artículo de 1996 ni el Anuario de 1997 (yb97 16), y la nota del párr. 19 remite a La
+  Atalaya del 1/10/1964, párr. 21, que habla en general de decidir por conciencia, no del servicio
+  civil.
 - **1983** — «No es aconsejable que los cristianos lleven, o tengan en su hogar o en otro sitio, un arma
   de fuego» para usarla contra agresores o intrusos, ni que aprendan artes marciales; se puede pedir
   protección a las autoridades (Ro 13:1, 4). Donde la ley lo permite, algunos tienen un arma para
@@ -383,8 +411,14 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
 ## 13. La sangre
 **Textos:** Génesis 9:3-6; Levítico 17:10-14; Deuteronomio 12:16, 23-25; Hechos 15:28, 29.
 
-- **Antes de 1944** — ⚠ No se encontró en lo leído qué se pensaba de las transfusiones.
+- **Antes de 1944** — Algunos Estudiantes de la Biblia pensaban que la prohibición de Hechos 15:28, 29
+  «era aplicable únicamente a los cristianos judíos»; Hechos 21:25 muestra que se dio también a los de
+  las naciones. *Fuente:* La Atalaya, 15/5/1995, «Destellos de luz: grandes y pequeños (parte 2)»,
+  párr. 10 ([87/6](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/87/6)). Sobre las transfusiones
+  antes de 1944 no se encontró nada: el índice no tiene líneas anteriores.
 - **1944** — Aceptar una transfusión equivale a comer sangre (publicado en La Atalaya del 15/4/1945).
+  *Contexto que da kr, párr. 14:* las transfusiones se usaban desde el siglo XIX, en 1937 se crearon
+  los bancos de sangre y la Segunda Guerra Mundial les dio un gran impulso.
   *Fuente:* ¡El Reino de Dios ya gobierna!, cap. 11, párr. 15
   ([86/2](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/86/2)).
 - **1945** — La Atalaya del 15/11/1945 explica la postura: la prohibición se dio a Noé (Gé 9:3-6), hay
@@ -507,13 +541,18 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
 ## Pendientes y observaciones
 
 **Pasos sin confirmar (⚠):**
-1. Esclavo fiel: qué se entendía antes de 1927.
-2. «Esta generación»: si hay una explicación posterior a 2010.
+1. ~~Esclavo fiel: qué se entendía antes de 1927~~ — **resuelto** (4/12/2026); la publicación no
+   da la razón del cambio de 1927.
+2. ~~«Esta generación»: si hay una explicación posterior a 2010~~ — **resuelto** (4/12/2026): la de
+   2014 la amplía, no la cambia.
 3. ~~Gran muchedumbre: leer 1884, 1932 (Jonadab), 1937, 1985 y 1986~~ — **resuelto** (4/12/2026).
 4. Autoridades superiores: ~~leer La Atalaya del 1/11/1983 (armas de fuego)~~ (**resuelto**,
-   4/12/2026); falta qué se hacía antes del servicio civil de 1996.
-5. Sangre: qué se pensaba antes de 1944.
-6. Templo: la razón del cambio de 1918 a 1914.
+   4/12/2026); falta qué se hacía antes del servicio civil de 1996 (buscado el 4/12/2026 sin
+   resultado en yb97, w96 1/5 y w64 1/10).
+5. Sangre: ~~qué se pensaba antes de 1944~~ (en parte: Hechos 15 solo para los judíos, w95 15/5);
+   sobre las transfusiones antes de 1944 no hay nada en lo leído.
+6. Templo: la razón del cambio de 1918 a 1914 — buscada el 4/12/2026: la publicación no la da; se
+   pusieron los argumentos del artículo para una inspección de varios años.
 7. Denario: qué cambió en 2024 (leer La Atalaya de enero de 2020, págs. 29-30).
 8. ~~Reyes del norte y del sur: quién es hoy el rey del norte~~ — **resuelto** (4/12/2026): Rusia y sus
    aliados, identificados así por el Cuerpo Gobernante en 2018 (La Atalaya, mayo de 2020, párr. 9).
