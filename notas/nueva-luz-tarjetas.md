@@ -185,14 +185,31 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
   ([257/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/257/0)).
 
 ## 7. La «gran muchedumbre» y las «otras ovejas»
-**Textos:** Apocalipsis 7:9-17; Juan 10:16; Apocalipsis 5:10.
+**Textos:** Apocalipsis 7:9-17; Juan 10:16; Apocalipsis 5:10; Apocalipsis 22:17; Juan 6:51-56.
 
+- **1884** — Las «otras ovejas» (Jn 10:16) son personas que tendrán la oportunidad de vivir en la
+  Tierra; «lo que sí entendieron bien es que las otras ovejas no eran simplemente cristianos
+  gentiles». Pero se pensaba que se recogerían después de que los ungidos recibieran su recompensa
+  celestial. *Fuente:* La Atalaya, 1/2/1995, «Una gran muchedumbre de adoradores verdaderos, ¿de dónde
+  vienen?», párr. 7 y 9 ([27/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/27/0)).
 - **Antes de 1935** — La gran muchedumbre iría al cielo, como una clase secundaria: cristianos menos
   fieles, que estarían «delante del trono» pero no reinarían. Los que vivirían en la Tierra
   aprenderían las normas de Jehová durante el Milenio. *Fuentes:* La Atalaya, septiembre de 2019,
   «“¡Miren!, una gran muchedumbre”», párr. 4-8 y 11
   ([68/2](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/68/2)); ¡El Reino de Dios ya gobierna!,
   cap. 2, nota.
+- **1932 (la clase de Jonadab)** — Jonadab, que se unió a Jehú contra la adoración falsa (2Re
+  10:15-17), representa a un grupo de hoy que vivirá en la Tierra y será protegido en Armagedón:
+  «Jehonadab representó o prefiguró a la clase de personas que ahora están en la Tierra». En 1935 se
+  vio que es la gran muchedumbre. *Fuentes:* ¡El Reino de Dios ya gobierna!, cap. 5, párr. 16
+  ([60/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/60/0)); Magnífica culminación, cap. 20,
+  párr. 4 ([60/3](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/60/3)). No dice qué se creía antes.
+  En la app no se marca como vigente (la de 1935 la recoge).
+- **1932 (la predicación)** — La invitación a decir «¡Ven!» (Ap 22:17) no se limita a los ungidos:
+  «No tienen que ser ungidos por el Señor para declarar el mensaje del Señor» (La Torre del Vigía,
+  noviembre de 1932). *Fuente:* La Atalaya, 15/2/2010, «“El espíritu y la novia siguen diciendo:
+  ‘¡Ven!’”», párr. 8-10 ([62/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/62/0)). Que antes se
+  limitaba a los ungidos solo se deduce de la tabla del artículo.
 - **1934** — Quien espera vivir en la Tierra debe bautizarse. *Fuente:* La Atalaya, 15/8/2009, «La
   vida eterna en la Tierra: resurge la esperanza», párr. 17
   ([64/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/64/0)).
@@ -205,7 +222,29 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
   *Fuentes:* La Atalaya, enero de 2021, «La gran muchedumbre de otras ovejas alaba a Dios y a Cristo»,
   párr. 1-5 ([68/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/68/0)); La Atalaya, septiembre de
   2019, párr. 9-12.
-- ⚠ Sin leer todavía: 1884 (las «otras ovejas»), 1932 (la clase de Jonadab), 1937, 1985 y 1986.
+- **1937** — Las otras ovejas pueden ocupar puestos de responsabilidad en la congregación: «Cuando en
+  1937 empezó a aumentar la cantidad de estas personas» y se vio su celo, se les pidió que ayudaran a
+  supervisar las congregaciones; no debe haber división entre ungidos y otras ovejas (Jn 10:16).
+  *Fuentes:* Proclamadores, cap. 15 ([73/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/73/0));
+  La Atalaya, 15/6/1987, «Pruebas y zarandeos en nuestros tiempos», párr. 9.
+- **1985** — Sobre la base del sacrificio de Jesús, «se declara justos como amigos de Dios a los
+  cristianos de las otras ovejas» (Ro 5:18; Snt 2:23). *Fuentes:* La Atalaya, 1/7/1995, «“El Israel
+  de Dios” y la “gran muchedumbre”», párr. 5
+  ([114/2](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/114/2)); La Atalaya, 15/2/2006, «Caminemos
+  en la senda de la iluminación progresiva», párr. 18. No dice qué se creía antes.
+- **Antes de 1986** — Jn 6:53 se aplicaba solo a los ungidos: «Por muchos años hemos explicado que
+  estas palabras aplican solo a los cristianos ungidos».
+- **1986 · Ahora** — También la gran muchedumbre participa en sentido figurado de la carne y la
+  sangre de Jesús (ejerce fe en su sacrificio, Jn 6:51-56): «Esa provisión no es solo para los
+  coherederos de Jesús». *Por qué cambió:* un estudio más profundo mostró que Jn 6:53 «tiene una
+  aplicación más amplia»; Jesús lo dijo en otro contexto y un año antes de instituir la Cena del
+  Señor, que sí se relaciona con los ungidos. *Fuentes:* La Atalaya, 15/2/1986, «El “pan de la vida”
+  al alcance de todos», párr. 10 y 12
+  ([116/2](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/116/2)), y «Preguntas de los lectores»,
+  págs. 30-31 ([116/4](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/116/4)); La Atalaya,
+  15/6/1987, párr. 13.
+- Ojo: en esta línea del índice los números /k no siguen el orden de las referencias (w95 1/7 15 es
+  /114/2; w86 15/2 son /116/2 y /116/4).
 
 ## 8. Quiénes resucitarán
 **Textos:** Juan 5:28, 29; Hechos 24:15; Daniel 12:2; Mateo 11:20-24; Judas 7.
@@ -330,7 +369,16 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
 - **1996** — El servicio civil en lugar del militar es una decisión de conciencia de cada cristiano.
   *Fuente:* La Atalaya, 1/5/1996, «Paguemos al César las cosas del César», párr. 14-21
   ([136/2](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/136/2)). ⚠ No se encontró qué se hacía antes.
-- ⚠ 1983 (armas de fuego): solo se sabe que La Atalaya del 1/11/1983 aclaró la postura; falta leerla.
+- **1983** — «No es aconsejable que los cristianos lleven, o tengan en su hogar o en otro sitio, un arma
+  de fuego» para usarla contra agresores o intrusos, ni que aprendan artes marciales; se puede pedir
+  protección a las autoridades (Ro 13:1, 4). Donde la ley lo permite, algunos tienen un arma para
+  protegerse de animales o para cazar, no por deporte. También trata los empleos en los que hay que
+  llevar armas (párr. 17-19). *Por qué:* Is 2:4; 1Pe 3:11; «El que se prepara para la violencia,
+  invita la violencia» (párr. 11). *Fuentes:* La Atalaya, 1/11/1983, «“Busque la paz y vaya en pos de
+  ella”», párr. 8-19 (<https://wol.jw.org/es/wol/d/r4/lp-s/1983528>); La Atalaya, 15/2/2006, párr. 20
+  ([112/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/112/0)), que dice que ese número «aclaró
+  nuestra postura con respecto al uso de las armas de fuego» (es el único artículo de ese número
+  sobre armas). No dice qué se hacía antes.
 
 ## 13. La sangre
 **Textos:** Génesis 9:3-6; Levítico 17:10-14; Deuteronomio 12:16, 23-25; Hechos 15:28, 29.
@@ -402,8 +450,9 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
 
 - **Antes de 2020 (los siglos intermedios)** — La rivalidad entre los dos reyes seguía de forma
   continua a lo largo de los siglos: en el siglo III, el rey del norte fue el emperador Aureliano
-  (270-275 e.c.) y el del sur, la reina Zenobia (267-272 e.c.), según el libro sobre la profecía de
-  Daniel (dp), caps. 13 y 14. *Fuente:* La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del
+  (270-275 e.c.) y el del sur, la reina Zenobia (267-272 e.c.), según el libro «Prestemos atención a
+  las profecías de Daniel» (dp), caps. 13 («Dos reyes en conflicto») y 14 («Los dos reyes cambian de
+  identidad»). *Fuente:* La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del
   fin», nota b.
 - **1993** — Después de la caída de la Unión Soviética, quién es ahora el rey del norte «no puede
   asegurarse». *Fuente:* La Atalaya, 1/11/1993, párr. 12
@@ -440,9 +489,13 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
   ([93/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/93/0)). ⚠ No se dice qué eran las «cosas».
 - **1993-2006** — Las «cosas deseables» son personas de las naciones que vienen a adorar a Jehová.
   *Fuentes:* La Atalaya, 1/11/1993, párr. 20; La Atalaya, 1/2/2006, párr. 19.
-- **Antes de 2021** — «En ocasiones dijimos» que lo que atrae a esas personas no es la sacudida de las
-  naciones. *Fuente:* La Atalaya, septiembre de 2021, nota (remite a «Preguntas de los lectores» de La
-  Atalaya del 15/5/2006).
+- **2006** — «Las personas de buen corazón se sienten atraídas a la adoración verdadera, pero no porque
+  se meza a las naciones». La predicación del Reino «cumple un propósito doble»: sacude a las naciones
+  y atrae a esas personas; «lo que las atrae a Jehová y a su adoración es la misma actividad que
+  sacude a las naciones». *Fuente:* La Atalaya, 15/5/2006, «Preguntas de los lectores», pág. 31
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/2006368>). La Atalaya de septiembre de 2021 (párr. 10, nota)
+  la cita: «En ocasiones dijimos que lo que hace que las personas de buen corazón se sientan atraídas
+  a Jehová no es la sacudida de todas las naciones».
 - **2021 · Ahora** — La sacudida de las naciones produce una reacción positiva: «las cosas valiosas»
   (personas de buen corazón) vienen a adorar a Jehová. *Por qué cambió:* Ageo 2:7-9 leído con Isaías
   2:2-4 y Miqueas 4:1, 2 («en los últimos días»). *Fuente:* La Atalaya, septiembre de 2021, «Sacudiré
@@ -456,16 +509,16 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
 **Pasos sin confirmar (⚠):**
 1. Esclavo fiel: qué se entendía antes de 1927.
 2. «Esta generación»: si hay una explicación posterior a 2010.
-3. Gran muchedumbre: leer 1884, 1932 (Jonadab), 1937, 1985 y 1986.
-4. Autoridades superiores: leer La Atalaya del 1/11/1983 (armas de fuego) y qué se hacía antes del
-   servicio civil de 1996.
+3. ~~Gran muchedumbre: leer 1884, 1932 (Jonadab), 1937, 1985 y 1986~~ — **resuelto** (4/12/2026).
+4. Autoridades superiores: ~~leer La Atalaya del 1/11/1983 (armas de fuego)~~ (**resuelto**,
+   4/12/2026); falta qué se hacía antes del servicio civil de 1996.
 5. Sangre: qué se pensaba antes de 1944.
 6. Templo: la razón del cambio de 1918 a 1914.
 7. Denario: qué cambió en 2024 (leer La Atalaya de enero de 2020, págs. 29-30).
 8. ~~Reyes del norte y del sur: quién es hoy el rey del norte~~ — **resuelto** (4/12/2026): Rusia y sus
    aliados, identificados así por el Cuerpo Gobernante en 2018 (La Atalaya, mayo de 2020, párr. 9).
-   Queda por confirmar el título exacto del libro dp.
-9. Ageo 2:7: qué dijo exactamente La Atalaya del 15/5/2006.
+   El libro dp es «Prestemos atención a las profecías de Daniel» (como lo muestra wol.jw.org).
+9. ~~Ageo 2:7: qué dijo exactamente La Atalaya del 15/5/2006~~ — **resuelto** (4/12/2026).
 
 **Comparación con `apocalipsis.js`** (4/12/2026): las tarjetas 🔗 dicen lo mismo que los campos
 `cambio`. El granizo (16:21) coincide con la tarjeta 5; el pensamiento de 17:17 y «paz y seguridad»

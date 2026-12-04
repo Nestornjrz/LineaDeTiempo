@@ -264,6 +264,8 @@ footer a{color:inherit; text-underline-offset:2px}
    ven los temas con sus textos bíblicos. */
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.flat().filter(k => k != null && k !== false)); return e; };
+// Cambia el contenido de un nodo sin escribir «null» por lo que falta y desplegando las listas
+const poner = (nodo, ...kids) => nodo.replaceChildren(...kids.flat().filter(k => k != null && k !== false));
 const SVGNS = 'http://www.w3.org/2000/svg';
 const sv = (tag, attrs = {}, ...kids) => {
   const e = document.createElementNS(SVGNS, tag);
@@ -441,7 +443,7 @@ function pintarLinea(){
 
 function verTip(nodo, t, lista){
   const tip = $('tip');
-  tip.replaceChildren(el('b', {textContent:`${anio(lista[0].x)} · ${t.nc || t.n}`}),
+  poner(tip, el('b', {textContent:`${anio(lista[0].x)} · ${t.nc || t.n}`}),
     lista.map(o => el('div', {}, o.x.amplia ? el('span', {className:'vg', textContent:'Lo amplía · '})
       : o.x.vig ? el('span', {className:'vg', textContent:'Vigente · '}) : null, o.x.c)));
   tip.hidden = false;
@@ -460,7 +462,7 @@ function pintarFicha(){
   const t = TEMA[sel], i = NUEVA_LUZ.indexOf(t);
   const primero = t.p[0], vigentes = t.p.filter(x => x.vig);
   const f = $('ficha');
-  f.replaceChildren(
+  poner(f,
     el('p', {className:'sup', textContent:GRUPO[t.g].n}),
     el('h2', {textContent:t.n}),
     el('div', {className:'caja bib'}, el('h4', {textContent:'📖 Textos de la Biblia'}), el('p', {}, textosBiblicos(t.r))),
