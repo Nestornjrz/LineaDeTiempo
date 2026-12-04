@@ -94,7 +94,7 @@ NUEVA_LUZ.forEach((t, k) => {
     if (!Array.isArray(x.f) || !x.f.length) error(`${q}: falta la fuente (f)`);
     else for (const f of x.f){
       if (!Array.isArray(f) || !f[0]) { error(`${q}: fuente mal escrita (${JSON.stringify(f)})`); continue; }
-      if (f[1] != null && !/^https:\/\/wol\.jw\.org\/es\//.test(nlEnlace(f[1]))) error(`${q}: el enlace «${f[1]}» no es de wol.jw.org en español`);
+      if (f[1] != null && !/^https:\/\/(wol|www)\.jw\.org\/es\//.test(nlEnlace(f[1]))) error(`${q}: el enlace «${f[1]}» no es de jw.org ni de wol.jw.org en español`);
     }
     if (!x.f?.some(f => f[1])) aviso(`${q}: ninguna fuente lleva enlace`);
   });

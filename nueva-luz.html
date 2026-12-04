@@ -247,7 +247,8 @@ footer a{color:inherit; text-underline-offset:2px}
 
 <footer>
   Todo lo que explica esta sección es interpretación, según las publicaciones de los testigos de Jehová
-  (<a href="https://wol.jw.org/es/" target="_blank" rel="noopener">wol.jw.org</a>), sobre todo el índice
+  (<a href="https://www.jw.org/es/" target="_blank" rel="noopener">jw.org</a> y
+  <a href="https://wol.jw.org/es/" target="_blank" rel="noopener">wol.jw.org</a>), sobre todo el índice
   <a href="https://wol.jw.org/es/wol/d/r4/lp-s/1200277174" target="_blank" rel="noopener">«Aclaración de creencias»</a>
   y los artículos que se citan en cada paso. Los textos bíblicos, según la Traducción del Nuevo Mundo.
 </footer>
@@ -315,7 +316,7 @@ function enlazar(s){
   if (i < s.length) out.push(s.slice(i));
   return out;
 }
-// Fuentes: «Fuente: A; B» con enlaces a wol.jw.org
+// Fuentes: «Fuente: A; B» con enlaces a wol.jw.org (o a jw.org, si aún no está en wol)
 const fuentes = f => el('p', {className:'fuentes'}, f.length > 1 ? 'Fuentes: ' : 'Fuente: ',
   f.flatMap(([t, u], i) => {
     const h = nlEnlace(u);

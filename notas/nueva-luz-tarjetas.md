@@ -479,13 +479,44 @@ En la app va en el grupo «La esperanza y la resurrección» (trata del llamamie
   La Atalaya, 15/2/2006, párr. 15.
 - **1961** — Se expulsa a quien acepte una transfusión y no se arrepienta. *Fuente:* Proclamadores,
   cap. 13. (Es una medida de disciplina, consecuencia de lo de 1945.)
-- **2000 · Ahora** — No se acepta sangre completa ni sus cuatro componentes principales (glóbulos
+- **2000** — No se acepta sangre completa ni sus cuatro componentes principales (glóbulos
   rojos, glóbulos blancos, plaquetas y plasma); las fracciones quedan a la conciencia de cada uno. No
   se guarda la propia sangre para transfundirla después («debe derramarse»: Le 17:13; Dt 12:16, 24);
   otros procedimientos con la propia sangre quedan a la conciencia. *Fuentes:* La Atalaya, 15/6/2000,
   «Preguntas de los lectores» ([142/2](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/142/2)); La
   Atalaya, 15/10/2000, «Preguntas de los lectores»
   ([143/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/143/0)).
+- **Marzo de 2026 · Ahora (la propia sangre)** — Informe 2 del Cuerpo Gobernante (20/3/2026): «un
+  cambio en nuestra postura sobre el uso de nuestra propia sangre». Cada cristiano decide «cómo se
+  usará su propia sangre en cualquier tratamiento o procedimiento médico y quirúrgico», incluso «si
+  permitirá o no que se le extraiga sangre, que se almacene y que luego se la vuelvan a introducir».
+  *Por qué:* Levítico 17:13 (derramar la sangre y cubrirla con polvo) es de la Ley mosaica
+  (Colosenses 2:13, 14); no estaba en lo que se le dijo a Noé ni en Hechos 15, y «la Biblia no dice
+  nada sobre el uso de la sangre de la propia persona» (Gálatas 6:5). *Fuentes:* el informe
+  (https://www.jw.org/es/noticias/region/internacionales/2026-Informe-2-del-Cuerpo-Gobernante/) y
+  «¿Cuál es la postura de los testigos de Jehová respecto al uso de la propia sangre en procedimientos
+  médicos?», Preguntas de los lectores
+  (https://www.jw.org/es/biblioteca/articulos/otros-temas/testigos-jehova-postura-uso-de-propia-sangre/;
+  saldrá en La Atalaya de junio de 2027). No se encontró en wol (4/12/2026), por eso el enlace es de
+  jw.org.
+- **Septiembre de 2026 · Ahora (los componentes principales)** — Informe 6 del Cuerpo Gobernante
+  (18/9/2026): «un cambio en nuestra postura sobre los componentes de la sangre». Cada cristiano decide
+  si acepta glóbulos rojos, glóbulos blancos, plasma o plaquetas de la sangre de otra persona (como
+  con las fracciones) y si dona sangre «siempre y cuando esté seguro de que únicamente se va a usar
+  para proporcionarle componentes o fracciones a otra persona». Sigue igual: no a las transfusiones
+  de sangre completa, no se dona para eso y no se come sangre. La congregación no interviene y nadie
+  juzga a otro. *Por qué:* el mismo principio que con la propia sangre; «la Biblia no habla
+  concretamente sobre los productos que se obtienen de la sangre», y el Cuerpo Gobernante no puede ir
+  «más allá de las cosas que están escritas» (1 Corintios 4:6; 2 Corintios 1:24); sigue siendo «un
+  tema muy serio». *Fuentes:* el informe
+  (https://www.jw.org/es/noticias/region/internacionales/2026-Informe-6-del-Cuerpo-Gobernante/);
+  «¿De qué maneras demostramos los testigos de Jehová que respetamos la vida?», Preguntas de los
+  lectores ([wol 501100139](https://wol.jw.org/es/wol/d/r4/lp-s/501100139); saldrá en un futuro
+  número de La Atalaya); tabla «Productos que se obtienen de la sangre completa»
+  ([wol 501100137](https://wol.jw.org/es/wol/d/r4/lp-s/501100137)).
+  *Ojo:* la lección 39 de «¡Disfrute de la vida para siempre!» en wol (4/12/2026) todavía dice «No
+  aceptamos» los cuatro componentes; el artículo anuncia una tarjeta de instrucciones médicas nueva.
+  Cuando salga el artículo en La Atalaya, cambiar los enlaces por el de La Atalaya.
 
 ## 14. Las celebraciones y la cruz
 **Textos:** 1 Corintios 10:14; 1 Juan 5:21; Juan 17:14-16.
@@ -655,7 +686,8 @@ el campo `cambio` ya dice que no se anunció como un cambio).
    4/12/2026); falta qué se hacía antes del servicio civil de 1996 (buscado el 4/12/2026 sin
    resultado en yb97, w96 1/5 y w64 1/10).
 5. Sangre: ~~qué se pensaba antes de 1944~~ (en parte: Hechos 15 solo para los judíos, w95 15/5);
-   sobre las transfusiones antes de 1944 no hay nada en lo leído.
+   sobre las transfusiones antes de 1944 no hay nada en lo leído. **Añadidos** (4/12/2026) los dos
+   cambios de 2026: la propia sangre (Informe 2) y los cuatro componentes principales (Informe 6).
 6. Templo: la razón del cambio de 1918 a 1914 — buscada el 4/12/2026: la publicación no la da; se
    pusieron los argumentos del artículo para una inspección de varios años.
 7. ~~Denario: qué cambió en 2024 (leer La Atalaya de enero de 2020, págs. 29-30)~~ — **hecho**
