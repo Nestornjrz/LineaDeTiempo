@@ -47,7 +47,10 @@ header h1{margin:0; font-size:20px; font-weight:700; margin-right:auto}
 .nobib[aria-pressed="true"]::before{background:currentColor; box-shadow:inset 0 0 0 2px var(--surface)}
 [hidden]{display:none !important}
 
-main{max-width:1180px; margin:0 auto; padding:16px 16px 56px}
+/* En pantallas grandes la página ocupa casi todo el ancho (hasta 1680 px); los párrafos de texto
+   corrido se quedan en un ancho cómodo de leer. */
+main{max-width:1680px; margin:0 auto; padding:16px 16px 56px}
+.ayuda, .cmp-sub, .sub, .nota{max-width:110ch}
 
 /* ---------- Aviso del modo y leyenda ---------- */
 .modo{
@@ -112,7 +115,9 @@ a.ref:hover{text-decoration:underline; text-underline-offset:2px}
 
 /* ---------- Pestaña «Estructura»: diagrama y ficha ---------- */
 .estructura{display:grid; grid-template-columns:minmax(0, 1fr); gap:20px}
-@media (min-width: 980px){ .estructura{grid-template-columns:minmax(0, 1fr) 380px} }
+/* El diagrama no necesita más de 560 px (solo lleva el título de cada parte); el resto del ancho es
+   para la ficha, que es la que tiene el texto */
+@media (min-width: 980px){ .estructura{grid-template-columns:minmax(480px, 560px) minmax(380px, 1fr)} }
 .ayuda{margin:0 0 12px; font-size:14px; color:var(--muted)}
 #diagrama{position:relative; user-select:none}
 #diagrama .cab{position:sticky; top:var(--head, 56px); z-index:6; height:44px; background:var(--bg)}
@@ -167,6 +172,17 @@ svg .cadena-t{fill:var(--accent); font-size:10.5px; font-weight:700}
   background:none; border:0; border-radius:8px}
 #ficha .cerrar:hover{background:var(--grid)}
 @media (min-width: 980px){ #ficha .cerrar{display:none} }
+/* Ficha ancha (PC): dos columnas. A la izquierda, lo que dice la Biblia; a la derecha, la
+   interpretación. Si la interpretación está oculta, lo bíblico se reparte en las dos columnas. */
+#ficha{container:ficha / inline-size}
+@media (min-width: 980px){
+  @container ficha (min-width: 700px){
+    #ficha .cuerpo.dos{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:0 16px; align-items:start}
+    #ficha .cuerpo:not(.dos) .col-bib{columns:2; column-gap:16px; margin-top:10px}
+    #ficha .cuerpo:not(.dos) .col-bib > .caja{margin:0 0 10px}   /* así las dos columnas empiezan a la misma altura */
+    #ficha .col-bib > *{break-inside:avoid}
+  }
+}
 #ficha .sup{margin:0; font-size:12.5px; color:var(--muted)}
 #ficha h2{margin:2px 0 4px; font-size:19px; line-height:1.25}
 #ficha h3{margin:14px 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted)}
@@ -479,7 +495,7 @@ tr.int .fila{color:var(--int)}
 @media (max-width: 559px){ .tabs{flex-wrap:wrap} .tabs button{white-space:nowrap; padding:6px 9px} }
 .nota a{color:inherit; text-underline-offset:2px}
 
-footer{max-width:1180px; margin:0 auto; padding:0 16px 28px; font-size:13px; color:var(--muted)}
+footer{max-width:1680px; margin:0 auto; padding:0 16px 28px; font-size:13px; color:var(--muted)}
 footer a{color:inherit; text-underline-offset:2px}
 @media (max-width: 559px){
   header h1{font-size:17px}
@@ -520,9 +536,9 @@ footer a{color:inherit; text-underline-offset:2px}
 
   <!-- Estructura: el libro como una franja de capítulos, con sus visiones y las series de siete -->
   <section id="p-estructura" role="tabpanel" aria-labelledby="tab-estructura">
+    <p class="ayuda">El libro, de arriba abajo: cada capítulo ocupa según sus versículos. A la izquierda, las partes del libro; a la derecha, las series de siete: las congregaciones, los sellos, las trompetas y los tazones (la barrita fina marca su pasaje). Toca una parte o un número para ver su ficha. La Biblia no numera las visiones: la división en 16 es la de las publicaciones y sirve para orientarse.</p>
     <div class="estructura">
       <div>
-        <p class="ayuda">El libro, de arriba abajo: cada capítulo ocupa según sus versículos. A la izquierda, las partes del libro; a la derecha, las series de siete: las congregaciones, los sellos, las trompetas y los tazones (la barrita fina marca su pasaje). Toca una parte o un número para ver su ficha. La Biblia no numera las visiones: la división en 16 es la de las publicaciones y sirve para orientarse.</p>
         <div id="diagrama"><div class="cab" id="cab"></div><div id="lienzo"></div></div>
       </div>
       <aside id="ficha" aria-live="polite"></aside>
@@ -799,11 +815,11 @@ function fichaVision(v){
     el('p', {className:'sup'}, (v.num ? `Visión ${v.num} de 16 · ` : '') + 'Apocalipsis ', aRef(txtRef(v.de, v.a), v.de[0], v.de[1])),
     el('h2', {textContent:v.n}),
     cajaBib(v.b),
-    items.length ? [el('h3', {textContent:'Las series de siete en esta parte'}),
+    items.length ? el('div', {className:'grupo'}, el('h3', {textContent:'Las series de siete en esta parte'}),
       el('div', {className:'chips'}, items.map(({s, it}) => el('button', {type:'button', className:'chip', onclick:() => elegir('item', `${s.id}-${it.k}`)},
-        el('b', {textContent:`${s.ico} ${it.k}`}), it.n)))] : null,
-    sims.length ? [el('h3', {textContent:'Símbolos'}),
-      el('div', {className:'chips'}, sims.map(s => el('button', {type:'button', className:'chip', textContent:s.n, onclick:() => verSimbolo(s.id)})))] : null,
+        el('b', {textContent:`${s.ico} ${it.k}`}), it.n)))) : null,
+    sims.length ? el('div', {className:'grupo'}, el('h3', {textContent:'Símbolos'}),
+      el('div', {className:'chips'}, sims.map(s => el('button', {type:'button', className:'chip', textContent:s.n, onclick:() => verSimbolo(s.id)})))) : null,
     cajaInt(interp),
     el('div', {className:'navv'},
       el('button', {type:'button', disabled:i === 0, textContent:'← Anterior', onclick:() => elegir('vision', VISIONES[i - 1].id)}),
@@ -822,8 +838,8 @@ function fichaItem(id){
     it.m ? cajaMensaje(it) : null,
     cajaBib(serie.b, serie.n),
     cajaInt([].concat(it.i || [], serie.i || [])),
-    el('h3', {textContent:'Está en'}),
-    el('div', {className:'chips'}, el('button', {type:'button', className:'chip', onclick:() => elegir('vision', v.id)}, el('b', {textContent:nombreVision(v)}), v.num ? v.n : '')),
+    el('div', {className:'grupo'}, el('h3', {textContent:'Está en'}),
+      el('div', {className:'chips'}, el('button', {type:'button', className:'chip', onclick:() => elegir('vision', v.id)}, el('b', {textContent:nombreVision(v)}), v.num ? v.n : ''))),
     el('div', {className:'navv'},
       el('button', {type:'button', disabled:idx === 0, textContent:'← Anterior', onclick:() => elegir('item', `${serie.id}-${it.k - 1}`)}),
       el('button', {type:'button', disabled:idx === 6, textContent:'Siguiente →', onclick:() => elegir('item', `${serie.id}-${it.k + 1}`)})),
@@ -835,7 +851,15 @@ function pintarFicha(){
   if (sel.tipo === 'item'){ const {serie} = itemPorId(sel.id); col = COLOR_SERIE[serie.id]; cont = fichaItem(sel.id); }
   else { const v = VISIONES.find(x => x.id === sel.id); col = colorVision(v); cont = fichaVision(v); }
   f.style.setProperty('--col', col);
-  f.replaceChildren(el('button', {type:'button', className:'cerrar', 'aria-label':'Cerrar', textContent:'✕', onclick:() => f.classList.remove('open')}), ...cont.flat(2).filter(Boolean));
+  // Se reparte en: título, lo bíblico (col-bib), la interpretación (col-int) y los botones de abajo.
+  // En la PC, si la ficha es ancha, col-bib y col-int van una al lado de la otra (ver el CSS).
+  const partes = cont.flat(2).filter(Boolean), es = (n, c) => n.classList.contains(c);
+  const cab = partes.filter(n => es(n, 'sup') || n.tagName === 'H2'), pie = partes.filter(n => es(n, 'navv'));
+  const int = partes.find(n => es(n, 'int')), oculta = partes.filter(n => es(n, 'oculta'));
+  const bib = partes.filter(n => !cab.includes(n) && !pie.includes(n) && n !== int && !oculta.includes(n));
+  f.replaceChildren(el('button', {type:'button', className:'cerrar', 'aria-label':'Cerrar', textContent:'✕', onclick:() => f.classList.remove('open')}), ...cab,
+    el('div', {className:'cuerpo' + (int ? ' dos' : '')}, el('div', {className:'col-bib'}, ...bib), int ? el('div', {className:'col-int'}, int) : null),
+    ...oculta, ...pie);
 }
 function elegir(tipo, id, abrir = true){
   sel = {tipo, id};
