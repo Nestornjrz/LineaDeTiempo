@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nueva luz · Personajes de la Biblia</title>
+<meta name="description" content="Cómo las publicaciones de los testigos de Jehová han ido ajustando su explicación de algunas profecías y enseñanzas: lo que se explicaba antes, lo que se explica ahora y por qué cambió.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16140f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Personajes">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* Los mismos colores que «Apocalipsis en gráficos»: lo bíblico en azul (borde lleno) y la
+   interpretación de las publicaciones en naranja (borde punteado). */
+:root{ --bib:var(--c-profp); --int:var(--c-cristo); }
+
+/* ---------- Encabezado ---------- */
+header{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  padding:10px 16px; background:var(--bg); border-bottom:1px solid var(--line);
+}
+header h1{margin:0; font-size:20px; font-weight:700; margin-right:auto}
+.home{
+  display:grid; place-items:center; width:34px; height:34px; flex:none;
+  color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:9px;
+}
+.home:hover{border-color:var(--accent)}
+.home svg{width:18px; height:18px}
+.tabs{display:flex; gap:4px; padding:3px; background:var(--grid); border-radius:10px}
+.tabs button{
+  font:inherit; font-size:14px; font-weight:600; padding:6px 14px; cursor:pointer; border:0; border-radius:8px;
+  color:var(--muted); background:none;
+}
+.tabs button[aria-selected="true"]{color:var(--text); background:var(--surface); box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.nobib{
+  font:inherit; font-size:14px; padding:6px 12px; cursor:pointer; border-radius:8px;
+  color:var(--text); background:var(--surface); border:1.5px solid var(--line);
+}
+.nobib::before{content:''; display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:-1px;
+  border:1.5px solid currentColor; border-radius:3px}
+.nobib[aria-pressed="true"]{border-color:var(--int); color:var(--int)}
+.nobib[aria-pressed="true"]::before{background:currentColor; box-shadow:inset 0 0 0 2px var(--surface)}
+[hidden]{display:none !important}
+
+main{max-width:1680px; margin:0 auto; padding:16px 16px 56px}
+.ayuda{max-width:110ch; margin:0 0 10px; font-size:14px; color:var(--muted)}
+
+/* ---------- Aviso del modo ---------- */
+.modo{
+  display:flex; gap:12px; align-items:flex-start; padding:12px 14px; margin-bottom:14px;
+  background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--bib); border-radius:10px;
+}
+.modo.con{border-left-color:var(--int)}
+.modo .ic{font-size:22px; line-height:1}
+.modo p{margin:0; max-width:110ch}
+.modo p + p{margin-top:4px; font-size:13.5px; color:var(--muted)}
+.modo button{font:inherit; font-size:13.5px; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px}
+.modo button.activar{margin-top:6px; padding:7px 14px; font-weight:600; text-decoration:none; color:var(--surface); background:var(--int); border-radius:8px}
+.modo button.activar:hover{filter:brightness(1.08)}
+
+/* ---------- Recuadros ---------- */
+.caja{margin:10px 0 0; padding:9px 11px; border-radius:9px; font-size:14.5px}
+.caja h4{margin:0 0 3px; font-size:11.5px; text-transform:uppercase; letter-spacing:.5px}
+.caja p{margin:0}
+.caja.bib{background:color-mix(in srgb, var(--bib) 8%, var(--surface)); border:1.5px solid color-mix(in srgb, var(--bib) 55%, transparent)}
+.caja.bib h4{color:var(--bib)}
+a.ref{color:var(--bib); font-weight:600; text-decoration:none}
+a.ref:hover{text-decoration:underline; text-underline-offset:2px}
+
+/* ---------- Sin la interpretación: los temas con sus textos bíblicos ---------- */
+.tit{margin:6px 0 10px; font-size:17px}
+.lista-oculta{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:12px}
+.tema-o{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+.tema-o .g{font-size:12px; color:var(--muted)}
+.tema-o h3{margin:2px 0 0; font-size:16px}
+.tema-o p{margin:6px 0 0; font-size:14px}
+
+/* ---------- Leyenda ---------- */
+.leyenda{display:flex; flex-wrap:wrap; gap:6px 18px; margin:0 0 12px; font-size:13px; color:var(--muted)}
+.leyenda span{display:inline-flex; align-items:center; gap:6px}
+.leyenda svg{flex:none; overflow:visible}
+
+/* ---------- Pestaña «Por temas»: línea de tiempo y ficha ---------- */
+.temas{display:grid; grid-template-columns:minmax(0, 1fr); gap:20px; align-items:start}
+/* En la PC la ficha va a la derecha, fija mientras se recorre la línea de tiempo */
+@media (min-width: 1000px){
+  .temas{grid-template-columns:minmax(0, 1fr) clamp(400px, 36vw, 620px)}
+  #ficha{position:sticky; top:calc(var(--head, 56px) + 12px); max-height:calc(100vh - var(--head, 56px) - 24px);
+    overflow-y:auto; overscroll-behavior:contain}
+}
+#linea{position:relative; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:4px 0 6px; min-height:200px}
+#linea svg{display:block; overflow:visible}
+#linea text{font-family:inherit}
+.eje text{font-size:11px; fill:var(--muted); text-anchor:middle}
+.eje text.hoy{fill:var(--text); font-weight:700}
+.eje line{stroke:var(--grid); stroke-width:1}
+.eje line.hoy{stroke:var(--axis); stroke-dasharray:3 3}
+.grupo-t{font-size:11px; font-weight:700; fill:var(--muted); letter-spacing:.5px; text-transform:uppercase}
+.fila{cursor:pointer; outline:none}
+.fila .fondo{fill:transparent}
+.fila:hover .fondo{fill:var(--grid); fill-opacity:.55}
+.fila.sel .fondo{fill:var(--grid); fill-opacity:1}
+.fila:focus-visible .fondo{stroke:var(--accent); stroke-width:2}
+.fila .nom{font-size:13.5px; fill:var(--text)}
+.fila.sel .nom{font-weight:700}
+.tramo{stroke:var(--axis); stroke-width:3; stroke-linecap:round}
+.tramo.hoy{stroke:var(--int); stroke-width:3.5}
+.entrada{stroke:var(--axis); stroke-width:3; stroke-linecap:round; stroke-dasharray:0.5 5}
+.punto{fill:var(--muted); stroke:var(--surface); stroke-width:2}
+.punto.vig{fill:var(--int)}
+.punto.amplia{fill:var(--surface); stroke:var(--int)}
+.fila.sel .punto.on{stroke:var(--text); stroke-width:2.5}
+.toque{fill:transparent}
+.anio{font-size:10.5px; fill:var(--muted); text-anchor:middle}
+.anio.vig{fill:var(--text); font-weight:700}
+
+/* Globo con el año y el resumen al pasar por un punto */
+.tip{position:fixed; z-index:50; max-width:320px; padding:7px 10px; font-size:13px; line-height:1.35; pointer-events:none;
+  color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:8px; box-shadow:var(--shadow)}
+.tip b{display:block; margin-bottom:2px}
+.tip div + div{margin-top:3px}
+.tip .vg{color:var(--int); font-weight:700}
+
+/* ---------- Ficha del tema ---------- */
+#ficha{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px 16px; scroll-margin-top:calc(var(--head, 56px) + 8px)}
+#ficha .sup{margin:0; font-size:12.5px; color:var(--muted)}
+#ficha h2{margin:2px 0 4px; font-size:21px; line-height:1.2}
+#ficha h3{margin:16px 0 0; font-size:13px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted)}
+.antes-ahora{display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; margin:10px 0 0; align-items:start}
+.aa{padding:9px 11px; border-radius:9px; font-size:14px}
+.aa h4{margin:0 0 4px; font-size:11.5px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted)}
+.aa p{margin:0}
+.aa ul{margin:0; padding-left:18px}
+.aa li + li{margin-top:4px}
+.aa.antes{background:var(--bg); border:1.5px dashed var(--axis)}
+.aa.ahora{background:color-mix(in srgb, var(--int) 8%, var(--surface)); border:1.5px dashed var(--int)}
+.aa.ahora h4{color:var(--int)}
+ol.pasos{list-style:none; position:relative; margin:10px 0 0; padding:0}
+ol.pasos::before{content:''; position:absolute; left:6px; top:10px; bottom:18px; width:2px; background:var(--line)}
+.paso{position:relative; padding:6px 8px 12px 30px; border-radius:8px; scroll-margin-top:calc(var(--head, 56px) + 8px)}
+.paso::before{content:''; position:absolute; left:0; top:10px; width:10px; height:10px; border-radius:50%;
+  background:var(--muted); border:2px solid var(--surface)}
+.paso.vig::before{background:var(--int)}
+.paso.amplia::before{background:var(--surface); box-shadow:inset 0 0 0 2px var(--int)}
+.paso.on{background:color-mix(in srgb, var(--accent) 9%, transparent)}
+.paso .cab{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px}
+.paso .ano{font-weight:800; font-size:15px}
+.paso .sub{font-size:13px; font-weight:600; color:var(--muted)}
+.chip{display:inline-block; padding:0 7px; border-radius:10px; font-size:11.5px; font-weight:700; border:1px solid currentColor; white-space:nowrap}
+.chip.vg{color:var(--int)}
+.chip.am{color:var(--muted)}
+.paso p{margin:4px 0 0; font-size:14.5px}
+.paso .por{margin-top:6px; padding:6px 9px; font-size:13.5px; border-radius:6px; background:color-mix(in srgb, var(--int) 9%, transparent)}
+.paso .fuentes{margin:5px 0 0; font-size:12.5px; color:var(--muted)}
+.paso .fuentes a, .nota-t a:not(.ref){color:inherit; text-underline-offset:2px}
+.nota-t{margin:4px 0 0; padding:8px 10px; font-size:13.5px; border-radius:8px; background:var(--bg); border:1px solid var(--line)}
+.ir{margin:12px 0 0}
+.ir a{color:var(--accent); font-weight:600; text-underline-offset:2px}
+.navt{display:flex; gap:8px; justify-content:space-between; margin-top:14px}
+.navt button{font:inherit; font-size:13.5px; padding:6px 12px; border-radius:8px; cursor:pointer; color:var(--text); background:var(--bg); border:1px solid var(--line)}
+.navt button:hover:not(:disabled){border-color:var(--accent)}
+.navt button:disabled{opacity:.4; cursor:default}
+
+/* ---------- Pestaña «Por años» ---------- */
+.decadas{display:flex; align-items:flex-end; gap:4px; height:150px; margin:4px 0 8px; padding:10px 10px 0;
+  background:var(--surface); border:1px solid var(--line); border-radius:12px}
+.dec{flex:1; min-width:0; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:2px;
+  padding:0 0 4px; font:inherit; color:var(--muted); background:none; border:0; border-radius:6px; cursor:pointer}
+.dec:hover{background:var(--grid)}
+.dec:disabled{cursor:default; background:none}
+.dec .n{font-size:11.5px; font-weight:700; color:var(--text)}
+.dec .barra{display:flex; flex-direction:column; gap:2px; width:min(70%, 34px)}
+.dec .barra i{display:block; background:var(--axis)}
+.dec .barra i:first-child{border-radius:4px 4px 0 0}
+.dec .barra i.vg{background:var(--int)}
+.dec .d{font-size:10.5px; margin-top:3px}
+.anos{max-width:920px}
+.anos h3{margin:20px 0 6px; font-size:15px; scroll-margin-top:calc(var(--head, 56px) + 8px)}
+.anos ul{list-style:none; margin:0; padding:0}
+.anos li + li{margin-top:2px}
+.item-a{display:grid; grid-template-columns:62px 1fr; gap:1px 10px; width:100%; padding:7px 9px; font:inherit; text-align:left; cursor:pointer;
+  color:var(--text); background:none; border:0; border-left:3px solid var(--axis); border-radius:0 7px 7px 0}
+.item-a.vig{border-left-color:var(--int)}
+.item-a:hover{background:var(--grid)}
+.item-a .y{grid-row:span 2; font-weight:800}
+.item-a .tm{font-size:12.5px; font-weight:700; color:var(--muted)}
+.item-a .tm .chip{margin-left:6px; font-size:11px}
+
+footer{max-width:1680px; margin:0 auto; padding:0 16px 28px; font-size:13px; color:var(--muted)}
+footer a{color:inherit; text-underline-offset:2px}
+@media (max-width: 559px){
+  header h1{font-size:17px}
+  .tabs button{padding:6px 10px}
+  .decadas{gap:1px; padding:8px 4px 0}
+  .dec .d{font-size:9px}
+}
+</style>
+</head>
+<body>
+<header id="head">
+  <a class="home" href="index.html" title="Inicio" aria-label="Inicio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>
+  </a>
+  <h1>Nueva luz</h1>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Vistas">
+    <button role="tab" id="tab-temas" aria-selected="true" aria-controls="p-temas">Por temas</button>
+    <button role="tab" id="tab-anos" aria-selected="false" aria-controls="p-anos">Por años</button>
+  </nav>
+  <button id="noBib" class="nobib" type="button" aria-pressed="false"
+    title="Muestra también la explicación de las publicaciones de los testigos de Jehová, que no está en la Biblia">Mostrar lo que no está en la Biblia</button>
+</header>
+
+<main>
+  <div class="modo" id="modo" role="status"></div>
+
+  <!-- Sin la interpretación: solo los temas y sus textos bíblicos -->
+  <section id="p-oculto" aria-label="Temas"></section>
+
+  <!-- Por temas: una fila por tema con los años de cada explicación, y la ficha del tema -->
+  <section id="p-temas" role="tabpanel" aria-labelledby="tab-temas">
+    <p class="ayuda">Cada fila es un tema. Cada punto es un año en que las publicaciones explicaron o ajustaron
+      su entendimiento, y la línea naranja va desde el último ajuste hasta hoy. Toca un tema o un punto para ver lo
+      que se explicaba antes, lo que se explica ahora y por qué cambió.</p>
+    <div class="leyenda" aria-label="Leyenda">
+      <span><svg width="14" height="14" aria-hidden="true"><circle class="punto" cx="7" cy="7" r="5.5"/></svg>Explicación anterior</span>
+      <span><svg width="14" height="14" aria-hidden="true"><circle class="punto vig" cx="7" cy="7" r="5.5"/></svg>Explicación vigente</span>
+      <span><svg width="14" height="14" aria-hidden="true"><circle class="punto amplia" cx="7" cy="7" r="5"/></svg>La amplía sin cambiarla</span>
+      <span><svg width="26" height="8" aria-hidden="true"><line class="tramo hoy" x1="2" y1="4" x2="24" y2="4"/></svg>Desde el último ajuste hasta hoy</span>
+      <span><svg width="26" height="8" aria-hidden="true"><line class="entrada" x1="2" y1="4" x2="24" y2="4"/></svg>Lo que se explicaba antes (sin año)</span>
+    </div>
+    <div class="temas">
+      <div id="linea"></div>
+      <article id="ficha" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <!-- Por años: los ajustes en orden, por décadas -->
+  <section id="p-anos" role="tabpanel" aria-labelledby="tab-anos" hidden></section>
+</main>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<footer>
+  Todo lo que explica esta sección es interpretación, según las publicaciones de los testigos de Jehová
+  (<a href="https://wol.jw.org/es/" target="_blank" rel="noopener">wol.jw.org</a>), sobre todo el índice
+  <a href="https://wol.jw.org/es/wol/d/r4/lp-s/1200277174" target="_blank" rel="noopener">«Aclaración de creencias»</a>
+  y los artículos que se citan en cada paso. Los textos bíblicos, según la Traducción del Nuevo Mundo.
+</footer>
+
+<script src="nueva-luz.js"></script>
+<script>
+/* ===================== NUEVA LUZ =====================
+   Dos vistas con los datos de nueva-luz.js:
+   - Por temas: una línea de tiempo con una fila por tema (los puntos son los años de cada
+     explicación) y la ficha del tema: lo de antes, lo de ahora y por qué cambió, con sus fuentes.
+   - Por años: los ajustes en orden, agrupados por décadas, con un gráfico de cuántos hubo en cada una.
+   Todo es interpretación de las publicaciones, así que solo se ve con «Mostrar lo que no está en
+   la Biblia» (la misma preferencia, localStorage «noBiblico», que el resto de la app). Sin ella se
+   ven los temas con sus textos bíblicos. */
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.flat().filter(k => k != null && k !== false)); return e; };
+const SVGNS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs = {}, ...kids) => {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, v);
+  e.append(...kids.flat().filter(k => k != null && k !== false));
+  return e;
+};
+let VER_INT = (() => { try { return localStorage.getItem('noBiblico') === '1'; } catch (e) { return false; } })();
+
+const GRUPO = Object.fromEntries(NL_GRUPOS.map(g => [g.id, g]));
+const TEMA = Object.fromEntries(NUEVA_LUZ.map(t => [t.id, t]));
+const HOY = Math.max(new Date().getFullYear(), ...NUEVA_LUZ.flatMap(t => t.p.map(x => x.d || 0)));
+const anio = x => x.ver || String(x.d);
+let sel = NUEVA_LUZ[0].id, pasoSel = null, pestana = 'temas', fichaDe = null;
+
+/* ---------- Referencias bíblicas (enlaces a la TNM en wol.jw.org) ---------- */
+const TNMB = (n, c, v) => `https://wol.jw.org/es/wol/b/r4/lp-s/nwt/${n}/${c}` + (v ? `#v=${n}:${c}:${v}` : '');
+const UN_CAPITULO = new Set(['Abd', 'Flm', '2Jn', '3Jn', 'Jud']);   // en estos, «Jud 7» es el versículo 7
+const enlaceRef = (abr, num, ver, texto) => {
+  const [n, nombre] = NL_LIBROS[abr];
+  const c = UN_CAPITULO.has(abr) ? 1 : num, v = UN_CAPITULO.has(abr) ? num : ver;
+  return el('a', {className:'ref', href:TNMB(n, c, v), target:'_blank', rel:'noopener', textContent:texto,
+    title:`Leer ${nombre} ${UN_CAPITULO.has(abr) ? num : num + (ver ? ':' + ver : '')} en la Traducción del Nuevo Mundo`});
+};
+// Los textos del tema («Mt 24:45-51; Lu 12:42-48»), con el nombre completo de cada libro
+function textosBiblicos(r){
+  const out = [];
+  r.split(';').map(x => x.trim()).filter(Boolean).forEach((p, i) => {
+    if (i) out.push('; ');
+    const m = p.match(/^(\S+) ((\d+)(?::(\d+))?.*)$/);
+    if (!m || !NL_LIBROS[m[1]]) return out.push(p);
+    out.push(enlaceRef(m[1], +m[3], m[4] ? +m[4] : null, `${NL_LIBROS[m[1]][1]} ${m[2]}`));
+  });
+  return out;
+}
+// Dentro de un texto: «(Heb 2:10-12)» → enlace
+const ABREV = Object.keys(NL_LIBROS).sort((a, b) => b.length - a.length).join('|');
+const RE_REF = new RegExp(`(?<![\\p{L}\\d])(${ABREV}) (\\d+)(?::(\\d+)(?:[-–]\\d+)?(?:, \\d+(?:[-–]\\d+)?)*)?(?![\\p{L}\\d])`, 'gu');
+function enlazar(s){
+  const out = [];
+  let i = 0;
+  for (const m of s.matchAll(RE_REF)){
+    if (m.index > i) out.push(s.slice(i, m.index));
+    out.push(enlaceRef(m[1], +m[2], m[3] ? +m[3] : null, m[0]));
+    i = m.index + m[0].length;
+  }
+  if (i < s.length) out.push(s.slice(i));
+  return out;
+}
+// Fuentes: «Fuente: A; B» con enlaces a wol.jw.org
+const fuentes = f => el('p', {className:'fuentes'}, f.length > 1 ? 'Fuentes: ' : 'Fuente: ',
+  f.flatMap(([t, u], i) => {
+    const h = nlEnlace(u);
+    return [i ? '; ' : null, h ? el('a', {href:h, target:'_blank', rel:'noopener', textContent:t}) : t];
+  }));
+
+/* ---------- Aviso del modo ---------- */
+function pintarModo(){
+  const m = $('modo');
+  m.classList.toggle('con', VER_INT);
+  $('noBib').setAttribute('aria-pressed', VER_INT);
+  m.replaceChildren(
+    el('span', {className:'ic', textContent:VER_INT ? '💡' : '📖'}),
+    el('div', {}, VER_INT
+      ? [el('p', {}, el('b', {textContent:'Todo lo de esta sección es interpretación de las publicaciones: no está en la Biblia.'})),
+         el('p', {}, 'Muestra cómo las publicaciones de los testigos de Jehová han ido ajustando su explicación de algunas profecías y enseñanzas, con la fuente de cada paso. Solo los textos bíblicos (en azul) son de la Biblia. ',
+           el('button', {type:'button', textContent:'Ocultarla', onclick:() => ponerInt(false)}))]
+      : [el('p', {}, el('b', {textContent:'Esta sección es toda interpretación, así que está oculta mientras ves solo lo que dice la Biblia.'})),
+         el('p', {}, 'Muestra cómo las publicaciones de los testigos de Jehová han ido ajustando su explicación de algunas profecías y enseñanzas: lo que se explicaba antes, lo que se explica ahora y por qué cambió. Nada de eso lo dice la Biblia. Abajo están los temas con sus textos bíblicos.'),
+         el('button', {type:'button', className:'activar', textContent:'Mostrar lo que no está en la Biblia', onclick:() => ponerInt(true)})]));
+}
+function ponerInt(v){
+  VER_INT = v;
+  try { v ? localStorage.setItem('noBiblico', '1') : localStorage.removeItem('noBiblico'); } catch (e) {}
+  pintarTodo();
+}
+$('noBib').addEventListener('click', () => ponerInt(!VER_INT));
+
+/* ---------- Sin la interpretación: los temas y sus textos ---------- */
+function pintarOculto(){
+  $('p-oculto').replaceChildren(
+    el('h2', {className:'tit', textContent:'Los temas y sus textos bíblicos'}),
+    el('div', {className:'lista-oculta'}, NUEVA_LUZ.map(t => el('div', {className:'tema-o'},
+      el('span', {className:'g', textContent:GRUPO[t.g].n}),
+      el('h3', {textContent:t.n}),
+      el('p', {}, '📖 ', textosBiblicos(t.r))))));
+}
+
+/* ===================== POR TEMAS ===================== */
+/* La línea de tiempo: un eje de años (de 1875 a hoy) y una fila por tema, agrupadas.
+   En cada fila, un punto por año con explicación (gris si ya no está vigente, naranja si lo está,
+   hueco si solo la amplía), tramos grises entre los puntos y un tramo naranja desde el último
+   hasta hoy. Si el primer paso no tiene año («Antes de…»), una línea de puntos lleva hasta el
+   primer año. */
+function pintarLinea(){
+  const caja = $('linea');
+  const W = caja.clientWidth;
+  if (!W) return;
+  const estrecho = W < 640;
+  const LBL = estrecho ? 0 : Math.round(Math.min(230, Math.max(160, W * 0.24)));
+  const Y0 = 1875, Y1 = HOY + 1;
+  const x0 = LBL + 16, x1 = W - 28;
+  const X = a => x0 + (a - Y0) / (Y1 - Y0) * (x1 - x0);
+  const FILA = estrecho ? 46 : 38, CAB = 28, EJE = 26;
+
+  const filas = [];
+  let y = EJE;
+  for (const g of NL_GRUPOS){
+    const temas = NUEVA_LUZ.filter(t => t.g === g.id);
+    if (!temas.length) continue;
+    filas.push({grupo:g, y}); y += CAB;
+    for (const t of temas){ filas.push({tema:t, y}); y += FILA; }
+  }
+  const H = y + 4;
+
+  // Eje: una línea por década y el año cada 10, 20 o 30 años según el ancho
+  const cada = (x1 - x0) / (Y1 - Y0) * 10 >= 44 ? 10 : (x1 - x0) / (Y1 - Y0) * 20 >= 44 ? 20 : 40;
+  const eje = sv('g', {class:'eje', 'aria-hidden':'true'});
+  for (let a = 1880; a <= HOY; a += 10){
+    eje.append(sv('line', {x1:X(a), x2:X(a), y1:EJE - 6, y2:H}));
+    if (a % cada === 0 && X(HOY) - X(a) > 30) eje.append(sv('text', {x:X(a), y:14}, String(a)));
+  }
+  eje.append(sv('line', {class:'hoy', x1:X(HOY), x2:X(HOY), y1:EJE - 6, y2:H}), sv('text', {class:'hoy', x:X(HOY), y:14}, 'Hoy'));
+
+  const svg = sv('svg', {width:W, height:H, viewBox:`0 0 ${W} ${H}`}, eje);
+  for (const f of filas){
+    if (f.grupo){ svg.append(sv('text', {class:'grupo-t', x:10, y:f.y + 19}, f.grupo.n)); continue; }
+    const t = f.tema;
+    const vig = t.p.filter(x => x.vig).length;
+    const g = sv('g', {class:'fila' + (t.id === sel ? ' sel' : ''), tabindex:0, role:'button', 'data-id':t.id,
+      'aria-label':`${t.n}: ${t.p.length} pasos, ${vig} vigente${vig === 1 ? '' : 's'}`});
+    g.append(sv('rect', {class:'fondo', x:3, y:f.y + 1, width:W - 6, height:FILA - 2, rx:7}));
+    const cy = estrecho ? f.y + 31 : f.y + FILA / 2 - 4;
+    g.append(sv('text', {class:'nom', x:12, y:estrecho ? f.y + 16 : f.y + FILA / 2 + 1}, t.nc || t.n));
+
+    const fechados = t.p.map((x, i) => ({x, i})).filter(o => o.x.d);
+    const primero = fechados[0].x.d, ultimo = fechados.at(-1).x.d;
+    if (!t.p[0].d) g.append(sv('line', {class:'entrada', x1:X(Math.max(Y0, primero - 15)), x2:X(primero) - 7, y1:cy, y2:cy}));
+    for (let k = 0; k < fechados.length - 1; k++){
+      const a = fechados[k].x.d, b = fechados[k + 1].x.d;
+      if (b > a) g.append(sv('line', {class:'tramo', x1:X(a), x2:X(b), y1:cy, y2:cy}));
+    }
+    g.append(sv('line', {class:'tramo hoy', x1:X(ultimo), x2:X(HOY), y1:cy, y2:cy}));
+
+    // Un punto por año (si hay dos pasos el mismo año, el globo muestra los dos). Los huecos («la
+    // amplía») se dibujan primero, para que no tapen un punto de un año cercano.
+    const porAnio = new Map();
+    for (const o of fechados){ if (!porAnio.has(o.x.d)) porAnio.set(o.x.d, []); porAnio.get(o.x.d).push(o); }
+    const anios = [...porAnio].sort((p, q) => q[1].every(o => o.x.amplia) - p[1].every(o => o.x.amplia) || p[0] - q[0]);
+    let etiqueta = -1e9;
+    for (const [a, lista] of anios){
+      const v = lista.some(o => o.x.vig && !o.x.amplia), amp = lista.every(o => o.x.amplia);
+      const cx = X(a), on = t.id === sel && lista.some(o => o.i === pasoSel);
+      g.append(sv('circle', {class:'punto' + (amp ? ' amplia' : v ? ' vig' : '') + (on ? ' on' : ''), cx, cy, r:amp ? 5 : 5.5}));
+      const toque = sv('circle', {class:'toque', cx, cy, r:12});
+      toque.dataset.i = lista[0].i;
+      toque.addEventListener('pointerenter', () => verTip(toque, t, lista));
+      toque.addEventListener('pointerleave', ocultarTip);
+      g.append(toque);
+    }
+    // El año debajo de cada punto, de izquierda a derecha, si no choca con el anterior
+    if (!estrecho) for (const [a, lista] of [...porAnio].sort((p, q) => p[0] - q[0])){
+      const cx = X(a);
+      if (cx - etiqueta < 30) continue;
+      const v = lista.some(o => o.x.vig && !o.x.amplia);
+      g.insertBefore(sv('text', {class:'anio' + (v ? ' vig' : ''), x:cx, y:cy + 16}, (lista[0].x.a ? 'c. ' : '') + a), g.querySelector('.toque'));
+      etiqueta = cx;
+    }
+    g.addEventListener('click', e => { ocultarTip(); elegir(t.id, e.target.dataset && e.target.dataset.i != null ? +e.target.dataset.i : null, true); });
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); elegir(t.id, null, true); } });
+    svg.append(g);
+  }
+  caja.replaceChildren(svg);
+}
+
+function verTip(nodo, t, lista){
+  const tip = $('tip');
+  tip.replaceChildren(el('b', {textContent:`${anio(lista[0].x)} · ${t.nc || t.n}`}),
+    lista.map(o => el('div', {}, o.x.amplia ? el('span', {className:'vg', textContent:'Lo amplía · '})
+      : o.x.vig ? el('span', {className:'vg', textContent:'Vigente · '}) : null, o.x.c)));
+  tip.hidden = false;
+  const r = nodo.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  const cab = $('head').offsetHeight;
+  const left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+  const top = r.top - h - 6 < cab + 4 ? r.bottom + 6 : r.top - h - 6;
+  tip.style.left = left + 'px';
+  tip.style.top = top + 'px';
+}
+const ocultarTip = () => { $('tip').hidden = true; };
+addEventListener('scroll', ocultarTip, {passive:true});
+
+/* ---------- La ficha del tema ---------- */
+function pintarFicha(){
+  const t = TEMA[sel], i = NUEVA_LUZ.indexOf(t);
+  const primero = t.p[0], vigentes = t.p.filter(x => x.vig);
+  const f = $('ficha');
+  f.replaceChildren(
+    el('p', {className:'sup', textContent:GRUPO[t.g].n}),
+    el('h2', {textContent:t.n}),
+    el('div', {className:'caja bib'}, el('h4', {textContent:'📖 Textos de la Biblia'}), el('p', {}, textosBiblicos(t.r))),
+    el('div', {className:'antes-ahora'},
+      el('div', {className:'aa antes'}, el('h4', {textContent:`Al principio · ${anio(primero)}`}), el('p', {}, primero.c)),
+      el('div', {className:'aa ahora'}, el('h4', {textContent:'💡 Ahora'}),
+        vigentes.length === 1 ? el('p', {}, vigentes[0].c)
+          : el('ul', {}, vigentes.map(x => el('li', {}, el('b', {textContent:anio(x) + ': '}), x.c))))),
+    el('h3', {textContent:'Cómo fue cambiando'}),
+    el('ol', {className:'pasos'}, t.p.map((x, k) => el('li', {id:'paso-' + k,
+        className:'paso' + (x.vig ? ' vig' : '') + (x.amplia ? ' amplia' : '') + (k === pasoSel ? ' on' : '')},
+      el('div', {className:'cab'},
+        el('span', {className:'ano', textContent:anio(x)}),
+        x.sub ? el('span', {className:'sub', textContent:x.sub}) : null,
+        x.amplia ? el('span', {className:'chip am', textContent:'La amplía'}) : x.vig ? el('span', {className:'chip vg', textContent:'Vigente'}) : null),
+      el('p', {}, enlazar(x.t)),
+      x.por ? el('div', {className:'por'}, el('b', {textContent:'Por qué se ajustó: '}), enlazar(x.por)) : null,
+      fuentes(x.f)))),
+    t.nota ? el('p', {className:'nota-t'}, el('b', {textContent:'Aclaración: '}), enlazar(t.nota)) : null,
+    t.ap ? el('p', {className:'ir'}, el('a', {href:'apocalipsis.html#' + t.ap, textContent:'Ver en «Apocalipsis en gráficos» →'})) : null,
+    el('div', {className:'navt'},
+      el('button', {type:'button', textContent:'← ' + (i > 0 ? NUEVA_LUZ[i - 1].nc : 'Anterior'), disabled:i === 0,
+        onclick:() => elegir(NUEVA_LUZ[i - 1].id)}),
+      el('button', {type:'button', textContent:(i < NUEVA_LUZ.length - 1 ? NUEVA_LUZ[i + 1].nc : 'Siguiente') + ' →', disabled:i === NUEVA_LUZ.length - 1,
+        onclick:() => elegir(NUEVA_LUZ[i + 1].id)})));
+  if (fichaDe !== sel){ f.scrollTop = 0; fichaDe = sel; }
+}
+
+const enPC = () => matchMedia('(min-width: 1000px)').matches;
+// Elige un tema (y, si se tocó un punto, su paso)
+function elegir(id, i = null, desdeLinea = false){
+  sel = id; pasoSel = i;
+  history.replaceState(null, '', '#t=' + id);
+  if (pestana !== 'temas'){ pestana = 'temas'; pintarTodo(); scrollTo(0, 0); }
+  else {
+    pintarLinea(); pintarFicha();
+  }
+  const paso = i != null ? $('paso-' + i) : null;
+  if (enPC()){ if (paso) paso.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  else if (desdeLinea) (paso || $('ficha')).scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ===================== POR AÑOS ===================== */
+function pintarAnos(){
+  const pasos = NUEVA_LUZ.flatMap(t => t.p.map((x, i) => ({t, x, i})).filter(o => o.x.d))
+    .sort((a, b) => a.x.d - b.x.d || NUEVA_LUZ.indexOf(a.t) - NUEVA_LUZ.indexOf(b.t));
+  const decadas = [];
+  for (let d = 1870; d <= HOY; d += 10) decadas.push({d, lista:pasos.filter(o => Math.floor(o.x.d / 10) * 10 === d)});
+  const max = Math.max(...decadas.map(x => x.lista.length));
+  const ALTO = 96;
+  const nombre = d => `Década de ${d}`;
+  $('p-anos').replaceChildren(
+    el('p', {className:'ayuda'}, 'Cuántas explicaciones y ajustes hay en cada década (en naranja, los que siguen vigentes). Toca una década para ir a ella; abajo están en orden, y cada uno abre su tema. Los pasos sin año («Antes de…») no salen aquí.'),
+    el('div', {className:'decadas', role:'list', 'aria-label':'Explicaciones por década'},
+      decadas.map(({d, lista}) => {
+        const vg = lista.filter(o => o.x.vig).length, otros = lista.length - vg;
+        const alto = n => Math.round(n / max * ALTO);
+        return el('button', {type:'button', className:'dec', role:'listitem', disabled:!lista.length,
+            title:`${nombre(d)}: ${lista.length} (${vg} vigente${vg === 1 ? '' : 's'})`,
+            onclick:() => $('dec-' + d)?.scrollIntoView({behavior:'smooth', block:'start'})},
+          lista.length ? el('span', {className:'n', textContent:lista.length}) : null,
+          el('span', {className:'barra'},
+            otros ? el('i', {style:`height:${alto(otros)}px`}) : null,
+            vg ? el('i', {className:'vg', style:`height:${alto(vg)}px`}) : null),
+          el('span', {className:'d', textContent:d}));
+      })),
+    el('div', {className:'anos'}, decadas.filter(x => x.lista.length).flatMap(({d, lista}) => [
+      el('h3', {id:'dec-' + d, textContent:nombre(d)}),
+      el('ul', {}, lista.map(o => el('li', {},
+        el('button', {type:'button', className:'item-a' + (o.x.vig ? ' vig' : ''), onclick:() => elegir(o.t.id, o.i)},
+          el('span', {className:'y', textContent:(o.x.a ? 'c. ' : '') + o.x.d}),
+          el('span', {className:'tm'}, o.t.nc + (o.x.sub ? ' · ' + o.x.sub : ''),
+            o.x.amplia ? el('span', {className:'chip am', textContent:'La amplía'}) : o.x.vig ? el('span', {className:'chip vg', textContent:'Vigente'}) : null),
+          el('span', {}, o.x.c)))))])));
+}
+
+/* ===================== PESTAÑAS Y ARRANQUE ===================== */
+function pintarTodo(){
+  pintarModo();
+  $('tabs').hidden = !VER_INT;
+  $('p-oculto').hidden = VER_INT;
+  $('p-temas').hidden = !VER_INT || pestana !== 'temas';
+  $('p-anos').hidden = !VER_INT || pestana !== 'anos';
+  $('tab-temas').setAttribute('aria-selected', pestana === 'temas');
+  $('tab-anos').setAttribute('aria-selected', pestana === 'anos');
+  ocultarTip();
+  if (!VER_INT) return pintarOculto();
+  if (pestana === 'temas'){ pintarLinea(); pintarFicha(); }
+  else pintarAnos();
+}
+$('tab-temas').addEventListener('click', () => { pestana = 'temas'; history.replaceState(null, '', '#t=' + sel); pintarTodo(); });
+$('tab-anos').addEventListener('click', () => { pestana = 'anos'; history.replaceState(null, '', '#anos'); pintarTodo(); });
+
+const ponerCab = () => document.documentElement.style.setProperty('--head', $('head').offsetHeight + 'px');
+let anchoPrevio = innerWidth;
+addEventListener('resize', () => {
+  ponerCab();
+  if (innerWidth !== anchoPrevio){ anchoPrevio = innerWidth; if (VER_INT && pestana === 'temas') pintarLinea(); }
+});
+
+(function leerHash(){
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('t') && TEMA[h.get('t')]) sel = h.get('t');
+  else if (h.has('anos')) pestana = 'anos';
+  ponerCab();
+  pintarTodo();
+})();
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:'){
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

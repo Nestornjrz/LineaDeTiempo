@@ -53,7 +53,7 @@ se marca como tal y no se mezcla con lo bíblico:
 
 - Es una PWA sin compilación (HTML, CSS y JavaScript sueltos):
   - `index.html`: portada, el menú de inicio con las secciones de la app
-    (línea de tiempo, árbol genealógico, Apocalipsis en gráficos y juegos).
+    (línea de tiempo, árbol genealógico, Apocalipsis en gráficos, Nueva luz y juegos).
   - `linea.html`: la línea de tiempo (código de dibujo, filtros y fichas). Tiene un
     modo «Linaje» (`verLinaje`): una persona y sus antepasados con fechas, unidos por
     conectores (`linea.html#linaje=<id>&l=<pa|ma|pl|su>`).
@@ -129,6 +129,18 @@ se marca como tal y no se mezcla con lo bíblico:
     TNM antigua. Después de cambiar `apocalipsis.js`, ejecuta
     `node herramientas/validar-apocalipsis.cjs`: comprueba las referencias y que lo bíblico no
     lleve interpretación.
+  - `nueva-luz.html` y `nueva-luz.js`: «Nueva luz», cómo las publicaciones han ido ajustando su
+    explicación de algunas profecías y enseñanzas. La fuente principal es el índice «Aclaración de
+    creencias» de wol.jw.org y los artículos a los que remite. Cada tema (`NUEVA_LUZ`) tiene sus
+    textos bíblicos (`r`, lo único bíblico, que se ve siempre) y sus pasos (`p`): el año (`d`, o `ver`
+    si es «Antes de…»), un resumen (`c`), la explicación (`t`), por qué se ajustó según la publicación
+    (`por`), si está vigente (`vig`) o solo amplía la anterior (`amplia`) y sus fuentes (`f`). La
+    pestaña «Por temas» es una línea de tiempo con una fila por tema y la ficha «antes y ahora»; la
+    pestaña «Por años» los ordena por décadas. Todo menos los textos bíblicos es interpretación, así
+    que solo se ve con «Mostrar lo que no está en la Biblia». Si un ajuste también está en el campo
+    `cambio` de `apocalipsis.js`, los dos deben decir lo mismo. El borrador con lo que falta confirmar
+    está en `notas/nueva-luz-tarjetas.md`. Después de cambiar `nueva-luz.js`, ejecuta
+    `node herramientas/validar-nueva-luz.cjs`.
   - `datos.js`: los datos que comparten las secciones (`CATS`, `GRUPOS`,
     `PEOPLE`, `JUICIO`, `EVENTS` y `JW`). Cada entrada de `PEOPLE` tiene un `id`
     estable (minúsculas, sin acentos ni artículos, p. ej. `abrahan`,

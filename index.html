@@ -62,6 +62,11 @@ a.option:hover .go{text-decoration:underline; text-underline-offset:3px}
 .lnk{fill:none; stroke:var(--axis); stroke-width:1.5}
 .f-ante{fill:var(--c-ante)} .f-patri{fill:var(--c-patri)} .f-epat{fill:var(--c-epat)} .f-israel{fill:var(--c-israel)}
 .f-reyes{fill:var(--c-reyes)} .f-prof{fill:var(--c-prof)} .f-cristo{fill:var(--c-cristo)} .f-apost{fill:var(--c-apost)}
+/* «Nueva luz»: tramos grises (explicaciones anteriores) y naranjas (hasta hoy) */
+.nl-ant{stroke:var(--axis); stroke-width:4; stroke-linecap:round}
+.nl-hoy{stroke:var(--c-cristo); stroke-width:4; stroke-linecap:round}
+.nl-p{fill:var(--muted); stroke:var(--surface); stroke-width:2}
+.nl-v{fill:var(--c-cristo); stroke:var(--surface); stroke-width:2}
 
 footer{
   width:100%; max-width:860px; margin:0 auto; padding:8px 16px 28px;
@@ -176,6 +181,25 @@ footer a{color:inherit; text-underline-offset:2px}
       <div class="txt">
         <h2>Apocalipsis en gráficos</h2>
         <p>Las visiones del libro, los sellos, las trompetas y los tazones, un diccionario de sus símbolos, cuándo se cumplen, quién aparece en cada capítulo y cómo se conecta con el resto de la Biblia: lo que dice la Biblia, separado de su interpretación.</p>
+        <span class="go">Abrir →</span>
+      </div>
+    </a>
+
+    <a class="option" href="nueva-luz.html">
+      <div class="pic" aria-hidden="true">
+        <svg viewBox="0 0 240 104">
+          <line class="tk" x1="60" y1="6" x2="60" y2="98"/><line class="tk" x1="120" y1="6" x2="120" y2="98"/><line class="tk" x1="180" y1="6" x2="180" y2="98"/>
+          <line class="nl-ant" x1="14" y1="20" x2="150" y2="20"/><line class="nl-hoy" x1="150" y1="20" x2="228" y2="20"/>
+          <circle class="nl-p" cx="14" cy="20" r="6"/><circle class="nl-p" cx="70" cy="20" r="6"/><circle class="nl-v" cx="150" cy="20" r="6"/>
+          <line class="nl-ant" x1="48" y1="52" x2="196" y2="52"/><line class="nl-hoy" x1="196" y1="52" x2="228" y2="52"/>
+          <circle class="nl-p" cx="48" cy="52" r="6"/><circle class="nl-p" cx="128" cy="52" r="6"/><circle class="nl-v" cx="196" cy="52" r="6"/>
+          <line class="nl-ant" x1="96" y1="84" x2="118" y2="84"/><line class="nl-hoy" x1="118" y1="84" x2="228" y2="84"/>
+          <circle class="nl-p" cx="96" cy="84" r="6"/><circle class="nl-v" cx="118" cy="84" r="6"/>
+        </svg>
+      </div>
+      <div class="txt">
+        <h2>Nueva luz</h2>
+        <p>Cómo las publicaciones han ido ajustando la explicación de algunas profecías y enseñanzas: lo que se explicaba antes, lo que se explica ahora y por qué cambió. Es interpretación: no está en la Biblia.</p>
         <span class="go">Abrir →</span>
       </div>
     </a>

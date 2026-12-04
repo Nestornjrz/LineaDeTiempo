@@ -1,0 +1,486 @@
+# «Nueva luz»: borrador de las tarjetas (primera tanda, 17 temas)
+
+Borrador para revisar antes de programar la sección. **Todo es interpretación de las publicaciones**
+(no está en la Biblia); en la app irá con el estilo de la interpretación y con su fuente.
+
+Cómo se armó: se leyeron en wol.jw.org las referencias del índice «Aclaración de creencias»
+(<https://wol.jw.org/es/wol/d/r4/lp-s/1200277174>). Los textos están en paráfrasis; las frases
+entre comillas son citas cortas de la publicación. Cada paso lleva la publicación que lo describe
+(que muchas veces es posterior: el artículo que hace el ajuste suele explicar lo que se creía antes).
+
+- **Ahora** = la explicación vigente.
+- *Por qué cambió* = la razón que da la propia publicación.
+- ⚠ = falta confirmar algo (ver la lista de pendientes al final).
+- 🔗 = ya está en `apocalipsis.js` (campo `cambio`).
+
+Los enlaces `…/1200277174/N/k` abren la referencia del índice (N = línea, k = número de referencia).
+Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
+
+---
+
+## 1. Las «ovejas» y las «cabras»
+**Textos:** Mateo 25:31-46.
+
+- **1881** — Los «hermanos» de Jesús serían los que reinarían en el cielo y también los que
+  vivirían en la Tierra al alcanzar la perfección. La separación se haría durante el Reinado de
+  Mil Años. *Fuente:* La Atalaya, 15/3/2015, «Apoyemos a los hermanos de Cristo», párr. 4
+  ([132/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/132/0)).
+- **1884** — Las ovejas son personas con la esperanza de vivir para siempre en la Tierra; la parábola
+  se cumpliría durante el gobierno de Cristo, pero «no entendían con claridad» cuándo empezaría la
+  separación. *Fuente:* La Atalaya, 1/2/1995, «Una gran muchedumbre de adoradores verdaderos, ¿de
+  dónde vienen?», párr. 9 y 13 ([28/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/28/0)).
+- **1923** — En el discurso «Ovejas y cabras» (J. F. Rutherford, Los Ángeles) se explicó que los
+  «hermanos» son solo los ungidos, que las ovejas vivirán en la Tierra y que el juicio sería antes de
+  que los ungidos subieran al cielo, antes del Milenio.
+  *Por qué cambió:* los hermanos son los engendrados por espíritu (Heb 2:10-12) y no estarán en la
+  Tierra durante el Milenio (Ap 20:6); si unos los ayudan y otros no, el juicio tiene que ser
+  mientras todavía hay ungidos en la Tierra. *Fuentes:* La Atalaya, 15/3/2015, párr. 5; La Atalaya,
+  1/2/1995, párr. 14 ([41/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/41/0)).
+- **Después** (sin año en lo leído) — Se entendía que Jesús se sentó en su trono en 1914 y que desde
+  entonces iba separando a las personas según cómo respondían a la predicación; quien moría como
+  «cabra» antes de la gran tribulación no resucitaría. *Fuentes:* La Atalaya, 15/10/1995, párr. 4;
+  La Atalaya, 15/7/2013, «¿Cuándo serán estas cosas?», párr. 10
+  ([132/9](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/132/9)).
+- **1995 · Ahora** — El juicio es futuro: Jesús se sentará a juzgar cuando venga, durante la gran
+  tribulación (2015: «hacia el final de la gran tribulación»). Se es oveja o cabra según cómo se
+  trate a los hermanos ungidos de Cristo que quedan en la Tierra.
+  *Por qué cambió:* «sentarse» en el trono indica juzgar (Da 7); en 1914 Jesús no juzgó a todas las
+  naciones; desde 1914 el juicio empezó por «la casa de Dios» (1Pe 4:17; Mal 3:1-3); Mt 25:31-33 se
+  parece a Mt 24:29-31. *Fuentes:* La Atalaya, 15/10/1995, «¿Qué les depara el futuro a las ovejas y
+  las cabras?»; La Atalaya, 15/7/2013, párr. 10-13; La Atalaya, 15/3/2015, párr. 7 y 9.
+
+## 2. El «esclavo fiel y prudente»
+**Textos:** Mateo 24:45-51; Lucas 12:42-48.
+
+- **Antes de 1927** — ⚠ No se encontró en lo leído qué se entendía.
+- **1927** — El esclavo es el conjunto de cristianos ungidos que están en la Tierra. *Fuente:* La
+  Atalaya, 1/2/1995, párr. 15 ([47/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/47/0)).
+  Como se resume en 2013: Jesús lo nombró sobre sus domésticos en el Pentecostés del año 33; los
+  domésticos eran esos mismos ungidos vistos uno por uno; en 1919 lo nombró «sobre todos sus
+  bienes». *Fuente:* La Atalaya, 15/7/2013, «¿Quién es “el esclavo fiel y discreto”?», párr. 3.
+- **2013 · Ahora** — El esclavo es un pequeño grupo de hermanos ungidos que preparan y dan el
+  alimento espiritual: hoy, el Cuerpo Gobernante. Jesús lo nombró en 1919 sobre sus domésticos
+  (ungidos y otras ovejas). El nombramiento «sobre todos sus bienes» es futuro: cuando Jesús venga
+  como Juez en la gran tribulación.
+  *Por qué cambió:* no todos los ungidos participan en dar el alimento; el modelo es alimentar a
+  muchos por medio de unos pocos; la inspección de 1914 a 1919 (Mal 3:1-4); y «al llegar» (Mt 24:46)
+  es la venida futura de Jesús, como en Mt 24:30, 42, 44. *Fuente:* La Atalaya, 15/7/2013, párr. 8-19
+  ([177/6](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/177/6)).
+- **2013 · Ahora (el «esclavo malo»)** — No es un grupo de los últimos días: es una advertencia al
+  esclavo fiel («si alguna vez…»). *Por qué:* la expresión plantea una hipótesis (Lu 12:45, 48).
+  *Fuente:* La Atalaya, 15/7/2013, recuadro de la pág. 24
+  ([178/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/178/0)). ⚠ Lo que se creía antes no está
+  dicho de forma directa.
+
+## 3. «Esta generación»
+**Textos:** Mateo 24:32-36; Marcos 13:30; Lucas 21:32.
+
+- **Antes de 1995** — Era la generación de quienes tenían edad para entender lo que pasó en 1914;
+  se razonaba que podía durar de setenta a ochenta años, y eso servía para calcular lo cerca que
+  estaba el fin. *Fuentes:* La Atalaya, 1/6/1997, «Preguntas de los lectores», pág. 28; La Atalaya,
+  1/11/1995, párr. 6 ([131/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/131/0)).
+- **1995** — «Esta generación» es la gente de la época que ve la señal y no cambia: en el siglo I,
+  los judíos que no creyeron; hoy, los pueblos que ven la señal pero no corrigen su camino. No sirve
+  para calcular fechas (el artículo de 1997 aclara que esto no cambió lo que se enseña sobre 1914).
+  *Por qué cambió:* el sentido de la palabra en los diccionarios; Jesús la usa en sentido negativo;
+  «nadie sabe» el día ni la hora (Mt 24:36). *Fuente:* La Atalaya, 1/11/1995, «Salvados de una
+  “generación inicua”», párr. 9-18 ([131/2](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/131/2)).
+- **2008** — La generación son los discípulos ungidos que ven la señal y la entienden; hoy, los
+  ungidos. *Por qué cambió:* Jesús habla de «ustedes» (Mt 24:32-33) y hablaba en privado con sus
+  apóstoles. *Fuente:* La Atalaya, 15/2/2008, «¿Qué significa para usted la presencia de Cristo?»,
+  párr. 10-15 ([154/2](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/154/2)).
+- **2010 · Ahora** — «Generación» abarca personas de distintas edades cuyas vidas se traslapan: los
+  ungidos que vieron 1914 y los ungidos que verán el comienzo de la gran tribulación. Tuvo principio
+  y tendrá fin, pero no se puede calcular cuánto dura. *Por qué:* el uso de la palabra en Éxodo 1:6.
+  *Fuente:* La Atalaya, 15/4/2010, «El espíritu santo y el propósito de Jehová», párr. 13-14
+  ([154/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/154/0)). ⚠ No se encontró una explicación
+  posterior (p. ej., de 2014).
+
+## 4. La gran tribulación
+**Textos:** Mateo 24:8, 15-22, 29-31; Marcos 13:14; Lucas 21:20; Apocalipsis 17:16-18.
+
+- **Hasta 1969** — La gran tribulación empezó en 1914 con la Primera Guerra Mundial, se interrumpió
+  en 1918 para que se predicara y terminaría en Armagedón. *Fuentes:* La Atalaya, 15/2/1994, «Dinos:
+  ¿cuándo serán estas cosas?», párr. 5; La Atalaya, 1/5/1999, «“Use discernimiento el lector”»,
+  párr. 10-11 ([103/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/103/0)).
+- **1969** — No empezó en 1914: lo de 1914 fue un «principio de dolores» (Mt 24:8). La gran
+  tribulación es futura: empieza con el ataque a la religión falsa y termina en Armagedón (discurso
+  de F. W. Franz en la asamblea «Paz en la Tierra», 1969). *Por qué:* el modelo del siglo I (el
+  ataque romano del año 66 y su retirada). *Fuente:* La Atalaya, 1/5/1999, párr. 11-12.
+- **1994** — Las señales en el sol, la luna y las estrellas (Mt 24:29) ya no se relacionan con hechos
+  de la era espacial: ocurrirán en la gran tribulación. *Por qué:* «inmediatamente después» de la
+  tribulación; el lenguaje del día de Jehová (Joel 2:28-31; Sof 1:15; Is 13:9, 10). *Fuente:* La
+  Atalaya, 15/2/1994, párr. 6-16 ([130/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/130/0)).
+- **1996** — La «carne» que se salva (Mt 24:22) ya no son los judíos que sobrevivieron al año 70,
+  sino los cristianos que huyeron de Jerusalén en el 66. *Por qué:* aquellos judíos no se
+  «salvaron»; los días se acortan «por causa de los escogidos». *Fuente:* La Atalaya, 15/8/1996,
+  «¿Se salvará usted cuando Dios actúe?», párr. 10-22
+  ([133/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/133/0)).
+- **1999** — La «cosa repugnante» (Mt 24:15) no está de pie en un lugar santo desde la Primera
+  Guerra Mundial: lo estará cuando ataque a Babilonia la Grande. *Por qué:* el paralelo con el
+  ejército romano en el año 66; Ap 17:16-18. *Fuente:* La Atalaya, 1/5/1999, párr. 9-17.
+- **2013** — Las «venidas» de Jesús en Mateo 24 y 25 (24:30, 42, 44, 46; 25:10, 19, 27, 31) son
+  futuras: viene como Juez durante la gran tribulación (antes, Mt 24:46 se fechaba en 1918).
+  *Por qué:* es el mismo verbo griego en todos los pasajes. *Fuente:* La Atalaya, 15/7/2013,
+  «¿Cuándo serán estas cosas?», párr. 4-6 y 14-18
+  ([185/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/185/0)).
+- **2024 · Ahora** — Antes se decía que, al comenzar la gran tribulación, ya nadie podría ponerse de
+  parte de Jehová. Ahora: quizás algunos lo hagan después de la destrucción de Babilonia la Grande
+  (no se sabe). El Diluvio ya no se ve como un modelo profético de la gran tribulación.
+  *Por qué:* la Biblia no dice que el Diluvio sea un modelo; con Israel salió de Egipto una «multitud
+  mezclada» (Éx 12:38). *Fuente:* La Atalaya, mayo de 2024, «¿Qué sabemos sobre los futuros juicios
+  de Jehová?», párr. 3-4 y 12-15 ([242/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/242/0)).
+
+## 5. Hasta cuándo se predica 🔗
+**Textos:** Mateo 24:14; Apocalipsis 16:21.
+
+- **Antes de 1928** — «Por décadas» se pensó que ya se había dado testimonio a todas las naciones,
+  porque las sociedades bíblicas habían traducido y repartido la Biblia. *Fuente:* La Atalaya,
+  1/2/2006, «“Testimonio a todas las naciones”», párr. 12
+  ([37/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/37/0)).
+- **1920** — La obra de Mt 24:14 se haría entre la guerra mundial y la gran tribulación, y las buenas
+  nuevas son del Reino del Mesías (The Watch Tower, 1/7/1920). *Fuente:* Proclamadores, cap. 18
+  ([38/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/38/0)).
+- **1928** — Repartir Biblias no cumplía la predicación del Reino: hacían falta testigos que fueran
+  a las casas. *Fuente:* La Atalaya, 1/2/2006, párr. 13.
+- **Hasta 2025** — La predicación terminaría al destruirse Babilonia la Grande, al comenzar la gran
+  tribulación. *Fuente:* La Atalaya, agosto de 2025, «Preguntas de los lectores», pág. 31.
+- **2025 · Ahora** — Se predicará hasta justo antes del fin, en Armagedón; el mensaje de las piedras
+  de granizo (Ap 16:21) sería una proclamación más contundente durante la gran tribulación.
+  *Por qué:* «el fin» de Mt 24:14 es el fin definitivo (Ap 16:14, 16); el mensaje es olor de vida o
+  de muerte según quien lo oye (2Co 2:15, 16); con Israel salió una multitud mezclada (Éx 12:37, 38).
+  *Fuente:* La Atalaya, agosto de 2025, pág. 31
+  ([250/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/250/0)).
+
+## 6. Babilonia la Grande 🔗
+**Textos:** Apocalipsis 17 y 18; 1 Tesalonicenses 5:3.
+
+- **1879** — Las iglesias unidas al mundo son la «iglesia ramera», la Babilonia de Apocalipsis 17; los
+  Estudiantes de la Biblia se separan de ellas. *Fuente:* La Atalaya, noviembre de 2016, «Se
+  liberaron de la religión falsa», párr. 2 ([20/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/20/0)).
+- **1963** — Babilonia la Grande es el conjunto de todas las religiones falsas, no solo la
+  cristiandad. *Fuente:* ¡El Reino de Dios ya gobierna!, cap. 5, párr. 21
+  ([99/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/99/0)). ⚠ Que antes se limitaba a la
+  cristiandad se deduce de «no solo»; no está dicho directamente.
+- **Hasta 2016** — El pueblo de Dios estuvo cautivo de Babilonia la Grande poco tiempo, en 1918-1919,
+  en parte por haber predicado con poco entusiasmo durante la Primera Guerra Mundial.
+  *Fuentes:* La Atalaya, marzo de 2016, «Preguntas de los lectores»; La Atalaya, noviembre de 2016,
+  párr. 5.
+- **2016** — El cautiverio duró desde el siglo II hasta 1919. En 1914-1918 se predicó con entusiasmo;
+  lo que hizo falta fue refinar al pueblo (Mal 3:1-3), no un cautiverio.
+  *Por qué:* los huesos «muy secos» de Ezequiel 37 indican mucho tiempo; el trigo y la mala hierba
+  (Mt 13); la apostasía anunciada (Hch 20:29, 30). *Fuente:* La Atalaya, marzo de 2016, «¿Cuánto
+  tiempo tuvo Babilonia la Grande prisionero al pueblo de Dios?»
+  ([199/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/199/0)).
+- **2025** — El «pensamiento» que Dios pone en el corazón de las naciones (Ap 17:17) es que le den su
+  autoridad a la bestia salvaje (antes: que destruyeran la religión falsa). *Por qué:* lo que dice el
+  propio versículo (con Pr 21:1; Is 44:28). *Fuente:* La Atalaya, noviembre de 2025, pág. 31
+  ([252/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/252/0)).
+- **2026 · Ahora** — Antes se explicaba que las naciones dirían «paz y seguridad» antes de la
+  destrucción de Babilonia la Grande, justo antes de que empezara la gran tribulación; ahora, puede ser
+  antes o después de esa destrucción: no se sabe.
+  *Por qué:* la religión falsa ha fomentado las guerras (Ap 18:24); quiénes son «ellos» en 1Te 5:3;
+  muchas profecías se entienden después de cumplirse (Jn 12:16). *Fuente:* La Atalaya, febrero de
+  2026, «¿Cuándo proclamarán las naciones “paz y seguridad”?», págs. 30-31
+  ([257/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/257/0)).
+
+## 7. La «gran muchedumbre» y las «otras ovejas»
+**Textos:** Apocalipsis 7:9-17; Juan 10:16; Apocalipsis 5:10.
+
+- **Antes de 1935** — La gran muchedumbre iría al cielo, como una clase secundaria: cristianos menos
+  fieles, que estarían «delante del trono» pero no reinarían. Los que vivirían en la Tierra
+  aprenderían las normas de Jehová durante el Milenio. *Fuentes:* La Atalaya, septiembre de 2019,
+  «“¡Miren!, una gran muchedumbre”», párr. 4-8 y 11
+  ([68/2](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/68/2)); ¡El Reino de Dios ya gobierna!,
+  cap. 2, nota.
+- **1934** — Quien espera vivir en la Tierra debe bautizarse. *Fuente:* La Atalaya, 15/8/2009, «La
+  vida eterna en la Tierra: resurge la esperanza», párr. 17
+  ([64/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/64/0)).
+- **1935 · Ahora** — En el discurso «La grande muchedumbre» (Washington) se explicó que son «otras
+  ovejas» que sobreviven a la gran tribulación y vivirán para siempre en la Tierra. Miles dejaron de
+  tomar el pan y el vino de la Conmemoración.
+  *Por qué cambió:* «delante del trono» es un sentido figurado; reinar en el cielo solo se promete a
+  los 144.000 (Ap 5:10); las naciones se juzgan en la Tierra (Mt 25:31, 32); la muchedumbre «sale de
+  la gran tribulación» (Ap 7:14); hay que prepararse antes del Milenio (Lu 21:34-36).
+  *Fuentes:* La Atalaya, enero de 2021, «La gran muchedumbre de otras ovejas alaba a Dios y a Cristo»,
+  párr. 1-5 ([68/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/68/0)); La Atalaya, septiembre de
+  2019, párr. 9-12.
+- ⚠ Sin leer todavía: 1884 (las «otras ovejas»), 1932 (la clase de Jonadab), 1937, 1985 y 1986.
+
+## 8. Quiénes resucitarán
+**Textos:** Juan 5:28, 29; Hechos 24:15; Daniel 12:2; Mateo 11:20-24; Judas 7.
+
+- **Antes de 1964** — Se entendía que Mateo 11:20-24 indicaba destrucción eterna para Corazín,
+  Betsaida y Capernaum. *Fuente:* La Atalaya, 1/6/1988, «Preguntas de los lectores»
+  ([122/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/122/0)).
+- **1964-1965** — Todos los que están en el Hades o Seol serán resucitados y juzgados según sus
+  hechos (Ap 20:13); en 1965 se entendió mejor la resurrección terrestre y quiénes se beneficiarían.
+  *Fuentes:* La Atalaya, 1/6/1988; La Atalaya, 15/5/1986, párr. 18
+  ([101/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/101/0)).
+- **1988** — Los de Sodoma y Gomorra no resucitarán: lo que dijo Jesús en Mt 11:20-24 es una
+  hipérbole; Judas 7 habla de un castigo eterno; su destrucción es un modelo del fin.
+  *Fuente:* La Atalaya, 1/6/1988.
+- **2022** — Juan 5:29: «los que hicieron cosas buenas / malas» se refiere a lo que hicieron antes
+  de morir (antes: a lo que harían después de resucitar); «juicio» no es necesariamente una condena.
+  *Por qué:* el verbo está en pasado; la muerte borra el pecado (Ro 6:7). *Fuente:* La Atalaya,
+  septiembre de 2022, «¿Está su nombre en el “libro de la vida”?», párr. 13-16 y nota
+  ([234/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/234/0)).
+- **2022** — Daniel 12:2 es una resurrección literal en el nuevo mundo (antes: un despertar
+  espiritual de los siervos de Dios en los últimos días). *Por qué:* «polvo» equivale a la Tumba
+  (Job 17:16). *Fuente:* La Atalaya, septiembre de 2022, «Se lleva “a muchos a la justicia”», párr. 6
+  y nota ([233/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/233/0)).
+- **2024 · Ahora** — Ya no se afirma que los de Sodoma y Gomorra no resucitarán: «En el pasado,
+  dijimos que esas personas no iban a resucitar». Tampoco se sabe de los del Diluvio, las naciones de
+  Canaán, los 185.000 asirios ni Salomón. Sí se afirma que Judas Iscariote no resucitará (Mr 14:21).
+  *Por qué:* no sabemos si todos oyeron el mensaje (Gé 19:4; 2Pe 2:5, 7); Judas 7 habla de las
+  ciudades como advertencia; lo que dijo Jesús en Mt 10:15 y 11:24 puede entenderse al pie de la
+  letra (como Mt 12:41). *Fuente:* La Atalaya, mayo de 2024, «Confiemos en “el Juez de toda la
+  tierra” y en su misericordia», párr. 5-16
+  ([245/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/245/0)).
+
+## 9. La inspección del templo espiritual
+**Textos:** Malaquías 3:1-4; Hebreos 9:9, 24; Efesios 2:20-22.
+
+- **Hasta 2013 (la inspección)** — Se pensaba que Jesús había inspeccionado el templo espiritual en
+  1918 (por analogía: Jesús limpió el templo tres años y medio después de su unción). *Fuentes:* La
+  Atalaya, 15/6/1987, «Un tiempo de pruebas y zarandeos», párr. 18-20
+  ([40/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/40/0)); La Atalaya, 15/7/2013, nota del
+  párr. 6.
+- **Hasta c. 1971 (qué es el templo)** — El templo de Efesios 2:20-22 era el gran templo espiritual,
+  y los ungidos eran «piedras» que se iban preparando para él. *Fuente:* La Atalaya, 15/7/2010,
+  recuadro «El espíritu revela el significado del templo espiritual», pág. 22
+  ([107/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/107/0)).
+- **c. 1971** (el índice dice 1972) — El gran templo espiritual no está en construcción; los ungidos
+  en la Tierra sirven en sus patios. *Por qué:* el tabernáculo es «una ilustración para el tiempo
+  señalado que está aquí ahora» (Heb 9:9); la resurrección de los ungidos empieza en la presencia de
+  Cristo (1Te 4:15-17). *Fuente:* La Atalaya, 15/7/2010, pág. 22.
+- **2013 · Ahora** — La inspección y limpieza empezó en 1914 y duró hasta principios de 1919: «Antes
+  pensábamos que la inspección de Jesús había tenido lugar en 1918». *Fuente:* La Atalaya, 15/7/2013,
+  «Estoy con ustedes todos los días», párr. 6 y nota
+  ([180/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/180/0)). ⚠ El artículo no dice por qué se
+  cambió de 1918 a 1914.
+- **2014 · Ahora (Apocalipsis 11)** 🔗 — Los 1.260 días y los tres días y medio de Apocalipsis 11 caben
+  en ese mismo periodo, entre 1914 y principios de 1919, sin fechas exactas (antes, «Magnífica
+  culminación», cap. 25, los fechaba de diciembre de 1914 a junio de 1918). Los dos testigos son los
+  hermanos que dirigían la obra (antes: todos los ungidos), y los tres días y medio son un tiempo corto
+  en la cárcel. *Fuente:* La Atalaya, 15/11/2014, «Preguntas de los lectores», págs. 28-30
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/2014847>).
+
+## 10. Las diez vírgenes y los talentos
+**Textos:** Mateo 25:1-30.
+
+- **1986** — Las vírgenes son la clase de la novia; cada detalle tiene significado (las lámparas, el
+  aceite, los recipientes). El novio «se demoró» en 1914 y llegó al templo hacia el final de la
+  Primera Guerra Mundial; las vírgenes despertaron en 1919; las necias fueron los que se apartaron
+  después de la muerte de Russell. *Fuente:* Seguridad mundial bajo el «Príncipe de Paz», cap. 5
+  ([115/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/115/0)).
+- **2015 · Ahora (vírgenes)** — La enseñanza principal es mantenerse alerta; ya no se busca un
+  significado a cada detalle. El novio llega en el futuro, durante la gran tribulación. Las necias son
+  una advertencia para los ungidos. *Por qué cambió:* fijarse en los detalles puede hacer perder la
+  lección principal; en Mateo 24 y 25 la «venida» de Jesús es siempre la futura (La Atalaya de 2013).
+  *Fuente:* La Atalaya, 15/3/2015, «¿Logrará usted mantenerse alerta?», párr. 3-13
+  ([195/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/195/0)).
+- **2015 · Ahora (talentos)** — El amo viene a ajustar cuentas durante la gran tribulación (antes: en
+  1919, y la recompensa era más trabajo en la Tierra). El esclavo «inicuo y perezoso» es una
+  advertencia, no un grupo de ungidos (antes: los ungidos que no predicaron hacia 1914). *Por qué:*
+  «vino el amo… y ajustó cuentas» (Mt 25:19) es su venida como Juez; las otras parábolas también son
+  advertencias. *Fuente:* La Atalaya, 15/3/2015, «Qué aprendemos de la parábola de los talentos»,
+  párr. 11-15 y recuadro ([196/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/196/0)).
+
+## 11. El denario de los trabajadores de la viña
+**Textos:** Mateo 20:1-16.
+
+- **Antes de 1966** — Las doce horas de trabajo eran los doce años de 1919 a 1931; el denario era el
+  nombre «testigos de Jehová» (1931), y se pensaba que el llamamiento celestial terminó en 1931.
+  *Fuente:* La Atalaya, 1/5/2007, «Preguntas de los lectores»
+  ([102/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/102/0)).
+- **1966** — La parábola no tiene que ver con el fin del llamamiento celestial. *Fuente:* la misma.
+  ⚠ El artículo no da la razón del cambio.
+- **2024** — Los ungidos escogidos al final reciben la misma recompensa celestial que los demás.
+  *Fuente:* La Atalaya, septiembre de 2024, «¿Está prestando atención a las advertencias?», párr. 17
+  ([241/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/241/0)). ⚠ No dice qué se entendía antes;
+  remite a La Atalaya de enero de 2020, págs. 29-30.
+
+## 12. Las «autoridades superiores» y la neutralidad
+**Textos:** Romanos 13:1-7; Tito 3:1; 1 Pedro 2:13, 17; Hechos 5:29; Lucas 20:25.
+
+- **1886** — Russell: las «autoridades superiores» son las autoridades humanas; hay que obedecer las
+  leyes y pagar impuestos, salvo cuando choquen con las leyes de Dios. *Fuente:* La Atalaya,
+  1/5/1996, «Dios y el César», párr. 12 ([29/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/29/0)).
+- **1914-1915** — No se entendía bien la neutralidad: algunos se alistaron y otros pidieron servicio
+  no combatiente. En septiembre de 1915, The Watch Tower sugirió no alistarse. *Por qué:* «todos los
+  que toman la espada perecerán por la espada» (Mt 26:52). *Fuentes:* La Atalaya, agosto de 2016,
+  pág. 32, nota ([33/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/33/0)); ¡El Reino de Dios ya
+  gobierna!, cap. 5, párr. 22.
+- **1929** — Las «autoridades superiores» son Jehová y Jesús. *Por qué:* había leyes que prohibían lo
+  que Dios manda; así se mantuvo la neutralidad. *Fuentes:* La Atalaya, 1/5/1996, párr. 13; ¡El Reino
+  de Dios ya gobierna!, cap. 5, párr. 23 ([55/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/55/0)).
+- **1935** — Se comprendió que saludar a la bandera era más que un formalismo; se la respeta, pero no
+  se le rinde homenaje (Éx 20:4, 5; 1Jn 5:21). *Fuentes:* La Atalaya, 15/2/2006, párr. 14; La Atalaya,
+  1/5/1996, párr. 6 ([70/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/70/0)).
+- **1939** — Durante la Segunda Guerra Mundial: no colaborar de ninguna forma con el ejército.
+  *Fuente:* ¡El Reino de Dios ya gobierna!, cap. 5, párr. 23
+  ([77/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/77/0)).
+- **1962 · Ahora** — Las «autoridades superiores» vuelven a ser los gobiernos humanos, pero la
+  sujeción es relativa: no se les obedece si mandan desobedecer a Dios.
+  *Por qué cambió:* al traducir para la Traducción del Nuevo Mundo Romanos 13, Tito 3:1 y 1 Pedro
+  2:13 se vio que se refiere a las autoridades humanas; Lu 20:25; Hch 5:29. *Fuentes:* La Atalaya,
+  1/5/1996, párr. 14-15; ¡El Reino de Dios ya gobierna!, cap. 5, párr. 24
+  ([98/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/98/0)).
+- **1996** — El servicio civil en lugar del militar es una decisión de conciencia de cada cristiano.
+  *Fuente:* La Atalaya, 1/5/1996, «Paguemos al César las cosas del César», párr. 14-21
+  ([136/2](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/136/2)). ⚠ No se encontró qué se hacía antes.
+- ⚠ 1983 (armas de fuego): solo se sabe que La Atalaya del 1/11/1983 aclaró la postura; falta leerla.
+
+## 13. La sangre
+**Textos:** Génesis 9:3-6; Levítico 17:10-14; Deuteronomio 12:16, 23-25; Hechos 15:28, 29.
+
+- **Antes de 1944** — ⚠ No se encontró en lo leído qué se pensaba de las transfusiones.
+- **1944** — Aceptar una transfusión equivale a comer sangre (publicado en La Atalaya del 15/4/1945).
+  *Fuente:* ¡El Reino de Dios ya gobierna!, cap. 11, párr. 15
+  ([86/2](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/86/2)).
+- **1945** — La Atalaya del 15/11/1945 explica la postura: la prohibición se dio a Noé (Gé 9:3-6), hay
+  que abstenerse de sangre (Hch 15:28, 29) y su único uso aprobado era el sacrificio (Le 17:11, 12;
+  Heb 9:22). *Fuentes:* Proclamadores, cap. 13 ([97/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/97/0));
+  La Atalaya, 15/2/2006, párr. 15.
+- **1961** — Se expulsa a quien acepte una transfusión y no se arrepienta. *Fuente:* Proclamadores,
+  cap. 13. (Es una medida de disciplina, consecuencia de lo de 1945.)
+- **2000 · Ahora** — No se acepta sangre completa ni sus cuatro componentes principales (glóbulos
+  rojos, glóbulos blancos, plaquetas y plasma); las fracciones quedan a la conciencia de cada uno. No
+  se guarda la propia sangre para transfundirla después («debe derramarse»: Le 17:13; Dt 12:16, 24);
+  otros procedimientos con la propia sangre quedan a la conciencia. *Fuentes:* La Atalaya, 15/6/2000,
+  «Preguntas de los lectores» ([142/2](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/142/2)); La
+  Atalaya, 15/10/2000, «Preguntas de los lectores»
+  ([143/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/143/0)).
+
+## 14. Las celebraciones y la cruz
+**Textos:** 1 Corintios 10:14; 1 Juan 5:21; Juan 17:14-16.
+
+- **1881-1926** — Ya se sabía que la Navidad tenía raíces paganas y que Jesús no nació el 25 de
+  diciembre, pero se seguía celebrando (en Betel, hasta 1926). La cruz se veía como un símbolo
+  adecuado; se usaba la insignia de la cruz y la corona (en la portada de The Watch Tower desde
+  1891). *Fuente:* ¡El Reino de Dios ya gobierna!, cap. 10, párr. 8 y 12
+  ([53/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/53/0)).
+- **1927** — La Navidad es una fiesta pagana que Cristo no mandó celebrar (The Golden Age, 14/12/1927);
+  en Betel ya no se celebró. *Fuentes:* la misma, párr. 9; La Atalaya, mayo de 2023, cronología
+  «Jehová purifica a su pueblo poco a poco» ([48/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/48/0)).
+- **1928-1936** — La cruz: en 1928, la insignia es «innecesaria» e «inaceptable» (asamblea de
+  Detroit); en 1933 se la llama ídolo; en 1934, de origen pagano; en 1936, Jesús murió en un madero,
+  no en una cruz (libro Riquezas). *Por qué:* la idolatría (1Co 10:14) y el sentido de la palabra
+  griega *staurós*. *Fuente:* ¡El Reino de Dios ya gobierna!, cap. 10, párr. 12-14 y recuadro
+  ([71/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/71/0)).
+- **1928-1946** — Otras fiestas: Pascua Florida (1928), San Valentín (1929), cumpleaños (1936) y Año
+  Nuevo (1946). *Fuente:* la misma, recuadro «Razones para evitar otras fiestas». ⚠ La publicación
+  las presenta como explicaciones de por qué no celebrarlas; no dice que antes se celebraran. Quizá
+  conviene mostrarlas como «se explicó» y no como «cambio».
+
+## 15. Gog de Magog 🔗
+**Textos:** Ezequiel 38 y 39; Daniel 11:40-45; Apocalipsis 19:19.
+
+- **1953** — En el discurso «La sociedad del nuevo mundo atacada desde el norte lejano» se explicó el
+  ataque de Gog. *Fuente:* Proclamadores, cap. 17
+  ([94/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/94/0)). ⚠ No se dice a quién se identificaba.
+- **Hasta 2015** — Gog de Magog es Satanás después de ser expulsado del cielo. *Fuentes:* La Atalaya,
+  1/11/1993, «La victoria final de Miguel, el gran príncipe», párr. 19; La adoración pura de Jehová
+  restaurada al fin, págs. 238-240.
+- **2015 · Ahora** — Gog es una coalición de naciones que atacará al pueblo de Dios en la gran
+  tribulación. *Por qué cambió:* el cuerpo de Gog será comida de las aves y será enterrado (Eze 39),
+  así que no es un espíritu; el ataque coincide con Da 11:40, 44, 45 y Ap 17:14; 19:19.
+  *Fuentes:* La adoración pura de Jehová restaurada al fin, págs. 238-240
+  ([193/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/193/0)); La Atalaya, 15/5/2015, «Preguntas
+  de los lectores», págs. 29-30.
+- **2020** (lo amplía, no lo cambia) — Después del estallido de la gran tribulación, los reyes de la
+  tierra forman una coalición, «Gog de la tierra de Magog»; Daniel 11:44, 45 podría describir ese
+  ataque final contra el pueblo de Dios. *Fuente:* La Atalaya, mayo de 2020, «¿Quién es “el rey del
+  norte” hoy en día?», párr. 13-15 (<https://wol.jw.org/es/wol/d/r4/lp-s/2020401>).
+- *Aclaración:* el cambio de 2015 es sobre el Gog de Ezequiel 38. El «Gog y Magog» de Apocalipsis 20:8
+  (los que se rebelan al final de los 1.000 años) ya se explicaba como ahora en «Magnífica
+  culminación», cap. 40 (así está en `apocalipsis.js`).
+
+## 16. Los reyes del norte y del sur
+**Textos:** Daniel 11 y 12.
+
+- **Antes de 2020 (los siglos intermedios)** — La rivalidad entre los dos reyes seguía de forma
+  continua a lo largo de los siglos: en el siglo III, el rey del norte fue el emperador Aureliano
+  (270-275 e.c.) y el del sur, la reina Zenobia (267-272 e.c.), según el libro sobre la profecía de
+  Daniel (dp), caps. 13 y 14. *Fuente:* La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del
+  fin», nota b.
+- **1993** — Después de la caída de la Unión Soviética, quién es ahora el rey del norte «no puede
+  asegurarse». *Fuente:* La Atalaya, 1/11/1993, párr. 12
+  ([129/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/129/0)).
+- **2018** — En 2017 Rusia prohibió la obra, encarceló a hermanos, prohibió las publicaciones
+  (incluida la Traducción del Nuevo Mundo) y se apoderó de la sucursal y de Salones del Reino. «Tras
+  estos sucesos, en el 2018 el Cuerpo Gobernante identificó a Rusia y sus aliados como el rey del
+  norte». *Fuente:* La Atalaya, mayo de 2020, «¿Quién es “el rey del norte” hoy en día?», párr. 9
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/2020401>).
+- **2020 · Ahora** — Para ser el rey del norte o el del sur, un gobierno tiene que influir
+  directamente en el pueblo de Dios, mostrar con sus acciones que odia a Jehová y a su pueblo, y
+  luchar contra el rey rival. Entre el siglo II y finales del siglo XIX no hubo un pueblo de Dios
+  organizado, así que en ese tiempo no hubo reyes del norte y del sur (Aureliano y Zenobia ya no se
+  aplican). Desde 1870: el rey del sur es Gran Bretaña y después la alianza de Gran Bretaña y Estados
+  Unidos, que seguirá existiendo hasta Armagedón; el rey del norte es Alemania (desde 1871), la
+  Alemania nazi, la Unión Soviética y sus aliados después de la Segunda Guerra Mundial y, hoy, Rusia y
+  sus aliados.
+  *Por qué cambió:* desde el año 33 el pueblo de Dios son los discípulos de Jesús, no Israel (Hch 2:1-4;
+  Ro 9:6-8; Gál 6:15, 16); el trigo y la mala hierba (Mt 13); el artículo dice que es «lógico cambiar
+  nuestra manera de entender una parte de la profecía». *Fuentes:* La Atalaya, mayo de 2020, «“El rey
+  del norte” en el tiempo del fin», párr. 3-16 y notas b y c
+  ([223/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/223/0);
+  <https://wol.jw.org/es/wol/d/r4/lp-s/2020400>); «¿Quién es “el rey del norte” hoy en día?», párr. 3-12
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/2020401>).
+- *No es un cambio:* que en la Antigüedad el rey del norte fuera primero Siria y luego Roma, y el del
+  sur Egipto (La Atalaya, 1/11/1993, párr. 2, que cita «Hágase tu voluntad en la Tierra»). La Atalaya de
+  2020 solo retira a Aureliano y Zenobia (nota b).
+
+## 17. Las «cosas valiosas» de las naciones
+**Textos:** Ageo 2:7-9; Isaías 2:2-4; Miqueas 4:1, 2.
+
+- **1953** — El discurso «Llenando la casa de gloria» se presentó como prueba del cumplimiento de
+  Ageo 2:7. *Fuente:* Proclamadores, cap. 17
+  ([93/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/93/0)). ⚠ No se dice qué eran las «cosas».
+- **1993-2006** — Las «cosas deseables» son personas de las naciones que vienen a adorar a Jehová.
+  *Fuentes:* La Atalaya, 1/11/1993, párr. 20; La Atalaya, 1/2/2006, párr. 19.
+- **Antes de 2021** — «En ocasiones dijimos» que lo que atrae a esas personas no es la sacudida de las
+  naciones. *Fuente:* La Atalaya, septiembre de 2021, nota (remite a «Preguntas de los lectores» de La
+  Atalaya del 15/5/2006).
+- **2021 · Ahora** — La sacudida de las naciones produce una reacción positiva: «las cosas valiosas»
+  (personas de buen corazón) vienen a adorar a Jehová. *Por qué cambió:* Ageo 2:7-9 leído con Isaías
+  2:2-4 y Miqueas 4:1, 2 («en los últimos días»). *Fuente:* La Atalaya, septiembre de 2021, «Sacudiré
+  todas las naciones», párr. 7 y 10 y notas
+  ([226/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/226/0)).
+
+---
+
+## Pendientes y observaciones
+
+**Pasos sin confirmar (⚠):**
+1. Esclavo fiel: qué se entendía antes de 1927.
+2. «Esta generación»: si hay una explicación posterior a 2010.
+3. Gran muchedumbre: leer 1884, 1932 (Jonadab), 1937, 1985 y 1986.
+4. Autoridades superiores: leer La Atalaya del 1/11/1983 (armas de fuego) y qué se hacía antes del
+   servicio civil de 1996.
+5. Sangre: qué se pensaba antes de 1944.
+6. Templo: la razón del cambio de 1918 a 1914.
+7. Denario: qué cambió en 2024 (leer La Atalaya de enero de 2020, págs. 29-30).
+8. ~~Reyes del norte y del sur: quién es hoy el rey del norte~~ — **resuelto** (4/12/2026): Rusia y sus
+   aliados, identificados así por el Cuerpo Gobernante en 2018 (La Atalaya, mayo de 2020, párr. 9).
+   Queda por confirmar el título exacto del libro dp.
+9. Ageo 2:7: qué dijo exactamente La Atalaya del 15/5/2006.
+
+**Comparación con `apocalipsis.js`** (4/12/2026): las tarjetas 🔗 dicen lo mismo que los campos
+`cambio`. El granizo (16:21) coincide con la tarjeta 5; el pensamiento de 17:17 y «paz y seguridad»
+con la tarjeta 6; Gog con la 15; y los dos testigos y los 1.260 días con la 9. Se ajustaron la
+redacción y las páginas de las tarjetas para que coincidan. Los otros `cambio` (el patio de 11:2, las
+langostas de Joel 2, el fuego del cielo de 13:13 y las siete congregaciones) no están en esta tanda.
+
+**Líneas del índice que no resultaron ser un cambio** (se pueden dejar fuera o como «se explicó»):
+2014 (limpieza del templo: confirma 2013), 2023 (Isaías 57:14: confirma 2016), 2024 (Mateo 24:40, 41),
+1953 (Gog: un discurso, sin identificar a Gog), 1961 (sangre: una medida de disciplina) y las fiestas
+de 1928-1946 salvo la Navidad.
+
+**Fechas que no coinciden con el índice:** el índice pone 1972 para el templo espiritual; el artículo
+dice «alrededor del año 1971». El cambio de 1969 (gran tribulación) se anunció en un discurso de 1969
+y salió en La Atalaya del 15/6/1970.
+
+**Propuesta:** el tema 11 (el denario) quedó débil; se podría dejar para una segunda tanda. Los otros
+16 tienen bien documentado el «antes», el «ahora» y el «por qué».
