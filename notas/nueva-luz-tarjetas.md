@@ -366,16 +366,40 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
 ## 11. El denario de los trabajadores de la viña
 **Textos:** Mateo 20:1-16.
 
-- **Antes de 1966** — Las doce horas de trabajo eran los doce años de 1919 a 1931; el denario era el
-  nombre «testigos de Jehová» (1931), y se pensaba que el llamamiento celestial terminó en 1931.
-  *Fuente:* La Atalaya, 1/5/2007, «Preguntas de los lectores»
-  ([102/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/102/0)).
-- **1966** — La parábola no tiene que ver con el fin del llamamiento celestial. *Fuente:* la misma.
-  ⚠ El artículo no da la razón del cambio.
-- **2024** — Los ungidos escogidos al final reciben la misma recompensa celestial que los demás.
-  *Fuente:* La Atalaya, septiembre de 2024, «¿Está prestando atención a las advertencias?», párr. 17
-  ([241/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/241/0)). ⚠ No dice qué se entendía antes;
-  remite a La Atalaya de enero de 2020, págs. 29-30.
+En la app va en el grupo «La esperanza y la resurrección» (trata del llamamiento celestial).
+
+- **1917** — Se creía que el denario era el libro The Finished Mystery; no se sostuvo (dejó de
+  publicarse en 1927). *Fuente:* La Atalaya, 15/6/1967, «El cumplimiento moderno del “denario”», párr.
+  7-9 (<https://wol.jw.org/es/wol/d/r4/lp-s/1967043>).
+- **1933** — The Watchtower del 15/11/1933 («El jornal del trabajador»; en español, La Torre del Vigía
+  de mayo y junio de 1934): «el salario o denario es la honra de recibir el nuevo nombre» («testigos de
+  Jehová», 1931). Las doce horas eran los doce años de 1919 a 1931; el llamamiento celestial habría
+  terminado en 1931, y los llamados en 1930 y 1931 eran «los últimos» (Mt 20:6-8). *Fuentes:* La
+  Atalaya, 1/5/2007, «Preguntas de los lectores»
+  ([102/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/102/0)); La Atalaya, 15/6/1967, párr. 12.
+  La Atalaya del 1/9/1952 («Preguntas de los lectores», <https://wol.jw.org/es/wol/d/r4/lp-s/1952327>)
+  aún lo explicaba así: la ilustración «aplica desde que el Señor vino a su templo en 1918».
+- **1966 · Ahora** — «Una explicación modificada de esta parábola»: «no tenía nada que ver con el fin
+  del llamamiento de los ungidos» (w07 1/5). Los detalles están en La Atalaya del 15/6/1967: en el siglo
+  primero, los contratados primero son los líderes religiosos judíos y los de la hora undécima, los
+  discípulos; el denario es el privilegio de ser israelita espiritual, «el privilegio concomitante al
+  recibir el espíritu santo» (Pentecostés del 33). En el cumplimiento moderno, los «primeros» son los
+  clérigos y los «últimos», el resto ungido; el denario, servir como embajadores ungidos desde 1919.
+  *Por qué:* el nombre «no aplica exclusivamente al resto ungido» (también lo lleva la gran
+  muchedumbre). *Fuentes:* La Atalaya, 15/6/1967, «Usando agradecidamente el “denario”», párr. 18-38
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/1967042>) y «El cumplimiento moderno del “denario”», párr.
+  14-19; El hombre más grande de todos los tiempos, cap. 97 (repite las dos aplicaciones); Jesús: el
+  camino, la verdad y la vida, cap. 97 (solo la del siglo primero).
+  Ojo: la publicación de 1966 no está en wol.jw.org en español (se revisaron los 24 números de La
+  Atalaya de 1966, sus índices y sus «Preguntas de los lectores»). Que los artículos de 1967 sean la
+  versión en español de lo de 1966 es probable, pero no consta; por eso la app dice «Así la explica La
+  Atalaya del 15 de junio de 1967».
+- **2024 · Ahora (la amplía)** — Todos los ungidos fieles reciben la misma recompensa celestial, sin
+  importar cuándo fueron escogidos: «todos los ungidos que sean fieles recibirán la recompensa de ir al
+  cielo». *Fuente:* La Atalaya, septiembre de 2024, «¿Está prestando atención a las advertencias?»,
+  párr. 17 ([241/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/241/0)). No dice que sea un
+  cambio ni qué se entendía antes. Su nota remite a La Atalaya de enero de 2020, «Iremos con ustedes»,
+  párr. 11-14, que solo usa Mt 20:8-15 como ejemplo de no quejarse de a quién llama Dios.
 
 ## 12. Las «autoridades superiores» y la neutralidad
 **Textos:** Romanos 13:1-7; Tito 3:1; 1 Pedro 2:13, 17; Hechos 5:29; Lucas 20:25.
@@ -584,7 +608,8 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
    sobre las transfusiones antes de 1944 no hay nada en lo leído.
 6. Templo: la razón del cambio de 1918 a 1914 — buscada el 4/12/2026: la publicación no la da; se
    pusieron los argumentos del artículo para una inspección de varios años.
-7. Denario: qué cambió en 2024 (leer La Atalaya de enero de 2020, págs. 29-30).
+7. ~~Denario: qué cambió en 2024 (leer La Atalaya de enero de 2020, págs. 29-30)~~ — **hecho**
+   (4/12/2026): el tema ya está en la app (17 temas). La publicación de 1966 no está en wol.
 8. ~~Reyes del norte y del sur: quién es hoy el rey del norte~~ — **resuelto** (4/12/2026): Rusia y sus
    aliados, identificados así por el Cuerpo Gobernante en 2018 (La Atalaya, mayo de 2020, párr. 9).
    El libro dp es «Prestemos atención a las profecías de Daniel» (como lo muestra wol.jw.org).
@@ -609,4 +634,5 @@ dice «alrededor del año 1971». El cambio de 1969 (gran tribulación) se anunc
 y salió en La Atalaya del 15/6/1970.
 
 **Propuesta:** el tema 11 (el denario) quedó débil; se podría dejar para una segunda tanda. Los otros
-16 tienen bien documentado el «antes», el «ahora» y el «por qué».
+16 tienen bien documentado el «antes», el «ahora» y el «por qué». (Hecho: el denario entró el
+4/12/2026, con La Atalaya de 1952, 1967, 2007 y 2024.)
