@@ -1,4 +1,4 @@
-# «Nueva luz»: borrador de las tarjetas (primera tanda, 17 temas)
+# «Nueva luz»: borrador de las tarjetas (19 temas)
 
 Borrador para revisar antes de programar la sección. **Todo es interpretación de las publicaciones**
 (no está en la Biblia); en la app irá con el estilo de la interpretación y con su fuente.
@@ -278,6 +278,19 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
   15/6/1987, párr. 13.
 - Ojo: en esta línea del índice los números /k no siguen el orden de las referencias (w95 1/7 15 es
   /114/2; w86 15/2 son /116/2 y /116/4).
+- **Antes de 2002 (el patio)** 🔗 — «Hasta hace unos años, se había afirmado que la gran muchedumbre
+  se halla en el equivalente espiritual, o antitipo, del atrio de los gentiles que existía en los días
+  de Jesús». No dice en qué publicación. (Magnífica culminación, cap. 20, párr. 14, ya lo llamaba «el
+  patio o atrio terrestre del templo espiritual de Dios», sin hablar del atrio de los gentiles.)
+- **2002 · Ahora (el patio)** 🔗 — Sirve (Ap 7:15) «en el equivalente actual del patio exterior del
+  templo de Salomón»: un patio terrestre del templo espiritual; como los prosélitos, no en el patio
+  interior (1Pe 2:5). *Por qué cambió:* el atrio de los gentiles no estaba en el templo de Salomón, ni
+  en el de Ezequiel, ni en el de Zorobabel; Herodes lo hizo «para glorificarse y ganarse el favor de
+  Roma»; su suelo no era sagrado (Mt 21:12-15); no hay patios aparte para hombres y mujeres (Gál 3:28,
+  29); y naós se refiere por lo general al edificio o al recinto del templo, no a todo el complejo
+  (hierón). *Fuente:* La Atalaya, 1/5/2002, «Preguntas de los lectores», págs. 30-31
+  ([147/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/147/0);
+  <https://wol.jw.org/es/wol/d/r4/lp-s/2002327>).
 
 ## 8. Quiénes resucitarán
 **Textos:** Juan 5:28, 29; Hechos 24:15; Daniel 12:2; Mateo 11:20-24; Judas 7.
@@ -591,6 +604,43 @@ En la app va en el grupo «La esperanza y la resurrección» (trata del llamamie
   todas las naciones», párr. 7 y 10 y notas
   ([226/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/226/0)).
 
+## 18. Las langostas de Joel 🔗
+**Textos:** Joel 1:4; 2:7-9, 20, 25, 28, 29; Apocalipsis 9:3-11.
+
+- **Antes de 2020** — «Durante años, entendíamos que esta profecía se refiere al pueblo de Jehová»:
+  las langostas de Joel 2:7-9 eran los siervos de Dios que predican; se relacionaban con Apocalipsis 9
+  porque allí hay «una profecía parecida» (párr. 3 y 8). No dice desde cuándo.
+- **2020 · Ahora** — Son el ejército babilonio que invadió Jerusalén en 607 a.e.c.; los versículos «no
+  se refieren a nuestra entusiasta predicación»; las langostas de Apocalipsis 9 siguen siendo los
+  ungidos: «las dos profecías no están relacionadas». *Por qué cambió:* Jehová aleja a las langostas
+  (Joel 2:20); compensa el daño que hicieron (2:25), y la predicación salva vidas (Ezequiel 33:8, 19);
+  derrama su espíritu «después» de la plaga (2:28, 29); y las de Apocalipsis 9 salen del abismo, no
+  dañan la vegetación y cumplen su misión. El artículo dice que «debemos cambiar nuestra manera de
+  explicar esta profecía» (párr. 4). *Fuente:* La Atalaya, abril de 2020, «Un ataque que viene del
+  norte», párr. 3-17 y recuadro ([222/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/222/0);
+  <https://wol.jw.org/es/wol/d/r4/lp-s/2020364>).
+
+## 19. El fuego del cielo de la bestia de dos cuernos 🔗
+**Textos:** Apocalipsis 13:11-13.
+
+- **Antes de 2022** — La señal «nos recuerda a Elías» (1 Reyes 18:21-40): «Como aquellos profetas de
+  Baal, la bestia salvaje de dos cuernos cree que tiene las credenciales adecuadas de profeta».
+  *Fuente:* Magnífica culminación, cap. 28, párr. 26-27 (<https://wol.jw.org/es/wol/d/r4/lp-s/1101988028>).
+- **2022 · Ahora** — La bestia de dos cuernos es la potencia angloamericana; las dos bombas atómicas,
+  fruto del trabajo de científicos británicos y estadounidenses: así «hizo “bajar fuego del cielo a la
+  tierra”». *Fuente:* La Atalaya, mayo de 2022, «El mensaje de Apocalipsis para los enemigos de Dios»,
+  párr. 9 ([229/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/229/0)). No dice que sea un cambio
+  ni por qué; el índice «Aclaración de creencias» lo pone en su lista de 2022.
+
+## Las siete congregaciones: se dejó fuera
+Magnífica culminación (cap. 6, párr. 19): los mensajes «aplican principalmente desde 1914» y las siete
+congregaciones representan a las de cristianos ungidos del día del Señor (y el consejo vale igual
+para los de esperanza terrestre). La Atalaya de mayo de 2022 («El mensaje de Apocalipsis para usted
+hoy», párr. 2-5): son consejos que «también ayudan a todos los siervos de Dios de nuestros días».
+Ninguna de las dos lo presenta como un cambio, y el índice «Aclaración de creencias» no lo tiene.
+Llamarlo «ajuste» sería una conclusión nuestra; por eso no está en «Nueva luz» (en `apocalipsis.js`
+el campo `cambio` ya dice que no se anunció como un cambio).
+
 ---
 
 ## Pendientes y observaciones
@@ -621,8 +671,9 @@ En la app va en el grupo «La esperanza y la resurrección» (trata del llamamie
 **Comparación con `apocalipsis.js`** (4/12/2026): las tarjetas 🔗 dicen lo mismo que los campos
 `cambio`. El granizo (16:21) coincide con la tarjeta 5; el pensamiento de 17:17 y «paz y seguridad»
 con la tarjeta 6; Gog con la 15; y los dos testigos y los 1.260 días con la 9. Se ajustaron la
-redacción y las páginas de las tarjetas para que coincidan. Los otros `cambio` (el patio de 11:2, las
-langostas de Joel 2, el fuego del cielo de 13:13 y las siete congregaciones) no están en esta tanda.
+redacción y las páginas de las tarjetas para que coincidan. Los otros `cambio` se añadieron el
+4/12/2026: el patio de 7:15 (en la tarjeta 7), las langostas de Joel (18) y el fuego del cielo de
+13:13 (19). El de las siete congregaciones se dejó fuera (ver arriba).
 
 **Líneas del índice que no resultaron ser un cambio** (se pueden dejar fuera o como «se explicó»):
 2014 (limpieza del templo: confirma 2013), 2023 (Isaías 57:14: confirma 2016), 2024 (Mateo 24:40, 41),

@@ -45,7 +45,7 @@ const NL_GRUPOS = [
 
 // Libros que se citan: abreviatura de la TNM → [número en wol.jw.org, nombre]
 const NL_LIBROS = {
-  'Gé':[1, 'Génesis'], 'Éx':[2, 'Éxodo'], 'Le':[3, 'Levítico'], 'Dt':[5, 'Deuteronomio'], '2Re':[12, '2 Reyes'], 'Job':[18, 'Job'],
+  'Gé':[1, 'Génesis'], 'Éx':[2, 'Éxodo'], 'Le':[3, 'Levítico'], 'Dt':[5, 'Deuteronomio'], '1Re':[11, '1 Reyes'], '2Re':[12, '2 Reyes'], 'Job':[18, 'Job'],
   'Pr':[20, 'Proverbios'], 'Is':[23, 'Isaías'], 'Eze':[26, 'Ezequiel'], 'Da':[27, 'Daniel'], 'Joe':[29, 'Joel'],
   'Miq':[33, 'Miqueas'], 'Sof':[36, 'Sofonías'], 'Ag':[37, 'Ageo'], 'Mal':[39, 'Malaquías'], 'Mt':[40, 'Mateo'],
   'Mr':[41, 'Marcos'], 'Lu':[42, 'Lucas'], 'Jn':[43, 'Juan'], 'Hch':[44, 'Hechos'], 'Ro':[45, 'Romanos'],
@@ -244,6 +244,27 @@ const NUEVA_LUZ = [
      f:[['La Atalaya, 15 de noviembre de 2014, «Preguntas de los lectores», págs. 28-30', '2014847'], ['Apocalipsis... ¡se acerca su magnífica culminación!, cap. 25 (la explicación anterior)', '1101988025']]},
    ]},
 
+  {id:'langostas-joel', n:'Las langostas de Joel', nc:'Las langostas de Joel', g:'profecias', r:'Joe 1:4; Joe 2:7-9, 20, 25, 28, 29; Ap 9:3-11', ap:'s=langostas',
+   p:[
+    {d:null, ver:'Antes de 2020', c:'Las langostas de Joel representaban la predicación del pueblo de Dios, como las de Ap 9.',
+     t:'«Durante años, entendíamos que esta profecía se refiere al pueblo de Jehová»: las langostas de Joe 2:7-9 representaban a los siervos de Dios que predican como un enjambre que nada detiene. Se relacionaban con las langostas de Ap 9, porque allí hay «una profecía parecida».',
+     f:[['La Atalaya, abril de 2020, «Un ataque que viene del norte», párr. 3 y 8', '222/0']]},
+    {d:2020, vig:true, c:'Son el ejército babilonio que invadió Jerusalén en 607 a.e.c.; las de Ap 9 siguen siendo los ungidos.',
+     t:'Las langostas de Joel representan al ejército babilonio que invadió Jerusalén en 607 a.e.c.; esos versículos «no se refieren a nuestra entusiasta predicación». Las langostas de Ap 9 siguen siendo los siervos ungidos que proclaman los juicios de Dios: «las dos profecías no están relacionadas».',
+     por:'Jehová dice que alejará a las langostas (Joe 2:20), y no haría eso con predicadores fieles; promete compensar el daño que causaron (Joe 2:25), mientras que la predicación salva vidas (Eze 33:8, 19); derrama su espíritu «después» de la plaga (Joe 2:28, 29), pero la predicación siempre ha contado con el espíritu; y las de Ap 9 salen del abismo, no dañan la vegetación y cumplen su misión, al contrario que las de Joel, que vienen del norte, lo arrasan todo y son alejadas.',
+     f:[['La Atalaya, abril de 2020, «Un ataque que viene del norte», párr. 3-17 y recuadro «Las langostas de las profecías: parecidas, pero diferentes»', '222/0']]},
+   ]},
+
+  {id:'fuego-cielo', n:'El fuego del cielo de la bestia de dos cuernos', nc:'El fuego del cielo (Ap 13)', g:'profecias', r:'Ap 13:11-13', ap:'s=bestia-dos-cuernos',
+   p:[
+    {d:null, ver:'Antes de 2022', c:'Recordaba el fuego de Elías: la bestia quiere parecer un profeta con credenciales.',
+     t:'La señal de hacer bajar fuego del cielo recordaba a Elías y los profetas de Baal (1Re 18:21-40): «Como aquellos profetas de Baal, la bestia salvaje de dos cuernos cree que tiene las credenciales adecuadas de profeta».',
+     f:[['Apocalipsis... ¡se acerca su magnífica culminación!, cap. 28, párr. 26 y 27', '1101988028']]},
+    {d:2022, vig:true, c:'El fuego del cielo son las dos bombas atómicas de la Segunda Guerra Mundial.',
+     t:'La bestia de dos cuernos es la potencia mundial angloamericana (el Reino Unido y Estados Unidos). Las dos bombas atómicas de la Segunda Guerra Mundial salieron del trabajo conjunto de científicos británicos y estadounidenses: así «hizo “bajar fuego del cielo a la tierra”». El artículo no dice que sea un cambio; el índice «Aclaración de creencias» lo pone en su lista de 2022.',
+     f:[['La Atalaya, mayo de 2022, «El mensaje de Apocalipsis para los enemigos de Dios», párr. 9', '229/0']]},
+   ]},
+
   {id:'gog', n:'Gog de Magog', nc:'Gog de Magog', g:'profecias', r:'Eze 38, 39; Da 11:40-45; Ap 19:19; Ap 20:7-9', ap:'s=gog-magog',
    nota:'El ajuste de 2015 es sobre el Gog de Ezequiel 38. El «Gog y Magog» de Ap 20:8 (los que se rebelan al final de los 1.000 años) ya se explicaba como ahora en «Apocalipsis... ¡se acerca su magnífica culminación!», cap. 40.',
    p:[
@@ -340,6 +361,13 @@ const NUEVA_LUZ = [
      f:[['La Atalaya, 15 de febrero de 1986, «El “pan de la vida” al alcance de todos», párr. 10 y 12', '116/2'],
         ['La Atalaya, 15 de febrero de 1986, «Preguntas de los lectores»', '116/4'],
         ['La Atalaya, 15 de junio de 1987, «Pruebas y zarandeos en nuestros tiempos», párr. 13', '116/0']]},
+    {d:null, ver:'Antes de 2002', sub:'El patio', c:'Servía en el equivalente del patio de los gentiles del templo de Herodes.',
+     t:'«Hasta hace unos años, se había afirmado que la gran muchedumbre se halla en el equivalente espiritual, o antitipo, del atrio de los gentiles que existía en los días de Jesús».',
+     f:[['La Atalaya, 1 de mayo de 2002, «Preguntas de los lectores», págs. 30 y 31', '147/0']]},
+    {d:2002, vig:true, sub:'El patio', c:'Sirve en el patio terrestre del templo espiritual, que equivale al patio exterior del templo de Salomón.',
+     t:'La gran muchedumbre que Juan vio sirviendo «en su templo» (Ap 7:15) adora «en el equivalente actual del patio exterior del templo de Salomón»: un patio terrestre del gran templo espiritual de Jehová. Como los prosélitos en Israel, no sirve en el patio interior, que corresponde al sacerdocio santo (1Pe 2:5).',
+     por:'El patio de los gentiles no estaba en el templo de Salomón, ni en el de la visión de Ezequiel, ni en el de Zorobabel; Herodes lo construyó «para glorificarse y ganarse el favor de Roma»; su suelo no era sagrado y casi cualquiera podía entrar (Mt 21:12-15); en el templo espiritual no hay patios aparte para hombres y mujeres (Gál 3:28, 29); y la palabra griega naós, que usa Ap 7:15, se refiere por lo general al edificio o al recinto del templo, no a todo el complejo.',
+     f:[['La Atalaya, 1 de mayo de 2002, «Preguntas de los lectores», págs. 30 y 31', '147/0']]},
    ]},
 
   {id:'denario', n:'El denario de los trabajadores de la viña', nc:'El denario (Mt 20)', g:'esperanza', r:'Mt 20:1-16',
