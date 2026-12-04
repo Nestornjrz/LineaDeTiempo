@@ -234,6 +234,18 @@ body.h #scroller.dragging{cursor:grabbing; user-select:none}
 }
 #card .close:hover{background:var(--grid)}
 
+/* PC con pantalla ancha: la ficha y «¿Qué parentesco tienen?» van en un panel fijo a la derecha,
+   de arriba abajo, y el árbol ocupa el resto (body.con-panel, ver sincronizarPanel) en vez de
+   quedar tapado. En tablets y celulares siguen flotando abajo. */
+:root{--panel:clamp(380px, 28vw, 480px)}
+@media (min-width: 1100px){
+  body.h #card, body.h #rel{
+    top:var(--head, 110px); bottom:0; left:auto; right:0; width:var(--panel); max-width:none; max-height:none;
+    margin:0; border-radius:0; border-top:0; border-right:0; border-bottom:0; box-shadow:none; padding:16px 18px 20px;
+  }
+  body.h.con-panel #scroller, body.h.con-panel .note{margin-right:var(--panel)}
+}
+
 .note{font-size:12px; color:var(--muted); padding:10px 16px 90px}
 .note summary{
   display:inline-block; list-style:none; cursor:pointer; color:var(--muted);
@@ -701,8 +713,21 @@ scroller.addEventListener('pointercancel', soltar);
 /* ===================== FICHA ===================== */
 const card = document.getElementById('card');
 function toggleCard(){
-  if (card.classList.contains('open')) card.classList.remove('open');
-  else fillCard(state.focus);
+  if (card.classList.contains('open')) cerrarFicha();
+  else { fillCard(state.focus); recordarFicha(false); }
+}
+// En la PC con pantalla ancha la ficha va en un panel a la derecha (ver el CSS) y se abre sola al
+// cargar la página, salvo que se haya cerrado: eso se recuerda (localStorage «arbolFicha»).
+const panelQuery = matchMedia('(min-width: 1100px)');
+const enPanel = () => horizontal && panelQuery.matches;
+let fichaCerrada = (() => { try { return localStorage.getItem('arbolFicha') === 'cerrada'; } catch (e) { return false; } })();
+function recordarFicha(cerrada){
+  fichaCerrada = cerrada;
+  try { cerrada ? localStorage.setItem('arbolFicha', 'cerrada') : localStorage.removeItem('arbolFicha'); } catch (e) {}
+}
+function cerrarFicha(){
+  card.classList.remove('open');
+  if (enPanel()) recordarFicha(true);
 }
 function fillCard(id){
   const p = get(id);
@@ -786,13 +811,13 @@ function fillCard(id){
   ln.href = 'linea.html#linaje=' + id + (id === state.focus && state.line ? '&l=' + state.line : '');
   card.classList.add('open');
 }
-card.querySelector('.close').addEventListener('click', () => card.classList.remove('open'));
+card.querySelector('.close').addEventListener('click', cerrarFicha);
 card.querySelector('.relcard').addEventListener('click', () => abrirParentesco(card.dataset.id));
 // Escape cierra la ficha o el panel de parentesco (salvo mientras se escribe en un buscador)
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || e.target.closest('input')) return;
-  if (rel.classList.contains('open')) rel.classList.remove('open');
-  else card.classList.remove('open');
+  if (rel.classList.contains('open')) cerrarParentesco();
+  else if (card.classList.contains('open')) cerrarFicha();
 });
 
 /* ===================== BÚSQUEDA =====================
@@ -892,7 +917,12 @@ function mostrarParentesco(){
     res.append(box);
   }
 }
-rel.querySelector('.close').addEventListener('click', () => rel.classList.remove('open'));
+// Al cerrar el parentesco, en el panel de la PC vuelve la ficha (si no se había cerrado)
+function cerrarParentesco(){
+  rel.classList.remove('open');
+  if (enPanel() && !fichaCerrada) fillCard(state.focus);
+}
+rel.querySelector('.close').addEventListener('click', cerrarParentesco);
 rel.querySelector('.swap').addEventListener('click', () => {
   const {a, b} = relSel;
   ponerRel('a', b);
@@ -916,9 +946,20 @@ function onResize(){
   if (mode !== lastMode || (!mode && w !== lastW)){ lastMode = mode; lastW = w; render(); centrar(); }
   else document.documentElement.style.setProperty('--head', document.getElementById('head').offsetHeight + 'px');
 }
+// Cuando se abre o se cierra el panel (ficha o parentesco), el árbol se estrecha o se ensancha.
+// Al abrirlo se vuelve a centrar en la persona resaltada, para que no quede debajo del panel.
+function sincronizarPanel(){
+  const abierto = card.classList.contains('open') || rel.classList.contains('open');
+  if (document.body.classList.contains('con-panel') === abierto) return;
+  document.body.classList.toggle('con-panel', abierto);
+  if (abierto && enPanel()) centrar();
+}
+for (const p of [card, rel]) new MutationObserver(sincronizarPanel).observe(p, {attributes:true, attributeFilter:['class']});
+
 leerHash();
 addEventListener('resize', onResize);
 onResize();
+if (enPanel() && !fichaCerrada) fillCard(state.focus);
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:'){
   addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
