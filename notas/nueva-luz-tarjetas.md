@@ -125,7 +125,7 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
   posterior a la de 2008; no se encontró nada que cambie la explicación de 2010.
 
 ## 4. La gran tribulación
-**Textos:** Mateo 24:8, 15-22, 29-31; Marcos 13:14; Lucas 21:20; Apocalipsis 17:16-18.
+**Textos:** Mateo 24:8, 15-22, 29-31, 40-42; Marcos 13:14; Lucas 21:20; Apocalipsis 17:16-18.
 
 - **Hasta 1969** — La gran tribulación empezó en 1914 con la Primera Guerra Mundial, se interrumpió
   en 1918 para que se predicara y terminaría en Armagedón. *Fuentes:* La Atalaya, 15/2/1994, «Dinos:
@@ -135,6 +135,12 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
   tribulación es futura: empieza con el ataque a la religión falsa y termina en Armagedón (discurso
   de F. W. Franz en la asamblea «Paz en la Tierra», 1969). *Por qué:* el modelo del siglo I (el
   ataque romano del año 66 y su retirada). *Fuente:* La Atalaya, 1/5/1999, párr. 11-12.
+- **1990 (los ungidos que queden en la Tierra)** — Desde 1928 (The Watchtower, 15/12/1928, sobre
+  Miqueas 5) se había pensado que quizás algunos ungidos pasarían con vida el Armagedón y servirían un
+  tiempo en la Tierra (también por Noé y su familia y por Jeremías). En 1990: «La Biblia no dice
+  específicamente si será así o no»; Dios también podría llevárselos al cielo justo después de la
+  destrucción de Babilonia la Grande. *Fuente:* La Atalaya, 15/8/1990, «Preguntas de los lectores»,
+  págs. 30-31 (<https://wol.jw.org/es/wol/d/r4/lp-s/1990608>).
 - **1994** — Las señales en el sol, la luna y las estrellas (Mt 24:29) ya no se relacionan con hechos
   de la era espacial: ocurrirán en la gran tribulación. *Por qué:* «inmediatamente después» de la
   tribulación; el lenguaje del día de Jehová (Joel 2:28-31; Sof 1:15; Is 13:9, 10). *Fuente:* La
@@ -150,14 +156,30 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
 - **2013** — Las «venidas» de Jesús en Mateo 24 y 25 (24:30, 42, 44, 46; 25:10, 19, 27, 31) son
   futuras: viene como Juez durante la gran tribulación (antes, Mt 24:46 se fechaba en 1918).
   *Por qué:* es el mismo verbo griego en todos los pasajes. *Fuente:* La Atalaya, 15/7/2013,
-  «¿Cuándo serán estas cosas?», párr. 4-6 y 14-18
-  ([185/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/185/0)).
+  «¿Cuándo serán estas cosas?», párr. 4-6 y 14-18 (<https://wol.jw.org/es/wol/d/r4/lp-s/2013530>).
+- **2013 · Ahora (los ungidos que queden en la Tierra)** — Parece que todos los ungidos que sigan en
+  la Tierra cuando termine la primera fase de la gran tribulación resucitarán para vivir en el cielo
+  antes de que estalle el Armagedón. «Esta información actualiza» lo de 1990. *Por qué:* entre lo que
+  pasa después de la primera fase (Mt 24:29-31) está que los ángeles reúnen a los escogidos (Mt 24:31).
+  *Fuentes:* La Atalaya, 15/7/2013, nota del párr. 8
+  ([185/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/185/0)); La Atalaya, febrero de 2024,
+  «“Jamás te abandonaré”», párr. 1 ([182/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/182/0)).
 - **2024 · Ahora** — Antes se decía que, al comenzar la gran tribulación, ya nadie podría ponerse de
   parte de Jehová. Ahora: quizás algunos lo hagan después de la destrucción de Babilonia la Grande
   (no se sabe). El Diluvio ya no se ve como un modelo profético de la gran tribulación.
   *Por qué:* la Biblia no dice que el Diluvio sea un modelo; con Israel salió de Egipto una «multitud
   mezclada» (Éx 12:38). *Fuente:* La Atalaya, mayo de 2024, «¿Qué sabemos sobre los futuros juicios
   de Jehová?», párr. 3-4 y 12-15 ([242/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/242/0)).
+- **2024 · Ahora («Uno será llevado», Mt 24:40, 41)** — En 2005 los «llevados» eran todos los que
+  estuvieran listos, salvados cuando este mundo sea destruido, y los «abandonados», los destruidos
+  (La Atalaya, 1/10/2005, «“Manténganse alerta”: la hora de juicio ha llegado», párr. 6,
+  <https://wol.jw.org/es/wol/d/r4/lp-s/2005725>; igual en w97 1/3 y w03 15/12). Ahora es una
+  advertencia para los ungidos: «solo quien realmente sea ungido y se mantenga fiel será “llevado”, es
+  decir, recibido por Jesús en el Reino celestial» (Jn 14:3). *Por qué:* lo que dice después (Mt 24:42)
+  es casi lo mismo que el final de la parábola de las diez vírgenes (Mt 25:13). *Fuente:* La Atalaya,
+  septiembre de 2024, «¿Está prestando atención a las advertencias?», párr. 14-17
+  ([248/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/248/0)). El artículo no dice qué se
+  explicaba antes; eso sale de La Atalaya de 2005.
 
 ## 5. Hasta cuándo se predica 🔗
 **Textos:** Mateo 24:14; Apocalipsis 16:21.
@@ -293,7 +315,8 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
   <https://wol.jw.org/es/wol/d/r4/lp-s/2002327>).
 
 ## 8. Quiénes resucitarán
-**Textos:** Juan 5:28, 29; Hechos 24:15; Daniel 12:2; Mateo 11:20-24; Judas 7.
+**Textos:** Juan 5:28, 29; Hechos 24:15; Daniel 12:2; Mateo 11:20-24; Judas 7; 1 Reyes 11:43;
+Lucas 20:34-36.
 
 - **Antes de 1964** — Se entendía que Mateo 11:20-24 indicaba destrucción eterna para Corazín,
   Betsaida y Capernaum. *Fuente:* La Atalaya, 1/6/1988, «Preguntas de los lectores»
@@ -302,9 +325,31 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
   hechos (Ap 20:13); en 1965 se entendió mejor la resurrección terrestre y quiénes se beneficiarían.
   *Fuentes:* La Atalaya, 1/6/1988; La Atalaya, 15/5/1986, párr. 18
   ([101/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/101/0)).
+- **1965 (Salomón)** — Salomón «aparentemente recibirá una resurrección»: «yació con sus antepasados»
+  (1Re 11:43), como Abrahán, Moisés y David. *Fuentes:* La Atalaya, 1/12/1965, «Preguntas de los
+  lectores» (<https://wol.jw.org/es/wol/d/r4/lp-s/1965607>); se repitió en La Atalaya, 15/7/2005,
+  pág. 31 (<https://wol.jw.org/es/wol/d/r4/lp-s/2005528>).
+- **1987 (la resurrección y el matrimonio)** — Lo que dijo Jesús a los saduceos (Lu 20:34-36) se
+  refería a la resurrección terrestre: los que resuciten en la Tierra no se casarán. *Fuente:* La
+  Atalaya, 1/6/1987, «Preguntas de los lectores», págs. 30-31
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/1987409>).
 - **1988** — Los de Sodoma y Gomorra no resucitarán: lo que dijo Jesús en Mt 11:20-24 es una
   hipérbole; Judas 7 habla de un castigo eterno; su destrucción es un modelo del fin.
   *Fuente:* La Atalaya, 1/6/1988.
+- **1994 (los que mueren antes de nacer)** — «La Biblia no suministra ninguna base para suponer que un
+  embrión vaya a resucitar». *Fuente:* La Atalaya, 15/1/1994, «Preguntas de los lectores», pág. 31
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/1984208>).
+- **2009 · Ahora (los que mueren antes de nacer)** — «No lo sabemos»; las preguntas de antes (si Dios
+  implantará un embrión) «realmente no cambian en nada nuestra esperanza de la resurrección». *Por
+  qué:* la vida empieza en la concepción (Éx 21:22, 23; Sl 139:13-16; Lu 1:41) y para Dios todo es
+  posible (Mr 10:27). *Fuente:* La Atalaya, 15/4/2009, «Preguntas de los lectores», págs. 12-13
+  ([160/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/160/0)).
+- **2014 · Ahora (la resurrección y el matrimonio)** — «Sencillamente, no lo sabemos»: Lu 20:34-36
+  puede referirse a la resurrección celestial, y entonces no aclara si los que resuciten en la Tierra
+  podrán casarse. *Por qué:* «considerados dignos» (2Te 1:5) frente a los «injustos» (Hch 24:15);
+  «tampoco pueden ya morir» (inmortalidad, 1Co 15:53, 54). *Fuente:* La Atalaya, 15/8/2014,
+  «Preguntas de los lectores», págs. 29-30
+  ([191/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/191/0)).
 - **2022** — Juan 5:29: «los que hicieron cosas buenas / malas» se refiere a lo que hicieron antes
   de morir (antes: a lo que harían después de resucitar); «juicio» no es necesariamente una condena.
   *Por qué:* el verbo está en pasado; la muerte borra el pecado (Ro 6:7). *Fuente:* La Atalaya,
@@ -316,15 +361,21 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
   y nota ([233/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/233/0)).
 - **2024 · Ahora** — Ya no se afirma que los de Sodoma y Gomorra no resucitarán: «En el pasado,
   dijimos que esas personas no iban a resucitar». Tampoco se sabe de los del Diluvio, las naciones de
-  Canaán, los 185.000 asirios ni Salomón. Sí se afirma que Judas Iscariote no resucitará (Mr 14:21).
+  Canaán ni los 185.000 asirios (Salomón tiene su propio paso). Sí se afirma que Judas Iscariote no
+  resucitará (Mr 14:21).
   *Por qué:* no sabemos si todos oyeron el mensaje (Gé 19:4; 2Pe 2:5, 7); Judas 7 habla de las
   ciudades como advertencia; lo que dijo Jesús en Mt 10:15 y 11:24 puede entenderse al pie de la
   letra (como Mt 12:41). *Fuente:* La Atalaya, mayo de 2024, «Confiemos en “el Juez de toda la
   tierra” y en su misericordia», párr. 5-16
   ([245/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/245/0)).
+- **2024 · Ahora (Salomón)** — Que «descansó con sus antepasados» no indica que vaya a resucitar: «La
+  Biblia no lo dice». *Por qué:* la resurrección no es un derecho que se gane por haber muerto (Ro 6:7
+  no significa eso), sino un regalo (Job 14:13, 14; Jn 6:44). *Fuente:* La Atalaya, mayo de 2024,
+  «Confiemos en “el Juez de toda la tierra” y en su misericordia», párr. 9
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/2024404>); repaso en «¿Recuerda usted?», w24.12 pág. 31.
 
 ## 9. La inspección del templo espiritual
-**Textos:** Malaquías 3:1-4; Hebreos 9:9, 24; Efesios 2:20-22.
+**Textos:** Malaquías 3:1-4; Hebreos 9:9, 24; Efesios 2:20-22; Apocalipsis 11:1-12.
 
 - **Hasta 2013 (la inspección)** — Se pensaba que Jesús había inspeccionado el templo espiritual en
   1918 (por analogía: Jesús limpió el templo tres años y medio después de su unción). *Fuentes:* La
@@ -339,6 +390,17 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
   en la Tierra sirven en sus patios. *Por qué:* el tabernáculo es «una ilustración para el tiempo
   señalado que está aquí ahora» (Heb 9:9); la resurrección de los ungidos empieza en la presencia de
   Cristo (1Te 4:15-17). *Fuente:* La Atalaya, 15/7/2010, pág. 22.
+- **Antes de 1993 (Apocalipsis 11)** — Los 1.260 días de Ap 11:3 iban «desde que estalló la I Guerra
+  Mundial hacia fines de 1914 [...] hasta principios de 1918» (libro «Entonces queda terminado el
+  misterio de Dios», 1971, y la primera edición de «Magnífica culminación», 1988, pág. 164).
+  *Fuente:* La Atalaya, 1/8/1994, «Preguntas de los lectores», pág. 31
+  ([128/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/128/0)).
+- **1993 (Apocalipsis 11)** — Se «ajustó ligeramente la fecha»: de diciembre de 1914 a junio de 1918
+  (el texto de «Magnífica culminación» en wol ya tiene estas fechas). *Por qué:* Da 7:25, Da 12:7 y
+  Ap 11:3 son paralelas; terminaron el 21/6/1918 (condena de Rutherford y los directores) y, contando
+  hacia atrás, empiezan en diciembre de 1914 (el texto del año para 1915). *Fuentes:* La Atalaya,
+  1/11/1993, «Los días proféticos de Daniel y nuestra fe», párr. 9-13
+  ([128/2](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/128/2)); La Atalaya, 1/8/1994, pág. 31.
 - **2013 · Ahora** — La inspección y limpieza empezó en 1914 y duró hasta principios de 1919: «Antes
   pensábamos que la inspección de Jesús había tenido lugar en 1918». *Fuente:* La Atalaya, 15/7/2013,
   «Estoy con ustedes todos los días», párr. 6 y nota
@@ -769,9 +831,18 @@ redacción y las páginas de las tarjetas para que coincidan. Los otros `cambio`
 13:13 (19). El de las siete congregaciones se dejó fuera (ver arriba).
 
 **Líneas del índice que no resultaron ser un cambio** (se pueden dejar fuera o como «se explicó»):
-2014 (limpieza del templo: confirma 2013), 2023 (Isaías 57:14: confirma 2016), 2024 (Mateo 24:40, 41),
+2014 (limpieza del templo: confirma 2013), 2023 (Isaías 57:14: confirma 2016),
 1961 (sangre: una medida de disciplina) y las fiestas
-de 1928-1946 salvo la Navidad.
+de 1928-1946 salvo la Navidad. (Mateo 24:40, 41, de 2024, estaba en esta lista porque el artículo no
+dice qué se explicaba antes; el 4/12/2026 se encontró en La Atalaya de 2005, así que entró en la
+tarjeta 4.)
+
+**Grupo 1 de la Guía de estudio (rsg), hecho el 4/12/2026** (pasos que faltaban en temas que ya
+estaban): en la tarjeta 4, los ungidos que queden en la Tierra (1990 → 2013) y «uno será llevado»
+(2005 → 2024); en la 8, Salomón (1965 → 2024), los que mueren antes de nacer (1994 → 2009) y la
+resurrección y el matrimonio (1987 → 2014); en la 9, las fechas de los 1.260 días (antes de 1993 →
+1993 → 2014). Ya estaban: la duración de la limpieza del templo (2014) y los «injustos» (Hch 24:15).
+→ 21 temas, 114 pasos.
 
 **Fechas que no coinciden con el índice:** el índice pone 1972 para el templo espiritual; el artículo
 dice «alrededor del año 1971». El cambio de 1969 (gran tribulación) se anunció en un discurso de 1969
