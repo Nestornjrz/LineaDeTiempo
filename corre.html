@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script src="analitica.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corre con los reyes · Personajes de la Biblia</title>
+<meta name="description" content="Juego: corre de Saúl a Sedequías, agarra a los reyes fieles y salta a los que hicieron lo malo.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#16140f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Personajes">
+<link rel="stylesheet" href="comun.css">
+<style>
+html, body{height:100%; overflow:hidden; background:#16140f}
+body{display:flex; flex-direction:column; color:#ece6da}
+header{
+  display:flex; align-items:center; gap:10px; padding:8px 12px; background:#16140f; border-bottom:1px solid #332e24; flex:none;
+}
+header h1{margin:0; font-size:17px; font-weight:700; color:#ece6da}
+.ico{
+  display:grid; place-items:center; width:34px; height:34px; flex:none; cursor:pointer; text-decoration:none; font:inherit;
+  color:#ece6da; background:#211e17; border:1px solid #332e24; border-radius:9px;
+}
+.ico svg{width:18px; height:18px}
+header .der{margin-left:auto; display:flex; gap:8px}
+#escena{position:relative; flex:1; min-height:0}
+canvas{display:block; width:100%; height:100%; touch-action:none; user-select:none; -webkit-user-select:none; cursor:pointer}
+[hidden]{display:none !important}
+
+/* Pantallas sobre el juego (inicio, pausa, fin, colección) */
+.capa{
+  position:absolute; inset:0; overflow:auto; padding:18px 16px 28px;
+  background:rgba(22,20,15,.88); backdrop-filter:blur(3px);
+  display:flex; flex-direction:column; align-items:center;
+}
+.panel{width:100%; max-width:640px; animation:entra .35s both}
+.panel h2{margin:4px 0 6px; font-size:24px; text-align:center}
+.panel .sub{margin:0 0 14px; text-align:center; color:#a39b8b}
+.como{margin:0 0 16px; padding:10px 14px; border-radius:12px; background:#211e17; border:1px solid #332e24; font-size:14px; color:#cfc6b5}
+.como b{color:#ece6da}
+.como p{margin:0 0 8px}
+.como p:last-child{margin:0}
+.niveles{display:flex; gap:8px; margin:0 0 6px}
+.niveles button{
+  flex:1; height:40px; font:inherit; font-weight:700; cursor:pointer; color:#ece6da;
+  background:#211e17; border:1px solid #332e24; border-radius:10px;
+}
+.niveles button[aria-pressed="true"]{color:#16140f; background:#e0a85a; border-color:#e0a85a}
+.nivel-desc{margin:0 0 4px; font-size:13px; color:#a39b8b; text-align:center}
+.btns{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px}
+.btn{
+  height:46px; padding:0 22px; font:inherit; font-size:16px; font-weight:700; cursor:pointer; border-radius:12px;
+  color:#ece6da; background:#211e17; border:1px solid #332e24;
+}
+.btn.pri{color:#16140f; background:#e0a85a; border-color:#e0a85a}
+.btn:active{transform:scale(.97)}
+.res{display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:10px; margin:12px 0}
+.res div{padding:10px; border-radius:12px; background:#211e17; border:1px solid #332e24; text-align:center}
+.res b{display:block; font-size:24px}
+.res small{color:#a39b8b}
+.coleccion{display:grid; gap:8px; margin-top:6px}
+.coleccion h3{margin:14px 0 2px; font-size:15px; color:#e0a85a}
+.rey{padding:8px 12px; border-radius:10px; background:#211e17; border:1px solid #332e24; border-left:4px solid var(--c, #332e24); font-size:14px; color:#cfc6b5}
+.rey a{color:#ece6da; font-weight:700}
+.rey small{color:#a39b8b}
+.rey.no{opacity:.45}
+@keyframes entra{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="ico" href="juegos.html" title="Volver a los juegos" aria-label="Volver a los juegos">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </a>
+  <h1>Corre con los reyes</h1>
+  <span class="der">
+    <button class="ico" id="pausa" title="Pausa" aria-label="Pausa" hidden>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    </button>
+  </span>
+</header>
+
+<div id="escena">
+  <canvas id="lienzo" aria-label="Juego: toca para saltar"></canvas>
+
+  <!-- Inicio -->
+  <div class="capa" id="inicio">
+    <div class="panel">
+      <h2>Corre con los reyes</h2>
+      <p class="sub">Corre por la época de los reyes, de Saúl a Sedequías, hasta la destrucción de Jerusalén.</p>
+      <div class="como">
+        <p><b>Cómo se juega:</b> el copista corre solo. <b>Toca la pantalla</b> (o pulsa la barra espaciadora) para saltar; si mantienes, salta más alto.</p>
+        <p><b>👑 Agarra a los reyes fieles</b>, que flotan con un brillo dorado. <b>Salta a los reyes que hicieron lo malo</b>: cuanto peor fue el rey, más alto es, y en medio y difícil algunos caminan hacia ti. Recoge también las <b>monedas</b>.</p>
+        <p>Cada rey sale con lo que la Biblia dice de él y sus textos, como en la línea de tiempo. No salen los reyes que allí están como «tibios» o «buenos, con fallas», como Salomón o Uzías.</p>
+      </div>
+      <div class="niveles" id="niveles"></div>
+      <p class="nivel-desc" id="nivelDesc"></p>
+      <div class="btns">
+        <button class="btn pri" id="correr">Correr →</button>
+        <button class="btn" id="verColeccion">👑 Los reyes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pausa -->
+  <div class="capa" id="pausada" hidden>
+    <div class="panel">
+      <h2>Pausa</h2>
+      <p class="sub" id="pausaInfo"></p>
+      <div class="btns">
+        <button class="btn pri" id="seguir">Seguir</button>
+        <button class="btn" id="reiniciar">Empezar otra vez</button>
+        <button class="btn" id="aInicio">Salir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fin de la carrera (llegó o se quedó sin vidas) -->
+  <div class="capa" id="final" hidden>
+    <div class="panel">
+      <h2 id="finTitulo"></h2>
+      <p class="sub" id="finSub"></p>
+      <div class="res">
+        <div><b id="finFieles"></b><small>reyes fieles</small></div>
+        <div><b id="finSaltos"></b><small>reyes saltados</small></div>
+        <div><b id="finMonedas"></b><small>monedas</small></div>
+        <div><b id="finPuntos"></b><small>puntos</small></div>
+      </div>
+      <p class="sub" id="finRec"></p>
+      <div class="btns">
+        <button class="btn pri" id="finOtra">Correr otra vez</button>
+        <button class="btn" id="finReyes">👑 Los reyes</button>
+        <button class="btn" id="finInicio">Salir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Colección: los reyes que has agarrado o saltado -->
+  <div class="capa" id="coleccion" hidden>
+    <div class="panel">
+      <h2>Los reyes</h2>
+      <p class="sub" id="colInfo"></p>
+      <div class="coleccion" id="colLista"></div>
+      <div class="btns"><button class="btn pri" id="colVolver">Volver</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="datos.js"></script>
+<script>
+/* «Corre con los reyes»: juego de correr y saltar. El copista corre solo por la época de los reyes;
+   los reyes salen en orden (por su fecha de inicio en PEOPLE) y su valoración es la de JUICIO, con
+   sus textos bíblicos: los fieles (2 o 3) se agarran y los que hicieron lo malo (-1 a -3) se saltan.
+   Los «tibios» (0) y los «buenos, con fallas» (1) no salen. Los acontecimientos (EVENTS) son banderas
+   en el camino, y la meta es la destrucción de Jerusalén. Todo sale de datos.js.
+   Coordenadas del mundo: x en píxeles desde la salida; y hacia abajo, con el suelo en SUELO. El mundo
+   mide ALTO de alto y se escala al lienzo, pero siempre se ven al menos MIN_ANCHO píxeles de ancho
+   (en un celular en vertical sobra cielo arriba). */
+const ALTO = 420, SUELO = 360, MIN_ANCHO = 520;
+const DIFIC = {
+  facil:   {n:'Fácil',   d:'5 vidas. Los reyes no se mueven y los fieles están a tu altura casi siempre.',
+            vel:220, vidas:5, sep:[820, 980], camina:0,  alto:.25},
+  medio:   {n:'Medio',   d:'3 vidas, más rápido. Los reyes «muy malos» caminan hacia ti.',
+            vel:255, vidas:3, sep:[720, 880], camina:45, alto:.5},
+  dificil: {n:'Difícil', d:'3 vidas, aún más rápido. Los reyes caminan más deprisa y muchos fieles están en lo alto.',
+            vel:290, vidas:3, sep:[640, 800], camina:70, alto:.75},
+};
+const REINO = {reyes:'Reino unido', juda:'Judá', isr:'Israel'};
+const ALTURA = {'-1':46, '-2':56, '-3':66};   // alto de los reyes que se saltan: cuanto peor, más alto
+// Los reyes del juego, en orden: los fieles y los que hicieron lo malo
+const REYES = PEOPLE.filter(p => REINO[p.c] && JUICIO[p.n] && (JUICIO[p.n][0] >= 2 || JUICIO[p.n][0] <= -1))
+  .sort((a, b) => a.s - b.s);
+const FIN = EVENTS.find(e => e.y === -607);   // la meta: la destrucción de Jerusalén
+
+/* ===================== PREFERENCIAS ===================== */
+const leer = (k, def) => { try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch (e) { return def; } };
+const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let dific = leer('juegosNivel', 'facil');
+if (!DIFIC[dific]) dific = 'facil';
+const records = leer('correRecords', {});
+const vistos = leer('correReyes', {});   // id → 'agarro' (fieles) o 'salto' (los demás)
+
+/* ===================== UTILIDADES ===================== */
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+const fmtY = y => y < 0 ? `${-y} a.e.c.` : `${y} e.c.`;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#888';
+const vibrar = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+const recorta = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+const valor = p => JUICIO[p.n][0];
+const textoRey = p => JUICIO[p.n][1];
+// El nombre sin el reino entre paréntesis («Jehoram (Judá)» → «Jehoram»), para cuando el reino ya se dice al lado
+const nombre = p => p.n.replace(/ \((Judá|Israel)\)$/, '');
+const tituloRey = p => `${nombre(p)} (${REINO[p.c]}) · ${LEVELS[valor(p)]}`;
+// Números al azar repetibles: en cada nivel la carrera se arma igual cada vez
+function semilla(n){ return () => { n |= 0; n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* ===================== ARMAR LA CARRERA ===================== */
+let mundo = null;
+function armar(){
+  const D = DIFIC[dific];
+  const azar = semilla(77 + Object.keys(DIFIC).indexOf(dific));
+  const entre = ([a, b]) => a + azar() * (b - a);
+  // Los reyes, uno tras otro
+  let x = 900;
+  const reyes = REYES.map((p, k) => {
+    if (k) x += entre(D.sep);
+    const v = valor(p), bueno = v > 0;
+    return {x, p, v, bueno, h:bueno ? 50 : ALTURA[v], col:css(CATS[p.c].v), estado:null, paso:0,
+            y:bueno ? (azar() < D.alto ? SUELO - 118 : SUELO - 40) : SUELO,   // los fieles flotan (y = su centro)
+            camina:!bueno && v <= -2 ? D.camina * (v === -3 ? 1.3 : 1) : 0};
+  });
+  const largo = x + 900;
+  // Acontecimientos: entre el último rey que empieza antes y el siguiente (repartidos si hay varios)
+  const porHueco = {};
+  for (const ev of EVENTS){
+    if (ev.y <= REYES[0].s || ev.y > FIN.y) continue;
+    const k = REYES.findIndex(p => p.s >= ev.y);
+    (porHueco[k] = porHueco[k] || []).push(ev);
+  }
+  const eventos = [];
+  for (const k in porHueco){
+    const lista = porHueco[k].sort((a, b) => a.y - b.y);
+    if (+k < 0){ eventos.push({x:largo, ev:lista[lista.length - 1], meta:true}); continue; }
+    const a = reyes[k - 1].x, b = reyes[k].x;
+    lista.forEach((ev, j) => eventos.push({x:a + (b - a) * (j + 1) / (lista.length + 1), ev}));
+  }
+  // Monedas: una fila o un arco entre cada dos reyes (salvo donde hay una bandera)
+  const monedas = [];
+  for (let k = 0; k < reyes.length - 1; k++){
+    const a = reyes[k].x, b = reyes[k + 1].x, m = (a + b) / 2;
+    if (eventos.some(e => e.x > a && e.x < b)) continue;
+    const arco = azar() < .5;
+    for (let j = 0; j < 5; j++) monedas.push({x:m + (j - 2) * 36, y:SUELO - 30 - (arco ? Math.sin(Math.PI * j / 4) * 70 : 0), cogida:false});
+  }
+  // Decoración del fondo
+  const deco = [];
+  for (let x = 0; x < largo * .5 + 2000; x += 240 + azar() * 380) deco.push({x, t:azar()});
+  mundo = {reyes, eventos, monedas, deco, largo, fieles:reyes.filter(r => r.bueno).length, malos:reyes.filter(r => !r.bueno).length};
+}
+
+/* ===================== ESTADO DE LA PARTIDA ===================== */
+const cv = $('lienzo'), ctx = cv.getContext('2d');
+let escala = 1, anchoVista = 800, altoVista = ALTO, bajar = 0, hudEsc = 1, anchoHud = 800;
+let jugando = false, pausado = false, t = 0, ultimo = 0;
+let cop = null;          // el copista
+let estado = null;       // vidas, puntos, monedas, reyes
+let avisos = [];         // mensajes que aparecen arriba
+let particulas = [];
+const teclas = {salto:false, buffer:0};
+
+function empezar(){
+  armar();
+  const D = DIFIC[dific];
+  cop = {x:80, y:SUELO, vy:0, suelo:true, coyote:0, sube:0, inv:0, paso:0};
+  estado = {vidas:D.vidas, puntos:0, monedas:0, fieles:0, saltos:0, ultimo:null, fin:false};
+  avisos = []; particulas = []; t = 0;
+  mostrar(null);
+  $('pausa').hidden = false;
+  jugando = true; pausado = false;
+  aviso('De Saúl a Sedequías', `${REYES.length} reyes: agarra a los fieles y salta a los que hicieron lo malo.`, 'evento');
+  medir('juego_inicio', {juego:'corre', nivel:dific});   // analitica.js
+}
+
+/* ===================== FÍSICA ===================== */
+const GRAV = 2300, SALTO = -760, ALTO_COP = 44, ANCHO_COP = 24;
+function actualizar(dt){
+  const D = DIFIC[dific];
+  // Corre solo, cada vez un poco más rápido (y más despacio un momento después de chocar)
+  const vel = D.vel * (1 + .35 * Math.min(1, cop.x / mundo.largo)) * (cop.inv > 1 ? .5 : 1);
+  cop.x += vel * dt;
+  cop.paso += dt * vel / 28;
+  // Salto: con margen de tiempo al tocar un poco antes de caer
+  teclas.buffer -= dt; cop.coyote -= dt;
+  if (teclas.buffer > 0 && (cop.suelo || cop.coyote > 0)){
+    cop.vy = SALTO; cop.suelo = false; cop.coyote = 0; teclas.buffer = 0; cop.sube = 0;
+    vibrar(8);
+  }
+  // Mantener pulsado: salta más alto
+  const g = teclas.salto && cop.vy < 0 && cop.sube < .24 ? GRAV * .45 : GRAV;
+  cop.sube += dt;
+  cop.vy = Math.min(cop.vy + g * dt, 1400);
+  cop.y += cop.vy * dt;
+  if (cop.y >= SUELO){ cop.y = SUELO; cop.vy = 0; cop.suelo = true; } else cop.suelo = false;
+  cop.inv -= dt;
+  // Reyes
+  for (const r of mundo.reyes){
+    if (r.estado) continue;
+    if (r.bueno){
+      // Fiel: se agarra al tocarlo
+      if (Math.abs(r.x - cop.x) < 32 && Math.abs(r.y - (cop.y - ALTO_COP / 2)) < 44){
+        r.estado = 'agarro'; estado.fieles++; estado.puntos += 200; estado.ultimo = r.p;
+        vistos[r.p.id] = 'agarro'; guardar('correReyes', vistos);
+        aviso('👑 ' + tituloRey(r.p), textoRey(r.p), 'bien');
+        chispas(r.x, r.y, '#f3d27a'); chispas(r.x, r.y, '#fff3c4');
+        vibrar([15, 30, 15]);
+      } else if (cop.x > r.x + 40){
+        r.estado = 'paso'; estado.ultimo = r.p;
+        aviso('Se te pasó ' + r.p.n, `Un rey fiel: ${textoRey(r.p)}`, 'rey');
+      }
+      continue;
+    }
+    // Los que hicieron lo malo: se saltan (algunos caminan hacia el copista cuando están a la vista)
+    if (r.camina && r.x > cop.x + 30 && r.x < cop.x + anchoVista * .8){ r.x -= r.camina * dt; r.paso += dt * 7; }
+    if (Math.abs(r.x - cop.x) < 21 && cop.y > SUELO - r.h + 4){
+      estado.ultimo = r.p;
+      if (cop.inv > 0) r.estado = 'paso';   // recién chocado: lo atraviesa sin contar
+      else { r.estado = 'choco'; chocar(r); }
+    } else if (cop.x > r.x + 24){
+      r.estado = 'salto'; estado.saltos++; estado.puntos += 25; estado.ultimo = r.p;
+      vistos[r.p.id] = 'salto'; guardar('correReyes', vistos);
+      aviso('↷ ' + tituloRey(r.p), textoRey(r.p), 'rey');
+    }
+  }
+  // Monedas
+  for (const m of mundo.monedas){
+    if (!m.cogida && Math.abs(m.x - cop.x) < 22 && Math.abs(m.y - (cop.y - ALTO_COP / 2)) < 34){
+      m.cogida = true; estado.monedas++; estado.puntos += 10;
+      chispas(m.x, m.y, '#f3d27a', 6);
+    }
+  }
+  // Banderas (acontecimientos)
+  for (const e of mundo.eventos){
+    if (!e.pasado && !e.meta && cop.x >= e.x){ e.pasado = true; aviso('🚩 ' + e.ev.n, fmtY(e.ev.y), 'evento'); }
+  }
+  // Meta
+  if (cop.x >= mundo.largo && !estado.fin) terminar(true);
+  // Partículas y avisos
+  for (const p of particulas){ p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 900 * dt; p.v -= dt; }
+  particulas = particulas.filter(p => p.v > 0);
+  for (const a of avisos) a.v -= dt;
+  avisos = avisos.filter(a => a.v > 0);
+}
+function chocar(r){
+  estado.vidas--;
+  vibrar([60, 40, 60]);
+  if (estado.vidas <= 0){ terminar(false); return; }
+  aviso(`💔 Chocaste con ${r.p.n} · te ${estado.vidas === 1 ? 'queda 1 vida' : `quedan ${estado.vidas} vidas`}`, `${LEVELS[r.v]}: ${textoRey(r.p)}`, 'mal');
+  cop.inv = 1.6;
+}
+function chispas(x, y, color, n = 18){
+  for (let k = 0; k < n; k++) particulas.push({x, y, vx:(Math.random() - .5) * 420, vy:-Math.random() * 420 - 80, v:.7 + Math.random() * .4, color});
+}
+function aviso(titulo, texto, tipo){
+  avisos.unshift({titulo, texto, tipo, v:tipo === 'evento' ? 2.6 : 4.2, max:4.2});
+  avisos = avisos.slice(0, 2);
+}
+
+/* ===================== DIBUJO ===================== */
+function ajustar(){
+  const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  // Se ve todo el alto del mundo y, como mínimo, MIN_ANCHO de ancho
+  escala = Math.min(cv.height / ALTO, cv.width / MIN_ANCHO);
+  anchoVista = cv.width / escala; altoVista = cv.height / escala;
+  bajar = altoVista - ALTO;   // el suelo queda abajo; sobra cielo arriba
+  // Textos de arriba (marcador y avisos): a escala de la pantalla, para que se lean en el celular
+  hudEsc = Math.max(dpr, Math.min(escala, dpr * 1.25));
+  anchoHud = cv.width / hudEsc;
+}
+addEventListener('resize', () => { ajustar(); if (!jugando) dibujar(); });
+
+const CAM = () => Math.max(0, cop.x - anchoVista * .25);
+const E = {cielo:['#a9bfdc', '#efe2cf'], lejos:'#b7a98e', cerca:'#8c9a6e', suelo:'#806849'};
+function dibujar(){
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (!mundo){ ctx.fillStyle = '#16140f'; ctx.fillRect(0, 0, cv.width, cv.height); return; }
+  ctx.setTransform(escala, 0, 0, escala, 0, 0);
+  const cam = CAM();
+  // Cielo
+  const cielo = ctx.createLinearGradient(0, 0, 0, altoVista);
+  cielo.addColorStop(0, E.cielo[0]); cielo.addColorStop(1, E.cielo[1]);
+  ctx.fillStyle = cielo; ctx.fillRect(0, 0, anchoVista, altoVista);
+  ctx.translate(0, bajar);
+  // Sol
+  ctx.fillStyle = 'rgba(255,248,220,.75)';
+  ctx.beginPath(); ctx.arc(anchoVista * .78, 70, 30, 0, 7); ctx.fill();
+  // Colinas lejanas, murallas y colinas cercanas (paralaje)
+  colinas(cam * .15, E.lejos, SUELO - 120, 60, 520);
+  murallas(cam * .45);
+  colinas(cam * .45, E.cerca, SUELO - 50, 34, 300);
+  ctx.save();
+  ctx.translate(-cam, 0);
+  const x0 = cam - 50, x1 = cam + anchoVista + 50;
+  // Suelo
+  ctx.fillStyle = E.suelo; ctx.fillRect(x0, SUELO, x1 - x0, ALTO - SUELO);
+  ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(x0, SUELO, x1 - x0, 4);
+  ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(x0, SUELO + 34, x1 - x0, 3);
+  // Banderas y meta
+  for (const e of mundo.eventos) if (e.x > x0 - 200 && e.x < x1 + 200) e.meta ? meta(e) : bandera(e);
+  // Monedas
+  for (const m of mundo.monedas) if (!m.cogida && m.x > x0 && m.x < x1) moneda(m.x, m.y + Math.sin(t * 4 + m.x) * 2);
+  // Reyes (los fieles agarrados ya no están)
+  for (const r of mundo.reyes) if (r.x > x0 - 60 && r.x < x1 + 60 && r.estado !== 'agarro') rey(r);
+  // Copista
+  if (!(cop.inv > 0 && Math.floor(t * 12) % 2)) copista(cop.x, cop.y);
+  // Partículas
+  for (const p of particulas){ ctx.globalAlpha = Math.max(0, p.v); ctx.fillStyle = p.color; ctx.fillRect(p.x - 3, p.y - 3, 6, 6); }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+  hud();
+}
+function colinas(off, color, base, alto, ancho){
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.moveTo(0, ALTO);
+  for (let x = 0; x <= anchoVista + 20; x += 20){
+    const w = (x + off) / ancho;
+    ctx.lineTo(x, base - (Math.sin(w * 2.1) * .5 + Math.sin(w * 5.3 + 1) * .25 + .75) * alto);
+  }
+  ctx.lineTo(anchoVista, ALTO); ctx.fill();
+}
+// Siluetas de murallas en el fondo
+function murallas(off){
+  ctx.fillStyle = 'rgba(60,45,30,.28)';
+  for (const d of mundo.deco){
+    const x = d.x - off;
+    if (x < -120 || x > anchoVista + 120) continue;
+    const b = SUELO - 40, h = 50 + d.t * 30;
+    ctx.beginPath(); ctx.rect(x - 60, b - h, 120, h);
+    for (let k = -60; k < 60; k += 20) ctx.rect(x + k, b - h - 10, 12, 10);
+    ctx.fill();
+  }
+}
+function redondo(x, y, w, h, r){
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function bandera(e){
+  const x = e.x;
+  ctx.fillStyle = '#5a4a36'; ctx.fillRect(x - 2, SUELO - 120, 4, 120);
+  ctx.fillStyle = e.pasado ? '#7ee08a' : '#e0a85a';
+  ctx.beginPath(); ctx.moveTo(x + 2, SUELO - 120); ctx.lineTo(x + 34, SUELO - 110); ctx.lineTo(x + 2, SUELO - 100); ctx.fill();
+  ctx.font = '700 12px system-ui, sans-serif'; ctx.textAlign = 'left';
+  const txt = `${e.ev.n} · ${fmtY(e.ev.y)}`;
+  const w = ctx.measureText(txt).width;
+  ctx.fillStyle = 'rgba(22,20,15,.72)'; redondo(x + 6, SUELO - 146, w + 12, 20, 6); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.fillText(txt, x + 12, SUELO - 132);
+}
+function meta(e){
+  const x = e.x;
+  for (let k = 0; k < 6; k++){ ctx.fillStyle = k % 2 ? '#fff' : '#16140f'; ctx.fillRect(x, SUELO - 150 + k * 25, 10, 25); }
+  ctx.fillStyle = 'rgba(22,20,15,.8)'; ctx.font = '800 14px system-ui, sans-serif'; ctx.textAlign = 'center';
+  const txt = `Fin: ${e.ev.n} · ${fmtY(e.ev.y)}`, w = ctx.measureText(txt).width;
+  redondo(x + 5 - w / 2 - 8, SUELO - 178, w + 16, 22, 6); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.fillText(txt, x + 5, SUELO - 162);
+}
+function moneda(x, y){
+  const a = Math.abs(Math.cos(t * 3 + x * .01));   // gira
+  ctx.fillStyle = '#c8922e'; ctx.beginPath(); ctx.ellipse(x, y, 9 * a + 1.5, 9, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#f3d27a'; ctx.beginPath(); ctx.ellipse(x, y, 6.5 * a + 1, 6.5, 0, 0, 7); ctx.fill();
+}
+// Un rey: túnica del color de su reino, barba y corona. Los fieles flotan con un brillo dorado.
+function rey(r){
+  const fiel = r.bueno, h = r.h;
+  const base = fiel ? r.y + h / 2 + Math.sin(t * 3 + r.x) * 4 : SUELO;
+  const w = h * .5;
+  ctx.save(); ctx.translate(r.x, base);
+  if (fiel){
+    ctx.fillStyle = 'rgba(255,214,110,.32)';
+    ctx.beginPath(); ctx.arc(0, -h / 2, h * .78 + Math.sin(t * 5) * 3, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,230,150,.55)'; ctx.lineWidth = 2;
+    for (let k = 0; k < 8; k++){
+      const a = k * Math.PI / 4 + t * .8;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a) * h * .62, -h / 2 + Math.sin(a) * h * .62);
+      ctx.lineTo(Math.cos(a) * h * .86, -h / 2 + Math.sin(a) * h * .86); ctx.stroke();
+    }
+  }
+  // Pies (se mueven si camina)
+  const p = Math.sin(r.paso) * 4;
+  ctx.fillStyle = '#4a3020';
+  ctx.fillRect(-w * .35 + (r.camina ? p : 0) - 4, -3, 9, 3); ctx.fillRect(w * .1 - (r.camina ? p : 0), -3, 9, 3);
+  // Túnica y manto
+  ctx.fillStyle = r.col;
+  ctx.beginPath(); ctx.moveTo(-w / 2, -2); ctx.lineTo(-w * .3, -h * .74); ctx.lineTo(w * .3, -h * .74); ctx.lineTo(w / 2, -2); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.18)';
+  ctx.beginPath(); ctx.moveTo(-w * .08, -2); ctx.lineTo(-w * .06, -h * .74); ctx.lineTo(w * .06, -h * .74); ctx.lineTo(w * .08, -2); ctx.fill();
+  ctx.fillStyle = '#d9b04a'; ctx.fillRect(-w * .38, -h * .46, w * .76, 3);   // cinto
+  // Cabeza, barba y corona
+  const rc = h * .13, cy = -h * .74 - rc * .9;
+  ctx.fillStyle = '#c98f62'; ctx.beginPath(); ctx.arc(0, cy, rc, 0, 7); ctx.fill();
+  ctx.fillStyle = '#3b2a1e'; ctx.beginPath(); ctx.arc(0, cy + rc * .35, rc * .85, .15 * Math.PI, .85 * Math.PI); ctx.fill();
+  ctx.fillStyle = '#e8c04f';
+  ctx.beginPath(); ctx.moveTo(-rc, cy - rc * .55); ctx.lineTo(-rc, cy - rc * 1.5); ctx.lineTo(-rc * .5, cy - rc * 1.05);
+  ctx.lineTo(0, cy - rc * 1.7); ctx.lineTo(rc * .5, cy - rc * 1.05); ctx.lineTo(rc, cy - rc * 1.5); ctx.lineTo(rc, cy - rc * .55); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#2a1d14'; ctx.fillRect(-rc * .45 - 1, cy - 1, 2, 2);   // ojo (mira hacia el copista)
+  ctx.restore();
+  // Etiqueta con el nombre y el reino
+  const top = base - h - rc * 1.2;
+  ctx.font = '800 13px system-ui, sans-serif'; ctx.textAlign = 'center';
+  const n1 = (fiel ? '👑 ' : '') + nombre(r.p), n2 = REINO[r.p.c];
+  const ancho = Math.max(ctx.measureText(n1).width, (ctx.font = '600 11px system-ui, sans-serif', ctx.measureText(n2).width)) + 14;
+  ctx.globalAlpha = r.estado ? .55 : 1;
+  ctx.fillStyle = fiel ? 'rgba(30,110,60,.92)' : 'rgba(130,40,35,.88)';
+  redondo(r.x - ancho / 2, top - 38, ancho, 32, 7); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '800 13px system-ui, sans-serif'; ctx.fillText(n1, r.x, top - 24);
+  ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.font = '600 11px system-ui, sans-serif'; ctx.fillText(n2, r.x, top - 11);
+  ctx.globalAlpha = 1;
+}
+// El joven copista (el mismo de «Viaje por la línea de tiempo»)
+function copista(x, y){
+  ctx.save(); ctx.translate(x, y);
+  const enAire = !cop.suelo;
+  const p = enAire ? 0 : Math.sin(cop.paso);
+  ctx.strokeStyle = '#7a4f2e'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  ctx.beginPath();
+  if (enAire){ ctx.moveTo(-3, -14); ctx.lineTo(-9, -4); ctx.moveTo(3, -14); ctx.lineTo(8, -6); }
+  else { ctx.moveTo(-2, -14); ctx.lineTo(-2 + p * 8, -1); ctx.moveTo(2, -14); ctx.lineTo(2 - p * 8, -1); }
+  ctx.stroke();
+  ctx.fillStyle = '#4a3020';
+  if (!enAire){ ctx.fillRect(-6 + p * 8, -2, 8, 3); ctx.fillRect(-2 - p * 8, -2, 8, 3); }
+  ctx.fillStyle = '#e4d3ad';
+  ctx.beginPath(); ctx.moveTo(-10, -14); ctx.lineTo(-7, -36); ctx.lineTo(7, -36); ctx.lineTo(10, -14); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#3f6fb0'; ctx.fillRect(-8, -26, 16, 3);
+  const b = enAire ? -6 : -p * 4;
+  ctx.strokeStyle = '#c98f62'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(4, -33); ctx.lineTo(10, -24 + b); ctx.stroke();
+  ctx.fillStyle = '#f4e4bc'; ctx.fillRect(8, -30 + b, 6, 12);
+  ctx.fillStyle = '#b07a3c'; ctx.fillRect(7, -31 + b, 8, 2); ctx.fillRect(7, -19 + b, 8, 2);
+  ctx.fillStyle = '#c98f62'; ctx.beginPath(); ctx.arc(0, -42, 7, 0, 7); ctx.fill();
+  ctx.fillStyle = '#3b2a1e'; ctx.beginPath(); ctx.arc(0, -44, 7, Math.PI * 1.05, Math.PI * 1.95); ctx.fill();
+  ctx.fillStyle = '#3f6fb0'; ctx.fillRect(-7, -46, 14, 2.5);
+  ctx.fillStyle = '#2a1d14'; ctx.fillRect(3, -43, 2, 2);
+  ctx.restore();
+}
+function hud(){
+  ctx.setTransform(hudEsc, 0, 0, hudEsc, 0, 0);
+  const W = anchoHud;
+  // Cuántos reyes van
+  const hechos = mundo.reyes.filter(r => r.estado).length;
+  ctx.fillStyle = 'rgba(22,20,15,.72)'; redondo(10, 10, 170, 46, 10); ctx.fill();
+  ctx.textAlign = 'left'; ctx.fillStyle = '#e0a85a'; ctx.font = '700 11px system-ui, sans-serif';
+  ctx.fillText('DE SAÚL A SEDEQUÍAS', 20, 27);
+  ctx.fillStyle = '#fff'; ctx.font = '800 17px system-ui, sans-serif';
+  ctx.fillText(`Rey ${Math.min(hechos + 1, mundo.reyes.length)} de ${mundo.reyes.length}`, 20, 48);
+  // Vidas, reyes fieles, monedas y puntos
+  const txt = `${'♥'.repeat(Math.max(0, estado.vidas))}  👑 ${estado.fieles}  🪙 ${estado.monedas}  ⭐ ${estado.puntos}`;
+  ctx.font = '700 14px system-ui, sans-serif';
+  const w = ctx.measureText(txt).width;
+  const enLinea = w + 30 < W - 190;   // si no cabe al lado, va debajo
+  const xm = enLinea ? W - w - 30 : 10, ym = enLinea ? 10 : 62;
+  ctx.fillStyle = 'rgba(22,20,15,.72)'; redondo(xm, ym, w + 20, 30, 10); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.fillText(txt, xm + 10, ym + 20);
+  // Progreso
+  const yp = enLinea ? 62 : 98;
+  ctx.fillStyle = 'rgba(22,20,15,.5)'; ctx.fillRect(10, yp, 170, 4);
+  ctx.fillStyle = '#e0a85a'; ctx.fillRect(10, yp, 170 * Math.min(1, cop.x / mundo.largo), 4);
+  // Avisos
+  avisos.forEach((a, k) => {
+    const alpha = Math.min(1, a.v * 3, (a.max - a.v + .3) * 4);
+    ctx.globalAlpha = Math.max(0, alpha);
+    const ancho = Math.min(W - 20, 480), x = (W - ancho) / 2;
+    ctx.font = '12.5px system-ui, sans-serif';
+    const ls = lineas(a.texto, ancho - 24, 3);
+    const alto = 32 + ls.length * 15, y = yp + 14 + (k ? avisos[0].alto + 8 : 0);
+    a.alto = alto;
+    ctx.fillStyle = a.tipo === 'mal' ? 'rgba(120,40,30,.92)' : a.tipo === 'bien' ? 'rgba(30,90,50,.92)' : 'rgba(22,20,15,.88)';
+    redondo(x, y, ancho, alto, 10); ctx.fill();
+    ctx.textAlign = 'left'; ctx.fillStyle = a.tipo === 'bien' ? '#f3d27a' : '#fff'; ctx.font = '800 14px system-ui, sans-serif';
+    ctx.fillText(recorta(a.titulo, 60), x + 12, y + 21);
+    ctx.fillStyle = '#e8e0d0'; ctx.font = '12.5px system-ui, sans-serif';
+    ls.forEach((l, i) => ctx.fillText(l, x + 12, y + 38 + i * 15));
+    ctx.globalAlpha = 1;
+  });
+}
+// Parte el texto en líneas que caben en el ancho (como mucho n; si sobra, termina en «…»)
+function lineas(txt, ancho, n){
+  const out = []; let l = '';
+  for (const w of (txt || '').split(' ')){
+    const p = l ? l + ' ' + w : w;
+    if (ctx.measureText(p).width > ancho && l){ out.push(l); l = w; } else l = p;
+  }
+  if (l) out.push(l);
+  if (out.length > n){ out.length = n; out[n - 1] = recorta(out[n - 1], Math.max(10, out[n - 1].length - 2)) + '…'; }
+  return out;
+}
+
+/* ===================== BUCLE ===================== */
+function bucle(ms){
+  const dt = Math.min(.033, (ms - ultimo) / 1000 || 0);
+  ultimo = ms;
+  if (jugando && !pausado){ t += dt; actualizar(dt); }
+  if (mundo) dibujar();
+  requestAnimationFrame(bucle);
+}
+
+/* ===================== CONTROLES ===================== */
+const saltar = () => { if (jugando && !pausado){ teclas.salto = true; teclas.buffer = .12; } };
+const soltar = () => { teclas.salto = false; };
+cv.addEventListener('pointerdown', e => { e.preventDefault(); saltar(); });
+addEventListener('pointerup', soltar);
+addEventListener('pointercancel', soltar);
+addEventListener('keydown', e => {
+  if ([' ', 'ArrowUp', 'w', 'W'].includes(e.key)){ e.preventDefault(); if (!e.repeat) saltar(); }
+  if ((e.key === 'Escape' || e.key === 'p') && jugando) pausar(!pausado);
+});
+addEventListener('keyup', e => { if ([' ', 'ArrowUp', 'w', 'W'].includes(e.key)) soltar(); });
+// Si se cambia de pestaña o se bloquea el teléfono, el juego se pausa
+document.addEventListener('visibilitychange', () => { if (document.hidden && jugando && !pausado) pausar(true); });
+
+/* ===================== PANTALLAS ===================== */
+function mostrar(id){ for (const c of ['inicio', 'pausada', 'final', 'coleccion']) $(c).hidden = c !== id; }
+function pausar(si){
+  pausado = si;
+  $('pausaInfo').textContent = `Rey ${Math.min(mundo.reyes.filter(r => r.estado).length + 1, mundo.reyes.length)} de ${mundo.reyes.length} · ${estado.fieles} reyes fieles · ${estado.puntos} puntos`;
+  mostrar(si ? 'pausada' : null);
+}
+$('pausa').addEventListener('click', () => jugando && pausar(!pausado));
+$('seguir').addEventListener('click', () => pausar(false));
+$('reiniciar').addEventListener('click', empezar);
+$('aInicio').addEventListener('click', inicio);
+function terminar(llego){
+  estado.fin = true; jugando = false;
+  $('pausa').hidden = true;
+  if (llego) estado.puntos += estado.vidas * 100;
+  const antes = records[dific], nuevo = antes === undefined || estado.puntos > antes;
+  if (nuevo){ records[dific] = estado.puntos; guardar('correRecords', records); }
+  medir('juego_fin', {juego:'corre', nivel:dific, puntos:estado.puntos, completo:llego ? 'si' : 'no', fieles:estado.fieles});
+  const fin = FIN.n.charAt(0).toLowerCase() + FIN.n.slice(1);
+  $('finTitulo').textContent = llego ? '¡Llegaste al final!' : 'Te quedaste sin vidas';
+  $('finSub').textContent = llego
+    ? `Recorriste los reyes de Saúl a Sedequías, hasta la ${fin} (${fmtY(FIN.y)}).${estado.vidas ? ' Cada vida que te queda suma 100 puntos.' : ''}`
+    : `Llegaste hasta ${estado.ultimo ? estado.ultimo.n : 'el principio'}. ¡Inténtalo otra vez!`;
+  $('finFieles').textContent = `${estado.fieles}/${mundo.fieles}`;
+  $('finSaltos').textContent = `${estado.saltos}/${mundo.malos}`;
+  $('finMonedas').textContent = `${estado.monedas}/${mundo.monedas.length}`;
+  $('finPuntos').textContent = estado.puntos;
+  $('finRec').textContent = nuevo && estado.puntos > 0 ? '🏆 ¡Nuevo récord en este nivel!' : antes !== undefined ? `Tu récord en este nivel: ${antes} puntos` : '';
+  mostrar('final');
+  if (llego) vibrar([20, 40, 20, 40, 60]);
+}
+$('finOtra').addEventListener('click', empezar);
+$('finInicio').addEventListener('click', inicio);
+$('correr').addEventListener('click', empezar);
+
+function inicio(){
+  jugando = false; pausado = false;
+  $('pausa').hidden = true;
+  const nv = $('niveles');
+  nv.replaceChildren();
+  for (const k in DIFIC){
+    const b = el('button', '', DIFIC[k].n);
+    b.setAttribute('aria-pressed', k === dific);
+    b.addEventListener('click', () => { dific = k; guardar('juegosNivel', k); inicio(); });
+    nv.append(b);
+  }
+  $('nivelDesc').textContent = DIFIC[dific].d + (records[dific] !== undefined ? ` Tu récord: ${records[dific]} puntos.` : '');
+  mostrar('inicio');
+}
+// Colección: los reyes fieles que has agarrado y los que has saltado, con lo que dice la Biblia de ellos
+function coleccion(){
+  const lista = $('colLista');
+  lista.replaceChildren();
+  const grupos = [['👑 Reyes fieles', REYES.filter(p => valor(p) > 0), 'agarro', 'Todavía no lo has agarrado.'],
+                  ['Reyes que hicieron lo malo', REYES.filter(p => valor(p) < 0), 'salto', 'Todavía no lo has saltado.']];
+  let total = 0;
+  for (const [titulo, ps, marca, falta] of grupos){
+    const n = ps.filter(p => vistos[p.id] === marca).length;
+    total += n;
+    lista.append(el('h3', '', `${titulo} · ${n}/${ps.length}`));
+    for (const p of ps){
+      const d = el('div', 'rey' + (vistos[p.id] === marca ? '' : ' no'));
+      d.style.setProperty('--c', `var(${CATS[p.c].v})`);
+      if (vistos[p.id] === marca){
+        const a = el('a', '', nombre(p)); a.href = `linea.html#p=${p.id}`;
+        d.append(a, ' ', el('small', '', `· ${REINO[p.c]} · ${LEVELS[valor(p)]}`), el('br'), textoRey(p));
+      } else d.append(el('b', '', '🔒 ???'), ' ', el('small', '', `· ${REINO[p.c]}`), el('br'), falta);
+      lista.append(d);
+    }
+  }
+  $('colInfo').textContent = `Has encontrado ${total} de ${REYES.length} reyes. Toca un nombre para verlo en la línea de tiempo.`;
+  mostrar('coleccion');
+}
+let volverA = 'inicio';   // la pantalla desde la que se abrió la colección
+$('verColeccion').addEventListener('click', () => { volverA = 'inicio'; coleccion(); });
+$('finReyes').addEventListener('click', () => { volverA = 'final'; coleccion(); });
+$('colVolver').addEventListener('click', () => volverA === 'final' ? mostrar('final') : inicio());
+
+ajustar();
+inicio();
+requestAnimationFrame(bucle);
+
+/* ===================== APP INSTALABLE (PWA) ===================== */
+if ('serviceWorker' in navigator && location.protocol !== 'file:'){
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
