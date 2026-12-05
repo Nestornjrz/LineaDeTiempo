@@ -49,7 +49,7 @@ const NL_LIBROS = {
   'Pr':[20, 'Proverbios'], 'Is':[23, 'Isaías'], 'Eze':[26, 'Ezequiel'], 'Da':[27, 'Daniel'], 'Joe':[29, 'Joel'],
   'Miq':[33, 'Miqueas'], 'Sof':[36, 'Sofonías'], 'Ag':[37, 'Ageo'], 'Mal':[39, 'Malaquías'], 'Mt':[40, 'Mateo'],
   'Mr':[41, 'Marcos'], 'Lu':[42, 'Lucas'], 'Jn':[43, 'Juan'], 'Hch':[44, 'Hechos'], 'Ro':[45, 'Romanos'],
-  '1Co':[46, '1 Corintios'], '2Co':[47, '2 Corintios'], 'Gál':[48, 'Gálatas'], 'Ef':[49, 'Efesios'], 'Col':[51, 'Colosenses'],
+  '1Co':[46, '1 Corintios'], '2Co':[47, '2 Corintios'], 'Gál':[48, 'Gálatas'], 'Ef':[49, 'Efesios'], 'Flp':[50, 'Filipenses'], 'Col':[51, 'Colosenses'],
   '1Te':[52, '1 Tesalonicenses'], 'Tit':[56, 'Tito'], 'Heb':[58, 'Hebreos'], 'Snt':[59, 'Santiago'], '1Pe':[60, '1 Pedro'],
   '2Pe':[61, '2 Pedro'], '1Jn':[62, '1 Juan'], 'Jud':[65, 'Judas'], 'Ap':[66, 'Apocalipsis'],
 };
@@ -494,5 +494,18 @@ const NUEVA_LUZ = [
      t:'En 1928 se dijo que la insignia de la cruz y la corona era «innecesaria» e «inaceptable» (asamblea de Detroit); en 1933 se llamó ídolo a la cruz; en 1934 se explicó que era de origen pagano; y en 1936, que Jesús murió en un madero, no en una cruz (libro Riquezas).',
      por:'La idolatría (1Co 10:14) y el sentido de la palabra griega staurós.',
      f:[['¡El Reino de Dios ya gobierna!, cap. 10, párr. 12-14 y recuadro', '71/0']]},
+   ]},
+
+  {id:'santiago-enfermo', n:'El «enfermo» de Santiago 5:14, 15', nc:'El «enfermo» de Santiago 5', g:'conducta', r:'Snt 5:13-16',
+   p:[
+    {d:1951, c:'El «enfermo» de Snt 5:14 es el que está enfermo en sentido espiritual, no físico.',
+     t:'Ya en 1951, La Atalaya explicaba que «Santiago aquí está hablando, no de enfermedad física, sino de enfermedad espiritual». Contrasta al que sufre con el que está contento (Snt 5:13), manda llamar a los ancianos de la congregación y no a los médicos, y habla de confesar los pecados (Snt 5:15, 16). Los ancianos oran por el enfermo y lo «untan con aceite», es decir, lo animan con la Palabra de Dios. Así se siguió explicando, por ejemplo, en Perspicacia y en La Atalaya de 1993.',
+     f:[['La Atalaya, 15 de septiembre de 1951, «La oración de fe durante enfermedad», párr. 2 y 6', '1951322'],
+        ['Perspicacia para comprender las Escrituras, «Enfermedades y su tratamiento»', '1200001191'],
+        ['La Atalaya, 15 de mayo de 1993, «‘Llame a los ancianos’», párr. 13 y 14', '1993363']]},
+    {d:2026, vig:true, c:'Además del enfermo espiritual, puede ser cualquiera que esté débil o agotado por una enfermedad o los problemas.',
+     t:'La Atalaya de febrero de 2027 (ya disponible en 2026) dice: «En el pasado aplicábamos estos versículos solo a los cristianos que estaban enfermos en sentido espiritual […]. Pero, al examinar más a fondo las palabras de Santiago, vemos que esa no es la única aplicación». El enfermo puede ser un cristiano débil en sentido espiritual, quizás por un pecado, «pero también puede ser cualquiera que se sienta agotado, por ejemplo, espiritual o emocionalmente». Los ancianos oran por él y lo consuelan con la Biblia, y eso es como un aceite que lo ayuda a recuperarse.',
+     por:'La palabra griega que se traduce «enfermo» en Snt 5:14 también puede referirse a alguien débil (Hch 20:35; 1Co 8:11, 12) o enfermo físicamente (Hch 9:37; Flp 2:27); Pablo la usó al hablar de su «espina en la carne» (2Co 12:7-10). En el versículo 15, Santiago usa otra palabra, que puede traducirse «cansado» (como en Heb 12:3). Y la frase «si él ha cometido algún pecado» muestra que no siempre se está enfermo por un pecado.',
+     f:[['La Atalaya, febrero de 2027, «Preguntas de los lectores»', '2027287']]},
    ]},
 ];

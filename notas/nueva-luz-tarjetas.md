@@ -1,4 +1,4 @@
-# «Nueva luz»: borrador de las tarjetas (19 temas)
+# «Nueva luz»: borrador de las tarjetas (20 temas)
 
 Borrador para revisar antes de programar la sección. **Todo es interpretación de las publicaciones**
 (no está en la Biblia); en la app irá con el estilo de la interpretación y con su fuente.
@@ -663,6 +663,28 @@ En la app va en el grupo «La esperanza y la resurrección» (trata del llamamie
   párr. 9 ([229/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/229/0)). No dice que sea un cambio
   ni por qué; el índice «Aclaración de creencias» lo pone en su lista de 2022.
 
+## 20. El «enfermo» de Santiago 5
+**Textos:** Santiago 5:13-16.
+
+- **1951** — «Santiago aquí está hablando, no de enfermedad física, sino de enfermedad espiritual»:
+  contrasta al que sufre con el que está contento, manda llamar a los ancianos (no a los médicos) y
+  habla de confesar pecados; «untar con aceite» es animar con la Palabra de Dios. *Fuentes:* La
+  Atalaya, 15/9/1951, «La oración de fe durante enfermedad», párr. 2 y 6
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/1951322>); Perspicacia, «Enfermedades y su tratamiento»
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/1200001191>); La Atalaya, 15/5/1993, «‘Llame a los
+  ancianos’», párr. 13 y 14 (<https://wol.jw.org/es/wol/d/r4/lp-s/1993363>). Es lo más antiguo en wol
+  en español (desde 1950); por eso dice «Ya en 1951», no «desde 1951».
+- **2026 · Ahora** — «En el pasado aplicábamos estos versículos solo a los cristianos que estaban
+  enfermos en sentido espiritual […] esa no es la única aplicación»: el enfermo también puede ser
+  «cualquiera que se sienta agotado, por ejemplo, espiritual o emocionalmente». *Por qué:* la palabra
+  griega del v. 14 también significa «débil» (Hch 20:35; 1 Co 8:11, 12) o enfermo físico (Hch 9:37;
+  Flp 2:27); Pablo la usó para su «espina en la carne» (2 Co 12:7-10); la del v. 15 puede traducirse
+  «cansado» (Heb 12:3); «si él ha cometido algún pecado» muestra que no siempre hay pecado.
+  *Fuente:* La Atalaya, febrero de 2027, «Preguntas de los lectores», págs. 30-31
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/2027287>). Se fecha en **2026** porque el número de febrero
+  de 2027 ya estaba en wol el 4/12/2026, y la página toma el año más alto como «Hoy» (y el validador no
+  admite años futuros). Encontrado al buscar las siete congregaciones.
+
 ## Las siete congregaciones: se dejó fuera
 Magnífica culminación (cap. 6, párr. 19): los mensajes «aplican principalmente desde 1914» y las siete
 congregaciones representan a las de cristianos ungidos del día del Señor (y el consejo vale igual
@@ -671,6 +693,13 @@ hoy», párr. 2-5): son consejos que «también ayudan a todos los siervos de Di
 Ninguna de las dos lo presenta como un cambio, y el índice «Aclaración de creencias» no lo tiene.
 Llamarlo «ajuste» sería una conclusión nuestra; por eso no está en «Nueva luz» (en `apocalipsis.js`
 el campo `cambio` ya dice que no se anunció como un cambio).
+
+Búsqueda del 4/12/2026: el Índice 1986-2026 («Siete») no tiene nada más nuevo que w22.05. Los
+artículos de 2023-2027 que citan Apocalipsis 2 y 3 (w23.07, es24, es25, w25.09, w26.01, w27.02
+«Busquemos oportunidades para felicitar a los demás») sacan lecciones de lo que pasó en esas
+congregaciones, como w22.05; ninguno habla de 1914 ni de ungidos ni lo llama un cambio. La asamblea
+de circuito 2025-2026 con representante de la sucursal («Oiga lo que el espíritu les dice a las
+congregaciones», Ap 3:22) aplica los siete mensajes a todos. Se sigue dejando fuera.
 
 ---
 
