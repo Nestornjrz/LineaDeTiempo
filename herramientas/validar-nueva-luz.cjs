@@ -33,7 +33,7 @@ function referencia(abr, c, quien, texto){
 // Los textos del tema (r): «Mt 24:45-51; Lu 12:42-48»
 function textos(r, quien){
   for (const p of String(r).split(';').map(x => x.trim()).filter(Boolean)){
-    const m = p.match(/^(\S+) (\d+)(?::\d+(?:[-–]\d+)?(?:, \d+(?:[-–]\d+)?)*|(?:, \d+)*)$/);
+    const m = p.match(/^(\S+) (\d+)(?::\d+(?:[-–]\d+)?(?:, \d+(?:[-–]\d+)?)*|(?:[-–]\d+)?(?:, \d+)*)$/);   // «Jud 7», «2Jn 9-11»
     if (!m) { error(`${quien}: no entiendo la referencia «${p}»`); continue; }
     referencia(m[1], +m[2], quien, p);
   }
