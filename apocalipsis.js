@@ -426,7 +426,7 @@ const SIMBOLOS = [
   {id:'dos-testigos', n:'Los dos testigos', r:'11:3-12',
    b:'Dos testigos profetizan 1.260 días vestidos de tela de saco. La bestia salvaje que sube del abismo los mata, sus cadáveres quedan tres días y medio en la calle de la gran ciudad, y después vuelven a vivir y suben al cielo.',
    bx:{t:'Están «representados por los dos olivos y los dos candelabros».', r:'11:4'},
-   i:{t:'Los hermanos ungidos que dirigían al pueblo de Dios cuando el Reino empezó a gobernar. Predicaron unos tres años y medio y su muerte simbólica fue un tiempo más corto en la cárcel, todo entre 1914 y principios de 1919; a principios de 1919 los liberaron (volvieron a vivir) y fueron nombrados como «el esclavo fiel y prudente» (Mateo 24:45). La gran ciudad es la cristiandad, y la bestia del abismo, el sistema político de Satanás.', f:'La Atalaya, 15 de noviembre de 2014, págs. 28-30', u:'2014847', cuando:'1914-1919',
+   i:{t:'Los hermanos ungidos que dirigían al pueblo de Dios cuando el Reino empezó a gobernar. Predicaron unos tres años y medio y su muerte simbólica fue un tiempo más corto en la cárcel, todo entre 1914 y principios de 1919; a principios de 1919 los liberaron (volvieron a vivir) y fueron nombrados como «el esclavo fiel y prudente» (Mateo 24:45). La gran ciudad es la cristiandad, y la bestia del abismo, el sistema político de Satanás.', f:'La Atalaya, 15 de noviembre de 2014, págs. 28-30; la gran ciudad y la bestia: Magnífica culminación, cap. 25, párr. 20 y 22', u:'2014847', cuando:'1914-1919',
       cambio:'El libro «Magnífica culminación» (cap. 25) decía que eran todos los ungidos y que los 1.260 días iban de diciembre de 1914 a junio de 1918. Desde 2014 se explica que eran los hermanos que dirigían la obra, que los tres días y medio son un tiempo corto en prisión, y ya no se dan esas fechas exactas: todo cabe entre 1914 y principios de 1919.'}},
   {id:'cuarenta-dos-meses', n:'Los 42 meses y los 1.260 días', r:'11:2, 3; 13:5',
    b:'Las naciones pisotean la ciudad santa 42 meses, y los dos testigos profetizan 1.260 días. A la bestia del mar también se le da autoridad para actuar 42 meses (13:5).',
@@ -602,7 +602,8 @@ const W13 = '2013530', W14 = '2014847', W15 = '2015523', W22A = '2022400';
 const CUMPLIDO = [
   {id:'sellado-inicio', de:33, etq:'Pentecostés del 33 e.c.', n:'Empieza el sellado de los 144.000',
    t:'En el Pentecostés del 33 e.c. empieza el sellado de los cristianos ungidos. Su selección general sigue hasta 1935, cuando ya está casi completa.',
-   r:'7:3, 4', sims:['ciento-cuarenta-cuatro-mil'], f:'Magnífica culminación, caps. 19 y 20', u:CULMINACION(19)},
+   r:'7:3, 4', sims:['ciento-cuarenta-cuatro-mil'], f:'Magnífica culminación, caps. 19 y 20', u:CULMINACION(19),
+   cambio:'Durante muchos años se creyó que el llamamiento celestial había terminado en 1935. La Atalaya del 1 de mayo de 2007 explica que no se puede dar una fecha de cuándo termina: algunos que se bautizaron después de 1935 han recibido el llamamiento celestial.'},
   {id:'escritura', de:96, aprox:true, n:'Juan escribe Apocalipsis',
    t:'Juan recibe las visiones en la isla de Patmos y las escribe al final del reinado del emperador Domiciano. Su cumplimiento empieza en «el día del Señor».',
    r:'1:9, 10', f:'Toda Escritura, «Libro bíblico número 66»', u:'1101990127'},
