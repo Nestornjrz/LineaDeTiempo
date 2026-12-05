@@ -310,6 +310,7 @@ function empezarEpoca(i){
   $('pausa').hidden = false;
   jugando = true; pausado = false;
   aviso(`${ERAS[i].n}`, `${fmtY(ERAS[i].s)} – ${fmtY(ERAS[i].e)}`, 'epoca');
+  medir('juego_inicio', {juego:'viaje', nivel:dific, epoca:ERAS[i].n});   // analitica.js
 }
 
 /* ===================== FÍSICA ===================== */
@@ -713,6 +714,7 @@ function terminar(llego){
   const antes = progreso.records[k], nuevo = llego && (antes === undefined || estado.puntos > antes);
   if (nuevo) progreso.records[k] = estado.puntos;
   guardar('viajeProgreso', progreso);
+  medir('juego_fin', {juego:'viaje', nivel:dific, epoca:mundo.E.n, puntos:estado.puntos, completo:llego ? 'si' : 'no'});
   $('finTitulo').textContent = llego ? `¡Llegaste a ${fmtY(mundo.E.e)}!` : 'Te quedaste sin vidas';
   $('finSub').textContent = llego ? `Recorriste «${mundo.E.n}».${estado.vidas ? ` Cada vida que te queda suma 100 puntos.` : ''}`
                                   : `Llegaste hasta ${fmtY(Math.round(mundo.anioDe(cop.x)))}. ¡Inténtalo otra vez!`;

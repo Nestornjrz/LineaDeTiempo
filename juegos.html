@@ -1223,6 +1223,7 @@ function empezar(j){
   $('total').textContent = JUEGOS[j].rondas;
   $('puntos').textContent = 0;
   $('racha').hidden = true;
+  medir('juego_inicio', {juego:j, nivel});   // analitica.js
   siguiente();
 }
 function marcador(){
@@ -1266,6 +1267,7 @@ function terminar(){
   const nuevo = antes === undefined || puntos > antes;
   if (nuevo){ records[k] = puntos; guardar('juegosRecords2', records); }
   const pct = puntos / max;
+  medir('juego_fin', {juego, nivel, puntos, porcentaje:Math.round(pct * 100)});
   $('trofeo').textContent = pct >= .9 ? '🏆' : pct >= .6 ? '🥈' : pct >= .3 ? '👍' : '📖';
   $('finPuntos').textContent = `${puntos} de ${max} puntos`;
   $('finMsg').textContent = (pct >= .9 ? '¡Excelente!' : pct >= .6 ? '¡Muy bien!' : pct >= .3 ? '¡Bien hecho!' : 'Sigue practicando: cada partida es diferente.') +

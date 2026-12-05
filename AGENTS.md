@@ -173,6 +173,8 @@ se marca como tal y no se mezcla con lo bíblico:
   - `analitica.js`: Google Analytics por medio de Google Tag Manager (contenedor `GTM-MX2QRXH4`).
     Lo cargan todas las páginas en el `<head>`; si añades una página nueva, añádelo también.
     No se carga en `localhost` ni al abrir los archivos directamente.
+    `medir(nombre, datos)` envía un evento: los juegos (`juegos.html` y `viaje.html`) envían
+    `juego_inicio` y `juego_fin` con `juego`, `nivel` y, al terminar, `puntos`.
 - `sw.js` es el service worker; si cambias iconos o el manifiesto, o añades
   archivos a `ASSETS`, sube la versión de `CACHE`.
 - La interfaz, los comentarios y los mensajes de commit van en español.
