@@ -5,7 +5,7 @@
 <script src="analitica.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juegos · Personajes de la Biblia</title>
-<meta name="description" content="Juegos con los personajes de la Biblia y con Apocalipsis: ordénalos en el tiempo, une cada uno con su parentesco o con su pueblo y descubre qué representan los símbolos.">
+<meta name="description" content="Juegos con los personajes de la Biblia y con Apocalipsis: ordénalos en el tiempo, une cada uno con su parentesco o con su pueblo, búscalos en una sopa de letras y descubre qué representan los símbolos.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
@@ -177,6 +177,51 @@ a.juego-op{text-decoration:none}
 .quien .op.mal{border-color:var(--bad); background:color-mix(in srgb, var(--bad) 12%, var(--surface)); opacity:.7; animation:sacude .45s}
 .quien .op.bien{border-color:var(--good); background:color-mix(in srgb, var(--good) 14%, var(--surface)); opacity:1}
 
+/* ---------- Juego 7: sopa de letras ---------- */
+.sopa{display:grid; gap:14px}
+.tablero-sopa{
+  position:relative; width:100%; max-width:520px; margin:0 auto; aspect-ratio:1; box-sizing:border-box; padding:6px;
+  touch-action:none; user-select:none; -webkit-user-select:none; cursor:pointer;
+  background:var(--surface); border:1px solid var(--line); border-radius:14px; animation:entra .35s both;
+}
+.tablero-sopa .letras{position:relative; display:grid; width:100%; height:100%}
+.tablero-sopa .letras span{
+  display:grid; place-items:center; line-height:1; font-weight:800; color:var(--text);
+  font-size:calc(min(520px, 100vw - 32px) / var(--n) * .52);
+}
+.tablero-sopa .letras span.ini{color:var(--accent); text-decoration:underline; text-underline-offset:3px}
+.tablero-sopa svg{position:absolute; inset:6px; width:calc(100% - 12px); height:calc(100% - 12px); pointer-events:none; overflow:visible}
+.tablero-sopa line{stroke-width:.74; stroke-linecap:round; opacity:.38}
+.tablero-sopa line.sel{opacity:.45}
+.tablero-sopa line.hallada{opacity:.42; animation:entra .25s both}
+.tablero-sopa line.falta{opacity:.25; stroke-dasharray:.25 .2}
+.tablero-sopa line.error{opacity:.35}
+.fila-sopa{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.fila-sopa .cuenta{font-weight:700; color:var(--accent)}
+.fila-sopa .otra{height:40px; padding:0 16px; font-size:15px}
+.palabras{list-style:none; margin:0; padding:0; display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr))}
+.palabra{display:grid; gap:2px; padding:8px 12px; border-radius:10px; font-size:14px;
+  background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--line)}
+.palabra b{font-size:15px; letter-spacing:.4px}
+.palabra .pista-sopa{color:var(--muted); line-height:1.35}
+.palabra.hallada{border-left-color:var(--c, var(--good)); background:color-mix(in srgb, var(--good) 8%, var(--surface))}
+.palabra.falta{border-left-color:var(--bad)}
+.palabra[tabindex]{cursor:pointer}
+.palabra.actual{border-color:var(--accent)}
+/* Fácil: los nombres, en pequeño, encima de la sopa */
+.palabras.nombres{grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:6px}
+.palabras.nombres .palabra{padding:6px 10px}
+/* Medio y difícil: la pista que se busca, encima de la sopa */
+.pista-actual{display:grid; grid-template-columns:40px 1fr 40px; align-items:center; gap:8px; padding:8px; min-height:84px; box-sizing:border-box;
+  border-radius:12px; background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--accent)}
+.pista-actual.hallada{border-left-color:var(--good)}
+.pista-actual .txt{display:grid; gap:2px; font-size:14px; line-height:1.35}
+.pista-actual small{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:var(--muted)}
+.pista-actual b{font-size:15px; letter-spacing:.4px}
+.pista-actual .flecha{height:40px; font:inherit; font-size:22px; font-weight:700; cursor:pointer; color:var(--text);
+  background:var(--bg); border:1px solid var(--line); border-radius:10px}
+.pista-actual .flecha:hover{border-color:var(--accent)}
+
 /* ---------- Resultado de la ronda ---------- */
 #resultado{margin-top:18px; padding:14px 16px; border-radius:12px; background:var(--grid); font-size:15px; animation:entra .35s both}
 #resultado .titulo{display:block; margin-bottom:6px; font-size:17px; font-weight:800}
@@ -271,6 +316,12 @@ a.juego-op{text-decoration:none}
         <p>Une a cada persona con su pueblo (moabitas, filisteos, sirios…) y a cada rey con su potencia mundial: Egipto, Babilonia, Roma…</p>
         <span class="rec"></span>
       </button>
+      <button class="juego-op" data-juego="sopa">
+        <span class="ico" aria-hidden="true">🔤</span>
+        <h2>Sopa de letras</h2>
+        <p>Encuentra los nombres escondidos: apóstoles, profetas, reyes… En medio y difícil, solo con pistas.</p>
+        <span class="rec"></span>
+      </button>
       <a class="juego-op" href="viaje.html">
         <span class="ico" aria-hidden="true">🏃</span>
         <h2>Viaje por la línea de tiempo</h2>
@@ -352,7 +403,7 @@ const NIVELES = {
   dificil: {n:'Difícil', d:'Todos los personajes, fechas cercanas entre sí, parentescos lejanos y por matrimonio (suegro, yerno, cuñado).'},
 };
 const JUEGOS = {orden:{n:'¿Quién vino primero?', rondas:8}, parentesco:{n:'¿Qué parentesco tienen?', rondas:5}, quien:{n:'¿Quién soy?', rondas:8},
-  pueblos:{n:'¿De qué pueblo era?', rondas:6}, apOrden:{n:'Ordena el Apocalipsis', rondas:8}, apSimbolos:{n:'Los símbolos de Apocalipsis', rondas:6}};
+  pueblos:{n:'¿De qué pueblo era?', rondas:6}, sopa:{n:'Sopa de letras', rondas:3}, apOrden:{n:'Ordena el Apocalipsis', rondas:8}, apSimbolos:{n:'Los símbolos de Apocalipsis', rondas:6}};
 const BONO = 2;   // puntos extra por una ronda perfecta
 
 // Preferencias del dispositivo (con try: en modo privado puede fallar el almacenamiento)
@@ -1213,13 +1264,297 @@ function preguntaPueblos(){
   });
 }
 
+/* ===================== JUEGO 7: SOPA DE LETRAS =====================
+   Una cuadrícula con los nombres de un tema (apóstoles, profetas, reyes de Judá…), que salen de
+   PEOPLE. En fácil se ve la lista de nombres; en medio, una pista y la primera letra; en difícil,
+   solo la pista y cuántas letras tiene. La pista es la descripción de la ficha con el nombre tapado
+   (como en «¿Quién soy?»). En la cuadrícula van en mayúsculas y sin tildes, como en cualquier sopa de
+   letras; al encontrar uno se ve bien escrito. Solo entran los nombres de una sola palabra.
+   Se marca arrastrando el dedo de la primera letra a la última (o tocando una y después la otra);
+   vale en cualquier sentido. Cada nombre encontrado vale 1 punto; encontrarlos todos sin rendirse
+   suma el bono. Los personajes extrabíblicos no salen. */
+const SOPA = {
+  facil:   {lado:9,  n:6,  dirs:[[0, 1], [1, 0]]},
+  medio:   {lado:11, n:8,  dirs:[[0, 1], [1, 0], [1, 1], [-1, 1]]},
+  dificil: {lado:12, n:10, dirs:[[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]]},
+};
+const SOPA_TEMAS = [
+  {n:'Antes del Diluvio', f:p => p.c === 'ante'},
+  {n:'Los patriarcas y los hijos de Jacob', f:p => p.c === 'patri'},
+  {n:'En los días de los patriarcas', f:p => p.c === 'epat'},
+  {n:'Israel y los jueces', f:p => p.c === 'israel'},
+  {n:'Los profetas', f:p => ['prof', 'profp', 'profm'].includes(p.c)},
+  {n:'Los reyes de Judá', f:p => p.c === 'juda'},
+  {n:'Los reyes de Israel', f:p => p.c === 'isr'},
+  {n:'Los apóstoles', f:p => p.c === 'apost'},
+  {n:'Jesús, su familia y sus discípulos', f:p => p.c === 'cristo' || p.c === 'disc'},
+];
+// La palabra de la cuadrícula: sin el paréntesis, en mayúsculas y sin tildes (la Ñ se queda)
+const sopaPalabra = n => sinParentesis(n).toUpperCase().replace(/Ñ/g, '\u0001').normalize('NFD').replace(/\p{M}/gu, '').replace(/\u0001/g, 'Ñ');
+// La pista: la descripción con el nombre tapado; si es muy corta, también cuándo vivió
+function sopaPista(p, w){
+  let t = pistaDescripcion(p);
+  if (t.length < 40) t += ' ' + pistaFecha(p);   // (la fecha ya termina en punto)
+  // Si el nombre sigue a la vista (escrito de otra forma), no sirve de pista
+  return new RegExp(`(^|[^A-ZÑ])${w}([^A-ZÑ]|$)`).test(sopaPalabra(t)) ? null : t;
+}
+// Las personas del tema que pueden salir (una por palabra) y, en medio y difícil, con pista
+function sopaCandidatos(tema){
+  const {lado} = SOPA[nivel], vistas = new Set(), out = [];
+  for (const p of barajar(PEOPLE.filter(p => !esCapa(p) && !esExtra(p) && p.s !== undefined && p.d && tema.f(p)))){
+    const w = sopaPalabra(p.n);
+    if (!/^[A-ZÑ]+$/.test(w) || w.length < 3 || w.length > lado || vistas.has(w)) continue;
+    const pista = nivel === 'facil' ? '' : sopaPista(p, w);
+    if (pista === null) continue;
+    vistas.add(w);
+    out.push({p, w, pista});
+  }
+  return out;
+}
+// Coloca las palabras; pueden cruzarse si coinciden las letras. Se eligen al azar (los candidatos ya
+// vienen barajados) y, de las elegidas, se ponen primero las más largas. Cada palabra prueba primero la
+// dirección menos usada, para que no queden todas en paralelo.
+function sopaArmar(cands){
+  const {lado, n, dirs} = SOPA[nivel];
+  const g = Array.from({length:lado}, () => Array(lado).fill(''));
+  const puestas = [];
+  const cabe = (w, r, c, [dr, dc]) => {
+    for (let i = 0; i < w.length; i++){
+      const rr = r + dr * i, cc = c + dc * i;
+      if (rr < 0 || cc < 0 || rr >= lado || cc >= lado || (g[rr][cc] && g[rr][cc] !== w[i])) return false;
+    }
+    return true;
+  };
+  const usos = new Map(dirs.map(d => [d, 0]));
+  const poner = cand => {
+    for (const d of barajar(dirs).sort((a, b) => usos.get(a) - usos.get(b))){
+      for (let k = 0; k < 150; k++){
+        const r = Math.floor(Math.random() * lado), c = Math.floor(Math.random() * lado);
+        if (!cabe(cand.w, r, c, d)) continue;
+        for (let i = 0; i < cand.w.length; i++) g[r + d[0] * i][c + d[1] * i] = cand.w[i];
+        puestas.push({...cand, r, c, d});
+        usos.set(d, usos.get(d) + 1);
+        return true;
+      }
+    }
+    return false;
+  };
+  // Primero n al azar, de la más larga a la más corta; si alguna no cabe, se prueba con las que sobran
+  const elegidas = cands.slice(0, n).sort((a, b) => b.w.length - a.w.length);
+  for (const cand of [...elegidas, ...cands.slice(n)]){
+    if (puestas.length === n) break;
+    poner(cand);
+  }
+  // Las casillas libres: letras al azar de las mismas palabras, para que no se noten
+  const letras = puestas.map(x => x.w).join('');
+  for (const fila of g) for (let c = 0; c < lado; c++) if (!fila[c]) fila[c] = letras[Math.floor(Math.random() * letras.length)];
+  return {g, puestas};
+}
+let sopaUsados = new Set();   // temas ya salidos en la partida
+function rondaSopa(){
+  if (ronda === 1) sopaUsados = new Set();
+  const {n} = SOPA[nivel];
+  for (const tema of barajar(SOPA_TEMAS.filter(t => !sopaUsados.has(t.n)))){
+    const cands = sopaCandidatos(tema);
+    if (cands.length < n) continue;
+    // En fácil, primero los personajes más conocidos
+    if (nivel === 'facil') cands.sort((a, b) => FAMOSOS_LINEA.includes(b.p.id) - FAMOSOS_LINEA.includes(a.p.id));
+    const {g, puestas} = sopaArmar(nivel === 'facil' ? [...barajar(cands.slice(0, n + 4)), ...cands.slice(n + 4)] : cands);
+    if (puestas.length < n) continue;
+    sopaUsados.add(tema.n);
+    return {tema, g, puestas:barajar(puestas)};
+  }
+  return null;
+}
+const SOPA_COLORES = ['#e0a85a', '#5cc98a', '#6aa8e0', '#d77fb8', '#c9b14a', '#8f86e0', '#e07f6a', '#4fb8a2', '#b58ad6', '#9cc05a'];
+function preguntaSopa(){
+  const {tema, g, puestas} = rondaSopa() || (sopaUsados.clear(), rondaSopa());
+  const lado = g.length;
+  $('pregunta').textContent = tema.n;
+  $('ayuda').textContent = 'Encuentra los nombres: arrastra el dedo desde la primera letra hasta la última (o toca una y después la otra). ' +
+    {facil:'Van de izquierda a derecha o de arriba abajo.', medio:'Tienes la pista y la primera letra. Van en línea recta, también en diagonal.',
+     dificil:'Solo tienes la pista y cuántas letras tiene. Van en cualquier dirección, también al revés.'}[nivel] +
+    ' En la sopa van sin tildes.';
+  $('accion').hidden = true;
+  const caja = el('div', 'sopa');
+  const tab = el('div', 'tablero-sopa');
+  tab.style.setProperty('--n', lado);
+  const letras = el('div', 'letras');
+  letras.style.gridTemplateColumns = `repeat(${lado}, 1fr)`;
+  const celdas = [];
+  for (let r = 0; r < lado; r++) for (let c = 0; c < lado; c++){ const s = el('span', '', g[r][c]); letras.append(s); celdas.push(s); }
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${lado} ${lado}`);
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('aria-hidden', 'true');
+  const linea = (r0, c0, r1, c1, color, cls) => {
+    const l = document.createElementNS(NS, 'line');
+    l.setAttribute('x1', c0 + .5); l.setAttribute('y1', r0 + .5); l.setAttribute('x2', c1 + .5); l.setAttribute('y2', r1 + .5);
+    l.setAttribute('stroke', color);
+    if (cls) l.setAttribute('class', cls);
+    svg.append(l);
+    return l;
+  };
+  tab.append(svg, letras);
+  // Lista de nombres (fácil, encima de la sopa) o de pistas (medio y difícil, debajo)
+  const lista = el('ol', 'palabras' + (nivel === 'facil' ? ' nombres' : ''));
+  puestas.forEach((x, i) => {
+    const li = el('li', 'palabra');
+    const cab = el('b', '', nivel === 'facil' ? x.p.n : nivel === 'medio' ? `${x.w[0]} ${'_ '.repeat(x.w.length - 1).trim()}` : `${x.w.length} letras`);
+    li.append(cab);
+    if (x.pista){
+      li.append(el('span', 'pista-sopa', x.pista));
+      li.tabIndex = 0;
+      li.addEventListener('click', () => { cur = i; pintarActual(); tab.scrollIntoView({behavior:sinMovimiento.matches ? 'auto' : 'smooth', block:'center'}); });
+    }
+    lista.append(li);
+    x.li = li; x.cab = cab; x.color = SOPA_COLORES[i % SOPA_COLORES.length];
+  });
+  // Medio y difícil: la pista que se está buscando, encima de la sopa (con ‹ › para pasar a otra)
+  const actual = el('div', 'pista-actual');
+  const ant = el('button', 'flecha', '‹'), sig = el('button', 'flecha', '›'), txt = el('div', 'txt');
+  ant.type = sig.type = 'button';
+  ant.setAttribute('aria-label', 'Pista anterior'); sig.setAttribute('aria-label', 'Pista siguiente');
+  txt.setAttribute('aria-live', 'polite');
+  actual.append(ant, txt, sig);
+  let cur = 0;
+  const pintarActual = () => {
+    const x = puestas[cur];
+    txt.replaceChildren(el('small', '', `Pista ${cur + 1} de ${puestas.length}`), el('b', '', x.cab.textContent), el('span', '', x.pista));
+    actual.classList.toggle('hallada', !!x.ok);
+    puestas.forEach((y, i) => y.li.classList.toggle('actual', i === cur));
+  };
+  const pasar = d => { cur = (cur + d + puestas.length) % puestas.length; pintarActual(); };
+  ant.addEventListener('click', () => pasar(-1));
+  sig.addEventListener('click', () => pasar(1));
+  const fila = el('div', 'fila-sopa');
+  const cuenta = el('span', 'cuenta');
+  const rendirse = el('button', 'btn otra', 'Me rindo: ver las respuestas');
+  rendirse.type = 'button';
+  fila.append(cuenta, rendirse);
+  if (nivel === 'facil') caja.append(lista, tab, fila);
+  else { caja.append(actual, tab, fila, lista); pintarActual(); }
+  $('tablero').replaceChildren(caja);
+  let halladas = 0, fin = false, rindio = false;
+  const pintarCuenta = () => { cuenta.textContent = `${halladas} de ${puestas.length} encontrados`; };
+  pintarCuenta();
+
+  const terminarRonda = () => {
+    fin = true;
+    rendirse.disabled = true;
+    for (const x of puestas) if (!x.ok){
+      const e = [x.r + x.d[0] * (x.w.length - 1), x.c + x.d[1] * (x.w.length - 1)];
+      linea(x.r, x.c, e[0], e[1], 'var(--bad)', 'falta');
+      x.li.classList.add('falta');
+      x.cab.textContent = '✗ ' + x.p.n;
+    }
+    if (nivel !== 'facil') actual.hidden = true;
+    $('accion').hidden = false;
+    $('accion').disabled = false;
+    $('accion').click();
+  };
+  rendirse.addEventListener('click', () => { if (!fin){ rindio = true; terminarRonda(); } });
+
+  // Selección: del punto de inicio hacia donde está el dedo, en una de las 8 direcciones
+  const casilla = e => {
+    const b = letras.getBoundingClientRect();
+    return [Math.max(0, Math.min(lado - 1, Math.floor((e.clientY - b.top) / b.height * lado))),
+            Math.max(0, Math.min(lado - 1, Math.floor((e.clientX - b.left) / b.width * lado)))];
+  };
+  const camino = ([r0, c0], [r1, c1]) => {
+    const dr = r1 - r0, dc = c1 - c0;
+    if (!dr && !dc) return [[r0, c0]];
+    const a = Math.round(Math.atan2(dr, dc) / (Math.PI / 4)) * Math.PI / 4;
+    const sr = Math.round(Math.sin(a)), sc = Math.round(Math.cos(a));
+    let n = sr && sc ? Math.round((Math.abs(dr) + Math.abs(dc)) / 2) : Math.max(Math.abs(dr), Math.abs(dc));
+    while (n > 0 && (r0 + sr * n < 0 || r0 + sr * n >= lado || c0 + sc * n < 0 || c0 + sc * n >= lado)) n--;
+    return Array.from({length:n + 1}, (_, i) => [r0 + sr * i, c0 + sc * i]);
+  };
+  let inicio = null, marcada = null, sel = null, arrastro = false;
+  const quitarSel = () => { if (sel){ sel.remove(); sel = null; } };
+  const dibujarSel = cam => {
+    quitarSel();
+    const [a, b] = [cam[0], cam[cam.length - 1]];
+    sel = linea(a[0], a[1], b[0], b[1], 'var(--accent)', 'sel');
+  };
+  const probar = cam => {
+    const txt = cam.map(([r, c]) => g[r][c]).join(''), rev = [...txt].reverse().join('');
+    const x = puestas.find(x => !x.ok && (x.w === txt || x.w === rev));
+    quitarSel();
+    if (!x){
+      if (cam.length > 1){ const [a, b] = [cam[0], cam[cam.length - 1]]; const l = linea(a[0], a[1], b[0], b[1], 'var(--bad)', 'error'); setTimeout(() => l.remove(), 450); vibrar([30, 40, 30]); }
+      return;
+    }
+    x.ok = true; halladas++;
+    const [a, b] = [cam[0], cam[cam.length - 1]];
+    linea(a[0], a[1], b[0], b[1], x.color, 'hallada');
+    x.li.classList.add('hallada');
+    x.li.style.setProperty('--c', x.color);
+    x.cab.textContent = '✓ ' + x.p.n;
+    pintarCuenta();
+    // La pista de arriba pasa a la siguiente que falta
+    if (nivel !== 'facil'){
+      if (puestas[cur] === x) for (let k = 1; k < puestas.length; k++){ const j = (cur + k) % puestas.length; if (!puestas[j].ok){ cur = j; break; } }
+      pintarActual();
+    }
+    vibrar([15, 30, 15]);
+    if (halladas === puestas.length){ confeti(); setTimeout(terminarRonda, 500); }
+  };
+  tab.addEventListener('pointerdown', e => {
+    if (fin) return;
+    e.preventDefault();
+    tab.setPointerCapture(e.pointerId);
+    inicio = casilla(e); arrastro = false;
+  });
+  tab.addEventListener('pointermove', e => {
+    if (fin || !inicio) return;
+    const cam = camino(inicio, casilla(e));
+    if (cam.length > 1){ arrastro = true; dibujarSel(cam); }
+  });
+  const soltar = e => {
+    if (fin || !inicio) return;
+    const fin2 = casilla(e);
+    if (arrastro){ probar(camino(inicio, fin2)); if (marcada){ celdas[marcada[0] * lado + marcada[1]].classList.remove('ini'); marcada = null; } }
+    else if (!marcada){ marcada = inicio; celdas[marcada[0] * lado + marcada[1]].classList.add('ini'); }   // toque: primera letra
+    else {   // toque: última letra
+      celdas[marcada[0] * lado + marcada[1]].classList.remove('ini');
+      const cam = camino(marcada, fin2);
+      marcada = null;
+      if (cam.length > 1) probar(cam);
+    }
+    inicio = null;
+  };
+  tab.addEventListener('pointerup', soltar);
+  tab.addEventListener('pointercancel', () => { inicio = null; quitarSel(); });
+
+  return () => {
+    const todas = halladas === puestas.length && !rindio;
+    const r = $('resultado');
+    r.replaceChildren(el('span', 'titulo ' + (todas ? 'bien' : 'mal'),
+      todas ? `¡Encontraste los ${puestas.length} nombres!` : `Encontraste ${halladas} de ${puestas.length}.`));
+    const ul = el('ul');
+    for (const x of puestas){
+      const li = el('li');
+      const cuerpo = el('div');
+      const a = el('a', '', x.p.n); a.href = 'linea.html#p=' + x.p.id;
+      cuerpo.append(a, ' — ' + x.p.d);
+      if (x.p.r) cuerpo.append(el('p', 'camino', 'Textos: ' + x.p.r));
+      li.append(el('span', 'm ' + (x.ok ? 'bien' : 'mal'), x.ok ? '✓' : '✗'), cuerpo);
+      ul.append(li);
+    }
+    r.append(ul);
+    return {puntos:halladas + (todas ? BONO : 0), perfecta:todas};
+  };
+}
+
 /* ===================== PARTIDA ===================== */
 let juego = null, ronda = 0, puntos = 0, racha = 0, perfectas = 0, comprobar = null, respondida = false;
 const GENERADORES = {orden:() => preguntaOrden(MODO_LINEA), parentesco:preguntaParentesco, quien:preguntaQuien, pueblos:preguntaPueblos,
-  apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos};
+  sopa:preguntaSopa, apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos};
 // Puntos máximos de una partida: cada tarjeta o unión vale 1, y cada ronda perfecta suma el bono
 const POR_RONDA = {orden:() => ORDEN[nivel].k, parentesco:() => PARENT[nivel].pares, quien:() => QUIEN_PISTAS, pueblos:() => PUEBLO_PARES[nivel],
-  apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel]};
+  sopa:() => SOPA[nivel].n, apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel]};
 const maximo = j => JUEGOS[j].rondas * (POR_RONDA[j]() + BONO);
 
 function empezar(j){
