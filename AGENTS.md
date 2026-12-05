@@ -68,7 +68,7 @@ se marca como tal y no se mezcla con lo bíblico:
     «¿Qué parentesco tienen?» (`parentesco`, `sangre`, `termino`…). Lo usan el árbol y los
     juegos; se carga después de `datos.js`.
   - `juegos.html`: los juegos («¿Quién vino primero?», «¿Qué parentesco tienen?», «¿Quién soy?»,
-    «¿De qué pueblo era?», «Sopa de letras», «La rueda de los nombres» y, con Apocalipsis, «Ordena el Apocalipsis» y «Los símbolos de Apocalipsis»),
+    «¿De qué pueblo era?», «Sopa de letras», «La rueda de los nombres», «¿Quién es por los dibujos?» y, con Apocalipsis, «Ordena el Apocalipsis» y «Los símbolos de Apocalipsis»),
     con niveles fácil, medio y difícil. Las
     preguntas se generan con los datos (fechas de PEOPLE y EVENTS, el parentesco de FAMILIA, los
     miembros `mi` de los pueblos y las potencias mundiales, y las
@@ -91,6 +91,16 @@ se marca como tal y no se mezcla con lo bíblico:
     cuentan como «extra». La pista dice quién es una persona que falta (`ruedaPista`) y destapa una letra;
     si varias personas tienen el nombre, se toma la más conocida (de la línea de tiempo, de
     `FAMOSOS_LINEA` y sin aclaración entre paréntesis).
+  - `emojis.js`: los datos de «¿Quién es por los dibujos?» (juegos.html), los únicos de los juegos
+    que se escriben a mano. Cada personaje (`EMOJIS`, con el `id` de PEOPLE o FAMILIA, en orden
+    cronológico) y cada parábola (`EMOJI_PARABOLAS`, en las rondas 4 y 8) cuenta su historia con
+    emojis, en el orden del relato; cada emoji lleva lo que dice la Biblia, con palabras propias, y su
+    texto. Solo lo que dice la Biblia: nada de la manzana del Edén ni de la ballena de Jonás («un gran
+    pez»), y no se dibuja a Jehová. Un solo emoji por dibujo, de Unicode 13 o anterior (para los
+    celulares viejos). Se destapan de uno en uno (más puntos con menos dibujos); en fácil y medio se
+    elige entre opciones y en difícil se escribe el nombre (sin importar tildes ni mayúsculas; valen
+    los otros nombres de `al`). Después de cambiar `emojis.js`, ejecuta
+    `node herramientas/validar-emojis.cjs`.
   - `viaje.html`: «Viaje por la línea de tiempo», juego de plataformas en `<canvas>`: un joven
     copista avanza solo por una época (nivel) y salta; las plataformas son las barras de los
     personajes (PEOPLE), los acontecimientos (EVENTS) son puntos de control y los rollos llevan la

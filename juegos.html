@@ -5,7 +5,7 @@
 <script src="analitica.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juegos · Personajes de la Biblia</title>
-<meta name="description" content="Juegos con los personajes de la Biblia y con Apocalipsis: ordénalos en el tiempo, une cada uno con su parentesco o con su pueblo, búscalos en una sopa de letras, forma sus nombres con una rueda de letras y descubre qué representan los símbolos.">
+<meta name="description" content="Juegos con los personajes de la Biblia y con Apocalipsis: ordénalos en el tiempo, une cada uno con su parentesco o con su pueblo, búscalos en una sopa de letras, forma sus nombres con una rueda de letras, adivínalos por sus emojis y descubre qué representan los símbolos.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
@@ -259,6 +259,26 @@ a.juego-op{text-decoration:none}
 .botones-rueda .otra{height:40px; padding:0 14px; font-size:15px}
 .extras-rueda{margin:0; min-height:1.2em; font-size:13.5px; color:var(--muted); text-align:center}
 
+/* ---------- Juego 9: ¿Quién es por los dibujos? ---------- */
+/* Todos los dibujos en una fila: la casilla se achica según cuántos son */
+.emo-fila{display:grid; grid-template-columns:repeat(var(--n), minmax(0, 58px)); gap:6px; justify-content:center; padding:4px 0}
+.emo{display:grid; place-items:center; aspect-ratio:1; border-radius:14px; font-size:min(32px, calc((100vw - 40px) / var(--n) * .58)); line-height:1;
+  font-family:"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  background:var(--surface); border:1.5px solid var(--line); animation:salta .35s both}
+.emo.tapado{font-family:inherit; font-size:min(22px, calc((100vw - 40px) / var(--n) * .4)); font-weight:800; color:var(--muted); border-style:dashed; animation:none}
+.emojis .fila-otra{justify-content:center}
+.emo-escribir{display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
+.emo-escribir input{flex:1 1 200px; max-width:340px; height:48px; padding:0 14px; font:inherit; font-size:17px; color:var(--text);
+  background:var(--surface); border:1.5px solid var(--line); border-radius:12px}
+.emo-escribir input:focus{outline:none; border-color:var(--accent)}
+.emo-escribir input.sacude{border-color:var(--bad); animation:sacude .45s}
+.emo-largo{margin:8px 0 0; text-align:center; font-size:13.5px; color:var(--muted)}
+.emo-msg{margin:6px 0 10px; min-height:1.3em; text-align:center; font-size:14px; color:var(--bad)}
+.emojis > .otra{display:flex; margin:0 auto; height:40px; padding:0 16px; font-size:15px}
+#resultado .emo-lista li{grid-template-columns:34px 1fr; align-items:start}
+#resultado .emo-lista .m{font-size:22px; line-height:1.2; font-family:"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif}
+#resultado .emo-lista .ref{color:var(--muted); font-size:13.5px; white-space:nowrap}
+
 /* ---------- Resultado de la ronda ---------- */
 #resultado{margin-top:18px; padding:14px 16px; border-radius:12px; background:var(--grid); font-size:15px; animation:entra .35s both}
 #resultado .titulo{display:block; margin-bottom:6px; font-size:17px; font-weight:800}
@@ -365,6 +385,12 @@ a.juego-op{text-decoration:none}
         <p>Une las letras de la rueda para formar nombres de personas de la Biblia y llena el crucigrama.</p>
         <span class="rec"></span>
       </button>
+      <button class="juego-op" data-juego="emojis">
+        <span class="ico" aria-hidden="true">🐟</span>
+        <h2>¿Quién es por los dibujos?</h2>
+        <p>Adivina el personaje o la parábola por su historia contada con emojis, con los menos dibujos posibles.</p>
+        <span class="rec"></span>
+      </button>
       <a class="juego-op" href="viaje.html">
         <span class="ico" aria-hidden="true">🏃</span>
         <h2>Viaje por la línea de tiempo</h2>
@@ -432,6 +458,7 @@ a.juego-op{text-decoration:none}
 <script src="datos.js"></script>
 <script src="parentesco.js"></script>
 <script src="apocalipsis.js"></script>
+<script src="emojis.js"></script>
 <script>
 /* Juegos. Las preguntas se generan con los datos de datos.js (fechas de PEOPLE y EVENTS, y los
    miembros de los pueblos y las potencias) y con el cálculo de parentesco de parentesco.js, así que
@@ -446,7 +473,7 @@ const NIVELES = {
   dificil: {n:'Difícil', d:'Todos los personajes, fechas cercanas entre sí, parentescos lejanos y por matrimonio (suegro, yerno, cuñado).'},
 };
 const JUEGOS = {orden:{n:'¿Quién vino primero?', rondas:8}, parentesco:{n:'¿Qué parentesco tienen?', rondas:5}, quien:{n:'¿Quién soy?', rondas:8},
-  pueblos:{n:'¿De qué pueblo era?', rondas:6}, sopa:{n:'Sopa de letras', rondas:3}, rueda:{n:'La rueda de los nombres', rondas:3}, apOrden:{n:'Ordena el Apocalipsis', rondas:8}, apSimbolos:{n:'Los símbolos de Apocalipsis', rondas:6}};
+  pueblos:{n:'¿De qué pueblo era?', rondas:6}, sopa:{n:'Sopa de letras', rondas:3}, rueda:{n:'La rueda de los nombres', rondas:3}, emojis:{n:'¿Quién es por los dibujos?', rondas:8}, apOrden:{n:'Ordena el Apocalipsis', rondas:8}, apSimbolos:{n:'Los símbolos de Apocalipsis', rondas:6}};
 const BONO = 2;   // puntos extra por una ronda perfecta
 
 // Preferencias del dispositivo (con try: en modo privado puede fallar el almacenamiento)
@@ -1901,13 +1928,168 @@ function preguntaRueda(){
   };
 }
 
+/* ===================== JUEGO 9: ¿QUIÉN ES POR LOS DIBUJOS? =====================
+   La historia de un personaje contada con emojis (emojis.js), en el orden del relato. Se ven
+   algunos y los demás se destapan de uno en uno: cuantos menos se necesiten, más puntos (4 con los
+   del principio, 3 con uno más…, mínimo 1). Cada fallo destapa otro. Fácil: 3 opciones con
+   personajes conocidos; medio: 4 opciones de la misma época (cercanos en EMOJIS); difícil: se
+   escribe el nombre. Las rondas 4 y 8 son de parábolas («¿Qué parábola es?»), siempre con opciones.
+   Al terminar, cada emoji se explica con su texto bíblico. */
+const EMO_NIVEL = {facil:{op:3, ini:4}, medio:{op:4, ini:3}, dificil:{op:4, ini:3, escribir:true}};
+const EMO_PUNTOS = 4;
+const esRondaParabola = () => ronda % 4 === 0;
+const EMO_PER = EMOJIS.map((x, i) => ({...x, i, p:get(x.id)})).filter(x => x.p && !x.p.x)
+  .map(x => ({...x, key:x.id, n:sinParentesis(x.p.n)}));
+const EMO_PAR = EMOJI_PARABOLAS.map((x, i) => ({...x, i, key:'parabola-' + i}));
+// Para escribir: sin tildes, sin mayúsculas, sin artículos ni espacios
+const emoNormal = t => normal(t).replace(/[^a-zñ ]/g, ' ').split(/\s+/).filter(w => w && !['el', 'la', 'los', 'las'].includes(w)).join('');
+function emoValidos(x){
+  const v = new Set([emoNormal(x.n), emoNormal(x.p.n)]);
+  String(x.p.al || '').split(/\s+/).filter(Boolean).forEach(a => v.add(emoNormal(a)));
+  // El primer nombre solo («Judas», «Juan»), si ningún otro personaje del juego empieza igual
+  const pri = emoNormal(x.n.split(' ')[0]);
+  if (!EMO_PER.some(y => y.key !== x.key && emoNormal(y.n.split(' ')[0]) === pri)) v.add(pri);
+  return v;
+}
+let emoUsados = new Set();
+function rondaEmojis(){
+  if (ronda === 1) emoUsados = new Set();
+  const par = esRondaParabola(), cfg = EMO_NIVEL[nivel];
+  const pool = par ? EMO_PAR : nivel === 'facil' ? EMO_PER.filter(x => FAMOSOS_LINEA.includes(x.id)) : EMO_PER;
+  const libres = pool.filter(x => !emoUsados.has(x.key));
+  const x = azar(libres.length ? libres : pool);
+  emoUsados.add(x.key);
+  const escribir = cfg.escribir && !par;
+  let opciones = [];
+  if (!escribir){
+    // En medio y difícil, las otras opciones son de la misma época (las más cercanas en la lista)
+    const otros = pool.filter(y => y.key !== x.key && y.n !== x.n);
+    const cerca = par || nivel === 'facil' ? barajar(otros) : barajar(otros.sort((a, b) => Math.abs(a.i - x.i) - Math.abs(b.i - x.i)).slice(0, 7));
+    opciones = barajar([x, ...cerca.slice(0, cfg.op - 1)]);
+  }
+  return {x, par, escribir, opciones, ini:Math.min(cfg.ini, x.e.length - 1)};
+}
+function preguntaEmojis(){
+  const {x, par, escribir, opciones, ini} = rondaEmojis();
+  let vistas = ini, usados = ini, fallos = 0, acierto = false, fin = false;   // usados: los vistos al responder
+  $('pregunta').textContent = par ? '¿Qué parábola es?' : '¿Quién es?';
+  $('ayuda').textContent = (par ? 'Los dibujos cuentan una parábola de Jesús.' : 'Los dibujos cuentan la historia de un personaje de la Biblia, en orden.') +
+    (escribir ? ' Escribe su nombre.' : ' Elige la respuesta.') + ` Cuantos menos dibujos uses, más puntos: ${EMO_PUNTOS} con los primeros y uno menos por cada dibujo más. Si fallas, se destapa otro.`;
+  $('accion').hidden = true;
+  const caja = el('div', 'quien emojis');
+  const fila = el('div', 'emo-fila');
+  fila.style.setProperty('--n', x.e.length);
+  fila.setAttribute('aria-live', 'polite');
+  const fichas = x.e.map(() => { const s = el('span', 'emo tapado', '?'); fila.append(s); return s; });
+  const filaOtra = el('div', 'fila-otra');
+  const otra = el('button', 'btn otra', 'Otro dibujo');
+  otra.type = 'button';
+  const vale = el('p', 'vale');
+  filaOtra.append(otra, vale);
+  caja.append(fila, filaOtra);
+  const destapar = () => {
+    fichas.forEach((s, i) => {
+      if (i < vistas && s.classList.contains('tapado')){ s.classList.remove('tapado'); s.textContent = x.e[i][0]; s.setAttribute('aria-label', 'dibujo ' + (i + 1)); }
+    });
+    otra.disabled = fin || vistas >= x.e.length;
+    const v = Math.max(1, EMO_PUNTOS - (vistas - ini));
+    vale.textContent = fin ? '' : `Si aciertas ahora: ${v} ${v === 1 ? 'punto' : 'puntos'}`;
+  };
+  const terminarRonda = () => {
+    fin = true; usados = vistas; vistas = x.e.length; destapar();
+    caja.querySelectorAll('button, input').forEach(b => { b.disabled = true; if (b.dataset.key === x.key) b.classList.add('bien'); });
+    $('accion').hidden = false; $('accion').disabled = false; $('accion').click();
+  };
+  const fallar = () => {
+    fallos++; vibrar([30, 40, 30]);
+    if (vistas < x.e.length){ vistas++; destapar(); }
+    else if (!escribir) terminarRonda();
+  };
+  otra.addEventListener('click', () => { if (vistas < x.e.length){ vistas++; destapar(); vibrar(8); } });
+  if (escribir){
+    const validos = emoValidos(x);
+    const forma = el('form', 'emo-escribir');
+    const campo = el('input');
+    Object.assign(campo, {type:'text', autocomplete:'off', spellcheck:false, placeholder:'Escribe el nombre'});
+    campo.setAttribute('autocapitalize', 'words');
+    campo.setAttribute('aria-label', 'Nombre del personaje');
+    const listo = el('button', 'btn pri', 'Responder'); listo.type = 'submit';
+    const rendir = el('button', 'btn otra', 'Me rindo'); rendir.type = 'button';
+    const largo = el('p', 'emo-largo', `${x.n.split(' ').map(w => w.length).join(' + ')} letras`);
+    const msg = el('p', 'emo-msg');
+    msg.setAttribute('aria-live', 'polite');
+    forma.append(campo, listo);
+    caja.append(forma, largo, msg, rendir);
+    forma.addEventListener('submit', e => {
+      e.preventDefault();
+      if (fin) return;
+      const w = emoNormal(campo.value);
+      if (!w) return;
+      if (validos.has(w)){ acierto = true; return terminarRonda(); }
+      msg.textContent = `«${campo.value.trim()}» no es.` + (vistas < x.e.length ? ' Se destapó otro dibujo.' : '');
+      campo.classList.remove('sacude'); void campo.offsetWidth; campo.classList.add('sacude');
+      campo.select();
+      fallar();
+    });
+    rendir.addEventListener('click', () => { if (!fin) terminarRonda(); });
+    setTimeout(() => { if (matchMedia('(pointer: fine)').matches) campo.focus(); }, 300);
+  } else {
+    const ops = el('div', 'opciones');
+    opciones.forEach((q, i) => {
+      const b = el('button', 'op', q.n);
+      b.type = 'button';
+      b.dataset.key = q.key;
+      b.style.animationDelay = i * 60 + 'ms';
+      b.addEventListener('click', () => {
+        if (fin) return;
+        if (q.key === x.key){ acierto = true; return terminarRonda(); }
+        b.disabled = true; b.classList.add('mal');
+        fallar();
+      });
+      ops.append(b);
+    });
+    caja.append(ops);
+  }
+  $('tablero').replaceChildren(caja);
+  destapar();
+
+  return () => {
+    const pts = acierto ? Math.max(1, EMO_PUNTOS - (usados - ini)) : 0;
+    const perfecta = acierto && !fallos && usados <= ini + 1;
+    // «la parábola del rico y Lázaro», «la parábola de las diez vírgenes»
+    const quien = par ? ('la parábola de ' + x.n.charAt(0).toLowerCase() + x.n.slice(1)).replace(/ de el /, ' del ') : x.p.n;
+    const r = $('resultado');
+    r.replaceChildren(el('span', 'titulo ' + (acierto ? 'bien' : 'mal'), acierto ? `¡Correcto! Es ${quien}.` : `Era ${quien}.`));
+    const ul = el('ul', 'emo-lista');
+    for (const [emo, txt, ref] of x.e){
+      const li = el('li');
+      li.append(el('span', 'm', emo));
+      const t = el('span', '', txt + ' ');
+      t.append(el('span', 'ref', `(${ref})`));
+      li.append(t);
+      ul.append(li);
+    }
+    r.append(ul);
+    if (par) r.append(el('p', 'camino', 'La parábola: ' + x.r));
+    else {
+      const enl = el('p', 'camino');
+      const links = [];
+      if (x.p.s !== undefined){ const a = el('a', '', 'Ver en la línea de tiempo'); a.href = 'linea.html#p=' + x.id; links.push(a); }
+      if (EN_ARBOL.has(x.id)){ const a = el('a', '', 'Ver en el árbol'); a.href = 'arbol.html#p=' + x.id; links.push(a); }
+      links.forEach((a, i) => { if (i) enl.append(' · '); enl.append(a); });
+      if (links.length) r.append(enl);
+    }
+    return {puntos:pts + (perfecta ? BONO : 0), perfecta};
+  };
+}
+
 /* ===================== PARTIDA ===================== */
 let juego = null, ronda = 0, puntos = 0, racha = 0, perfectas = 0, comprobar = null, respondida = false;
 const GENERADORES = {orden:() => preguntaOrden(MODO_LINEA), parentesco:preguntaParentesco, quien:preguntaQuien, pueblos:preguntaPueblos,
-  sopa:preguntaSopa, rueda:preguntaRueda, apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos};
+  sopa:preguntaSopa, rueda:preguntaRueda, emojis:preguntaEmojis, apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos};
 // Puntos máximos de una partida: cada tarjeta o unión vale 1, y cada ronda perfecta suma el bono
 const POR_RONDA = {orden:() => ORDEN[nivel].k, parentesco:() => PARENT[nivel].pares, quien:() => QUIEN_PISTAS, pueblos:() => PUEBLO_PARES[nivel],
-  sopa:() => SOPA[nivel].n, rueda:() => RUEDA[nivel].n, apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel]};
+  sopa:() => SOPA[nivel].n, rueda:() => RUEDA[nivel].n, emojis:() => EMO_PUNTOS, apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel]};
 const maximo = j => JUEGOS[j].rondas * (POR_RONDA[j]() + BONO);
 
 function empezar(j){
