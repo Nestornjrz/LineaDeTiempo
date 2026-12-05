@@ -53,7 +53,7 @@ se marca como tal y no se mezcla con lo bíblico:
 
 - Es una PWA sin compilación (HTML, CSS y JavaScript sueltos):
   - `index.html`: portada, el menú de inicio con las secciones de la app
-    (línea de tiempo, árbol genealógico, Apocalipsis en gráficos, Nueva luz y juegos).
+    (línea de tiempo, árbol genealógico, Apocalipsis en gráficos, Daniel en gráficos, Nueva luz y juegos).
   - `linea.html`: la línea de tiempo (código de dibujo, filtros y fichas). Tiene un
     modo «Linaje» (`verLinaje`): una persona y sus antepasados con fechas, unidos por
     conectores (`linea.html#linaje=<id>&l=<pa|ma|pl|su>`).
@@ -141,6 +141,21 @@ se marca como tal y no se mezcla con lo bíblico:
     `cambio` de `apocalipsis.js`, los dos deben decir lo mismo. El borrador con lo que falta confirmar
     está en `notas/nueva-luz-tarjetas.md`. Después de cambiar `nueva-luz.js`, ejecuta
     `node herramientas/validar-nueva-luz.cjs`.
+  - `daniel.html` y `daniel.js`: «Daniel en gráficos». Por ahora tiene el cuadro de
+    correspondencias: una columna por profecía (`DN_COLUMNAS`: Daniel 2, 7, 8 y 11, y Apocalipsis
+    13 y 17) y una fila por gobierno (`DN_FILAS`: las siete potencias mundiales, los reyes del norte
+    del tiempo del fin, la ONU y el Reino de Dios). Cada símbolo (`DN_CELDAS`) lleva su nombre con
+    las palabras del texto (`s`), lo que dice el texto (`b`, cita literal de la TNM 2019), lo que
+    explica la propia Biblia (`bx`, solo si lo explica, p. ej. Da 2:38 o Da 8:20, 21) y la
+    interpretación de las publicaciones (`i`, con su fuente y, si se ajustó después del libro
+    «Prestemos atención a las profecías de Daniel», el campo `cambio`). Poner en la misma fila
+    símbolos de profecías distintas es interpretación: sin «Mostrar lo que no está en la Biblia»,
+    cada profecía se ve sola, en el orden del texto (`o`), y con esa opción se ve el cuadro por
+    gobiernos. Usa la explicación más reciente (La Atalaya del 15 de junio de 2012 para la estatua y
+    la de mayo de 2020 para el rey del norte) y el vocabulario de la TNM actual («estatua», «bestia
+    salvaje», «macho de las cabras»). Lo que diga de un símbolo de Apocalipsis (`ap`) debe coincidir
+    con `apocalipsis.js`, y lo de las potencias, con `datos.js`. Después de cambiar `daniel.js`,
+    ejecuta `node herramientas/validar-daniel.cjs`.
   - `datos.js`: los datos que comparten las secciones (`CATS`, `GRUPOS`,
     `PEOPLE`, `JUICIO`, `EVENTS` y `JW`). Cada entrada de `PEOPLE` tiene un `id`
     estable (minúsculas, sin acentos ni artículos, p. ej. `abrahan`,

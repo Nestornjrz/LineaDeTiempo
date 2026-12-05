@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel en gráficos · Personajes de la Biblia</title>
+<meta name="description" content="Las profecías de Daniel en un cuadro: la estatua del sueño de Nabucodonosor, las cuatro bestias, el carnero y el macho de las cabras, el rey del norte y el rey del sur, y las bestias de Apocalipsis. Lo que dice la Biblia, separado de su interpretación.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16140f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Personajes">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* Los mismos colores que «Apocalipsis en gráficos» y «Nueva luz»: lo bíblico en azul (borde lleno)
+   y la interpretación de las publicaciones en naranja (borde punteado). */
+:root{
+  --bib:var(--c-profp); --int:var(--c-cristo);
+  /* Los materiales de la estatua (Daniel 2) */
+  --m-oro:#d4a326; --m-plata:#aab2bd; --m-cobre:#b8733d; --m-hierro:#59626e; --m-barro:#a5784e; --m-piedra:#8b877f;
+}
+
+/* ---------- Encabezado ---------- */
+header{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  padding:10px 16px; background:var(--bg); border-bottom:1px solid var(--line);
+}
+header h1{margin:0; font-size:20px; font-weight:700; margin-right:auto}
+.home{
+  display:grid; place-items:center; width:34px; height:34px; flex:none;
+  color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:9px;
+}
+.home:hover{border-color:var(--accent)}
+.home svg{width:18px; height:18px}
+.nobib{
+  font:inherit; font-size:14px; padding:6px 12px; cursor:pointer; border-radius:8px;
+  color:var(--text); background:var(--surface); border:1.5px solid var(--line);
+}
+.nobib::before{content:''; display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:-1px;
+  border:1.5px solid currentColor; border-radius:3px}
+.nobib[aria-pressed="true"]{border-color:var(--int); color:var(--int)}
+.nobib[aria-pressed="true"]::before{background:currentColor; box-shadow:inset 0 0 0 2px var(--surface)}
+[hidden]{display:none !important}
+
+main{max-width:1760px; margin:0 auto; padding:16px 16px 56px}
+.ayuda{max-width:110ch; margin:0 0 10px; font-size:14px; color:var(--muted)}
+
+/* ---------- Aviso del modo ---------- */
+.modo{
+  display:flex; gap:12px; align-items:flex-start; padding:12px 14px; margin-bottom:14px;
+  background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--bib); border-radius:10px;
+}
+.modo.con{border-left-color:var(--int)}
+.modo .ic{font-size:22px; line-height:1}
+.modo p{margin:0; max-width:110ch}
+.modo p + p{margin-top:4px; font-size:13.5px; color:var(--muted)}
+.modo button{font:inherit; font-size:13.5px; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px}
+.modo button.activar{margin-top:6px; padding:7px 14px; font-weight:600; text-decoration:none; color:var(--surface); background:var(--int); border-radius:8px}
+.modo button.activar:hover{filter:brightness(1.08)}
+
+/* ---------- Leyenda ---------- */
+.leyenda{display:flex; flex-wrap:wrap; gap:6px 18px; margin:0 0 12px; font-size:13px; color:var(--muted)}
+.leyenda span{display:inline-flex; align-items:center; gap:6px}
+.muestra{display:inline-block; width:22px; height:12px; border-radius:4px}
+.muestra.bib{border:1.5px solid var(--bib); background:color-mix(in srgb, var(--bib) 10%, var(--surface))}
+.muestra.int{border:1.5px dashed var(--int); background:color-mix(in srgb, var(--int) 10%, var(--surface))}
+
+/* ---------- Zona: el cuadro y la ficha ---------- */
+.zona{display:grid; grid-template-columns:minmax(0, 1fr); gap:18px; align-items:start}
+@media (min-width: 1280px){
+  .zona{grid-template-columns:minmax(0, 1fr) clamp(360px, 28vw, 500px)}
+  #ficha{position:sticky; top:calc(var(--head, 56px) + 12px); max-height:calc(100vh - var(--head, 56px) - 24px);
+    overflow-y:auto; overscroll-behavior:contain}
+}
+
+/* Material de Daniel 2: una muestrita de color a la izquierda del nombre */
+.mat{display:inline-block; flex:none; width:12px; height:12px; margin-right:6px; vertical-align:-1px; border-radius:3px;
+  border:1px solid color-mix(in srgb, var(--text) 25%, transparent)}
+.mat.oro{background:var(--m-oro)} .mat.plata{background:var(--m-plata)} .mat.cobre{background:var(--m-cobre)}
+.mat.hierro{background:var(--m-hierro)} .mat.piedra{background:var(--m-piedra)}
+.mat.barro{background:linear-gradient(90deg, var(--m-hierro) 50%, var(--m-barro) 50%)}
+
+/* ---------- Sin la interpretación: cada profecía en su columna, en el orden del texto ---------- */
+.columnas{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px; align-items:start}
+.col-b{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 10px 12px}
+.col-b > button.tit-col{display:block; width:100%; margin:0 0 6px; padding:4px 6px; font:inherit; text-align:left; cursor:pointer;
+  color:var(--text); background:none; border:0; border-radius:8px}
+.col-b > button.tit-col:hover{background:var(--grid)}
+.tit-col b{display:block; font-size:16px}
+.tit-col span{display:block; font-size:13px; color:var(--muted)}
+.col-b ol{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+.sim-b{display:block; width:100%; padding:8px 10px; font:inherit; text-align:left; cursor:pointer; color:var(--text);
+  background:color-mix(in srgb, var(--bib) 6%, var(--surface)); border:1.5px solid color-mix(in srgb, var(--bib) 40%, transparent); border-radius:9px}
+.sim-b:hover{border-color:var(--bib)}
+.sim-b.sel{border-color:var(--bib); box-shadow:0 0 0 2px color-mix(in srgb, var(--bib) 35%, transparent)}
+.sim-b .nom{display:flex; align-items:center; font-weight:700; font-size:14px}
+.sim-b .r{font-size:12px; color:var(--bib); font-weight:600}
+.sim-b .bx{display:block; margin-top:5px; padding-top:5px; font-size:12.5px; border-top:1px dashed color-mix(in srgb, var(--bib) 40%, transparent)}
+.sim-b .bx b{color:var(--bib)}
+
+/* ---------- Con la interpretación: el cuadro por gobiernos ---------- */
+.cuadro{display:grid; grid-template-columns:minmax(118px, 150px) repeat(var(--cols), minmax(0, 1fr)); gap:4px;
+  background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:6px}
+.cuadro > *{min-width:0}
+.cab-col{position:sticky; top:var(--head, 56px); z-index:5; padding:8px 8px 7px; font:inherit; text-align:left; cursor:pointer;
+  color:var(--text); background:var(--surface); border:0; border-bottom:2px solid var(--line); border-radius:8px 8px 0 0}
+.cab-col:hover, .cab-col.sel{border-bottom-color:var(--accent)}
+.cab-col b{display:block; font-size:14.5px}
+.cab-col span{display:block; font-size:12px; color:var(--muted); line-height:1.25}
+.esq{position:sticky; top:var(--head, 56px); z-index:5; background:var(--surface)}
+.grupo{grid-column:1 / -1; margin:8px 4px 0; font-size:11.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--muted)}
+.cab-fila{display:flex; flex-direction:column; justify-content:center; gap:1px; padding:7px 9px; font:inherit; text-align:left; cursor:pointer;
+  color:var(--text); background:var(--bg); border:0; border-left:4px solid var(--c-potencia); border-radius:8px}
+.cab-fila.fin{border-left-color:var(--axis)}
+.cab-fila.reino{border-left-color:var(--int)}
+.cab-fila b{font-size:14px; line-height:1.2}
+.cab-fila span{font-size:11.5px; color:var(--muted)}
+.cab-fila:hover{background:var(--grid)}
+.casilla{display:flex; flex-direction:column; gap:4px; padding:3px; border-radius:8px; background:var(--bg)}
+.casilla.vacia{background:repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--grid) 70%, transparent) 6px 7px)}
+.en-fila{background:color-mix(in srgb, var(--accent) 10%, var(--bg))}
+.cab-fila.en-fila{background:color-mix(in srgb, var(--accent) 16%, var(--bg))}
+.sim{display:block; width:100%; padding:6px 8px; font:inherit; text-align:left; cursor:pointer; color:var(--text);
+  background:var(--surface); border:1px solid var(--line); border-radius:7px}
+.sim:hover{border-color:var(--accent)}
+.sim.sel{border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent)}
+.sim .nom{display:flex; align-items:center; font-size:13px; font-weight:700; line-height:1.25}
+.sim .ic-int{display:block; margin-top:2px; font-size:12px; line-height:1.25; color:var(--int)}
+.sim .ic-bib{display:block; margin-top:2px; font-size:11.5px; line-height:1.25; color:var(--bib); font-weight:600}
+
+/* En el celular, el cuadro se lee por gobiernos: un bloque por fila */
+.bloques{display:grid; gap:10px}
+.bloque{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:8px}
+.bloque .cab-fila{width:100%; margin-bottom:6px}
+.bloque ul{list-style:none; margin:0; padding:0; display:grid; gap:5px}
+.bloque li{display:grid; grid-template-columns:78px 1fr; gap:6px; align-items:start}
+.bloque .col-n{padding-top:6px; font-size:12px; font-weight:700; color:var(--muted)}
+.bloque .grupo{margin:6px 2px 0}
+
+/* ---------- Ficha ---------- */
+#ficha{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px 16px}
+#ficha .sup{margin:0; font-size:12.5px; color:var(--muted)}
+#ficha .sup button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px}
+#ficha h2{display:flex; align-items:center; margin:2px 0 4px; font-size:21px; line-height:1.2}
+#ficha h2 .mat{width:16px; height:16px}
+#ficha h3{margin:16px 0 0; font-size:13px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted)}
+.caja{margin:10px 0 0; padding:9px 11px; border-radius:9px; font-size:14.5px}
+.caja h4{margin:0 0 3px; font-size:11.5px; text-transform:uppercase; letter-spacing:.5px}
+.caja p{margin:0}
+.caja p + p{margin-top:6px}
+.caja.bib{background:color-mix(in srgb, var(--bib) 8%, var(--surface)); border:1.5px solid color-mix(in srgb, var(--bib) 55%, transparent)}
+.caja.bib h4{color:var(--bib)}
+.caja.int{background:color-mix(in srgb, var(--int) 8%, var(--surface)); border:1.5px dashed var(--int)}
+.caja.int h4{color:var(--int)}
+.caja .ajuste{margin-top:6px; padding:6px 9px; font-size:13.5px; border-radius:6px; background:color-mix(in srgb, var(--int) 10%, transparent)}
+.caja .fuente{margin-top:6px; font-size:12.5px; color:var(--muted)}
+.caja .fuente a{color:inherit; text-underline-offset:2px}
+a.ref{color:var(--bib); font-weight:600; text-decoration:none}
+a.ref:hover{text-decoration:underline; text-underline-offset:2px}
+ul.otros{list-style:none; margin:8px 0 0; padding:0; display:grid; gap:4px}
+ul.otros li{display:grid; grid-template-columns:118px 1fr; gap:8px; align-items:baseline; font-size:14px}
+ul.otros .col-n{font-size:12.5px; font-weight:700; color:var(--muted)}
+ul.otros button{font:inherit; text-align:left; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px}
+ul.otros button.esta{color:var(--text); font-weight:700; text-decoration:none; cursor:default}
+ul.otros .nada{color:var(--muted); font-style:italic}
+ul.otros small{display:block; color:var(--int); font-size:12.5px}
+.ir{display:flex; flex-direction:column; gap:4px; margin:14px 0 0}
+.ir a{color:var(--accent); font-weight:600; text-underline-offset:2px}
+.navt{display:flex; gap:8px; justify-content:space-between; margin-top:14px}
+.navt button{font:inherit; font-size:13.5px; padding:6px 12px; border-radius:8px; cursor:pointer; color:var(--text); background:var(--bg); border:1px solid var(--line)}
+.navt button:hover:not(:disabled){border-color:var(--accent)}
+.navt button:disabled{opacity:.4; cursor:default}
+.cerrar{display:none}
+
+/* En pantallas sin sitio a la derecha, la ficha se abre como un panel desde abajo */
+@media (max-width: 1279px){
+  #ficha{position:fixed; left:0; right:0; bottom:0; z-index:40; max-height:78vh; overflow-y:auto; overscroll-behavior:contain;
+    border-radius:16px 16px 0 0; box-shadow:0 -6px 24px rgba(0,0,0,.25); transform:translateY(105%); transition:transform .2s ease;
+    padding-top:10px; max-width:760px; margin:0 auto}
+  #ficha.abierta{transform:none}
+  .cerrar{display:block; position:sticky; top:0; margin:0 0 4px auto; font:inherit; font-size:14px; padding:4px 12px; cursor:pointer;
+    color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:8px}
+  #velo{position:fixed; inset:0; z-index:35; background:rgba(0,0,0,.3)}
+}
+@media (min-width: 1280px){ #velo{display:none} }
+
+footer{max-width:1760px; margin:0 auto; padding:0 16px 28px; font-size:13px; color:var(--muted)}
+footer a{color:inherit; text-underline-offset:2px}
+@media (max-width: 559px){
+  header h1{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header id="head">
+  <a class="home" href="index.html" title="Inicio" aria-label="Inicio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>
+  </a>
+  <h1>Daniel en gráficos</h1>
+  <button id="noBib" class="nobib" type="button" aria-pressed="false"
+    title="Muestra también la explicación de las publicaciones de los testigos de Jehová, que no está en la Biblia">Mostrar lo que no está en la Biblia</button>
+</header>
+
+<main>
+  <div class="modo" id="modo" role="status"></div>
+  <p class="ayuda" id="ayuda"></p>
+  <div class="leyenda" id="leyenda" aria-label="Leyenda"></div>
+  <div class="zona">
+    <section id="cuadro" aria-label="Cuadro de las profecías"></section>
+    <article id="ficha" aria-live="polite"></article>
+  </div>
+</main>
+<div id="velo" hidden></div>
+
+<footer>
+  Según las publicaciones de los testigos de Jehová
+  (<a href="https://www.jw.org/es/" target="_blank" rel="noopener">jw.org</a> y
+  <a href="https://wol.jw.org/es/" target="_blank" rel="noopener">wol.jw.org</a>), sobre todo el libro
+  <a href="https://wol.jw.org/es/wol/publication/r4/lp-s/dp" target="_blank" rel="noopener">«Prestemos atención a las profecías de Daniel»</a>,
+  con los ajustes de <i>La Atalaya</i>, y el libro «Apocalipsis... ¡se acerca su magnífica culminación!».
+  Los textos bíblicos, según la Traducción del Nuevo Mundo.
+</footer>
+
+<script src="daniel.js"></script>
+<script>
+/* ===================== DANIEL EN GRÁFICOS =====================
+   El cuadro de correspondencias, con los datos de daniel.js:
+   - Sin «Mostrar lo que no está en la Biblia»: cada profecía en su columna, con sus símbolos en el
+     orden del texto, lo que dice el texto y lo que explica la propia Biblia. Las columnas no se
+     alinean entre sí, porque decir qué símbolo es qué gobierno es, casi siempre, interpretación.
+   - Con esa opción (localStorage «noBiblico», la misma que el resto de la app): una fila por
+     gobierno, para ver en qué símbolo de cada profecía lo ven las publicaciones. En el celular,
+     un bloque por gobierno.
+   Al tocar un símbolo, una fila o una columna se abre su ficha (a la derecha en la PC; en las
+   pantallas más estrechas, un panel desde abajo). */
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.flat(Infinity).filter(k => k != null && k !== false)); return e; };
+const poner = (nodo, ...kids) => nodo.replaceChildren(...kids.flat(Infinity).filter(k => k != null && k !== false));
+let VER_INT = (() => { try { return localStorage.getItem('noBiblico') === '1'; } catch (e) { return false; } })();
+
+const COL = Object.fromEntries(DN_COLUMNAS.map(c => [c.id, c]));
+const FIL = Object.fromEntries(DN_FILAS.map(f => [f.id, f]));
+DN_CELDAS.forEach(x => { x.id = `${x.c}-${x.o}`; });
+const CELDA = Object.fromEntries(DN_CELDAS.map(x => [x.id, x]));
+const deCol = c => DN_CELDAS.filter(x => x.c === c).sort((a, b) => a.o - b.o);
+const deFila = f => DN_CELDAS.filter(x => x.f === f).sort((a, b) => DN_COLUMNAS.indexOf(COL[a.c]) - DN_COLUMNAS.indexOf(COL[b.c]) || a.o - b.o);
+const GRUPOS = [['pot', 'Las siete potencias mundiales'], ['fin', 'Otros gobiernos humanos'], ['reino', 'Dios y su Reino']];
+
+// Lo elegido: {t:'s'|'f'|'c', id}
+let sel = {t:'c', id:DN_COLUMNAS[0].id};
+
+/* ---------- Referencias bíblicas (enlaces a la TNM en wol.jw.org) ---------- */
+const TNMB = (n, c, v) => `https://wol.jw.org/es/wol/b/r4/lp-s/nwt/${n}/${c}` + (v ? `#v=${n}:${c}:${v}` : '');
+const enlaceRef = (abr, c, v, texto) => {
+  const [n, nombre] = DN_LIBROS[abr];
+  return el('a', {className:'ref', href:TNMB(n, c, v), target:'_blank', rel:'noopener', textContent:texto,
+    title:`Leer ${nombre} ${c}${v ? ':' + v : ''} en la Traducción del Nuevo Mundo`});
+};
+// «Da 2:32; Ap 13:1, 2» → enlaces (con el nombre completo del libro si completo)
+function refs(r, completo = false){
+  const out = [];
+  let libro = null;
+  String(r).split(';').map(x => x.trim()).filter(Boolean).forEach((p, i) => {
+    if (i) out.push('; ');
+    const solo = /^\d+:/.test(p) && libro;          // «Ap 13:1; 17:3»: el mismo libro
+    const m = (solo ? libro + ' ' + p : p).match(/^(\S+) ((\d+)(?::(\d+))?.*)$/);
+    if (!m || !DN_LIBROS[m[1]]) return out.push(p);
+    libro = m[1];
+    out.push(enlaceRef(m[1], +m[3], m[4] ? +m[4] : null, solo ? p : completo ? `${DN_LIBROS[m[1]][1]} ${m[2]}` : p));
+  });
+  return out;
+}
+// Dentro de un texto: «(Da 2:44)» → enlace
+const ABREV = Object.keys(DN_LIBROS).sort((a, b) => b.length - a.length).join('|');
+const RE_REF = new RegExp(`(?<![\\p{L}\\d])(${ABREV}) (\\d+)(?::(\\d+)(?:[-–]\\d+(?::\\d+)?)?(?:, \\d+(?:[-–]\\d+)?)*)?(?![\\p{L}\\d])`, 'gu');
+function enlazar(s){
+  const out = [];
+  let i = 0;
+  for (const m of String(s).matchAll(RE_REF)){
+    if (m.index > i) out.push(s.slice(i, m.index));
+    out.push(enlaceRef(m[1], +m[2], m[3] ? +m[3] : null, m[0]));
+    i = m.index + m[0].length;
+  }
+  if (i < s.length) out.push(s.slice(i));
+  return out;
+}
+const enlaceWol = u => /^\d+$/.test(u) ? `https://wol.jw.org/es/wol/d/r4/lp-s/${u}` : u;
+const mat = m => m ? el('span', {className:'mat ' + m, title:m === 'barro' ? 'Hierro y barro' : m[0].toUpperCase() + m.slice(1)}) : null;
+
+/* ---------- Aviso del modo, ayuda y leyenda ---------- */
+function pintarModo(){
+  const m = $('modo');
+  m.classList.toggle('con', VER_INT);
+  $('noBib').setAttribute('aria-pressed', VER_INT);
+  poner(m,
+    el('span', {className:'ic', textContent:VER_INT ? '💡' : '📖'}),
+    el('div', {}, VER_INT
+      ? [el('p', {}, el('b', {textContent:'Ves también la interpretación de las publicaciones, que no está en la Biblia.'})),
+         el('p', {}, 'Cada fila junta los símbolos que, según las publicaciones de los testigos de Jehová, hablan del mismo gobierno. La propia Biblia solo identifica algunos (el rey de Babilonia, Media y Persia, Grecia y el reino del Dios del cielo): esos llevan 📖. ',
+           el('button', {type:'button', textContent:'Ver solo lo que dice la Biblia', onclick:() => ponerInt(false)}))]
+      : [el('p', {}, el('b', {textContent:'Ves solo lo que dice la Biblia: cada profecía en su columna, en el orden del texto.'})),
+         el('p', {}, 'La Biblia explica algunos símbolos (por ejemplo, que la cabeza de oro es Nabucodonosor o que el carnero son los reyes de Media y Persia). Qué gobierno es cada uno de los demás, y que profecías distintas hablen de los mismos gobiernos, es interpretación de las publicaciones.'),
+         el('button', {type:'button', className:'activar', textContent:'Mostrar el cuadro por gobiernos', onclick:() => ponerInt(true)})]));
+  $('ayuda').textContent = VER_INT
+    ? (ANCHO.matches ? 'Las columnas son las profecías y las filas, los gobiernos, en orden. ' : 'Cada bloque es un gobierno, con sus símbolos en cada profecía, en orden. ')
+      + 'Toca un símbolo para ver lo que dice el texto, lo que explica la Biblia y la explicación de las publicaciones; toca un gobierno '
+      + (ANCHO.matches ? 'o una profecía ' : '') + 'para verlo completo.'
+    : 'Toca un símbolo para ver el texto completo y, si la hay, la explicación que da la propia Biblia. Toca el nombre de una profecía para ver cuándo se recibió.';
+  poner($('leyenda'),
+    el('span', {}, el('span', {className:'muestra bib'}), 'Lo que dice la Biblia'),
+    VER_INT ? el('span', {}, el('span', {className:'muestra int'}), 'Según las publicaciones (no está en la Biblia)') : null,
+    el('span', {}, mat('oro'), mat('plata'), mat('cobre'), mat('hierro'), mat('barro'), 'Los materiales de la estatua (Daniel 2)'));
+}
+function ponerInt(v){
+  VER_INT = v;
+  try { v ? localStorage.setItem('noBiblico', '1') : localStorage.removeItem('noBiblico'); } catch (e) {}
+  if (!v && sel.t === 'f') sel = {t:'c', id:DN_COLUMNAS[0].id};   // las filas son interpretación
+  pintarTodo();
+}
+$('noBib').addEventListener('click', () => ponerInt(!VER_INT));
+
+/* ---------- Sin la interpretación: las profecías por separado ---------- */
+// Sin la interpretación, los símbolos de un grupo (gr), que el texto no distingue entre sí, se
+// muestran como uno solo: el primero, con el nombre del grupo
+const visibles = c => deCol(c).filter((x, k, l) => !x.gr || k === 0 || l[k - 1].gr !== x.gr);
+const nombreSim = x => (!VER_INT && x.gr) ? x.gr : x.s;
+const primeroDe = x => (!VER_INT && x.gr) ? deCol(x.c).find(y => y.gr === x.gr) : x;
+const elegido = x => sel.t === 's' && primeroDe(CELDA[sel.id]) === x;
+function pintarColumnas(){
+  return el('div', {className:'columnas'}, DN_COLUMNAS.map(c => el('section', {className:'col-b', 'aria-label':c.n},
+    el('button', {type:'button', className:'tit-col', onclick:() => elegir({t:'c', id:c.id})},
+      el('b', {textContent:c.n}), el('span', {textContent:c.s})),
+    el('ol', {}, visibles(c.id).map(x => el('li', {},
+      el('button', {type:'button', className:'sim-b' + (elegido(x) ? ' sel' : ''),
+          onclick:() => elegir({t:'s', id:x.id})},
+        el('span', {className:'nom'}, mat(x.m), nombreSim(x)),
+        el('span', {className:'r', textContent:x.r}),
+        x.bx ? el('span', {className:'bx'}, el('b', {textContent:'La Biblia lo explica: '}), x.bx.t) : null)))))));
+}
+
+/* ---------- Con la interpretación: el cuadro por gobiernos ---------- */
+const ANCHO = matchMedia('(min-width: 760px)');
+function botonSim(x){
+  return el('button', {type:'button', className:'sim' + (sel.t === 's' && sel.id === x.id ? ' sel' : ''),
+      title:`${COL[x.c].n}: ${x.s} (${x.r})`, onclick:() => elegir({t:'s', id:x.id})},
+    el('span', {className:'nom'}, mat(x.m), x.s),
+    x.nb ? el('span', {className:'ic-bib', textContent:'📖 La Biblia lo identifica'}) : null,
+    el('span', {className:'ic-int', textContent:x.i.c}));
+}
+function botonFila(f){
+  return el('button', {type:'button', className:'cab-fila ' + f.g, onclick:() => elegir({t:'f', id:f.id})},
+    el('b', {textContent:f.nc}), el('span', {textContent:f.an}));
+}
+function pintarCuadro(){
+  const filaSel = sel.t === 'f' ? sel.id : sel.t === 's' ? CELDA[sel.id].f : null;
+  if (!ANCHO.matches){
+    // Celular: un bloque por gobierno, con sus símbolos profecía por profecía
+    return el('div', {className:'bloques'}, GRUPOS.flatMap(([g, nombre]) => [
+      el('h2', {className:'grupo', textContent:nombre}),
+      DN_FILAS.filter(f => f.g === g).map(f => el('section', {className:'bloque'},
+        botonFila(f),
+        el('ul', {}, DN_COLUMNAS.map(c => {
+          const xs = deCol(c.id).filter(x => x.f === f.id);
+          return xs.length ? el('li', {}, el('span', {className:'col-n', textContent:c.n}), el('div', {className:'casilla'}, xs.map(botonSim))) : null;
+        }))))]));
+  }
+  const grid = el('div', {className:'cuadro', role:'grid', style:`--cols:${DN_COLUMNAS.length}`});
+  grid.append(el('div', {className:'esq'}),
+    ...DN_COLUMNAS.map(c => el('button', {type:'button', className:'cab-col' + (sel.t === 'c' && sel.id === c.id ? ' sel' : ''),
+      onclick:() => elegir({t:'c', id:c.id})}, el('b', {textContent:c.n}), el('span', {textContent:c.s}))));
+  for (const [g, nombre] of GRUPOS){
+    grid.append(el('div', {className:'grupo', textContent:nombre}));
+    for (const f of DN_FILAS.filter(f => f.g === g)){
+      const enFila = f.id === filaSel ? ' en-fila' : '';
+      const cab = botonFila(f);
+      if (enFila) cab.classList.add('en-fila');
+      grid.append(cab, ...DN_COLUMNAS.map(c => {
+        const xs = deCol(c.id).filter(x => x.f === f.id);
+        const casilla = el('div', {className:'casilla' + (xs.length ? '' : ' vacia') + enFila}, xs.map(botonSim));
+        if (!xs.length) casilla.title = `${c.n} no habla de este gobierno, según las publicaciones`;
+        return casilla;
+      }));
+    }
+  }
+  return grid;
+}
+
+/* ---------- Ficha ---------- */
+const caja = (clase, titulo, ...kids) => el('div', {className:'caja ' + clase}, el('h4', {textContent:titulo}), kids);
+const cita = (b, r) => el('p', {}, b, ' ', el('span', {}, '(', refs(r), ')'));
+function cajaInt(i, titulo = '💡 Según las publicaciones'){
+  return caja('int', titulo,
+    el('p', {}, enlazar(i.t)),
+    i.cambio ? el('p', {className:'ajuste'}, el('b', {textContent:'Ajuste: '}), enlazar(i.cambio)) : null,
+    el('p', {className:'fuente'}, 'Fuente: ', el('a', {href:enlaceWol(String(i.u)), target:'_blank', rel:'noopener', textContent:i.f})));
+}
+function navegar(lista, i, nombre, ir){
+  return el('div', {className:'navt'},
+    el('button', {type:'button', textContent:'← ' + (i > 0 ? nombre(lista[i - 1]) : 'Anterior'), disabled:i <= 0, onclick:() => ir(lista[i - 1])}),
+    el('button', {type:'button', textContent:(i < lista.length - 1 ? nombre(lista[i + 1]) : 'Siguiente') + ' →', disabled:i >= lista.length - 1, onclick:() => ir(lista[i + 1])}));
+}
+const cerrar = () => el('button', {type:'button', className:'cerrar', textContent:'Cerrar ✕', onclick:cerrarFicha});
+
+function fichaSimbolo(x){
+  x = primeroDe(x);
+  const c = COL[x.c], f = FIL[x.f], lista = VER_INT ? deCol(x.c) : visibles(x.c), i = lista.indexOf(x);
+  const nl = x.nl || c.nl;
+  return [
+    el('p', {className:'sup'}, el('button', {type:'button', textContent:c.n, onclick:() => elegir({t:'c', id:c.id})}), ' · ' + c.s),
+    el('h2', {}, mat(x.m), nombreSim(x)),
+    caja('bib', '📖 Lo que dice el texto', cita(x.b, x.r)),
+    x.bx ? caja('bib', '📖 Lo que explica la Biblia', cita(x.bx.t, x.bx.r),
+      VER_INT && x.nb ? el('p', {}, el('b', {textContent:'Aquí la propia Biblia dice de qué gobierno se trata.'})) : null) : null,
+    VER_INT ? [
+      cajaInt(x.i),
+      el('h3', {textContent:`${f.n} en las profecías`}),
+      el('ul', {className:'otros'}, DN_COLUMNAS.map(k => {
+        const xs = deCol(k.id).filter(y => y.f === f.id);
+        return el('li', {}, el('span', {className:'col-n', textContent:k.n}),
+          xs.length ? el('span', {}, xs.map(y => el('span', {style:'display:block'},
+              el('button', {type:'button', className:y === x ? 'esta' : '', textContent:y.s, onclick:() => y !== x && elegir({t:'s', id:y.id})}),
+              el('small', {textContent:y.i.c}))))
+            : el('span', {className:'nada', textContent:'No habla de este gobierno'}));
+      }))] : null,
+    el('div', {className:'ir'},
+      x.ap ? el('a', {href:'apocalipsis.html#s=' + x.ap, textContent:'Ver este símbolo en «Apocalipsis en gráficos» →'}) : null,
+      VER_INT && f.p ? el('a', {href:'linea.html#p=' + f.p, textContent:`Ver ${f.n.toLowerCase().startsWith('potencia') ? 'la ' + f.n.toLowerCase() : f.n} en la línea de tiempo →`}) : null,
+      VER_INT && nl ? el('a', {href:'nueva-luz.html#t=' + nl, textContent:'Cómo se ha ido ajustando su explicación («Nueva luz») →'}) : null),
+    navegar(lista, i, nombreSim, y => elegir({t:'s', id:y.id}))];
+}
+function fichaColumna(c){
+  const i = DN_COLUMNAS.indexOf(c);
+  return [
+    el('p', {className:'sup', textContent:'Profecía'}),
+    el('h2', {textContent:`${c.n}: ${c.s.toLowerCase()}`}),
+    caja('bib', '📖 Lo que dice la Biblia',
+      cita(c.cuando.b, c.cuando.r),
+      cita(c.exp.b, c.exp.r),
+      el('p', {}, 'Léela completa: ', refs(c.r, true))),
+    el('h3', {textContent:'Sus símbolos, en el orden del texto'}),
+    el('ul', {className:'otros'}, (VER_INT ? deCol(c.id) : visibles(c.id)).map(x => el('li', {},
+      el('span', {className:'col-n', textContent:x.r}),
+      el('span', {}, el('button', {type:'button', textContent:nombreSim(x), onclick:() => elegir({t:'s', id:x.id})}),
+        VER_INT ? el('small', {textContent:x.i.c}) : x.bx ? el('small', {style:'color:var(--bib)', textContent:'📖 ' + x.bx.t}) : null)))),
+    VER_INT && c.nl ? el('div', {className:'ir'}, el('a', {href:'nueva-luz.html#t=' + c.nl, textContent:'Cómo se ha ido ajustando su explicación («Nueva luz») →'})) : null,
+    navegar(DN_COLUMNAS, i, k => k.n, k => elegir({t:'c', id:k.id}))];
+}
+function fichaFila(f){
+  const i = DN_FILAS.indexOf(f);
+  return [
+    el('p', {className:'sup', textContent:GRUPOS.find(g => g[0] === f.g)[1]}),
+    el('h2', {textContent:f.n}),
+    el('p', {className:'sup', textContent:f.an + ', según las publicaciones'}),
+    f.i ? cajaInt(f.i) : null,
+    el('h3', {textContent:'En las profecías'}),
+    el('ul', {className:'otros'}, DN_COLUMNAS.map(k => {
+      const xs = deCol(k.id).filter(y => y.f === f.id);
+      return el('li', {}, el('span', {className:'col-n', textContent:k.n}),
+        xs.length ? el('span', {}, xs.map(y => el('span', {style:'display:block'},
+            el('button', {type:'button', textContent:y.s, onclick:() => elegir({t:'s', id:y.id})}), el('small', {textContent:y.i.c}))))
+          : el('span', {className:'nada', textContent:'No habla de este gobierno'}));
+    })),
+    f.p ? el('div', {className:'ir'}, el('a', {href:'linea.html#p=' + f.p, textContent:'Ver en la línea de tiempo →'})) : null,
+    navegar(DN_FILAS, i, k => k.nc, k => elegir({t:'f', id:k.id}))];
+}
+function pintarFicha(){
+  const f = $('ficha');
+  const x = sel.t === 's' ? CELDA[sel.id] : null;
+  poner(f, cerrar(),
+    sel.t === 's' ? fichaSimbolo(x) : sel.t === 'f' ? fichaFila(FIL[sel.id]) : fichaColumna(COL[sel.id]));
+  f.scrollTop = 0;
+}
+
+/* ---------- Elegir, abrir y cerrar ---------- */
+const LATERAL = matchMedia('(min-width: 1280px)');
+function abrirFicha(){ $('ficha').classList.add('abierta'); $('velo').hidden = LATERAL.matches; }
+function cerrarFicha(){ $('ficha').classList.remove('abierta'); $('velo').hidden = true; }
+$('velo').addEventListener('click', cerrarFicha);
+addEventListener('keydown', e => { if (e.key === 'Escape') cerrarFicha(); });
+
+function elegir(s, abrir = true){
+  sel = s;
+  history.replaceState(null, '', '#' + {s:'s', f:'f', c:'c'}[s.t] + '=' + s.id);
+  pintarCuadroYMarcas();
+  pintarFicha();
+  if (abrir) abrirFicha();
+}
+function pintarCuadroYMarcas(){
+  poner($('cuadro'), VER_INT ? pintarCuadro() : pintarColumnas());
+}
+
+function pintarTodo(){
+  pintarModo();
+  pintarCuadroYMarcas();
+  pintarFicha();
+}
+ANCHO.addEventListener('change', () => { if (VER_INT){ pintarModo(); pintarCuadroYMarcas(); } });
+LATERAL.addEventListener('change', () => { if (LATERAL.matches) $('velo').hidden = true; });
+
+const ponerCab = () => document.documentElement.style.setProperty('--head', $('head').offsetHeight + 'px');
+addEventListener('resize', ponerCab);
+
+(function leerHash(){
+  const h = new URLSearchParams(location.hash.slice(1));
+  let abrir = false;
+  if (h.get('s') && CELDA[h.get('s')]) { sel = {t:'s', id:h.get('s')}; abrir = true; }
+  else if (h.get('f') && FIL[h.get('f')] && VER_INT) { sel = {t:'f', id:h.get('f')}; abrir = true; }
+  else if (h.get('c') && COL[h.get('c')]) { sel = {t:'c', id:h.get('c')}; abrir = true; }
+  ponerCab();
+  pintarTodo();
+  if (abrir) abrirFicha();
+})();
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:'){
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

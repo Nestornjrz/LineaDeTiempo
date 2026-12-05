@@ -645,6 +645,12 @@ En la app va en el grupo «La esperanza y la resurrección» (trata del llamamie
 - **1993** — Después de la caída de la Unión Soviética, quién es ahora el rey del norte «no puede
   asegurarse». *Fuente:* La Atalaya, 1/11/1993, párr. 12
   ([129/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/129/0)).
+- **1999 · El tiempo del fin** — El cuadro «Los reyes del capítulo 11 de Daniel» del libro dp aplicaba
+  Da 11:27-30a al Imperio alemán, Da 11:30b, 31 al Tercer Reich, Da 11:32-43 al bloque comunista y,
+  del rey del norte de Da 11:44, 45, decía que estaba «todavía por surgir» (sus identidades «llegan a
+  conocerse solo después del comienzo de los acontecimientos»). *Fuente:* dp, cap. 16, cuadro y nota b
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/1101999036>). Añadido al hacer «Daniel en gráficos» (diciembre
+  de 2026).
 - **2018** — En 2017 Rusia prohibió la obra, encarceló a hermanos, prohibió las publicaciones
   (incluida la Traducción del Nuevo Mundo) y se apoderó de la sucursal y de Salones del Reino. «Tras
   estos sucesos, en el 2018 el Cuerpo Gobernante identificó a Rusia y sus aliados como el rey del
@@ -666,8 +672,9 @@ En la app va en el grupo «La esperanza y la resurrección» (trata del llamamie
   <https://wol.jw.org/es/wol/d/r4/lp-s/2020400>); «¿Quién es “el rey del norte” hoy en día?», párr. 3-12
   (<https://wol.jw.org/es/wol/d/r4/lp-s/2020401>).
 - *No es un cambio:* que en la Antigüedad el rey del norte fuera primero Siria y luego Roma, y el del
-  sur Egipto (La Atalaya, 1/11/1993, párr. 2, que cita «Hágase tu voluntad en la Tierra»). La Atalaya de
-  2020 solo retira a Aureliano y Zenobia (nota b).
+  sur Egipto (La Atalaya, 1/11/1993, párr. 2, que cita «Hágase tu voluntad en la Tierra»). De la
+  Antigüedad, La Atalaya de 2020 solo retira a Aureliano y Zenobia (nota b): Da 11:25, 26 pasan a ser el
+  Imperio alemán y Gran Bretaña. Lo que más cambió es el tiempo del fin (Da 11:40-45).
 
 ## 17. Las «cosas valiosas» de las naciones
 **Textos:** Ageo 2:7-9; Isaías 2:2-4; Miqueas 4:1, 2.
@@ -842,7 +849,7 @@ estudio, 4/12/2026.)
 - **2010 · Ahora · El trigo y la mala hierba** — La siembra es la unción de «los hijos del reino» desde el año 33; el granero, la congregación o la recompensa celestial. *Por qué:* Jesús dijo de la semilla: «Estos son los hijos del reino», y no «estos llegarán a ser los hijos del reino». *Fuentes:* La Atalaya, 15 de marzo de 2010, «“Los justos resplandecerán tan brillantemente como el sol”», párr. 4 y nota b ([163/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/163/0)); La Atalaya, 15 de marzo de 2010, «“Los justos resplandecerán tan brillantemente como el sol”», párr. 11 ([164/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/164/0)); La Atalaya, 15 de julio de 2013, «“Estoy con ustedes todos los días”», párr. 12 (<https://wol.jw.org/es/wol/d/r4/lp-s/2013531>).
 - **2013 · Ahora · El trigo y la mala hierba** — El llanto y el crujir de dientes serán en la gran tribulación, y los justos resplandecerán en el cielo. *Por qué:* «La idea de “crujir los dientes” se relaciona con destrucción» (Sl 112:10). Y «en aquel tiempo» (Mt 13:43) es el momento en que la mala hierba se arroja al horno, al final de la gran tribulación. *Fuente:* La Atalaya, 15 de julio de 2013, «“Estoy con ustedes todos los días”», párr. 13-17 y notas e y f ([183/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/183/0)).
 
-## 25. La imagen de Daniel 2 y la séptima potencia mundial
+## 25. La estatua de Daniel 2 y la séptima potencia mundial
 **Textos:** Daniel 2:31-45; Daniel 8:9, 23, 24; Apocalipsis 13:1-7. (Grupo 2 de la Guía de estudio, 4/12/2026.)
 
 - **1999 · Los pies y los dedos** — Los pies y los diez dedos de hierro y barro son todos los gobiernos del tiempo del fin, en un mundo dividido. *Fuente:* Prestemos atención a las profecías de Daniel, cap. 4, «El ascenso y la caída de una imagen inmensa», párr. 26-28 y 35, y cuadro de la pág. 56 (<https://wol.jw.org/es/wol/d/r4/lp-s/1101999023>).
