@@ -85,7 +85,7 @@ canvas{display:block; width:100%; height:100%; touch-action:none; user-select:no
 </header>
 
 <div id="escena">
-  <canvas id="lienzo" aria-label="Juego: toca para saltar"></canvas>
+  <canvas id="lienzo" aria-label="Juego: desliza para cambiar de carril y toca para saltar"></canvas>
 
   <!-- Inicio -->
   <div class="capa" id="inicio">
@@ -93,8 +93,8 @@ canvas{display:block; width:100%; height:100%; touch-action:none; user-select:no
       <h2>Corre con los reyes</h2>
       <p class="sub">Corre por la época de los reyes, de Saúl a Sedequías, hasta la destrucción de Jerusalén.</p>
       <div class="como">
-        <p><b>Cómo se juega:</b> el copista corre solo. <b>Toca la pantalla</b> (o pulsa la barra espaciadora) para saltar; si mantienes, salta más alto.</p>
-        <p><b>👑 Agarra a los reyes fieles</b>, que flotan con un brillo dorado. <b>Salta a los reyes que hicieron lo malo</b>: cuanto peor fue el rey, más alto es, y en medio y difícil algunos caminan hacia ti. Recoge también las <b>monedas</b>.</p>
+        <p><b>Cómo se juega:</b> el copista corre solo por un camino de tres carriles. <b>Desliza el dedo</b> a la izquierda o a la derecha para cambiar de carril, y <b>toca la pantalla</b> (o desliza hacia arriba) para saltar. En la PC: <b>flechas ← →</b> y la <b>barra espaciadora</b>.</p>
+        <p><b>👑 Agarra a los reyes fieles</b>: ponte en su carril (y salta si están en lo alto). <b>Esquiva a los reyes que hicieron lo malo</b>: sáltalos o cámbiate de carril. En medio y difícil algunos se cambian de carril y a veces vienen de dos en dos. Recoge también las <b>monedas</b> y cuidado con las <b>piedras</b>.</p>
         <p>Cada rey sale con lo que la Biblia dice de él y sus textos, como en la línea de tiempo. No salen los reyes que allí están como «tibios» o «buenos, con fallas», como Salomón o Uzías.</p>
       </div>
       <div class="niveles" id="niveles"></div>
@@ -126,7 +126,7 @@ canvas{display:block; width:100%; height:100%; touch-action:none; user-select:no
       <p class="sub" id="finSub"></p>
       <div class="res">
         <div><b id="finFieles"></b><small>reyes fieles</small></div>
-        <div><b id="finSaltos"></b><small>reyes saltados</small></div>
+        <div><b id="finSaltos"></b><small>reyes esquivados</small></div>
         <div><b id="finMonedas"></b><small>monedas</small></div>
         <div><b id="finPuntos"></b><small>puntos</small></div>
       </div>
@@ -139,7 +139,7 @@ canvas{display:block; width:100%; height:100%; touch-action:none; user-select:no
     </div>
   </div>
 
-  <!-- Colección: los reyes que has agarrado o saltado -->
+  <!-- Colección: los reyes que has agarrado o esquivado -->
   <div class="capa" id="coleccion" hidden>
     <div class="panel">
       <h2>Los reyes</h2>
@@ -152,25 +152,27 @@ canvas{display:block; width:100%; height:100%; touch-action:none; user-select:no
 
 <script src="datos.js"></script>
 <script>
-/* «Corre con los reyes»: juego de correr y saltar. El copista corre solo por la época de los reyes;
-   los reyes salen en orden (por su fecha de inicio en PEOPLE) y su valoración es la de JUICIO, con
-   sus textos bíblicos: los fieles (2 o 3) se agarran y los que hicieron lo malo (-1 a -3) se saltan.
-   Los «tibios» (0) y los «buenos, con fallas» (1) no salen. Los acontecimientos (EVENTS) son banderas
-   en el camino, y la meta es la destrucción de Jerusalén. Todo sale de datos.js.
-   Coordenadas del mundo: x en píxeles desde la salida; y hacia abajo, con el suelo en SUELO. El mundo
-   mide ALTO de alto y se escala al lienzo, pero siempre se ven al menos MIN_ANCHO píxeles de ancho
-   (en un celular en vertical sobra cielo arriba). */
-const ALTO = 420, SUELO = 360, MIN_ANCHO = 520;
+/* «Corre con los reyes»: juego de correr con la cámara detrás del copista. Corre por un camino de
+   tres carriles y los reyes vienen de frente, en orden (por su fecha de inicio en PEOPLE). Su
+   valoración es la de JUICIO, con sus textos bíblicos: los fieles (2 o 3) se agarran y los que
+   hicieron lo malo (-1 a -3) se esquivan saltando o cambiando de carril. Los «tibios» (0) y los
+   «buenos, con fallas» (1) no salen. Los acontecimientos (EVENTS) son banderas junto al camino, y la
+   meta es la destrucción de Jerusalén. Todo sale de datos.js.
+   Coordenadas: el camino se mide en unidades (u). «pos» es la distancia desde la salida; z, la
+   distancia por delante del copista (pos - recorrido). Lo lejano se dibuja más pequeño y más cerca
+   del horizonte: p = D_CAM / (D_CAM + z). En x, cada carril mide CARRIL u (carriles -1, 0 y 1). */
+const D_CAM = 4, LEJOS = 90, CARRIL = 1.6, ALTO_COP = 1.4;
+const SALTO = 10, GRAV = 28;                      // salto: unos 1,8 u de alto y 0,7 s en el aire
+const ALTURA = {'-1':1.1, '-2':1.3, '-3':1.5};    // alto de los reyes que se esquivan: cuanto peor, más alto
 const DIFIC = {
-  facil:   {n:'Fácil',   d:'5 vidas. Los reyes no se mueven y los fieles están a tu altura casi siempre.',
-            vel:220, vidas:5, sep:[820, 980], camina:0,  alto:.25},
-  medio:   {n:'Medio',   d:'3 vidas, más rápido. Los reyes «muy malos» caminan hacia ti.',
-            vel:255, vidas:3, sep:[720, 880], camina:45, alto:.5},
-  dificil: {n:'Difícil', d:'3 vidas, aún más rápido. Los reyes caminan más deprisa y muchos fieles están en lo alto.',
-            vel:290, vidas:3, sep:[640, 800], camina:70, alto:.75},
+  facil:   {n:'Fácil',   d:'5 vidas y pocas piedras. Los reyes no se cambian de carril y los fieles están casi siempre a tu altura.',
+            vel:14, vidas:5, sep:[44, 52], cambia:0,   pares:0,   alto:.25, piedras:.35, dobles:0},
+  medio:   {n:'Medio',   d:'3 vidas, más rápido y más piedras. Algunos reyes «muy malos» se cambian de carril, y a veces vienen dos juntos.',
+            vel:17, vidas:3, sep:[42, 50], cambia:.5,  pares:.25, alto:.5,  piedras:.7,  dobles:.25},
+  dificil: {n:'Difícil', d:'3 vidas, aún más rápido y piedras en todo el camino. Muchos reyes se cambian de carril o vienen de dos en dos, y muchos fieles están en lo alto.',
+            vel:20, vidas:3, sep:[40, 48], cambia:.9,  pares:.45, alto:.75, piedras:.95, dobles:.5},
 };
 const REINO = {reyes:'Reino unido', juda:'Judá', isr:'Israel'};
-const ALTURA = {'-1':46, '-2':56, '-3':66};   // alto de los reyes que se saltan: cuanto peor, más alto
 // Los reyes del juego, en orden: los fieles y los que hicieron lo malo
 const REYES = PEOPLE.filter(p => REINO[p.c] && JUICIO[p.n] && (JUICIO[p.n][0] >= 2 || JUICIO[p.n][0] <= -1))
   .sort((a, b) => a.s - b.s);
@@ -182,7 +184,7 @@ const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } 
 let dific = leer('juegosNivel', 'facil');
 if (!DIFIC[dific]) dific = 'facil';
 const records = leer('correRecords', {});
-const vistos = leer('correReyes', {});   // id → 'agarro' (fieles) o 'salto' (los demás)
+const vistos = leer('correReyes', {});   // id → 'agarro' (fieles) o 'salto' (los que se esquivaron)
 
 /* ===================== UTILIDADES ===================== */
 const $ = id => document.getElementById(id);
@@ -205,330 +207,464 @@ function armar(){
   const D = DIFIC[dific];
   const azar = semilla(77 + Object.keys(DIFIC).indexOf(dific));
   const entre = ([a, b]) => a + azar() * (b - a);
-  // Los reyes, uno tras otro
-  let x = 900;
-  const reyes = REYES.map((p, k) => {
-    if (k) x += entre(D.sep);
+  const carril = () => Math.floor(azar() * 3) - 1;
+  const nuevo = (p, pos, c) => {
     const v = valor(p), bueno = v > 0;
-    return {x, p, v, bueno, h:bueno ? 50 : ALTURA[v], col:css(CATS[p.c].v), estado:null, paso:0,
-            y:bueno ? (azar() < D.alto ? SUELO - 118 : SUELO - 40) : SUELO,   // los fieles flotan (y = su centro)
-            camina:!bueno && v <= -2 ? D.camina * (v === -3 ? 1.3 : 1) : 0};
-  });
-  const largo = x + 900;
+    return {p, v, bueno, pos, carril:c, x:c, estado:null, paso:azar() * 6, col:css(CATS[p.c].v),
+            h:bueno ? 1.4 : ALTURA[v],
+            elev:bueno && azar() < D.alto ? 1.5 : 0,          // los fieles en lo alto hay que saltar para agarrarlos
+            cambia:!bueno && v <= -2 && azar() < D.cambia};   // se cambia una vez de carril hacia el copista
+  };
+  // Filas de reyes: uno solo, o dos malos seguidos juntos en carriles distintos
+  const reyes = [], filas = [];
+  let pos = 40;
+  for (let k = 0; k < REYES.length; ){
+    const p = REYES[k], q = REYES[k + 1];
+    if (valor(p) < 0 && q && valor(q) < 0 && azar() < D.pares){
+      const c1 = carril(); let c2 = carril(); while (c2 === c1) c2 = carril();
+      const a = nuevo(p, pos, c1), b = nuevo(q, pos, c2);
+      a.cambia = b.cambia = false;
+      reyes.push(a, b); k += 2;
+    } else { reyes.push(nuevo(p, pos, carril())); k++; }
+    filas.push(pos);
+    pos += entre(D.sep);
+  }
+  const meta = filas[filas.length - 1] + 40;
   // Acontecimientos: entre el último rey que empieza antes y el siguiente (repartidos si hay varios)
   const porHueco = {};
   for (const ev of EVENTS){
     if (ev.y <= REYES[0].s || ev.y > FIN.y) continue;
-    const k = REYES.findIndex(p => p.s >= ev.y);
+    const r = reyes.find(r => r.p.s >= ev.y);
+    const k = r ? filas.indexOf(r.pos) : -1;
     (porHueco[k] = porHueco[k] || []).push(ev);
   }
   const eventos = [];
   for (const k in porHueco){
     const lista = porHueco[k].sort((a, b) => a.y - b.y);
-    if (+k < 0){ eventos.push({x:largo, ev:lista[lista.length - 1], meta:true}); continue; }
-    const a = reyes[k - 1].x, b = reyes[k].x;
-    lista.forEach((ev, j) => eventos.push({x:a + (b - a) * (j + 1) / (lista.length + 1), ev}));
+    if (+k < 0){ eventos.push({pos:meta, ev:lista[lista.length - 1], meta:true}); continue; }
+    const a = filas[k - 1], b = filas[k];
+    lista.forEach((ev, j) => eventos.push({pos:a + (b - a) * (j + 1) / (lista.length + 1), ev, lado:j % 2 ? -1 : 1}));
   }
-  // Monedas: una fila o un arco entre cada dos reyes (salvo donde hay una bandera)
+  // Entre cada dos filas de reyes: monedas a un tercio del hueco y piedras a dos tercios
+  // Monedas: una fila de cinco en un carril; a veces en arco (hay que saltar)
   const monedas = [];
-  for (let k = 0; k < reyes.length - 1; k++){
-    const a = reyes[k].x, b = reyes[k + 1].x, m = (a + b) / 2;
-    if (eventos.some(e => e.x > a && e.x < b)) continue;
-    const arco = azar() < .5;
-    for (let j = 0; j < 5; j++) monedas.push({x:m + (j - 2) * 36, y:SUELO - 30 - (arco ? Math.sin(Math.PI * j / 4) * 70 : 0), cogida:false});
+  for (let k = 0; k < filas.length - 1; k++){
+    const m = filas[k] + (filas[k + 1] - filas[k]) * .32, c = carril(), arco = azar() < .4;
+    if (eventos.some(e => Math.abs(e.pos - m) < 6)) continue;
+    for (let j = 0; j < 5; j++) monedas.push({pos:m + (j - 2) * 1.8, carril:c, elev:.55 + (arco ? Math.sin(Math.PI * j / 4) * 1.3 : 0), cogida:false});
   }
-  // Decoración del fondo
+  // Piedras: una o dos (en carriles distintos); se saltan o se esquivan
+  const piedras = [];
+  for (let k = 0; k < filas.length - 1; k++){
+    if (azar() >= D.piedras) continue;
+    const pos = filas[k] + (filas[k + 1] - filas[k]) * .68, c1 = carril();
+    piedras.push({pos, carril:c1, estado:null});
+    if (azar() < D.dobles){ let c2 = carril(); while (c2 === c1) c2 = carril(); piedras.push({pos, carril:c2, estado:null}); }
+  }
+  // Decoración a los lados del camino: palmeras, casas y trozos de muralla
   const deco = [];
-  for (let x = 0; x < largo * .5 + 2000; x += 240 + azar() * 380) deco.push({x, t:azar()});
-  mundo = {reyes, eventos, monedas, deco, largo, fieles:reyes.filter(r => r.bueno).length, malos:reyes.filter(r => !r.bueno).length};
+  for (let d = 4; d < meta + LEJOS; d += 5 + azar() * 6){
+    const lado = azar() < .5 ? -1 : 1;
+    deco.push({pos:d, x:lado * (1.5 * CARRIL + 1.4 + azar() * 3), tipo:['palma', 'palma', 'casa', 'muro'][Math.floor(azar() * 4)], t:azar()});
+  }
+  mundo = {reyes, eventos, monedas, piedras, deco, meta, fieles:reyes.filter(r => r.bueno).length, malos:reyes.filter(r => !r.bueno).length};
 }
 
 /* ===================== ESTADO DE LA PARTIDA ===================== */
 const cv = $('lienzo'), ctx = cv.getContext('2d');
-let escala = 1, anchoVista = 800, altoVista = ALTO, bajar = 0, hudEsc = 1, anchoHud = 800;
-let jugando = false, pausado = false, t = 0, ultimo = 0;
+let W = 800, H = 500, dpr = 1, hor = 180, pie = 430, uni = 60, cx = 400;   // medidas de la pantalla (px de CSS)
+let jugando = false, pausado = false, t = 0, ultimo = 0, recorrido = 0;
 let cop = null;          // el copista
 let estado = null;       // vidas, puntos, monedas, reyes
 let avisos = [];         // mensajes que aparecen arriba
 let particulas = [];
-const teclas = {salto:false, buffer:0};
+const teclas = {buffer:0};
 
 function empezar(){
   armar();
   const D = DIFIC[dific];
-  cop = {x:80, y:SUELO, vy:0, suelo:true, coyote:0, sube:0, inv:0, paso:0};
+  cop = {carril:0, x:0, elev:0, vy:0, inv:0, paso:0};
   estado = {vidas:D.vidas, puntos:0, monedas:0, fieles:0, saltos:0, ultimo:null, fin:false};
-  avisos = []; particulas = []; t = 0;
+  avisos = []; particulas = []; t = 0; recorrido = 0; teclas.buffer = 0;
   mostrar(null);
   $('pausa').hidden = false;
   jugando = true; pausado = false;
-  aviso('De Saúl a Sedequías', `${REYES.length} reyes: agarra a los fieles y salta a los que hicieron lo malo.`, 'evento');
+  aviso('De Saúl a Sedequías', 'Desliza a los lados para cambiar de carril y toca para saltar. Agarra a los fieles y esquiva a los que hicieron lo malo.', 'evento');
   medir('juego_inicio', {juego:'corre', nivel:dific});   // analitica.js
 }
 
-/* ===================== FÍSICA ===================== */
-const GRAV = 2300, SALTO = -760, ALTO_COP = 44, ANCHO_COP = 24;
+/* ===================== MOVIMIENTO ===================== */
+const velocidad = () => DIFIC[dific].vel * (1 + .35 * Math.min(1, recorrido / mundo.meta)) * (cop.inv > 1 ? .6 : 1);
+// ¿El copista (su cuerpo, de elev a elev + ALTO_COP) toca algo que está entre a y b de alto?
+const tocaAltura = (a, b) => cop.elev < b - .15 && cop.elev + ALTO_COP > a + .15;
+const mismoCarril = x => Math.abs(cop.x - x) < .6;
 function actualizar(dt){
-  const D = DIFIC[dific];
-  // Corre solo, cada vez un poco más rápido (y más despacio un momento después de chocar)
-  const vel = D.vel * (1 + .35 * Math.min(1, cop.x / mundo.largo)) * (cop.inv > 1 ? .5 : 1);
-  cop.x += vel * dt;
-  cop.paso += dt * vel / 28;
-  // Salto: con margen de tiempo al tocar un poco antes de caer
-  teclas.buffer -= dt; cop.coyote -= dt;
-  if (teclas.buffer > 0 && (cop.suelo || cop.coyote > 0)){
-    cop.vy = SALTO; cop.suelo = false; cop.coyote = 0; teclas.buffer = 0; cop.sube = 0;
-    vibrar(8);
-  }
-  // Mantener pulsado: salta más alto
-  const g = teclas.salto && cop.vy < 0 && cop.sube < .24 ? GRAV * .45 : GRAV;
-  cop.sube += dt;
-  cop.vy = Math.min(cop.vy + g * dt, 1400);
-  cop.y += cop.vy * dt;
-  if (cop.y >= SUELO){ cop.y = SUELO; cop.vy = 0; cop.suelo = true; } else cop.suelo = false;
+  const v = velocidad();
+  recorrido += v * dt;
+  cop.paso += dt * v * .9;
+  // Cambio de carril (suave) y salto
+  cop.x += Math.sign(cop.carril - cop.x) * Math.min(Math.abs(cop.carril - cop.x), 7 * dt);
+  teclas.buffer -= dt;
+  if (teclas.buffer > 0 && cop.elev <= 0){ cop.vy = SALTO; teclas.buffer = 0; vibrar(8); }
+  cop.vy -= GRAV * dt;
+  cop.elev = Math.max(0, cop.elev + cop.vy * dt);
+  if (cop.elev <= 0) cop.vy = Math.max(0, cop.vy);
   cop.inv -= dt;
-  // Reyes
+  // Reyes: se resuelve cuando llegan a donde está el copista
   for (const r of mundo.reyes){
     if (r.estado) continue;
+    const z = r.pos - recorrido;
+    if (z > LEJOS) break;
+    // Algunos se cambian una vez de carril hacia el copista, cuando aún hay tiempo de reaccionar
+    if (r.cambia && z < 20 && z > 9){
+      r.cambia = false;
+      const dir = Math.sign(cop.carril - r.carril);
+      if (dir) r.carril += dir;
+    }
+    r.x += Math.sign(r.carril - r.x) * Math.min(Math.abs(r.carril - r.x), 2.6 * dt);
+    if (z > 0) continue;
+    estado.ultimo = r.p;
     if (r.bueno){
-      // Fiel: se agarra al tocarlo
-      if (Math.abs(r.x - cop.x) < 32 && Math.abs(r.y - (cop.y - ALTO_COP / 2)) < 44){
-        r.estado = 'agarro'; estado.fieles++; estado.puntos += 200; estado.ultimo = r.p;
+      if (mismoCarril(r.x) && tocaAltura(r.elev, r.elev + r.h)){
+        r.estado = 'agarro'; estado.fieles++; estado.puntos += 200;
         vistos[r.p.id] = 'agarro'; guardar('correReyes', vistos);
         aviso('👑 ' + tituloRey(r.p), textoRey(r.p), 'bien');
-        chispas(r.x, r.y, '#f3d27a'); chispas(r.x, r.y, '#fff3c4');
+        chispas(cop.x, cop.elev + .8, '#f3d27a', 26);
         vibrar([15, 30, 15]);
-      } else if (cop.x > r.x + 40){
-        r.estado = 'paso'; estado.ultimo = r.p;
-        aviso('Se te pasó ' + r.p.n, `Un rey fiel: ${textoRey(r.p)}`, 'rey');
+      } else {
+        r.estado = 'paso';
+        aviso('Se te pasó ' + nombre(r.p), `Un rey fiel: ${textoRey(r.p)}`, 'rey');
       }
-      continue;
-    }
-    // Los que hicieron lo malo: se saltan (algunos caminan hacia el copista cuando están a la vista)
-    if (r.camina && r.x > cop.x + 30 && r.x < cop.x + anchoVista * .8){ r.x -= r.camina * dt; r.paso += dt * 7; }
-    if (Math.abs(r.x - cop.x) < 21 && cop.y > SUELO - r.h + 4){
-      estado.ultimo = r.p;
+    } else if (mismoCarril(r.x) && cop.elev < r.h * .9){
       if (cop.inv > 0) r.estado = 'paso';   // recién chocado: lo atraviesa sin contar
       else { r.estado = 'choco'; chocar(r); }
-    } else if (cop.x > r.x + 24){
-      r.estado = 'salto'; estado.saltos++; estado.puntos += 25; estado.ultimo = r.p;
+    } else {
+      r.estado = 'salto'; estado.saltos++; estado.puntos += 25;
       vistos[r.p.id] = 'salto'; guardar('correReyes', vistos);
-      aviso('↷ ' + tituloRey(r.p), textoRey(r.p), 'rey');
+      aviso((mismoCarril(r.x) ? '↷ ' : '↔ ') + tituloRey(r.p), textoRey(r.p), 'rey');
     }
+  }
+  // Piedras
+  for (const pd of mundo.piedras){
+    if (pd.estado || pd.pos > recorrido) continue;
+    pd.estado = 'paso';
+    if (mismoCarril(pd.carril) && cop.elev < .5 && cop.inv <= 0){ pd.estado = 'choco'; perder('💔 ¡Una piedra!', 'Sáltalas o cámbiate de carril.'); }
   }
   // Monedas
   for (const m of mundo.monedas){
-    if (!m.cogida && Math.abs(m.x - cop.x) < 22 && Math.abs(m.y - (cop.y - ALTO_COP / 2)) < 34){
-      m.cogida = true; estado.monedas++; estado.puntos += 10;
-      chispas(m.x, m.y, '#f3d27a', 6);
+    if (m.cogida || m.pos > recorrido) continue;
+    m.cogida = true;   // ya pasó: o se recoge o se pierde
+    if (mismoCarril(m.carril) && tocaAltura(m.elev - .3, m.elev + .3)){
+      m.ok = true; estado.monedas++; estado.puntos += 10;
+      chispas(m.carril, m.elev, '#f3d27a', 6);
     }
   }
   // Banderas (acontecimientos)
   for (const e of mundo.eventos){
-    if (!e.pasado && !e.meta && cop.x >= e.x){ e.pasado = true; aviso('🚩 ' + e.ev.n, fmtY(e.ev.y), 'evento'); }
+    if (!e.pasado && !e.meta && recorrido >= e.pos){ e.pasado = true; aviso('🚩 ' + e.ev.n, fmtY(e.ev.y), 'evento'); }
   }
   // Meta
-  if (cop.x >= mundo.largo && !estado.fin) terminar(true);
+  if (recorrido >= mundo.meta && !estado.fin) terminar(true);
   // Partículas y avisos
   for (const p of particulas){ p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 900 * dt; p.v -= dt; }
   particulas = particulas.filter(p => p.v > 0);
   for (const a of avisos) a.v -= dt;
   avisos = avisos.filter(a => a.v > 0);
 }
-function chocar(r){
+const chocar = r => perder(`💔 Chocaste con ${nombre(r.p)}`, `${LEVELS[r.v]}: ${textoRey(r.p)}`);
+function perder(titulo, texto){
   estado.vidas--;
   vibrar([60, 40, 60]);
   if (estado.vidas <= 0){ terminar(false); return; }
-  aviso(`💔 Chocaste con ${r.p.n} · te ${estado.vidas === 1 ? 'queda 1 vida' : `quedan ${estado.vidas} vidas`}`, `${LEVELS[r.v]}: ${textoRey(r.p)}`, 'mal');
+  aviso(`${titulo} · te ${estado.vidas === 1 ? 'queda 1 vida' : `quedan ${estado.vidas} vidas`}`, texto, 'mal');
   cop.inv = 1.6;
 }
-function chispas(x, y, color, n = 18){
-  for (let k = 0; k < n; k++) particulas.push({x, y, vx:(Math.random() - .5) * 420, vy:-Math.random() * 420 - 80, v:.7 + Math.random() * .4, color});
+// Chispas en la pantalla, desde un punto junto al copista (x en carriles, elev en u)
+function chispas(xc, elev, color, n){
+  const q = punto(xc * CARRIL, 0, elev);
+  for (let k = 0; k < n; k++) particulas.push({x:q.x, y:q.y, vx:(Math.random() - .5) * 420, vy:-Math.random() * 420 - 80, v:.6 + Math.random() * .4, color});
 }
 function aviso(titulo, texto, tipo){
-  avisos.unshift({titulo, texto, tipo, v:tipo === 'evento' ? 2.6 : 4.2, max:4.2});
+  avisos.unshift({titulo, texto, tipo, v:tipo === 'evento' ? 3.2 : 4.2, max:4.2});
   avisos = avisos.slice(0, 2);
 }
 
 /* ===================== DIBUJO ===================== */
 function ajustar(){
-  const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
-  // Se ve todo el alto del mundo y, como mínimo, MIN_ANCHO de ancho
-  escala = Math.min(cv.height / ALTO, cv.width / MIN_ANCHO);
-  anchoVista = cv.width / escala; altoVista = cv.height / escala;
-  bajar = altoVista - ALTO;   // el suelo queda abajo; sobra cielo arriba
-  // Textos de arriba (marcador y avisos): a escala de la pantalla, para que se lean en el celular
-  hudEsc = Math.max(dpr, Math.min(escala, dpr * 1.25));
-  anchoHud = cv.width / hudEsc;
+  const r = cv.getBoundingClientRect();
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  hor = H * (H > W ? .36 : .34);   // el horizonte
+  pie = H * .88;                   // los pies del copista
+  uni = Math.min(W / (3 * CARRIL + 1.4), H * .13);   // píxeles por unidad junto al copista
+  cx = W / 2;
 }
-addEventListener('resize', () => { ajustar(); if (!jugando) dibujar(); });
+addEventListener('resize', () => { ajustar(); if (!jugando && mundo) dibujar(); });
 
-const CAM = () => Math.max(0, cop.x - anchoVista * .25);
-const E = {cielo:['#a9bfdc', '#efe2cf'], lejos:'#b7a98e', cerca:'#8c9a6e', suelo:'#806849'};
+// Dónde se ve un punto del camino (x en u, z por delante del copista, elev en u) y a qué escala
+const proy = z => D_CAM / (D_CAM + Math.max(z, -D_CAM * .6));
+function punto(xu, z, elev = 0){
+  const p = proy(z);
+  return {x:cx + (xu - cop.x * CARRIL * .35) * uni * p, y:hor + (pie - hor) * p - elev * uni * p, s:uni * p, p};
+}
+const niebla = z => Math.max(0, Math.min(1, (LEJOS - z) / (LEJOS * .35)));
+const COL = {cielo:['#8fb4d8', '#efe2cf'], lejos:'#b7a98e', cerca:'#9aa577', campo:'#8c9a6e', camino:'#b59a6e', borde:'#8a7350'};
+
 function dibujar(){
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  if (!mundo){ ctx.fillStyle = '#16140f'; ctx.fillRect(0, 0, cv.width, cv.height); return; }
-  ctx.setTransform(escala, 0, 0, escala, 0, 0);
-  const cam = CAM();
-  // Cielo
-  const cielo = ctx.createLinearGradient(0, 0, 0, altoVista);
-  cielo.addColorStop(0, E.cielo[0]); cielo.addColorStop(1, E.cielo[1]);
-  ctx.fillStyle = cielo; ctx.fillRect(0, 0, anchoVista, altoVista);
-  ctx.translate(0, bajar);
-  // Sol
-  ctx.fillStyle = 'rgba(255,248,220,.75)';
-  ctx.beginPath(); ctx.arc(anchoVista * .78, 70, 30, 0, 7); ctx.fill();
-  // Colinas lejanas, murallas y colinas cercanas (paralaje)
-  colinas(cam * .15, E.lejos, SUELO - 120, 60, 520);
-  murallas(cam * .45);
-  colinas(cam * .45, E.cerca, SUELO - 50, 34, 300);
-  ctx.save();
-  ctx.translate(-cam, 0);
-  const x0 = cam - 50, x1 = cam + anchoVista + 50;
-  // Suelo
-  ctx.fillStyle = E.suelo; ctx.fillRect(x0, SUELO, x1 - x0, ALTO - SUELO);
-  ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(x0, SUELO, x1 - x0, 4);
-  ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(x0, SUELO + 34, x1 - x0, 3);
-  // Banderas y meta
-  for (const e of mundo.eventos) if (e.x > x0 - 200 && e.x < x1 + 200) e.meta ? meta(e) : bandera(e);
-  // Monedas
-  for (const m of mundo.monedas) if (!m.cogida && m.x > x0 && m.x < x1) moneda(m.x, m.y + Math.sin(t * 4 + m.x) * 2);
-  // Reyes (los fieles agarrados ya no están)
-  for (const r of mundo.reyes) if (r.x > x0 - 60 && r.x < x1 + 60 && r.estado !== 'agarro') rey(r);
-  // Copista
-  if (!(cop.inv > 0 && Math.floor(t * 12) % 2)) copista(cop.x, cop.y);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // Cielo, sol y colinas del horizonte (se mueven un poco al cambiar de carril)
+  const cielo = ctx.createLinearGradient(0, 0, 0, hor);
+  cielo.addColorStop(0, COL.cielo[0]); cielo.addColorStop(1, COL.cielo[1]);
+  ctx.fillStyle = cielo; ctx.fillRect(0, 0, W, hor + 1);
+  ctx.fillStyle = 'rgba(255,248,220,.8)'; ctx.beginPath(); ctx.arc(W * .74, hor * .45, Math.min(W, H) * .05, 0, 7); ctx.fill();
+  const desv = -cop.x * 18;
+  colinas(desv * .4, COL.lejos, hor, H * .05, 160);
+  murallasLejos(desv * .7);
+  colinas(desv, COL.cerca, hor, H * .025, 90);
+  // Campo y camino
+  ctx.fillStyle = COL.campo; ctx.fillRect(0, hor, W, H - hor);
+  const zc = -D_CAM * .55, borde = 1.5 * CARRIL + .25;
+  cuad(-borde, borde, LEJOS, zc, COL.camino);
+  // Franjas de tierra que pasan: dan la sensación de velocidad
+  for (let k = 0; k < 40; k++){
+    const z = k * 3 - recorrido % 6;
+    if (z > LEJOS) break;
+    if (k % 2 === 0) cuad(-borde, borde, z + 1.5, z, 'rgba(90,60,30,.07)');
+  }
+  // Bordes y líneas de los carriles
+  cuad(-borde - .2, -borde, LEJOS, zc, COL.borde);
+  cuad(borde, borde + .2, LEJOS, zc, COL.borde);
+  for (let k = 0; k < 20; k++){
+    const z = k * 5 - recorrido % 5;
+    if (z > LEJOS) break;
+    for (const xb of [-.5 * CARRIL, .5 * CARRIL]) cuad(xb - .05, xb + .05, z + 2.2, z, 'rgba(255,248,230,.55)');
+  }
+  // Todo lo que hay en el camino, de lo más lejano a lo más cercano (el copista, en z = 0)
+  const cosas = [];
+  for (const d of mundo.deco){ const z = d.pos - recorrido; if (z < LEJOS && z > -3) cosas.push({z, f:() => decoracion(d, z)}); }
+  for (const e of mundo.eventos){ const z = e.pos - recorrido; if (z < LEJOS && z > -3) cosas.push({z, f:() => e.meta ? arcoMeta(e, z) : bandera(e, z)}); }
+  for (const m of mundo.monedas){ const z = m.pos - recorrido; if (!m.cogida && z < LEJOS * .7 && z > -1) cosas.push({z, f:() => moneda(m, z)}); }
+  for (const pd of mundo.piedras){ const z = pd.pos - recorrido; if (z < LEJOS * .8 && z > -3) cosas.push({z, f:() => piedra(pd, z)}); }
+  for (const r of mundo.reyes){ const z = r.pos - recorrido; if (r.estado !== 'agarro' && z < LEJOS && z > -3) cosas.push({z, f:() => rey(r, z)}); }
+  cosas.push({z:0, f:copista});
+  cosas.sort((a, b) => b.z - a.z || (a.f === copista ? 1 : -1));
+  for (const c of cosas) c.f();
   // Partículas
   for (const p of particulas){ ctx.globalAlpha = Math.max(0, p.v); ctx.fillStyle = p.color; ctx.fillRect(p.x - 3, p.y - 3, 6, 6); }
   ctx.globalAlpha = 1;
-  ctx.restore();
   hud();
+}
+// Un trozo del camino de x1 a x2 (en u) y de z1 (lejos) a z2 (cerca)
+function cuad(x1, x2, z1, z2, color){
+  const a = punto(x1, z1), b = punto(x2, z1), c = punto(x2, z2), d = punto(x1, z2);
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.closePath(); ctx.fill();
 }
 function colinas(off, color, base, alto, ancho){
   ctx.fillStyle = color;
-  ctx.beginPath(); ctx.moveTo(0, ALTO);
-  for (let x = 0; x <= anchoVista + 20; x += 20){
+  ctx.beginPath(); ctx.moveTo(0, base + 1);
+  for (let x = 0; x <= W + 20; x += 12){
     const w = (x + off) / ancho;
-    ctx.lineTo(x, base - (Math.sin(w * 2.1) * .5 + Math.sin(w * 5.3 + 1) * .25 + .75) * alto);
+    ctx.lineTo(x, base - (Math.sin(w * 1.3) * .5 + Math.sin(w * 3.1 + 1) * .25 + .75) * alto);
   }
-  ctx.lineTo(anchoVista, ALTO); ctx.fill();
+  ctx.lineTo(W, base + 1); ctx.fill();
 }
-// Siluetas de murallas en el fondo
-function murallas(off){
-  ctx.fillStyle = 'rgba(60,45,30,.28)';
-  for (const d of mundo.deco){
-    const x = d.x - off;
-    if (x < -120 || x > anchoVista + 120) continue;
-    const b = SUELO - 40, h = 50 + d.t * 30;
-    ctx.beginPath(); ctx.rect(x - 60, b - h, 120, h);
-    for (let k = -60; k < 60; k += 20) ctx.rect(x + k, b - h - 10, 12, 10);
-    ctx.fill();
-  }
+// Murallas y torres a lo lejos
+function murallasLejos(off){
+  ctx.fillStyle = 'rgba(70,55,40,.22)';
+  const h = H * .03, x0 = W * .5 + off;
+  ctx.beginPath();
+  ctx.rect(x0 - W * .16, hor - h, W * .32, h);
+  for (let k = -4; k <= 4; k++) ctx.rect(x0 + k * W * .035 - 4, hor - h - 6, 8, 6);
+  ctx.rect(x0 - W * .18, hor - h * 1.8, W * .04, h * 1.8); ctx.rect(x0 + W * .14, hor - h * 1.8, W * .04, h * 1.8);
+  ctx.fill();
 }
 function redondo(x, y, w, h, r){
   ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
   ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
-function bandera(e){
-  const x = e.x;
-  ctx.fillStyle = '#5a4a36'; ctx.fillRect(x - 2, SUELO - 120, 4, 120);
+function sombra(xu, z, ancho){
+  const q = punto(xu, z);
+  ctx.fillStyle = 'rgba(40,25,10,.22)'; ctx.beginPath(); ctx.ellipse(q.x, q.y, ancho * q.s, ancho * .28 * q.s, 0, 0, 7); ctx.fill();
+}
+function decoracion(d, z){
+  const q = punto(d.x, z), s = q.s;
+  ctx.globalAlpha = niebla(z);
+  if (d.tipo === 'palma'){
+    const h = (2.6 + d.t) * s;
+    ctx.strokeStyle = '#7a5c3a'; ctx.lineWidth = Math.max(1, .16 * s); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.quadraticCurveTo(q.x + .3 * s, q.y - h * .5, q.x + .1 * s, q.y - h); ctx.stroke();
+    ctx.fillStyle = '#5f8a4a';
+    for (let k = 0; k < 6; k++){
+      const a = k * Math.PI / 3 + d.t;
+      ctx.beginPath(); ctx.ellipse(q.x + .1 * s + Math.cos(a) * .55 * s, q.y - h + Math.sin(a) * .18 * s, .7 * s, .14 * s, a, 0, 7); ctx.fill();
+    }
+  } else if (d.tipo === 'casa'){
+    const w = 1.8 * s, h = (1.4 + d.t * .6) * s;
+    ctx.fillStyle = '#d8c3a0'; ctx.fillRect(q.x - w / 2, q.y - h, w, h);
+    ctx.fillStyle = '#c4ab84'; ctx.fillRect(q.x - w / 2 - .08 * s, q.y - h - .14 * s, w + .16 * s, .16 * s);
+    ctx.fillStyle = '#6b5233'; ctx.fillRect(q.x - .22 * s, q.y - .7 * s, .44 * s, .7 * s);
+  } else {
+    const w = 2.4 * s, h = (1.6 + d.t * .5) * s;
+    ctx.fillStyle = '#b8a27c'; ctx.fillRect(q.x - w / 2, q.y - h, w, h);
+    ctx.fillStyle = '#a58f6a';
+    for (let k = 0; k < 4; k++) ctx.fillRect(q.x - w / 2 + k * w / 3.5, q.y - h - .25 * s, w / 7, .25 * s);
+  }
+  ctx.globalAlpha = 1;
+}
+function bandera(e, z){
+  const xu = e.lado * (1.5 * CARRIL + .8), q = punto(xu, z), s = q.s;
+  ctx.globalAlpha = niebla(z);
+  ctx.fillStyle = '#5a4a36'; ctx.fillRect(q.x - .05 * s, q.y - 3 * s, .1 * s, 3 * s);
   ctx.fillStyle = e.pasado ? '#7ee08a' : '#e0a85a';
-  ctx.beginPath(); ctx.moveTo(x + 2, SUELO - 120); ctx.lineTo(x + 34, SUELO - 110); ctx.lineTo(x + 2, SUELO - 100); ctx.fill();
-  ctx.font = '700 12px system-ui, sans-serif'; ctx.textAlign = 'left';
-  const txt = `${e.ev.n} · ${fmtY(e.ev.y)}`;
-  const w = ctx.measureText(txt).width;
-  ctx.fillStyle = 'rgba(22,20,15,.72)'; redondo(x + 6, SUELO - 146, w + 12, 20, 6); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.fillText(txt, x + 12, SUELO - 132);
+  const dir = -e.lado;   // la bandera apunta hacia el camino
+  ctx.beginPath(); ctx.moveTo(q.x, q.y - 3 * s); ctx.lineTo(q.x + dir * .9 * s, q.y - 2.75 * s); ctx.lineTo(q.x, q.y - 2.5 * s); ctx.fill();
+  if (q.p > .2){
+    const fs = Math.max(10, Math.min(14, s * .22));
+    ctx.font = `700 ${fs}px system-ui, sans-serif`; ctx.textAlign = 'center';
+    const txt = `${e.ev.n} · ${fmtY(e.ev.y)}`, w = ctx.measureText(txt).width;
+    const tx = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, q.x));
+    ctx.fillStyle = 'rgba(22,20,15,.75)'; redondo(tx - w / 2 - 6, q.y - 3 * s - fs - 12, w + 12, fs + 8, 6); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText(txt, tx, q.y - 3 * s - 9);
+  }
+  ctx.globalAlpha = 1;
 }
-function meta(e){
-  const x = e.x;
-  for (let k = 0; k < 6; k++){ ctx.fillStyle = k % 2 ? '#fff' : '#16140f'; ctx.fillRect(x, SUELO - 150 + k * 25, 10, 25); }
-  ctx.fillStyle = 'rgba(22,20,15,.8)'; ctx.font = '800 14px system-ui, sans-serif'; ctx.textAlign = 'center';
-  const txt = `Fin: ${e.ev.n} · ${fmtY(e.ev.y)}`, w = ctx.measureText(txt).width;
-  redondo(x + 5 - w / 2 - 8, SUELO - 178, w + 16, 22, 6); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.fillText(txt, x + 5, SUELO - 162);
+function arcoMeta(e, z){
+  const b = 1.5 * CARRIL + .5, ia = punto(-b, z), da = punto(b, z), s = ia.s;
+  ctx.globalAlpha = niebla(z);
+  ctx.fillStyle = '#a8875a';
+  ctx.fillRect(ia.x - .3 * s, ia.y - 3.4 * s, .6 * s, 3.4 * s); ctx.fillRect(da.x - .3 * s, da.y - 3.4 * s, .6 * s, 3.4 * s);
+  // Franja a cuadros
+  const n = 12, ancho = (da.x - ia.x + .6 * s) / n;
+  for (let k = 0; k < n; k++) for (let f = 0; f < 2; f++){
+    ctx.fillStyle = (k + f) % 2 ? '#fff' : '#16140f';
+    ctx.fillRect(ia.x - .3 * s + k * ancho, ia.y - 3.8 * s + f * .2 * s, ancho + .5, .2 * s);
+  }
+  if (ia.p > .08){
+    const fs = Math.max(11, Math.min(16, s * .26));
+    ctx.font = `800 ${fs}px system-ui, sans-serif`; ctx.textAlign = 'center';
+    const txt = `Fin: ${e.ev.n} · ${fmtY(e.ev.y)}`, w = ctx.measureText(txt).width;
+    ctx.fillStyle = 'rgba(22,20,15,.82)'; redondo((ia.x + da.x) / 2 - w / 2 - 8, ia.y - 3.8 * s - fs - 14, w + 16, fs + 10, 6); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText(txt, (ia.x + da.x) / 2, ia.y - 3.8 * s - 10);
+  }
+  ctx.globalAlpha = 1;
 }
-function moneda(x, y){
-  const a = Math.abs(Math.cos(t * 3 + x * .01));   // gira
-  ctx.fillStyle = '#c8922e'; ctx.beginPath(); ctx.ellipse(x, y, 9 * a + 1.5, 9, 0, 0, 7); ctx.fill();
-  ctx.fillStyle = '#f3d27a'; ctx.beginPath(); ctx.ellipse(x, y, 6.5 * a + 1, 6.5, 0, 0, 7); ctx.fill();
+function moneda(m, z){
+  sombra(m.carril * CARRIL, z, .18);
+  const q = punto(m.carril * CARRIL, z, m.elev), r = .24 * q.s;
+  const a = Math.abs(Math.cos(t * 4 + m.pos));   // gira
+  ctx.globalAlpha = niebla(z);
+  ctx.fillStyle = '#c8922e'; ctx.beginPath(); ctx.ellipse(q.x, q.y, r * a + 1, r, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#f3d27a'; ctx.beginPath(); ctx.ellipse(q.x, q.y, r * .7 * a + .5, r * .7, 0, 0, 7); ctx.fill();
+  ctx.globalAlpha = 1;
 }
-// Un rey: túnica del color de su reino, barba y corona. Los fieles flotan con un brillo dorado.
-function rey(r){
-  const fiel = r.bueno, h = r.h;
-  const base = fiel ? r.y + h / 2 + Math.sin(t * 3 + r.x) * 4 : SUELO;
-  const w = h * .5;
-  ctx.save(); ctx.translate(r.x, base);
-  if (fiel){
-    ctx.fillStyle = 'rgba(255,214,110,.32)';
-    ctx.beginPath(); ctx.arc(0, -h / 2, h * .78 + Math.sin(t * 5) * 3, 0, 7); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,230,150,.55)'; ctx.lineWidth = 2;
-    for (let k = 0; k < 8; k++){
-      const a = k * Math.PI / 4 + t * .8;
-      ctx.beginPath(); ctx.moveTo(Math.cos(a) * h * .62, -h / 2 + Math.sin(a) * h * .62);
-      ctx.lineTo(Math.cos(a) * h * .86, -h / 2 + Math.sin(a) * h * .86); ctx.stroke();
+function piedra(pd, z){
+  const xu = pd.carril * CARRIL;
+  sombra(xu, z, .42);
+  const q = punto(xu, z), s = q.s;
+  ctx.globalAlpha = niebla(z);
+  ctx.fillStyle = '#857c70';
+  ctx.beginPath(); ctx.moveTo(q.x - .44 * s, q.y); ctx.lineTo(q.x - .36 * s, q.y - .38 * s); ctx.lineTo(q.x - .1 * s, q.y - .56 * s);
+  ctx.lineTo(q.x + .26 * s, q.y - .48 * s); ctx.lineTo(q.x + .44 * s, q.y - .18 * s); ctx.lineTo(q.x + .4 * s, q.y); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(q.x - .22 * s, q.y - .44 * s, .2 * s, .06 * s);
+  ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(q.x - .4 * s, q.y - .1 * s, .8 * s, .1 * s);
+  ctx.globalAlpha = 1;
+}
+// Un rey de frente: túnica del color de su reino, barba y corona. Los fieles brillan.
+function rey(r, z){
+  const xu = r.x * CARRIL;
+  sombra(xu, z, .42);
+  const flota = r.elev + (r.bueno ? .12 + Math.sin(t * 3 + r.pos) * .1 : 0);
+  const q = punto(xu, z, flota), s = q.s, h = r.h * s, w = .7 * s;
+  ctx.globalAlpha = niebla(z) * (r.estado ? .6 : 1);
+  ctx.save(); ctx.translate(q.x, q.y);
+  if (r.bueno){
+    ctx.fillStyle = 'rgba(255,214,110,.35)';
+    ctx.beginPath(); ctx.arc(0, -h / 2, h * .72 + Math.sin(t * 5) * .05 * s, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,236,160,.7)'; ctx.lineWidth = Math.max(1, .05 * s);
+    for (let k = 0; k < 10; k++){
+      const a = k * Math.PI / 5 + t * .8;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a) * h * .58, -h / 2 + Math.sin(a) * h * .58);
+      ctx.lineTo(Math.cos(a) * h * .82, -h / 2 + Math.sin(a) * h * .82); ctx.stroke();
     }
   }
-  // Pies (se mueven si camina)
-  const p = Math.sin(r.paso) * 4;
+  // Pies (marcan el paso)
+  const paso = Math.sin(t * 8 + r.paso) * .05 * s;
   ctx.fillStyle = '#4a3020';
-  ctx.fillRect(-w * .35 + (r.camina ? p : 0) - 4, -3, 9, 3); ctx.fillRect(w * .1 - (r.camina ? p : 0), -3, 9, 3);
-  // Túnica y manto
+  ctx.fillRect(-w * .32, -.06 * s + paso, w * .22, .08 * s); ctx.fillRect(w * .1, -.06 * s - paso, w * .22, .08 * s);
+  // Túnica, manto y cinto
   ctx.fillStyle = r.col;
-  ctx.beginPath(); ctx.moveTo(-w / 2, -2); ctx.lineTo(-w * .3, -h * .74); ctx.lineTo(w * .3, -h * .74); ctx.lineTo(w / 2, -2); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,.18)';
-  ctx.beginPath(); ctx.moveTo(-w * .08, -2); ctx.lineTo(-w * .06, -h * .74); ctx.lineTo(w * .06, -h * .74); ctx.lineTo(w * .08, -2); ctx.fill();
-  ctx.fillStyle = '#d9b04a'; ctx.fillRect(-w * .38, -h * .46, w * .76, 3);   // cinto
-  // Cabeza, barba y corona
+  ctx.beginPath(); ctx.moveTo(-w / 2, -.04 * s); ctx.lineTo(-w * .3, -h * .74); ctx.lineTo(w * .3, -h * .74); ctx.lineTo(w / 2, -.04 * s); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.2)';
+  ctx.beginPath(); ctx.moveTo(-w * .1, -.04 * s); ctx.lineTo(-w * .07, -h * .74); ctx.lineTo(w * .07, -h * .74); ctx.lineTo(w * .1, -.04 * s); ctx.fill();
+  ctx.fillStyle = '#d9b04a'; ctx.fillRect(-w * .4, -h * .46, w * .8, Math.max(1, .05 * s));
+  // Brazos
+  ctx.fillStyle = r.col;
+  ctx.fillRect(-w * .46, -h * .72, w * .14, h * .34); ctx.fillRect(w * .32, -h * .72, w * .14, h * .34);
+  ctx.fillStyle = '#c98f62';
+  ctx.beginPath(); ctx.arc(-w * .39, -h * .37, w * .07, 0, 7); ctx.arc(w * .39, -h * .37, w * .07, 0, 7); ctx.fill();
+  // Cabeza, barba, ojos y corona
   const rc = h * .13, cy = -h * .74 - rc * .9;
   ctx.fillStyle = '#c98f62'; ctx.beginPath(); ctx.arc(0, cy, rc, 0, 7); ctx.fill();
-  ctx.fillStyle = '#3b2a1e'; ctx.beginPath(); ctx.arc(0, cy + rc * .35, rc * .85, .15 * Math.PI, .85 * Math.PI); ctx.fill();
+  ctx.fillStyle = '#3b2a1e'; ctx.beginPath(); ctx.arc(0, cy + rc * .3, rc * .88, .1 * Math.PI, .9 * Math.PI); ctx.fill();
+  ctx.fillStyle = '#2a1d14'; ctx.fillRect(-rc * .45, cy - rc * .15, rc * .2, rc * .2); ctx.fillRect(rc * .25, cy - rc * .15, rc * .2, rc * .2);
   ctx.fillStyle = '#e8c04f';
   ctx.beginPath(); ctx.moveTo(-rc, cy - rc * .55); ctx.lineTo(-rc, cy - rc * 1.5); ctx.lineTo(-rc * .5, cy - rc * 1.05);
   ctx.lineTo(0, cy - rc * 1.7); ctx.lineTo(rc * .5, cy - rc * 1.05); ctx.lineTo(rc, cy - rc * 1.5); ctx.lineTo(rc, cy - rc * .55); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#2a1d14'; ctx.fillRect(-rc * .45 - 1, cy - 1, 2, 2);   // ojo (mira hacia el copista)
   ctx.restore();
-  // Etiqueta con el nombre y el reino
-  const top = base - h - rc * 1.2;
-  ctx.font = '800 13px system-ui, sans-serif'; ctx.textAlign = 'center';
-  const n1 = (fiel ? '👑 ' : '') + nombre(r.p), n2 = REINO[r.p.c];
-  const ancho = Math.max(ctx.measureText(n1).width, (ctx.font = '600 11px system-ui, sans-serif', ctx.measureText(n2).width)) + 14;
-  ctx.globalAlpha = r.estado ? .55 : 1;
-  ctx.fillStyle = fiel ? 'rgba(30,110,60,.92)' : 'rgba(130,40,35,.88)';
-  redondo(r.x - ancho / 2, top - 38, ancho, 32, 7); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.font = '800 13px system-ui, sans-serif'; ctx.fillText(n1, r.x, top - 24);
-  ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.font = '600 11px system-ui, sans-serif'; ctx.fillText(n2, r.x, top - 11);
+  // Etiqueta con el nombre y el reino (cuando ya está cerca)
+  if (q.p > .16 && !r.estado){
+    const fs = Math.max(10, Math.min(14, s * .2));
+    const n1 = (r.bueno ? '👑 ' : '') + nombre(r.p), n2 = REINO[r.p.c];
+    ctx.font = `800 ${fs}px system-ui, sans-serif`; const w1 = ctx.measureText(n1).width;
+    ctx.font = `600 ${fs * .82}px system-ui, sans-serif`; const w2 = ctx.measureText(n2).width;
+    const ancho = Math.max(w1, w2) + 14, alto = fs * 2.2 + 6, top = q.y - h - rc * 1.4 - alto - 4;
+    ctx.fillStyle = r.bueno ? 'rgba(30,110,60,.92)' : 'rgba(130,40,35,.9)';
+    redondo(q.x - ancho / 2, top, ancho, alto, 7); ctx.fill();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#fff'; ctx.font = `800 ${fs}px system-ui, sans-serif`; ctx.fillText(n1, q.x, top + fs + 2);
+    ctx.fillStyle = 'rgba(255,255,255,.82)'; ctx.font = `600 ${fs * .82}px system-ui, sans-serif`; ctx.fillText(n2, q.x, top + fs * 2 + 3);
+  }
   ctx.globalAlpha = 1;
 }
-// El joven copista (el mismo de «Viaje por la línea de tiempo»)
-function copista(x, y){
-  ctx.save(); ctx.translate(x, y);
-  const enAire = !cop.suelo;
-  const p = enAire ? 0 : Math.sin(cop.paso);
-  ctx.strokeStyle = '#7a4f2e'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-  ctx.beginPath();
-  if (enAire){ ctx.moveTo(-3, -14); ctx.lineTo(-9, -4); ctx.moveTo(3, -14); ctx.lineTo(8, -6); }
-  else { ctx.moveTo(-2, -14); ctx.lineTo(-2 + p * 8, -1); ctx.moveTo(2, -14); ctx.lineTo(2 - p * 8, -1); }
-  ctx.stroke();
+// El joven copista, de espaldas: túnica, faja, cinta en la cabeza y un rollo a la espalda
+function copista(){
+  if (cop.inv > 0 && Math.floor(t * 12) % 2) return;
+  const xu = cop.x * CARRIL;
+  sombra(xu, 0, .4 * (1 - Math.min(.5, cop.elev * .25)));
+  const q = punto(xu, 0, cop.elev), s = q.s, h = ALTO_COP * s;
+  const enAire = cop.elev > 0, p = enAire ? 0 : Math.sin(cop.paso);
+  ctx.save(); ctx.translate(q.x, q.y);
+  ctx.rotate((cop.carril - cop.x) * .25);   // se inclina al cambiar de carril
+  // Piernas y sandalias
+  ctx.fillStyle = '#7a4f2e';
+  const pl = enAire ? .08 * s : p * .1 * s;
+  ctx.fillRect(-.2 * s, -h * .32 - pl, .13 * s, h * .32); ctx.fillRect(.07 * s, -h * .32 + pl, .13 * s, h * .32);
   ctx.fillStyle = '#4a3020';
-  if (!enAire){ ctx.fillRect(-6 + p * 8, -2, 8, 3); ctx.fillRect(-2 - p * 8, -2, 8, 3); }
+  ctx.fillRect(-.22 * s, -.05 * s - pl, .17 * s, .07 * s); ctx.fillRect(.05 * s, -.05 * s + pl, .17 * s, .07 * s);
+  // Túnica y faja
   ctx.fillStyle = '#e4d3ad';
-  ctx.beginPath(); ctx.moveTo(-10, -14); ctx.lineTo(-7, -36); ctx.lineTo(7, -36); ctx.lineTo(10, -14); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#3f6fb0'; ctx.fillRect(-8, -26, 16, 3);
-  const b = enAire ? -6 : -p * 4;
-  ctx.strokeStyle = '#c98f62'; ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.moveTo(4, -33); ctx.lineTo(10, -24 + b); ctx.stroke();
-  ctx.fillStyle = '#f4e4bc'; ctx.fillRect(8, -30 + b, 6, 12);
-  ctx.fillStyle = '#b07a3c'; ctx.fillRect(7, -31 + b, 8, 2); ctx.fillRect(7, -19 + b, 8, 2);
-  ctx.fillStyle = '#c98f62'; ctx.beginPath(); ctx.arc(0, -42, 7, 0, 7); ctx.fill();
-  ctx.fillStyle = '#3b2a1e'; ctx.beginPath(); ctx.arc(0, -44, 7, Math.PI * 1.05, Math.PI * 1.95); ctx.fill();
-  ctx.fillStyle = '#3f6fb0'; ctx.fillRect(-7, -46, 14, 2.5);
-  ctx.fillStyle = '#2a1d14'; ctx.fillRect(3, -43, 2, 2);
+  ctx.beginPath(); ctx.moveTo(-.34 * s, -h * .28); ctx.lineTo(-.24 * s, -h * .8); ctx.lineTo(.24 * s, -h * .8); ctx.lineTo(.34 * s, -h * .28); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#3f6fb0'; ctx.fillRect(-.3 * s, -h * .55, .6 * s, .07 * s);
+  // Brazos (se balancean)
+  ctx.fillStyle = '#c98f62';
+  const b = enAire ? -.12 * s : p * .1 * s;
+  ctx.fillRect(-.36 * s, -h * .76 + b, .1 * s, h * .3); ctx.fillRect(.26 * s, -h * .76 - b, .1 * s, h * .3);
+  // Rollo a la espalda
+  ctx.save(); ctx.translate(0, -h * .62); ctx.rotate(-.5);
+  ctx.fillStyle = '#f4e4bc'; ctx.fillRect(-.3 * s, -.07 * s, .6 * s, .14 * s);
+  ctx.fillStyle = '#b07a3c'; ctx.fillRect(-.34 * s, -.09 * s, .06 * s, .18 * s); ctx.fillRect(.28 * s, -.09 * s, .06 * s, .18 * s);
+  ctx.restore();
+  // Cabeza (pelo, de espaldas) y cinta con las puntas al viento
+  ctx.fillStyle = '#c98f62'; ctx.beginPath(); ctx.arc(0, -h * .9, .19 * s, 0, 7); ctx.fill();
+  ctx.fillStyle = '#3b2a1e'; ctx.beginPath(); ctx.arc(0, -h * .91, .19 * s, Math.PI * .9, Math.PI * 2.1); ctx.fill();
+  ctx.fillStyle = '#3f6fb0'; ctx.fillRect(-.19 * s, -h * .93, .38 * s, .06 * s);
+  const ola = Math.sin(t * 14) * .04 * s;
+  ctx.beginPath(); ctx.moveTo(.05 * s, -h * .91); ctx.lineTo(.2 * s, -h * .82 + ola); ctx.lineTo(.12 * s, -h * .8 + ola); ctx.fill();
   ctx.restore();
 }
 function hud(){
-  ctx.setTransform(hudEsc, 0, 0, hudEsc, 0, 0);
-  const W = anchoHud;
   // Cuántos reyes van
   const hechos = mundo.reyes.filter(r => r.estado).length;
   ctx.fillStyle = 'rgba(22,20,15,.72)'; redondo(10, 10, 170, 46, 10); ctx.fill();
@@ -547,23 +683,28 @@ function hud(){
   // Progreso
   const yp = enLinea ? 62 : 98;
   ctx.fillStyle = 'rgba(22,20,15,.5)'; ctx.fillRect(10, yp, 170, 4);
-  ctx.fillStyle = '#e0a85a'; ctx.fillRect(10, yp, 170 * Math.min(1, cop.x / mundo.largo), 4);
+  ctx.fillStyle = '#e0a85a'; ctx.fillRect(10, yp, 170 * Math.min(1, recorrido / mundo.meta), 4);
   // Avisos
-  avisos.forEach((a, k) => {
+  // (en una pantalla ancha van en una columna a la izquierda, para no tapar el camino por donde llegan los reyes)
+  const lado = W > H * 1.15;
+  let y = yp + 14;
+  avisos.forEach(a => {
     const alpha = Math.min(1, a.v * 3, (a.max - a.v + .3) * 4);
     ctx.globalAlpha = Math.max(0, alpha);
-    const ancho = Math.min(W - 20, 480), x = (W - ancho) / 2;
+    const ancho = lado ? Math.min(360, W * .3) : Math.min(W - 20, 480), x = lado ? 10 : (W - ancho) / 2;
+    ctx.font = '800 14px system-ui, sans-serif';
+    const lt = lineas(a.titulo, ancho - 24, 2);
     ctx.font = '12.5px system-ui, sans-serif';
-    const ls = lineas(a.texto, ancho - 24, 3);
-    const alto = 32 + ls.length * 15, y = yp + 14 + (k ? avisos[0].alto + 8 : 0);
-    a.alto = alto;
+    const ls = lineas(a.texto, ancho - 24, lado ? 5 : 3);
+    const alto = 15 + lt.length * 17 + ls.length * 15;
     ctx.fillStyle = a.tipo === 'mal' ? 'rgba(120,40,30,.92)' : a.tipo === 'bien' ? 'rgba(30,90,50,.92)' : 'rgba(22,20,15,.88)';
     redondo(x, y, ancho, alto, 10); ctx.fill();
     ctx.textAlign = 'left'; ctx.fillStyle = a.tipo === 'bien' ? '#f3d27a' : '#fff'; ctx.font = '800 14px system-ui, sans-serif';
-    ctx.fillText(recorta(a.titulo, 60), x + 12, y + 21);
+    lt.forEach((l, i) => ctx.fillText(l, x + 12, y + 21 + i * 17));
     ctx.fillStyle = '#e8e0d0'; ctx.font = '12.5px system-ui, sans-serif';
-    ls.forEach((l, i) => ctx.fillText(l, x + 12, y + 38 + i * 15));
+    ls.forEach((l, i) => ctx.fillText(l, x + 12, y + 21 + lt.length * 17 + i * 15));
     ctx.globalAlpha = 1;
+    y += alto + 8;
   });
 }
 // Parte el texto en líneas que caben en el ancho (como mucho n; si sobra, termina en «…»)
@@ -583,21 +724,31 @@ function bucle(ms){
   const dt = Math.min(.033, (ms - ultimo) / 1000 || 0);
   ultimo = ms;
   if (jugando && !pausado){ t += dt; actualizar(dt); }
-  if (mundo) dibujar();
+  if (mundo && cop) dibujar();
   requestAnimationFrame(bucle);
 }
 
 /* ===================== CONTROLES ===================== */
-const saltar = () => { if (jugando && !pausado){ teclas.salto = true; teclas.buffer = .12; } };
-const soltar = () => { teclas.salto = false; };
-cv.addEventListener('pointerdown', e => { e.preventDefault(); saltar(); });
-addEventListener('pointerup', soltar);
-addEventListener('pointercancel', soltar);
+// Deslizar a los lados: cambiar de carril. Tocar o deslizar hacia arriba: saltar.
+const activo = () => jugando && !pausado;
+const saltar = () => { if (activo()) teclas.buffer = .15; };
+const mover = d => { if (activo()) cop.carril = Math.max(-1, Math.min(1, cop.carril + d)); };
+let gesto = null;
+cv.addEventListener('pointerdown', e => { e.preventDefault(); gesto = {x:e.clientX, y:e.clientY, hecho:false}; });
+cv.addEventListener('pointermove', e => {
+  if (!gesto || gesto.hecho) return;
+  const dx = e.clientX - gesto.x, dy = e.clientY - gesto.y;
+  if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy)){ mover(Math.sign(dx)); gesto.hecho = true; }
+  else if (dy < -24 && -dy > Math.abs(dx)){ saltar(); gesto.hecho = true; }
+});
+addEventListener('pointerup', () => { if (gesto && !gesto.hecho) saltar(); gesto = null; });
+addEventListener('pointercancel', () => { gesto = null; });
 addEventListener('keydown', e => {
   if ([' ', 'ArrowUp', 'w', 'W'].includes(e.key)){ e.preventDefault(); if (!e.repeat) saltar(); }
+  if (['ArrowLeft', 'a', 'A'].includes(e.key)){ e.preventDefault(); mover(-1); }
+  if (['ArrowRight', 'd', 'D'].includes(e.key)){ e.preventDefault(); mover(1); }
   if ((e.key === 'Escape' || e.key === 'p') && jugando) pausar(!pausado);
 });
-addEventListener('keyup', e => { if ([' ', 'ArrowUp', 'w', 'W'].includes(e.key)) soltar(); });
 // Si se cambia de pestaña o se bloquea el teléfono, el juego se pausa
 document.addEventListener('visibilitychange', () => { if (document.hidden && jugando && !pausado) pausar(true); });
 
@@ -623,7 +774,7 @@ function terminar(llego){
   $('finTitulo').textContent = llego ? '¡Llegaste al final!' : 'Te quedaste sin vidas';
   $('finSub').textContent = llego
     ? `Recorriste los reyes de Saúl a Sedequías, hasta la ${fin} (${fmtY(FIN.y)}).${estado.vidas ? ' Cada vida que te queda suma 100 puntos.' : ''}`
-    : `Llegaste hasta ${estado.ultimo ? estado.ultimo.n : 'el principio'}. ¡Inténtalo otra vez!`;
+    : `Llegaste hasta ${estado.ultimo ? `${nombre(estado.ultimo)} (${REINO[estado.ultimo.c]})` : 'el principio'}. ¡Inténtalo otra vez!`;
   $('finFieles').textContent = `${estado.fieles}/${mundo.fieles}`;
   $('finSaltos').textContent = `${estado.saltos}/${mundo.malos}`;
   $('finMonedas').textContent = `${estado.monedas}/${mundo.monedas.length}`;
@@ -650,12 +801,12 @@ function inicio(){
   $('nivelDesc').textContent = DIFIC[dific].d + (records[dific] !== undefined ? ` Tu récord: ${records[dific]} puntos.` : '');
   mostrar('inicio');
 }
-// Colección: los reyes fieles que has agarrado y los que has saltado, con lo que dice la Biblia de ellos
+// Colección: los reyes fieles que has agarrado y los que has esquivado, con lo que dice la Biblia de ellos
 function coleccion(){
   const lista = $('colLista');
   lista.replaceChildren();
   const grupos = [['👑 Reyes fieles', REYES.filter(p => valor(p) > 0), 'agarro', 'Todavía no lo has agarrado.'],
-                  ['Reyes que hicieron lo malo', REYES.filter(p => valor(p) < 0), 'salto', 'Todavía no lo has saltado.']];
+                  ['Reyes que hicieron lo malo', REYES.filter(p => valor(p) < 0), 'salto', 'Todavía no lo has esquivado.']];
   let total = 0;
   for (const [titulo, ps, marca, falta] of grupos){
     const n = ps.filter(p => vistos[p.id] === marca).length;

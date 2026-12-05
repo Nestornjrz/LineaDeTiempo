@@ -85,10 +85,12 @@ se marca como tal y no se mezcla con lo bíblico:
     copista avanza solo por una época (nivel) y salta; las plataformas son las barras de los
     personajes (PEOPLE), los acontecimientos (EVENTS) son puntos de control y los rollos llevan la
     primera frase de la descripción de cada personaje. Todo sale de `datos.js`.
-  - `corre.html`: «Corre con los reyes», juego de correr y saltar en `<canvas>`: el copista corre
-    de Saúl a Sedequías; los reyes salen en orden y su valoración es la de `JUICIO` (con sus
-    textos): los fieles (2 o 3) se agarran y los que hicieron lo malo (-1 a -3) se saltan (no se
-    pisan; cuanto peor, más alto). Los «tibios» (0) y los «buenos, con fallas» (1) no salen. Los
+  - `corre.html`: «Corre con los reyes», juego de correr en `<canvas>` con la cámara detrás del
+    copista: corre de Saúl a Sedequías por un camino de tres carriles (se desliza para cambiar de
+    carril y se toca para saltar) y los reyes vienen de frente, en orden. Su valoración es la de
+    `JUICIO` (con sus textos): los fieles (2 o 3) se agarran y los que hicieron lo malo (-1 a -3)
+    se esquivan saltándolos o cambiándose de carril (no se pisan; cuanto peor, más alto). Los
+    «tibios» (0) y los «buenos, con fallas» (1) no salen. Entre los reyes hay monedas y piedras; los
     acontecimientos (`EVENTS`) son banderas y la meta es la destrucción de Jerusalén (607 a.e.c.).
   - `apocalipsis.html` y `apocalipsis.js`: «Apocalipsis en gráficos». La pestaña «Estructura»
     muestra el libro como una franja de capítulos (alto según los versículos), con sus partes
