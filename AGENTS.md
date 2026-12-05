@@ -170,6 +170,9 @@ se marca como tal y no se mezcla con lo bíblico:
     comprueba ids, vínculos, nombres repetidos, ciclos y fechas, y que las dos
     genealogías de Jesús (Mateo y Lucas) lleguen hasta Adán.
   - `comun.css`: colores (modo claro y oscuro) y estilos base de todas las páginas.
+  - `analitica.js`: Google Analytics por medio de Google Tag Manager (contenedor `GTM-MX2QRXH4`).
+    Lo cargan todas las páginas en el `<head>`; si añades una página nueva, añádelo también.
+    No se carga en `localhost` ni al abrir los archivos directamente.
 - `sw.js` es el service worker; si cambias iconos o el manifiesto, o añades
   archivos a `ASSETS`, sube la versión de `CACHE`.
 - La interfaz, los comentarios y los mensajes de commit van en español.
