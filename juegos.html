@@ -5,7 +5,7 @@
 <script src="analitica.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juegos · Personajes de la Biblia</title>
-<meta name="description" content="Juegos con los personajes de la Biblia y con Apocalipsis: ordénalos en el tiempo, une cada uno con su parentesco o con su pueblo, búscalos en una sopa de letras y descubre qué representan los símbolos.">
+<meta name="description" content="Juegos con los personajes de la Biblia y con Apocalipsis: ordénalos en el tiempo, une cada uno con su parentesco o con su pueblo, búscalos en una sopa de letras, forma sus nombres con una rueda de letras y descubre qué representan los símbolos.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
@@ -222,6 +222,43 @@ a.juego-op{text-decoration:none}
   background:var(--bg); border:1px solid var(--line); border-radius:10px}
 .pista-actual .flecha:hover{border-color:var(--accent)}
 
+/* ---------- Juego 8: la rueda de los nombres ---------- */
+.rueda-juego{display:grid; gap:12px; justify-items:center; --t:34px}
+.cruci{display:grid; gap:4px; justify-content:center}
+.cruci .c{
+  width:var(--t); height:var(--t); display:grid; place-items:center; border-radius:7px; box-sizing:border-box;
+  font-weight:800; font-size:calc(var(--t) * .56); line-height:1; color:var(--text);
+  background:var(--surface); border:1.5px solid var(--line); transition:background .2s, border-color .2s;
+}
+.cruci .c.vacia{visibility:hidden}
+.cruci .c.llena{color:var(--bg); background:var(--accent); border-color:var(--accent); animation:salta .4s both}
+.cruci .c.pista{color:var(--muted)}
+.cruci .c.falta{color:var(--bad); border-color:var(--bad)}
+.cruci .c.marcada{border-color:var(--accent)}
+@keyframes salta{0%{transform:scale(.6)} 60%{transform:scale(1.15)} 100%{transform:scale(1)}}
+.msg-rueda{min-height:2.7em; max-width:560px; text-align:center; font-size:13.5px; line-height:1.35; color:var(--muted)}
+.msg-rueda.bien{color:var(--good)}
+.msg-rueda.mal{color:var(--bad)}
+.pista-rueda{max-width:560px; padding:8px 12px; border-radius:10px; font-size:14px; line-height:1.4;
+  background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--accent)}
+.formando{position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); max-width:52%; overflow:hidden; white-space:nowrap;
+  font-size:calc(min(260px, 70vw, 34vh) * .085); font-weight:800; letter-spacing:2px; color:var(--accent); pointer-events:none}
+.formando.sacude{animation:sacudeC .45s}
+@keyframes sacudeC{0%,100%{transform:translate(-50%, -50%)} 25%{transform:translate(-56%, -50%)} 50%{transform:translate(-45%, -50%)} 75%{transform:translate(-53%, -50%)}}
+.rueda{position:relative; width:min(260px, 70vw, 34vh); aspect-ratio:1; border-radius:50%; touch-action:none; user-select:none; -webkit-user-select:none;
+  background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow)}
+.rueda svg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.rueda polyline{fill:none; stroke:var(--accent); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; opacity:.75}
+.rueda .l{
+  position:absolute; width:21%; aspect-ratio:1; transform:translate(-50%, -50%); display:grid; place-items:center; border-radius:50%;
+  font-weight:800; font-size:calc(min(260px, 70vw, 34vh) * .1); color:var(--text); background:var(--bg); border:2px solid var(--line);
+  transition:background .15s, color .15s, transform .15s, left .3s, top .3s; cursor:pointer;
+}
+.rueda .l.sel{color:var(--bg); background:var(--accent); border-color:var(--accent); transform:translate(-50%, -50%) scale(1.08)}
+.botones-rueda{display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
+.botones-rueda .otra{height:40px; padding:0 14px; font-size:15px}
+.extras-rueda{margin:0; min-height:1.2em; font-size:13.5px; color:var(--muted); text-align:center}
+
 /* ---------- Resultado de la ronda ---------- */
 #resultado{margin-top:18px; padding:14px 16px; border-radius:12px; background:var(--grid); font-size:15px; animation:entra .35s both}
 #resultado .titulo{display:block; margin-bottom:6px; font-size:17px; font-weight:800}
@@ -322,6 +359,12 @@ a.juego-op{text-decoration:none}
         <p>Encuentra los nombres escondidos: apóstoles, profetas, reyes… En medio y difícil, solo con pistas.</p>
         <span class="rec"></span>
       </button>
+      <button class="juego-op" data-juego="rueda">
+        <span class="ico" aria-hidden="true">🎡</span>
+        <h2>La rueda de los nombres</h2>
+        <p>Une las letras de la rueda para formar nombres de personas de la Biblia y llena el crucigrama.</p>
+        <span class="rec"></span>
+      </button>
       <a class="juego-op" href="viaje.html">
         <span class="ico" aria-hidden="true">🏃</span>
         <h2>Viaje por la línea de tiempo</h2>
@@ -403,7 +446,7 @@ const NIVELES = {
   dificil: {n:'Difícil', d:'Todos los personajes, fechas cercanas entre sí, parentescos lejanos y por matrimonio (suegro, yerno, cuñado).'},
 };
 const JUEGOS = {orden:{n:'¿Quién vino primero?', rondas:8}, parentesco:{n:'¿Qué parentesco tienen?', rondas:5}, quien:{n:'¿Quién soy?', rondas:8},
-  pueblos:{n:'¿De qué pueblo era?', rondas:6}, sopa:{n:'Sopa de letras', rondas:3}, apOrden:{n:'Ordena el Apocalipsis', rondas:8}, apSimbolos:{n:'Los símbolos de Apocalipsis', rondas:6}};
+  pueblos:{n:'¿De qué pueblo era?', rondas:6}, sopa:{n:'Sopa de letras', rondas:3}, rueda:{n:'La rueda de los nombres', rondas:3}, apOrden:{n:'Ordena el Apocalipsis', rondas:8}, apSimbolos:{n:'Los símbolos de Apocalipsis', rondas:6}};
 const BONO = 2;   // puntos extra por una ronda perfecta
 
 // Preferencias del dispositivo (con try: en modo privado puede fallar el almacenamiento)
@@ -1548,13 +1591,323 @@ function preguntaSopa(){
   };
 }
 
+/* ===================== JUEGO 8: LA RUEDA DE LOS NOMBRES =====================
+   Las letras de un nombre bíblico van en una rueda; uniéndolas con el dedo (o escribiéndolas con el
+   teclado) se forman nombres de personas de la Biblia que llenan un pequeño crucigrama. Los nombres
+   salen de PEOPLE y de FAMILIA (las personas del árbol), de una sola palabra, en mayúsculas y sin
+   tildes (como en la sopa de letras). No salen las personas que la Biblia no nombra (sn), las que no
+   están en la Biblia (xb y los grupos extrabíblicos) ni las que son una deducción entera.
+   En fácil, los nombres son los de la línea de tiempo (como mucho uno corto del árbol); en medio y
+   difícil, también los del árbol. La pista dice quién es uno de los que faltan (la descripción con el
+   nombre tapado y, si hace falta, un pariente, como en «¿Quién soy?») y destapa una letra.
+   Un nombre de la app que se pueda formar y no esté en el crucigrama cuenta como «nombre extra».
+   Cada nombre del crucigrama vale 1 punto; encontrarlos todos sin pistas ni rendirse suma el bono. */
+const RUEDA = {
+  facil:   {n:4, lmin:4, lmax:7, ajenas:1},   // ajenas: cuántos nombres del árbol (no de la línea de tiempo) puede haber
+  medio:   {n:5, lmin:5, lmax:7, ajenas:3},
+  dificil: {n:6, lmin:7, lmax:8, ajenas:6},
+};
+let RUEDA_DIC = null, RUEDA_CONOCIDOS = null;   // palabra → personas; palabras de la línea de tiempo
+function ruedaDiccionario(){
+  if (RUEDA_DIC) return;
+  RUEDA_DIC = new Map(); RUEDA_CONOCIDOS = new Set();
+  for (const p of PER.values()){
+    if (p.sn || p.xb || (p.de || []).includes('persona') || esExtraPer(p)) continue;
+    const w = sopaPalabra(p.n);
+    if (!/^[A-ZÑ]{3,8}$/.test(w)) continue;
+    if (!RUEDA_DIC.has(w)) RUEDA_DIC.set(w, []);
+    RUEDA_DIC.get(w).push(p);
+    if (p.s !== undefined) RUEDA_CONOCIDOS.add(w);
+  }
+  // De cada nombre, primero la persona más conocida: la de la línea de tiempo, de las famosas de los juegos,
+  // sin aclaración entre paréntesis («María» antes que «María (hermana de Marta)») y con más descripción
+  const conocida = p => [p.s !== undefined, FAMOSOS_LINEA.includes(p.id), !/\(/.test(p.n)];
+  for (const ps of RUEDA_DIC.values()) ps.sort((a, b) => {
+    const x = conocida(a), y = conocida(b);
+    for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return y[i] - x[i];
+    return (b.d || '').length - (a.d || '').length;
+  });
+}
+const esExtraPer = p => !!(p.x || (p.c && CATS[p.c] && (CATS[p.c].x || CATS[p.c].capa)));
+// ¿Se puede formar w con las letras de base (cada letra una vez)?
+function ruedaCabe(w, base){
+  const q = {};
+  for (const c of base) q[c] = (q[c] || 0) + 1;
+  for (const c of w){ if (!q[c]) return false; q[c]--; }
+  return true;
+}
+// Crucigrama: cada palabra se cruza con alguna ya puesta, sin tocar a las demás. Prueba varias veces y
+// se queda con el más compacto que tenga n palabras.
+function ruedaCruzar(lista, n){
+  let mejor = null;
+  for (let intento = 0; intento < 40; intento++){
+    const celdas = new Map(), puestas = [];
+    const k = (r, c) => r + ',' + c;
+    const poner = (w, r, c, h) => {
+      for (let i = 0; i < w.length; i++){
+        const rr = r + (h ? 0 : i), cc = c + (h ? i : 0), x = celdas.get(k(rr, cc)) || {l:w[i]};
+        x[h ? 'h' : 'v'] = true; celdas.set(k(rr, cc), x);
+      }
+      puestas.push({w, r, c, h});
+    };
+    const vale = (w, r, c, h) => {
+      const dr = h ? 0 : 1, dc = h ? 1 : 0;
+      if (celdas.has(k(r - dr, c - dc)) || celdas.has(k(r + dr * w.length, c + dc * w.length))) return -1;
+      let cruces = 0;
+      for (let i = 0; i < w.length; i++){
+        const rr = r + dr * i, cc = c + dc * i, x = celdas.get(k(rr, cc));
+        if (x){ if (x.l !== w[i] || x[h ? 'h' : 'v']) return -1; cruces++; }
+        else if (celdas.has(k(rr + dc, cc + dr)) || celdas.has(k(rr - dc, cc - dr))) return -1;   // pegada a otra
+      }
+      return cruces;
+    };
+    const [base, ...resto] = lista;
+    poner(base, 0, 0, Math.random() < .5);
+    // Las demás, en el orden de preferencia, con un poco de azar
+    const orden = resto.map((w, i) => ({w, o:i + Math.random() * 3})).sort((a, b) => a.o - b.o).map(x => x.w);
+    for (const w of orden){
+      if (puestas.length === n) break;
+      const ops = [];
+      for (const p of puestas) for (let i = 0; i < p.w.length; i++) for (let j = 0; j < w.length; j++){
+        if (p.w[i] !== w[j]) continue;
+        const h = !p.h, r = p.r + (p.h ? 0 : i) - (h ? 0 : j), c = p.c + (p.h ? i : 0) - (h ? j : 0);
+        const cr = vale(w, r, c, h);
+        if (cr > 0) ops.push({r, c, h, cr, z:Math.random()});
+      }
+      if (!ops.length) continue;
+      ops.sort((a, b) => b.cr - a.cr || a.z - b.z);
+      poner(w, ops[0].r, ops[0].c, ops[0].h);
+    }
+    if (puestas.length < n) continue;
+    const rs = [...celdas.keys()].map(x => +x.split(',')[0]), cs = [...celdas.keys()].map(x => +x.split(',')[1]);
+    const r0 = Math.min(...rs), c0 = Math.min(...cs), filas = Math.max(...rs) - r0 + 1, cols = Math.max(...cs) - c0 + 1;
+    if (filas > 11 || cols > 11) continue;
+    const area = filas * cols + Math.abs(filas - cols) * 2;
+    if (!mejor || area < mejor.area) mejor = {area, filas, cols, puestas:puestas.map(p => ({...p, r:p.r - r0, c:p.c - c0}))};
+  }
+  return mejor;
+}
+let ruedaUsadas = new Set();   // ruedas ya salidas en la partida
+function rondaRueda(){
+  ruedaDiccionario();
+  if (ronda === 1) ruedaUsadas = new Set();
+  const {n, lmin, lmax, ajenas} = RUEDA[nivel];
+  const todas = [...RUEDA_DIC.keys()];
+  const bases = barajar(todas.filter(w => w.length >= lmin && w.length <= lmax && !ruedaUsadas.has(w) && (nivel !== 'facil' || RUEDA_CONOCIDOS.has(w))));
+  for (const base of bases){
+    const formables = todas.filter(w => w !== base && ruedaCabe(w, base));
+    if (formables.length < n - 1) continue;
+    // Preferencia: primero los nombres de la línea de tiempo; del árbol, como mucho «ajenas»
+    // (en fácil, los cortos, que son más fáciles de encontrar)
+    const conocidas = barajar(formables.filter(w => RUEDA_CONOCIDOS.has(w)));
+    let otras = barajar(formables.filter(w => !RUEDA_CONOCIDOS.has(w)));
+    if (nivel === 'facil') otras = otras.filter(w => w.length <= 4);
+    const ajenasBase = RUEDA_CONOCIDOS.has(base) ? 0 : 1;
+    const lista = [base, ...conocidas, ...otras.slice(0, Math.max(0, ajenas - ajenasBase))];
+    if (lista.length < n) continue;
+    if (nivel !== 'dificil' && lista.slice(0, n).filter(w => RUEDA_CONOCIDOS.has(w)).length < Math.min(n - ajenas, 2)) continue;
+    const cruci = ruedaCruzar(lista, n);
+    if (!cruci) continue;
+    ruedaUsadas.add(base);
+    const enCruci = new Set(cruci.puestas.map(p => p.w));
+    return {base, cruci, extras:new Set(formables.filter(w => !enCruci.has(w)))};
+  }
+  return null;
+}
+// Quién es: la persona más conocida con ese nombre y una pista con su nombre tapado
+function ruedaPersona(w){ return RUEDA_DIC.get(w)[0]; }
+function ruedaPista(w){
+  const p = ruedaPersona(w);
+  const generica = !p.d || p.d === D_MATEO || p.d === D_LUCAS || p.d.length < 40;
+  let t = p.d ? pistaDescripcion(p) : '';
+  if (generica){ const f = pistaFamilia(p.id); if (f) t = (t ? t + ' ' : '') + f; }
+  if (!t || new RegExp(`(^|[^A-ZÑ])${w}([^A-ZÑ]|$)`).test(sopaPalabra(t))) t = p.r ? `Se habla de esta persona en ${String(p.r).split(';')[0].trim()}.` : 'Es una persona de la Biblia.';
+  return t;
+}
+let ruedaTeclado = null;   // la ronda en curso escucha el teclado (solo una a la vez)
+addEventListener('keydown', e => { if (ruedaTeclado && !$('juego').hidden && juego === 'rueda') ruedaTeclado(e); });
+function preguntaRueda(){
+  const datos = rondaRueda() || (ruedaUsadas.clear(), rondaRueda());
+  const {base, cruci, extras} = datos;
+  const {filas, cols, puestas} = cruci;
+  $('pregunta').textContent = `Rueda de ${base.length} letras`;
+  $('ayuda').textContent = 'Une las letras de la rueda con el dedo para formar nombres de personas de la Biblia (sin tildes).' +
+    (matchMedia('(pointer: fine)').matches ? ' También puedes escribirlos y pulsar Intro.' : '') +
+    {facil:'', medio:' Algunos son del árbol genealógico.', dificil:' Muchos son del árbol genealógico: usa la pista si te atascas.'}[nivel];
+  $('accion').hidden = true;
+  const caja = el('div', 'rueda-juego');
+  // Crucigrama
+  const cru = el('div', 'cruci');
+  cru.style.gridTemplateColumns = `repeat(${cols}, var(--t))`;
+  const celda = Array.from({length:filas}, () => Array(cols).fill(null));
+  for (const p of puestas) for (let i = 0; i < p.w.length; i++){
+    const r = p.r + (p.h ? 0 : i), c = p.c + (p.h ? i : 0);
+    if (!celda[r][c]) celda[r][c] = {l:p.w[i], el:el('span', 'c')};
+  }
+  for (let r = 0; r < filas; r++) for (let c = 0; c < cols; c++) cru.append(celda[r][c] ? celda[r][c].el : el('span', 'c vacia'));
+  const celdasDe = p => Array.from({length:p.w.length}, (_, i) => celda[p.r + (p.h ? 0 : i)][p.c + (p.h ? i : 0)]);
+  // Mensaje, pista, palabra que se forma, rueda y botones
+  const msg = el('div', 'msg-rueda');
+  msg.setAttribute('aria-live', 'polite');
+  const pistaCaja = el('div', 'pista-rueda');
+  pistaCaja.hidden = true;
+  const formando = el('div', 'formando');
+  const rueda = el('div', 'rueda');
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('aria-hidden', 'true');
+  const trazo = document.createElementNS(NS, 'polyline');
+  svg.append(trazo);
+  rueda.append(svg, formando);   // la palabra que se forma, en el centro de la rueda
+  let letras = barajar([...base]);
+  if (letras.join('') === base) letras = letras.reverse();
+  const nodos = [];
+  const colocar = () => letras.forEach((l, i) => {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / letras.length;
+    nodos[i].x = 50 + Math.cos(a) * 34; nodos[i].y = 50 + Math.sin(a) * 34;
+    nodos[i].el.style.left = nodos[i].x + '%'; nodos[i].el.style.top = nodos[i].y + '%';
+    nodos[i].el.textContent = l;
+  });
+  letras.forEach(() => { const e = el('span', 'l'); rueda.append(e); nodos.push({el:e}); });
+  colocar();
+  const botones = el('div', 'botones-rueda');
+  const bMezclar = el('button', 'btn otra', '🔀 Mezclar'), bPista = el('button', 'btn otra', '💡 Pista'), bRendir = el('button', 'btn otra', 'Me rindo');
+  [bMezclar, bPista, bRendir].forEach(b => { b.type = 'button'; botones.append(b); });
+  const extrasCaja = el('p', 'extras-rueda');
+  caja.append(cru, msg, pistaCaja, rueda, botones, extrasCaja);
+  $('tablero').replaceChildren(caja);
+  // Tamaño de las casillas según el ancho disponible (y, en pantallas bajas, el alto)
+  const tamCasillas = () => caja.style.setProperty('--t', Math.max(20, Math.min(42, Math.floor((caja.clientWidth - (cols - 1) * 4) / cols),
+    Math.floor(innerHeight * .28 / filas) - 4)) + 'px');
+  tamCasillas();
+  // Al empezar, que se vean la rueda y los botones (en el celular quedan debajo del texto)
+  setTimeout(() => { const b = botones.getBoundingClientRect().bottom; if (b > innerHeight) scrollBy({top:b - innerHeight + 12, behavior:sinMovimiento.matches ? 'auto' : 'smooth'}); }, 450);
+
+  let halladas = 0, fin = false, rindio = false, pistas = 0, pistaW = null;
+  const extrasHalladas = [];
+  const decir = (txt, tipo) => { msg.textContent = txt; msg.className = 'msg-rueda ' + (tipo || ''); };
+  const quien = w => { const p = ruedaPersona(w); return `${p.n}: ${primeraFrase(p.d || '') || (p.r ? 'se habla de esta persona en ' + p.r : '')}`; };
+  const pintarExtras = () => { extrasCaja.textContent = extrasHalladas.length ? `Nombres extra: ${extrasHalladas.map(w => ruedaPersona(w).n).join(', ')}` : ''; };
+  const terminarRonda = () => {
+    fin = true;
+    [bMezclar, bPista, bRendir].forEach(b => b.disabled = true);
+    for (const p of puestas) if (!p.ok) celdasDe(p).forEach(x => { if (!x.el.classList.contains('llena')){ x.el.textContent = x.l; x.el.classList.add('falta'); } });
+    $('accion').hidden = false; $('accion').disabled = false; $('accion').click();
+  };
+  // Probar la palabra formada
+  const probar = w => {
+    if (fin || w.length < 2) return;
+    const p = puestas.find(p => p.w === w);
+    if (p && !p.ok){
+      p.ok = true; halladas++;
+      celdasDe(p).forEach((x, i) => { x.el.textContent = x.l; x.el.classList.remove('pista'); x.el.classList.add('llena'); x.el.style.animationDelay = i * 60 + 'ms'; });
+      decir('✓ ' + quien(w), 'bien');
+      if (pistaW === w){ pistaW = null; pistaCaja.hidden = true; }
+      vibrar([15, 30, 15]);
+      if (halladas === puestas.length){ confeti(); setTimeout(terminarRonda, 900); }
+    } else if (p || extrasHalladas.includes(w)) decir(`Ya encontraste ${ruedaPersona(w).n}.`, '');
+    else if (extras.has(w)){ extrasHalladas.push(w); pintarExtras(); decir('★ Nombre extra · ' + quien(w), 'bien'); vibrar(12); }
+    else {
+      decir(`«${w}» no está entre los nombres de la app.`, 'mal');
+      // La palabra se queda un momento en el centro, sacudiéndose
+      formando.textContent = w;
+      formando.classList.remove('sacude'); void formando.offsetWidth; formando.classList.add('sacude');
+      setTimeout(() => { if (!sel.length && !escrito) formando.textContent = ''; }, 600);
+      vibrar([30, 40, 30]);
+    }
+  };
+  // Unir letras con el dedo
+  let sel = [], punta = null;
+  const pintarSel = () => {
+    nodos.forEach((nd, i) => nd.el.classList.toggle('sel', sel.includes(i)));
+    const pts = sel.map(i => `${nodos[i].x},${nodos[i].y}`);
+    if (punta && sel.length) pts.push(`${punta.x},${punta.y}`);
+    trazo.setAttribute('points', pts.join(' '));
+    formando.textContent = sel.map(i => letras[i]).join('');
+  };
+  const enRueda = e => { const b = rueda.getBoundingClientRect(); return {x:(e.clientX - b.left) / b.width * 100, y:(e.clientY - b.top) / b.height * 100}; };
+  const tocada = q => nodos.findIndex(nd => Math.hypot(nd.x - q.x, nd.y - q.y) < 11);
+  rueda.addEventListener('pointerdown', e => {
+    if (fin) return;
+    const i = tocada(enRueda(e));
+    if (i < 0) return;
+    e.preventDefault();
+    rueda.setPointerCapture(e.pointerId);
+    sel = [i]; punta = enRueda(e); pintarSel();
+  });
+  rueda.addEventListener('pointermove', e => {
+    if (fin || !sel.length || !rueda.hasPointerCapture(e.pointerId)) return;
+    punta = enRueda(e);
+    const i = tocada(punta);
+    if (i >= 0 && !sel.includes(i)){ sel.push(i); vibrar(5); }
+    else if (i >= 0 && sel.length > 1 && sel[sel.length - 2] === i) sel.pop();   // volver atrás
+    pintarSel();
+  });
+  const soltar = () => { if (!sel.length) return; const w = sel.map(i => letras[i]).join(''); sel = []; punta = null; pintarSel(); probar(w); };
+  rueda.addEventListener('pointerup', soltar);
+  rueda.addEventListener('pointercancel', () => { sel = []; punta = null; pintarSel(); });
+  // Con el teclado (en la PC): letras, borrar e Intro
+  let escrito = '';
+  ruedaTeclado = e => {
+    if (fin || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Enter'){ if (escrito){ e.preventDefault(); const w = escrito; escrito = ''; formando.textContent = ''; probar(w); } return; }
+    if (e.key === 'Backspace'){ escrito = escrito.slice(0, -1); formando.textContent = escrito; e.preventDefault(); return; }
+    if (e.key.length !== 1) return;
+    const l = sopaPalabra(e.key);
+    if (!/^[A-ZÑ]$/.test(l)) return;
+    if (ruedaCabe(escrito + l, base)){ escrito += l; formando.textContent = escrito; }
+  };
+  bMezclar.addEventListener('click', () => { letras = barajar(letras); colocar(); });
+  // Pista: quién es uno de los que faltan, y una letra más de ese nombre
+  bPista.addEventListener('click', () => {
+    if (fin) return;
+    if (!pistaW || puestas.find(p => p.w === pistaW).ok) pistaW = azar(puestas.filter(p => !p.ok)).w;
+    const p = puestas.find(p => p.w === pistaW);
+    const tapadas = celdasDe(p).filter(x => !x.el.textContent);
+    if (tapadas.length > 1){ tapadas[0].el.textContent = tapadas[0].l; tapadas[0].el.classList.add('pista'); }
+    pistas++;
+    pistaCaja.hidden = false;
+    pistaCaja.replaceChildren(el('b', '', `💡 ${p.w.length} letras: `), ruedaPista(p.w));
+    celdasDe(p).forEach(x => { x.el.classList.add('marcada'); setTimeout(() => x.el.classList.remove('marcada'), 1200); });
+  });
+  bRendir.addEventListener('click', () => { if (!fin){ rindio = true; terminarRonda(); } });
+  pintarSel();
+
+  return () => {
+    ruedaTeclado = null;
+    const todas = halladas === puestas.length && !rindio;
+    const perfecta = todas && !pistas;
+    const r = $('resultado');
+    r.replaceChildren(el('span', 'titulo ' + (todas ? 'bien' : 'mal'),
+      todas ? `¡Encontraste los ${puestas.length} nombres${pistas ? ` (con ${pistas} ${pistas === 1 ? 'pista' : 'pistas'})` : ''}!` : `Encontraste ${halladas} de ${puestas.length}.`));
+    const ul = el('ul');
+    for (const p of puestas){
+      const per = ruedaPersona(p.w), varias = RUEDA_DIC.get(p.w).length;
+      const li = el('li'), cuerpo = el('div');
+      cuerpo.append(el('b', '', per.n), ' — ' + (per.d || ''));
+      if (varias > 1) cuerpo.append(el('p', 'camino', `En la app hay ${varias} personas con este nombre; esta es la más conocida.`));
+      if (per.r) cuerpo.append(el('p', 'camino', 'Textos: ' + per.r));
+      const enl = el('p', 'camino');
+      if (per.s !== undefined){ const a = el('a', '', 'Ver en la línea de tiempo'); a.href = 'linea.html#p=' + per.id; enl.append(a); }
+      if (EN_ARBOL.has(per.id)){ const a = el('a', '', 'Ver en el árbol'); a.href = 'arbol.html#p=' + per.id; if (enl.childNodes.length) enl.append(' · '); enl.append(a); }
+      if (enl.childNodes.length) cuerpo.append(enl);
+      li.append(el('span', 'm ' + (p.ok ? 'bien' : 'mal'), p.ok ? '✓' : '✗'), cuerpo);
+      ul.append(li);
+    }
+    r.append(ul);
+    if (extrasHalladas.length) r.append(el('p', 'camino', `Nombres extra que encontraste: ${extrasHalladas.map(w => ruedaPersona(w).n).join(', ')}.`));
+    else if (extras.size) r.append(el('p', 'camino', `También se podían formar: ${[...extras].slice(0, 8).map(w => ruedaPersona(w).n).join(', ')}${extras.size > 8 ? '…' : '.'}`));
+    return {puntos:halladas + (perfecta ? BONO : 0), perfecta};
+  };
+}
+
 /* ===================== PARTIDA ===================== */
 let juego = null, ronda = 0, puntos = 0, racha = 0, perfectas = 0, comprobar = null, respondida = false;
 const GENERADORES = {orden:() => preguntaOrden(MODO_LINEA), parentesco:preguntaParentesco, quien:preguntaQuien, pueblos:preguntaPueblos,
-  sopa:preguntaSopa, apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos};
+  sopa:preguntaSopa, rueda:preguntaRueda, apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos};
 // Puntos máximos de una partida: cada tarjeta o unión vale 1, y cada ronda perfecta suma el bono
 const POR_RONDA = {orden:() => ORDEN[nivel].k, parentesco:() => PARENT[nivel].pares, quien:() => QUIEN_PISTAS, pueblos:() => PUEBLO_PARES[nivel],
-  sopa:() => SOPA[nivel].n, apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel]};
+  sopa:() => SOPA[nivel].n, rueda:() => RUEDA[nivel].n, apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel]};
 const maximo = j => JUEGOS[j].rondas * (POR_RONDA[j]() + BONO);
 
 function empezar(j){

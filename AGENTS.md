@@ -68,7 +68,7 @@ se marca como tal y no se mezcla con lo bíblico:
     «¿Qué parentesco tienen?» (`parentesco`, `sangre`, `termino`…). Lo usan el árbol y los
     juegos; se carga después de `datos.js`.
   - `juegos.html`: los juegos («¿Quién vino primero?», «¿Qué parentesco tienen?», «¿Quién soy?»,
-    «¿De qué pueblo era?», «Sopa de letras» y, con Apocalipsis, «Ordena el Apocalipsis» y «Los símbolos de Apocalipsis»),
+    «¿De qué pueblo era?», «Sopa de letras», «La rueda de los nombres» y, con Apocalipsis, «Ordena el Apocalipsis» y «Los símbolos de Apocalipsis»),
     con niveles fácil, medio y difícil. Las
     preguntas se generan con los datos (fechas de PEOPLE y EVENTS, el parentesco de FAMILIA, los
     miembros `mi` de los pueblos y las potencias mundiales, y las
@@ -83,7 +83,14 @@ se marca como tal y no se mezcla con lo bíblico:
     parentesco es una deducción, la pista lo dice. En la «Sopa de letras» cada ronda es un tema
     (`SOPA_TEMAS`, por grupos de `CATS`) con nombres de PEOPLE de una sola palabra, en mayúsculas y sin
     tildes en la cuadrícula; en fácil se ve la lista de nombres y en medio y difícil la pista es la
-    descripción con el nombre tapado (`sopaPista`, la misma de «¿Quién soy?»).
+    descripción con el nombre tapado (`sopaPista`, la misma de «¿Quién soy?»). En «La rueda de los
+    nombres» las letras de un nombre bíblico van en una rueda y, uniéndolas, se forman otros nombres que
+    llenan un crucigrama pequeño (`ruedaCruzar`); el diccionario (`ruedaDiccionario`) son los nombres de
+    una sola palabra de PEOPLE y FAMILIA, sin los que la Biblia no nombra ni los extrabíblicos (en fácil,
+    solo los de la línea de tiempo). Los nombres que caben en la rueda pero no están en el crucigrama
+    cuentan como «extra». La pista dice quién es una persona que falta (`ruedaPista`) y destapa una letra;
+    si varias personas tienen el nombre, se toma la más conocida (de la línea de tiempo, de
+    `FAMOSOS_LINEA` y sin aclaración entre paréntesis).
   - `viaje.html`: «Viaje por la línea de tiempo», juego de plataformas en `<canvas>`: un joven
     copista avanza solo por una época (nivel) y salta; las plataformas son las barras de los
     personajes (PEOPLE), los acontecimientos (EVENTS) son puntos de control y los rollos llevan la
