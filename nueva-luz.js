@@ -496,6 +496,25 @@ const NUEVA_LUZ = [
      f:[['¡El Reino de Dios ya gobierna!, cap. 10, párr. 12-14 y recuadro', '71/0']]},
    ]},
 
+  {id:'brindis', n:'El brindis', nc:'El brindis', g:'conducta', r:'2Co 6:17; Ro 14:19, 21; 1Co 9:20-23; 1Co 10:21; Gál 6:4',
+   p:[
+    {d:1952, c:'Brindar es una costumbre de origen pagano; no honra a Dios que se le dedique un brindis.',
+     t:'A la pregunta de si es correcto brindar por Dios, por Cristo o por el Reino, La Atalaya respondió que «esta práctica está arraigada en el paganismo de hace mucho tiempo»: los babilonios brindaban por sus dioses (Da 5:1-4) y los escandinavos, por Odín. «No resulta en honra para Jehová Dios y Cristo Jesús el que costumbres paganas de brindis sean ahora transferidas a ellos, o a humanos».',
+     f:[['La Atalaya, 15 de septiembre de 1952, «Preguntas de los lectores»', '1952367']]},
+    {d:1968, c:'El brindis probablemente viene de las libaciones a los dioses; el cristiano maduro evita imitar ritos religiosos falsos.',
+     t:'No hay nada malo en desearle a alguien salud (Hch 15:29), pero la costumbre de beber a la salud de alguien «muy probablemente se deriva del antiguo rito religioso de brindar por los dioses y por los muertos». El cristiano no puede beber «la copa de Jehová y la copa de demonios» (1Co 10:21), y «el cristiano maduro también evitaría aun el imitar los rituales religiosos falsos».',
+     f:[['La Atalaya, 1 de marzo de 1968, «Preguntas de los lectores»', '1968730']]},
+    {d:2007, c:'Alzar la copa puede verse como pedirle un favor al «cielo»; hay razones válidas para no brindar.',
+     t:'Se repasó el origen del brindis y se añadió otra razón: la costumbre de alzar la copa pudiera verse como una súplica al «cielo» o a una fuerza sobrenatural para pedir algún favor, y esa forma de pedir una bendición no está de acuerdo con las Escrituras (Jn 14:6; Jn 16:23). «Es cierto que quizá muchas personas no consideren que brindar sea un gesto de carácter religioso. Aun así, hay razones válidas para que los cristianos no participen en los brindis».',
+     f:[['La Atalaya, 15 de febrero de 2007, «Preguntas de los lectores»', '2007128'], ['«Manténganse en el amor de Dios», cap. 13, párr. 19 y 20', '1102008072']]},
+    {d:2025, vig:true, c:'No hace falta una regla: cada uno decide con su conciencia si brinda y choca las copas.',
+     t:'En el Informe 4 del Cuerpo Gobernante (4 de julio de 2025) se dijo: «Durante años, los Testigos hemos evitado esta costumbre porque puede haber tenido su origen en la religión falsa. Sin embargo, en muchos lugares, brindar o chocar las copas ya no se relaciona para nada con la religión». Por eso, el Cuerpo Gobernante «ha decidido que no hay necesidad de poner una regla sobre brindar y chocar las copas». Eso no quiere decir que se pueda brindar en cualquier ocasión: cada uno se pregunta si el brindis ofendería a Jehová (por ejemplo, si tiene que ver con una fiesta religiosa o nacionalista), si ofendería a los hermanos y cómo se ve esa costumbre donde vive.',
+     por:'Los cristianos maduros no necesitan una norma para cada situación: aplican los principios bíblicos. Alejarse de lo relacionado con la religión falsa (2Co 6:17), no ofender a otros (Ro 14:19, 21) y tener en cuenta cómo ve la gente del lugar un símbolo o una costumbre (1Co 9:20-23). La manera de ver una costumbre puede cambiar con el tiempo, como pasó con el corazón, la flor de lis, la granada o los anillos de boda.',
+     f:[['2025 | Informe 4 del Cuerpo Gobernante (desde el min. 12:32)', 'https://www.jw.org/es/noticias/region/internacionales/2025-Informe-4-del-Cuerpo-Gobernante/'],
+        ['«¿Cómo son las bodas de los testigos de Jehová?», Preguntas frecuentes', '501400102'],
+        ['La Atalaya, noviembre de 2026, «Sigamos educando la conciencia para agradar a Jehová», párr. 9', '2026642']]},
+   ]},
+
   {id:'santiago-enfermo', n:'El «enfermo» de Santiago 5:14, 15', nc:'El «enfermo» de Santiago 5', g:'conducta', r:'Snt 5:13-16',
    p:[
     {d:1951, c:'El «enfermo» de Snt 5:14 es el que está enfermo en sentido espiritual, no físico.',

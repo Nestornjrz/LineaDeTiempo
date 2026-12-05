@@ -1,4 +1,4 @@
-# «Nueva luz»: borrador de las tarjetas (20 temas)
+# «Nueva luz»: borrador de las tarjetas (21 temas)
 
 Borrador para revisar antes de programar la sección. **Todo es interpretación de las publicaciones**
 (no está en la Biblia); en la app irá con el estilo de la interpretación y con su fuente.
@@ -684,6 +684,38 @@ En la app va en el grupo «La esperanza y la resurrección» (trata del llamamie
   (<https://wol.jw.org/es/wol/d/r4/lp-s/2027287>). Se fecha en **2026** porque el número de febrero
   de 2027 ya estaba en wol el 4/12/2026, y la página toma el año más alto como «Hoy» (y el validador no
   admite años futuros). Encontrado al buscar las siete congregaciones.
+
+## 21. El brindis
+**Textos:** 2 Corintios 6:17; Romanos 14:19, 21; 1 Corintios 9:20-23; 1 Corintios 10:21; Gálatas 6:4.
+(La Biblia no habla del brindis; son los textos que citan las publicaciones.)
+
+- **1952** — «Esta práctica está arraigada en el paganismo»: los babilonios brindaban por sus dioses
+  (Daniel 5:1-4); no honra a Dios ni a Cristo brindar por ellos, «o a humanos». *Fuente:* La Atalaya,
+  15/9/1952, «Preguntas de los lectores» (<https://wol.jw.org/es/wol/d/r4/lp-s/1952367>).
+- **1968** — Viene «muy probablemente» del rito de brindar por los dioses y por los muertos; desear
+  salud no tiene nada de malo (Hechos 15:29), pero el cristiano maduro evita imitar ritos religiosos
+  falsos (1 Corintios 10:21). *Fuente:* La Atalaya, 1/3/1968, «Preguntas de los lectores»
+  (<https://wol.jw.org/es/wol/d/r4/lp-s/1968730>).
+- **2007** — Alzar la copa puede verse como pedir un favor al «cielo» (Juan 14:6; 16:23); «hay razones
+  válidas para que los cristianos no participen en los brindis». *Fuentes:* La Atalaya, 15/2/2007,
+  «Preguntas de los lectores» (<https://wol.jw.org/es/wol/d/r4/lp-s/2007128>); «Manténganse en el amor
+  de Dios», cap. 13, párr. 19-20 (<https://wol.jw.org/es/wol/d/r4/lp-s/1102008072>).
+- **2025 · Ahora** — Informe 4 del Cuerpo Gobernante (4/7/2025, min. 12:32-17:03): «Durante años, los
+  Testigos hemos evitado esta costumbre porque puede haber tenido su origen en la religión falsa. Sin
+  embargo, en muchos lugares, brindar o chocar las copas ya no se relaciona para nada con la religión»;
+  el Cuerpo Gobernante «ha decidido que no hay necesidad de poner una regla sobre brindar y chocar las
+  copas». No significa que se pueda brindar en cualquier ocasión: tres preguntas (¿ofende a Jehová?,
+  ¿afecta a los hermanos?, ¿cómo se ve en mi cultura?) con 2 Co 6:17, Ro 14:19, 21 y 1 Co 9:20, 21, 23.
+  *Fuentes:* el informe (<https://www.jw.org/es/noticias/region/internacionales/2025-Informe-4-del-Cuerpo-Gobernante/>;
+  las citas salen de los subtítulos en español del video, 1112024035_S_cnt_1.vtt); «¿Cómo son las bodas
+  de los testigos de Jehová?» (<https://wol.jw.org/es/wol/d/r4/lp-s/501400102>): «La Biblia no prohíbe
+  brindar ni chocar las copas o los vasos»; La Atalaya, noviembre de 2026, «Sigamos educando la
+  conciencia para agradar a Jehová», párr. 9 (<https://wol.jw.org/es/wol/d/r4/lp-s/2026642>).
+  *Ojo:* el recuadro del libro «Continúe en el amor de Dios» (lvs, cap. 13) en wol todavía tiene lo de
+  antes (4/12/2026).
+
+**Otra lista útil:** la Guía de estudio (rsg) tiene su propio «Aclaraciones de creencias», ordenado
+por años de 1986 a 2026 (<https://wol.jw.org/es/wol/d/r4/lp-s/1200030128>). Ahí está «(2025) Brindis».
 
 ## Las siete congregaciones: se dejó fuera
 Magnífica culminación (cap. 6, párr. 19): los mensajes «aplican principalmente desde 1914» y las siete
