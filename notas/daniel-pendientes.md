@@ -61,19 +61,23 @@ Ideas, que se generarían con `DN_CELDAS` como los otros juegos:
 - «Ordena las potencias».
 - «Ordena los reyes del norte».
 
-## 4. Mejoras pequeñas (opcionales)
+## 4. Mejoras pequeñas (hechas el 6 de diciembre de 2026)
 
-- **`datos.js`, 'potencia-angloamericana':**
-  - Desde 2023 las publicaciones dicen «el Reino Unido y Estados Unidos», y `datos.js` dice «Gran
-    Bretaña y los Estados Unidos».
-  - Para la fecha se podría citar el apéndice B9 de la TNM (doc. 1001061229): «1914-1918 e.c. En la
-    Primera Guerra Mundial surge la potencia mundial formada por estos dos países».
-- **`nueva-luz.js`, 'imagen-daniel':** añadir como confirmaciones del paso de 2011/2012:
-  - *La Atalaya* de julio de 2022 (doc. 2022480, párr. 9-11);
-  - *La Atalaya* de agosto de 2023 (doc. 2023521, párr. 12 y 13);
-  - el artículo de jw.org «La inestabilidad política cumple una profecía bíblica».
-- **Comprobar `daniel.html` en un celular de verdad.** Las capturas se hicieron con Chrome sin
-  ventana, que no baja de 500 px de ancho.
+- **`datos.js`, 'potencia-angloamericana' (hecho):** ahora dice «el Reino Unido y Estados Unidos»,
+  como las publicaciones desde 2022 (*La Atalaya* de mayo y julio de 2022, agosto de 2023 y el
+  apéndice B9 de la TNM). La fecha cita el apéndice B9 (doc. 1001061229): «1914-1918 e.c. En la
+  Primera Guerra Mundial surge la potencia mundial formada por estos dos países». En `daniel.js`, «Gran
+  Bretaña» se dejó donde habla de antes de 1914 y en «Los dos reyes», que sigue el vocabulario de *La
+  Atalaya* de mayo de 2020.
+- **`nueva-luz.js`, 'imagen-daniel' (hecho):** el paso de 2011 (los pies) cita ahora *La Atalaya* de
+  julio de 2022 (doc. 2022480, párr. 9-11), la de agosto de 2023 (doc. 2023521, párr. 12 y 13) y el
+  artículo de jw.org «La inestabilidad política cumple una profecía bíblica»; el de 2012 (la séptima
+  potencia), el apéndice B9. Ninguno lo presenta como un cambio.
+- **`daniel.html` en el celular (hecho):** se probó con Chrome sin ventana emulando un celular
+  (`Emulation.setDeviceMetricsOverride`, 360 y 320 px, con toque): no hay desbordes ni errores, y las
+  fichas caben. Se arregló el eje de años de «Los dos reyes», donde «539 a.e.c.» y «200 a.e.c.» se
+  montaban (y en la PC, a 760 px, «Futuro» se salía): `ajustarEje()` oculta las etiquetas que chocan,
+  empezando por las menos importantes. Falta verlo en un celular de verdad.
 - **Fechas de 1999.** Las de Da 7:25 (diciembre de 1914 a junio de 1918) y Da 8:14 (junio de 1938 a
   octubre de 1944) solo las da el libro de 1999 y van atribuidas a él. Si sale una explicación
   nueva, actualizarlas.

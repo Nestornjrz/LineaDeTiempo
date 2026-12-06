@@ -673,8 +673,9 @@ function xpos(y){
   for (const [a, b, w] of EJE){ if (y <= b) return x + Math.max(0, y - a) / (b - a) * w; x += w; }
   return 100;
 }
-const MARCAS = [[-539, '539 a.e.c.', 'izq'], [-200, '200 a.e.c.'], [0, '1 e.c.'], [300, '300', 'menor'],
-  [1871, '1871'], [1914, '1914', 'menor'], [1945, '1945'], [1991, '1991', 'menor']];
+// [año, etiqueta, clase, prioridad]: si no caben todas, ajustarEje oculta primero las de número más alto
+const MARCAS = [[-539, '539 a.e.c.', 'izq', 1], [-200, '200 a.e.c.', '', 3], [0, '1 e.c.', '', 2], [300, '300', 'menor', 5],
+  [1871, '1871', '', 2], [1914, '1914', 'menor', 4], [1945, '1945', '', 2], [1991, '1991', 'menor', 4]];
 const pct = v => v.toFixed(2) + '%';
 function fondoGantt(){
   return [
@@ -686,9 +687,25 @@ function fondoGantt(){
 function eje(){
   return el('div', {className:'eje', ariaHidden:'true'},
     el('span', {className:'corte', style:`left:${pct(xpos(300))}; width:${pct(xpos(1850) - xpos(300))}`, title:'Los siglos sin rey del norte ni rey del sur, comprimidos'}),
-    MARCAS.map(([y, t, c]) => el('span', {className:c || '', style:`left:${pct(xpos(y))}`, textContent:t})),
-    el('span', {style:`left:${pct(xpos(HOY))}`, textContent:'Hoy'}),
-    el('span', {className:'menor', style:`left:${pct((FUT + 100) / 2 + 1)}`, textContent:'Futuro'}));
+    MARCAS.map(([y, t, c, prio]) => el('span', {className:c, style:`left:${pct(xpos(y))}`, textContent:t, prio})),
+    el('span', {style:`left:${pct(xpos(HOY))}`, textContent:'Hoy', prio:1}),
+    el('span', {className:'menor', style:`left:${pct((FUT + 100) / 2 + 1)}`, textContent:'Futuro', prio:5}));
+}
+// En una pantalla estrecha (o con la letra grande) unas etiquetas del eje se montan sobre otras o se salen
+// de la línea: se ocultan, empezando por las menos importantes (prio más alto)
+function ajustarEje(){
+  const e = document.querySelector('.eje');
+  if (!e) return;
+  const caja = e.getBoundingClientRect(), puestas = [];
+  const ts = [...e.children].filter(s => s.prio).sort((a, b) => a.prio - b.prio);
+  ts.forEach(s => { s.style.visibility = ''; });
+  for (const s of ts){
+    const r = s.getBoundingClientRect();
+    if (!r.width) continue;   // ya ocultas por el CSS (.menor en el celular)
+    if (r.left < caja.left - 1 || r.right > caja.right + 1 || puestas.some(p => r.left < p.right + 4 && r.right + 4 > p.left))
+      s.style.visibility = 'hidden';
+    else puestas.push(r);
+  }
 }
 // Una barra: d tiene de, a, fut y aprox; carril 'n', 's' u 'o' (el pasaje no habla de los dos reyes)
 function barra(d, carril, titulo, hueco = false){
@@ -979,6 +996,7 @@ function elegir(s, abrir = true){
 }
 function pintarCuadroYMarcas(){
   poner($('cuadro'), pestana === 'reyes' ? pintarReyes() : pestana === 'conexiones' ? pintarHilos() : VER_INT ? pintarCuadro() : pintarColumnas());
+  ajustarEje();
 }
 
 function pintarTodo(){
@@ -991,6 +1009,7 @@ LATERAL.addEventListener('change', () => { if (LATERAL.matches) $('velo').hidden
 
 const ponerCab = () => document.documentElement.style.setProperty('--head', $('head').offsetHeight + 'px');
 addEventListener('resize', ponerCab);
+addEventListener('resize', ajustarEje);
 
 (function leerHash(){
   const h = new URLSearchParams(location.hash.slice(1));
