@@ -494,7 +494,7 @@ const SIMBOLOS = [
   {id:'granizo', n:'El gran granizo', r:'16:21',
    b:'Al derramarse el séptimo tazón caen del cielo sobre la gente grandes piedras de granizo, de alrededor de un talento cada una, y la gente blasfema contra Dios por esa plaga.',
    i:{t:'Un mensaje de juicio muy fuerte. La predicación sigue hasta justo antes de Armagedón, y este mensaje puede llegar a ser más fuerte todavía.', f:'La Atalaya, agosto de 2025, pág. 31', u:'2025527', cuando:'futuro',
-      cambio:'Antes se explicaba que la predicación terminaría al destruirse Babilonia la Grande. Desde 2025 se explica que seguirá hasta justo antes de Armagedón y que algunos podrán responder después de la caída de Babilonia.'}},
+      cambio:'Antes se explicaba que la predicación de las buenas noticias terminaría al destruirse Babilonia la Grande y que, durante la gran tribulación, quizás se daría en su lugar un mensaje muy directo, comparado al granizo (La Atalaya, octubre de 2019). Desde 2025 se explica que se predicará hasta justo antes de Armagedón, que la predicación puede volverse más contundente y que algunos podrán responder después de la caída de Babilonia.'}},
   // ---- Capítulos 17 y 18
   {id:'babilonia', n:'Babilonia la Grande, la gran prostituta', r:'17:1-6, 18; 14:8; 18:2-24; 19:2',
    b:'Una mujer vestida de púrpura y escarlata, con una copa de oro en la mano, va sentada sobre una bestia de color escarlata. En la frente tiene escrito: «Babilonia la Grande, la madre de las prostitutas». Una voz del cielo dice: «Sálganse de ella, pueblo mío» (18:4).',

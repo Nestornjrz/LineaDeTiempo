@@ -193,10 +193,24 @@ Base: `https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/`.
   ([38/0](https://wol.jw.org/es/wol/pc/r4/lp-s/1200277174/38/0)).
 - **1928** — Repartir Biblias no cumplía la predicación del Reino: hacían falta testigos que fueran
   a las casas. *Fuente:* La Atalaya, 1/2/2006, párr. 13.
+- **1988 · El granizo** — Quizás el granizo de Ap 16:21 represente «expresiones verbales de
+  extraordinario peso» de los juicios de Jehová; también puede que use granizo literal (Job 38:22, 23).
+  En 2009 se repitió: «extraordinarias expresiones de condena», que «al parecer están representadas por
+  piedras de granizo». *Fuentes:* Magnífica culminación, cap. 32, párr. 38
+  ([1101988032](https://wol.jw.org/es/wol/d/r4/lp-s/1101988032)); La Atalaya, 15/2/2009, pág. 4
+  ([2009124](https://wol.jw.org/es/wol/d/r4/lp-s/2009124)).
+- **2019 · El granizo** — «Ahora predicamos las buenas noticias del Reino», pero en la gran tribulación
+  «puede que entonces demos un mensaje muy directo, que la Biblia compara a piedras de granizo».
+  *Fuente:* La Atalaya, octubre de 2019, «Seamos fieles durante la “gran tribulación”», párr. 8 y 9
+  ([2019603](https://wol.jw.org/es/wol/d/r4/lp-s/2019603)).
+- **2020 · El granizo** — «Quizás esta tormenta represente el severo mensaje de condena que proclamarán
+  los siervos de Jehová», que puede impulsar el ataque de Gog de Magog. *Fuente:* La Atalaya, mayo de
+  2020, párr. 14 ([2020401](https://wol.jw.org/es/wol/d/r4/lp-s/2020401)).
 - **Hasta 2025** — La predicación terminaría al destruirse Babilonia la Grande, al comenzar la gran
   tribulación. *Fuente:* La Atalaya, agosto de 2025, «Preguntas de los lectores», pág. 31.
-- **2025 · Ahora** — Se predicará hasta justo antes del fin, en Armagedón; el mensaje de las piedras
-  de granizo (Ap 16:21) sería una proclamación más contundente durante la gran tribulación.
+- **2025 · Ahora** — Se predicará hasta justo antes del fin, en Armagedón. Esto «también cambia nuestra
+  manera de entender Apocalipsis 16:21»: los dos textos «en realidad se complementan», y «puede que
+  durante la gran tribulación la predicación se vuelva más contundente».
   *Por qué:* «el fin» de Mt 24:14 es el fin definitivo (Ap 16:14, 16); el mensaje es olor de vida o
   de muerte según quien lo oye (2Co 2:15, 16); con Israel salió una multitud mezclada (Éx 12:37, 38).
   *Fuente:* La Atalaya, agosto de 2025, pág. 31
