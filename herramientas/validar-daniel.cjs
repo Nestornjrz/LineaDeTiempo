@@ -6,14 +6,18 @@
 // potencias de datos.js, los símbolos de apocalipsis.js y los temas de nueva-luz.js.
 // En «Los dos reyes» (DN_DA11, DN_REYES y DN_REYES_HUECOS) comprueba que los pasajes cubran Daniel
 // 11:1–12:1 en orden, que cada cita corta esté literalmente en el texto de la TNM, y las fechas.
+// En «Conexiones» (DN_HILOS) comprueba los grupos y las columnas, que lo bíblico no lleve
+// interpretación, las referencias de la TNM (tnm, con referencias-tnm.js) y que estén todas las
+// conexiones con Daniel de apocalipsis.js (CONEXIONES).
 // Termina con código 1 si encuentra errores.
 const fs = require('fs');
 const path = require('path');
 
 const leer = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_DA11, DN_REYES, DN_REYES_HUECOS} = new Function(leer('daniel.js') + '\nreturn {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_DA11, DN_REYES, DN_REYES_HUECOS};')();
+const {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS} = new Function(leer('daniel.js') + '\nreturn {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS};')();
 const {PEOPLE} = new Function(leer('datos.js') + '\nreturn {PEOPLE};')();
-const AP = new Function(leer('apocalipsis.js') + '\nreturn {LIBROS, SIMBOLOS, AP_CAPS};')();
+const AP = new Function(leer('apocalipsis.js') + '\nreturn {LIBROS, SIMBOLOS, AP_CAPS, CONEXIONES};')();
+const {REFERENCIAS_TNM} = new Function(leer('referencias-tnm.js') + '\nreturn {REFERENCIAS_TNM};')();
 const {NUEVA_LUZ} = new Function(leer('nueva-luz.js') + '\nreturn {NUEVA_LUZ};')();
 const errores = [], avisos = [];
 const error = m => errores.push(m), aviso = m => avisos.push(m);
@@ -262,7 +266,105 @@ DN_REYES_HUECOS.forEach((h, k) => {
   interpretacion(h, q, false);
 });
 
+// ---------- Conexiones: los hilos ----------
+// Los versículos de una referencia de un solo libro: «Da 7:4-6», «Ap 10:5, 6», «Da 7:13; 8:2» → ['Da 7:4', …]
+function versosDe(abr, r){
+  const out = [];
+  let cap = null;
+  for (let p of String(r).split(';').map(x => x.trim())){
+    const m = p.match(/^(?:(\d+):)?(.+)$/);
+    if (m[1]) cap = +m[1];
+    for (const tramo of m[2].split(',')){
+      const [a, b] = tramo.trim().split(/[-–]/).map(x => parseInt(x, 10));
+      for (let v = a; v <= (Number.isInteger(b) ? b : a); v++) out.push(`${abr} ${cap}:${v}`);
+    }
+  }
+  return out;
+}
+const versosCita = r => { const m = String(r).match(/^(\S+) (.+)$/); return m ? versosDe(m[1], m[2]) : []; };
+const ABR_DE = Object.fromEntries(Object.entries(DN_LIBROS).map(([abr, [n]]) => [n, abr]));
+const colDe = r => { const m = String(r).match(/^(\S+) (\d+):/); return !m ? null : m[1] === 'Da' ? `Da ${m[2]}` : m[1]; };
+// Los textos completos que ya están en los datos: DN_DA11 y los de REFERENCIAS_TNM (para comprobar que las citas sean literales)
+const TEXTO = new Map(Object.entries(DN_DA11).map(([v, t]) => ['Da ' + v, t]));
+for (const [, , lista] of REFERENCIAS_TNM) for (const [n, ref, t] of lista)
+  if (ABR_DE[n] && /^\d+:\d+$/.test(ref)) TEXTO.set(`${ABR_DE[n]} ${ref}`, t);
+
+const HGRUPOS = new Set(DN_HILO_GRUPOS.map(g => g[0])), HCOLS = new Set(DN_HILO_COLS.map(c => c[0]));
+if (HGRUPOS.size !== DN_HILO_GRUPOS.length) error('DN_HILO_GRUPOS: hay ids repetidos');
+if (HCOLS.size !== DN_HILO_COLS.length) error('DN_HILO_COLS: hay ids repetidos');
+for (const [id] of DN_HILO_COLS) if (!/^Da \d+$/.test(id) && !DN_LIBROS[id]) error(`DN_HILO_COLS: «${id}» no es «Da N» ni la abreviatura de un libro`);
+const HILOS = new Map(), CELDAS_ID = new Set(DN_CELDAS.map(x => `${x.c}-${x.o}`)), colsUsadas = new Set();
+DN_HILOS.forEach((h, k) => {
+  const q = `hilo ${h.id || k}`;
+  if (!idValido(h.id)) error(`${q}: el id debe ir en minúsculas, sin acentos y con guiones`);
+  if (HILOS.has(h.id)) error(`${q}: el id está repetido`);
+  HILOS.set(h.id, h);
+  if (!HGRUPOS.has(h.g)) error(`${q}: el grupo «${h.g}» no está en DN_HILO_GRUPOS`);
+  if (!h.n) error(`${q}: falta el nombre (n)`); else biblico(h.n, q + ' (n)', false);
+  if (h.ip != null && h.ip !== true) error(`${q}: ip solo puede ser true`);
+  if (!Array.isArray(h.c) || h.c.length < 2) return error(`${q}: tiene que tener al menos dos textos (c)`);
+  const visibles = h.ip ? h.c : h.c.filter(c => !c.ip);
+  h.c.forEach((c, j) => {
+    const qc = `${q}, texto ${j + 1} (${c.r})`;
+    referencias(c.r, qc);
+    const col = colDe(c.r);
+    if (!HCOLS.has(col)) error(`${qc}: no tiene columna en DN_HILO_COLS (${col})`);
+    colsUsadas.add(col);
+    biblico(c.b, qc);
+    if (/[^\s…]/.test(String(c.b).replace(/«[^»]*»/g, ''))) error(`${qc}: b solo lleva citas literales entre «» (separadas por …)`);
+    if (c.ip != null && c.ip !== true) error(`${qc}: ip solo puede ser true`);
+    if (c.ip && h.ip) aviso(`${qc}: todo el hilo ya es interpretación (ip); sobra el ip del texto`);
+    const vs = versosCita(c.r);
+    if (vs.length && vs.every(v => TEXTO.has(v))) literal(c.b, vs.map(v => TEXTO.get(v)).join(' '), qc);
+    for (const campo of Object.keys(c)) if (!['r', 'b', 'ip'].includes(campo)) aviso(`${qc}: el campo «${campo}» no se usa`);
+  });
+  if (new Set(visibles.map(c => colDe(c.r))).size < 2) error(`${q}: los textos bíblicos (sin ip) tienen que estar en dos columnas por lo menos`);
+  if (h.ip){ if (h.comun) aviso(`${q}: es interpretación (ip); lo que tienen en común lo dice i`); }
+  else if (!h.comun) error(`${q}: falta lo que tienen en común los textos (comun)`);
+  else biblico(h.comun, q + ' (comun)', false);
+  if (h.i) interpretacion(h.i, q, false);
+  else if (h.ip || h.c.some(c => c.ip)) error(`${q}: si hay textos que solo relacionan las publicaciones (ip), falta i con la fuente`);
+  // Las referencias de la TNM: cada par [de, a] tiene que estar en referencias-tnm.js, y tienen que estar todos
+  const bib = new Set(visibles.flatMap(c => versosCita(c.r)));
+  const hay = new Set();
+  for (const [ap, , lista] of REFERENCIAS_TNM){
+    if (!bib.has('Ap ' + ap)) continue;
+    for (const [n, ref] of lista){
+      if (n === 66 || !ABR_DE[n]) continue;
+      for (const v of versosDe(ABR_DE[n], ref)) if (bib.has(v)) hay.add(`Ap ${ap} → ${v}`);
+    }
+  }
+  const puestos = new Set();
+  for (const par of h.tnm || []){
+    if (!Array.isArray(par) || par.length !== 2) { error(`${q}: cada tnm es un par [de, a]`); continue; }
+    const clave = par.join(' → ');
+    puestos.add(clave);
+    if (!hay.has(clave)) error(`${q}: la TNM no remite de ${par[0]} a ${par[1]} (referencias-tnm.js), o uno de los dos no es un texto bíblico del hilo`);
+  }
+  for (const clave of hay) if (!puestos.has(clave)) error(`${q}: falta en tnm la referencia de la TNM ${clave}`);
+  for (const id of h.cel || []) if (!CELDAS_ID.has(id)) error(`${q}: cel «${id}» no es un símbolo de DN_CELDAS`);
+  if (h.nl && !TEMAS.has(h.nl)) error(`${q}: nl «${h.nl}» no es un tema de nueva-luz.js`);
+  const enHilo = new Set(h.c.flatMap(x => versosCita(x.r)));
+  for (const id of h.apx || []){
+    const c = AP.CONEXIONES.find(c => c.id === id);
+    if (!c) error(`${q}: apx «${id}» no es una conexión de apocalipsis.js`);
+    else if (c.libro !== 'Daniel' || c.tipo !== 'palabras') error(`${q}: apx «${id}» no es una conexión de tipo «palabras» con Daniel`);
+    else if (!enHilo.has('Ap ' + c.ap) || !versosDe('Da', c.r).some(v => enHilo.has(v))) error(`${q}: apx «${id}» (Ap ${c.ap} con Da ${c.r}) no tiene sus dos textos en el hilo`);
+  }
+  for (const campo of Object.keys(h)) if (!['id', 'g', 'n', 'c', 'comun', 'i', 'ip', 'tnm', 'cel', 'nl', 'apx'].includes(campo)) aviso(`${q}: el campo «${campo}» no se usa`);
+});
+for (const [id] of DN_HILO_COLS) if (!colsUsadas.has(id)) aviso(`DN_HILO_COLS: la columna «${id}» no tiene textos`);
+for (const [g] of DN_HILO_GRUPOS) if (!DN_HILOS.some(h => h.g === g)) aviso(`DN_HILO_GRUPOS: el grupo «${g}» no tiene hilos`);
+// Las conexiones con Daniel de «Apocalipsis en gráficos» tienen que estar en algún hilo (con los dos textos)
+for (const c of AP.CONEXIONES.filter(c => c.libro === 'Daniel')){
+  const ap = 'Ap ' + c.ap, da = versosDe('Da', c.r);
+  if (!DN_HILOS.some(h => { const t = new Set(h.c.flatMap(x => versosCita(x.r))); return t.has(ap) && da.some(v => t.has(v)); }))
+    error(`la conexión ${c.id} de apocalipsis.js (${ap} con Da ${c.r}) no está en ningún hilo`);
+  if (c.tipo === 'palabras' && !DN_HILOS.some(h => (h.apx || []).includes(c.id)))
+    error(`la conexión ${c.id} de apocalipsis.js es de tipo «palabras»: falta en el apx de su hilo`);
+}
+
 for (const a of avisos) console.log('Aviso: ' + a);
 for (const e of errores) console.log('ERROR: ' + e);
-console.log(`\n${DN_COLUMNAS.length} columnas, ${DN_FILAS.length} filas, ${DN_CELDAS.length} símbolos, ${DN_REYES.length} pasajes de Daniel 11 y ${DN_REYES_HUECOS.length} periodos sin rey. ${errores.length} errores, ${avisos.length} avisos.`);
+console.log(`\n${DN_COLUMNAS.length} columnas, ${DN_FILAS.length} filas, ${DN_CELDAS.length} símbolos, ${DN_REYES.length} pasajes de Daniel 11, ${DN_REYES_HUECOS.length} periodos sin rey y ${DN_HILOS.length} conexiones. ${errores.length} errores, ${avisos.length} avisos.`);
 process.exit(errores.length ? 1 : 0);

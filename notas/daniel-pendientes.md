@@ -1,7 +1,8 @@
 # «Daniel en gráficos»: lo que falta
 
-Estado al 5 de diciembre de 2026: están hechos el **cuadro de correspondencias** (commit 08b2a49) y la
-pestaña **«Los dos reyes»** (`daniel.html`, `daniel.js`, `herramientas/validar-daniel.cjs`). El cuadro tiene:
+Estado al 5 de diciembre de 2026: están hechos el **cuadro de correspondencias** (commit 08b2a49), la
+pestaña **«Los dos reyes»** (commit 0259040) y la pestaña **«Conexiones»** (`daniel.html`, `daniel.js`,
+`herramientas/validar-daniel.cjs`). El cuadro tiene:
 
 - 5 columnas: Daniel 2, 7, 8, 11 (con 12:1) y Apocalipsis 13 y 17.
 - 11 filas: las 7 potencias, todos los gobiernos, los reyes del norte, la ONU y Dios y su Reino.
@@ -31,18 +32,25 @@ Ideas para más adelante: que las filas sin cambio también muestren en «Antes�
 («bloque comunista», «potencia angloamericana»), y enlazar cada rey con su potencia en la línea de
 tiempo.
 
-## 2. Conexiones entre las profecías
+## 2. Conexiones entre las profecías (hecha)
 
-- **Lo bíblico** (se ve siempre): las palabras e imágenes que se repiten. Ideas, que hay que
-  comprobar en la TNM antes de usarlas:
-  - el leopardo, el oso y el león de Ap 13:2 y Da 7:4-6;
-  - los 10 cuernos de Da 7:7, 24 y Ap 13:1; 17:3, 12;
-  - «un tiempo, tiempos y la mitad de un tiempo» de Da 7:25; 12:7 y Ap 12:14;
-  - la boca que habla con arrogancia de Da 7:8 y Ap 13:5;
-  - «alguien parecido a un hijo del hombre» de Da 7:13 y Ap 1:13; 14:14.
-- **Reutilizar** las 12 conexiones con Daniel que ya tiene `CONEXIONES` en `apocalipsis.js`.
-- **Cómo:** un campo nuevo en `DN_CELDAS` (por ejemplo, `eco`) o una pestaña aparte, como la de
-  Apocalipsis.
+Hecha el 5 de diciembre de 2026: una pestaña aparte con 23 «hilos» (`DN_HILOS`) en tres grupos (los
+gobiernos y sus bestias, los tiempos, y Dios, su Hijo y su Reino). Cada hilo es una fila y cada
+capítulo de Daniel (y Mateo y Apocalipsis), una columna. Incluye las 12 conexiones con Daniel de
+`CONEXIONES` (`apocalipsis.js`). Las citas se comprobaron una por una con la TNM de wol.jw.org.
+
+- **Lo que sale en la ficha:** las referencias «+» de la TNM (`tnm`) y los enlaces al cuadro
+  (`cel`), a «Los dos reyes», a «Apocalipsis en gráficos» (`apx`) y a «Nueva luz» (`nl`). El cuadro
+  y «Los dos reyes» enlazan de vuelta con «Se repite en otros textos».
+- **Sin relacionar en las publicaciones:** donde las publicaciones no relacionan los dos textos (el
+  cabello como la lana de Da 7:9 y Ap 1:14; el hombre vestido de lino de Da 10 y Ap 1; el juramento
+  de Da 12:7 y Ap 10:5, 6), la interpretación lo dice.
+- **La misma imagen, explicaciones distintas:** las estrellas de Da 8:10 (los ungidos) y las de Ap
+  12:4 (ángeles), y los tiempos de Ap 12 (1919-1922), distintos de los de Da 7:25 y 12:7.
+
+Ideas para más adelante: referencias «+» de la TNM que salen de Daniel (ahora solo se usan las que
+salen de Apocalipsis, de `referencias-tnm.js`), y más hilos con otros libros (por ejemplo, Ezequiel
+o 2 Tesalonicenses), si las publicaciones los relacionan.
 
 ## 3. Un juego (en `juegos.html`)
 

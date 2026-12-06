@@ -188,8 +188,17 @@ se marca como tal y no se mezcla con lo bíblico:
     (`i`), con una barra en una línea de años comprimida, y entre los pasajes van los periodos sin rey
     (`DN_REYES_HUECOS`). Se puede ver la explicación actual (*La Atalaya* de mayo de 2020) o la del
     libro de 1999 (`antes`, filas con 🔄); lo que solo explica ese libro va en `s99`, y una
-    identificación que se deduce y no lo dicen las publicaciones lleva `ded`. Después de cambiar `daniel.js`,
-    ejecuta `node herramientas/validar-daniel.cjs`.
+    identificación que se deduce y no lo dicen las publicaciones lleva `ded`.
+    La pestaña «Conexiones» (`DN_HILOS`) junta en «hilos» los textos de Daniel que usan las mismas
+    palabras o imágenes que otros de Daniel, de Mateo o de Apocalipsis: una fila por hilo y una
+    columna por capítulo (`DN_HILO_COLS`). Cada texto (`c`) lleva una cita literal de la TNM 2019;
+    lo que tienen en común (`comun`) es bíblico y lo que dicen las publicaciones (`i`) solo se ve
+    con «Mostrar lo que no está en la Biblia». Si las publicaciones no relacionan los dos textos, `i`
+    lo dice. Los textos que no usan las mismas palabras y solo relacionan las publicaciones llevan
+    `ip` (y `ip` en el hilo si todo él es así). `tnm` son los pares en los que la TNM remite de un
+    texto a otro (`referencias-tnm.js`). Tienen que estar todas las conexiones con Daniel de
+    `CONEXIONES` (`apocalipsis.js`); las de tipo «palabras», en `apx`. Después de cambiar
+    `daniel.js`, ejecuta `node herramientas/validar-daniel.cjs`.
   - `datos.js`: los datos que comparten las secciones (`CATS`, `GRUPOS`,
     `PEOPLE`, `JUICIO`, `EVENTS` y `JW`). Cada entrada de `PEOPLE` tiene un `id`
     estable (minúsculas, sin acentos ni artículos, p. ej. `abrahan`,

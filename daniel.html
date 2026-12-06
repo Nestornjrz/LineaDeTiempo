@@ -5,7 +5,7 @@
 <script src="analitica.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel en gráficos · Personajes de la Biblia</title>
-<meta name="description" content="Las profecías de Daniel en un cuadro: la estatua del sueño de Nabucodonosor, las cuatro bestias, el carnero y el macho de las cabras, el rey del norte y el rey del sur, y las bestias de Apocalipsis. Y Daniel 11, pasaje por pasaje, con los dos reyes en una línea de años. Lo que dice la Biblia, separado de su interpretación.">
+<meta name="description" content="Las profecías de Daniel en un cuadro: la estatua del sueño de Nabucodonosor, las cuatro bestias, el carnero y el macho de las cabras, el rey del norte y el rey del sur, y las bestias de Apocalipsis. Y Daniel 11, pasaje por pasaje, con los dos reyes en una línea de años, y las palabras de Daniel que se repiten en Mateo y en Apocalipsis. Lo que dice la Biblia, separado de su interpretación.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
@@ -271,6 +271,51 @@ ul.otros small{display:block; color:var(--int); font-size:12.5px}
   .eje span.menor{display:none}
 }
 
+/* ---------- Conexiones: una fila por hilo, una columna por capítulo ---------- */
+.hilos{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:0 6px 6px}
+.cab-h, .hilo{display:grid; grid-template-columns:var(--hcols); column-gap:4px; align-items:center}
+.cab-h{position:sticky; top:var(--head, 56px); z-index:5; padding:8px 4px 6px; background:var(--surface);
+  border-bottom:2px solid var(--line); font-size:12px; font-weight:700; color:var(--muted)}
+.cab-h span{text-align:center; white-space:nowrap}
+.cab-h span:first-child{text-align:left; padding-left:6px; text-transform:uppercase; letter-spacing:.4px}
+.hilos .grupo{margin:12px 4px 2px}
+.hilo{width:100%; margin-top:3px; padding:6px 4px; font:inherit; text-align:left; cursor:pointer; color:var(--text);
+  background:var(--bg); border:1px solid transparent; border-radius:8px}
+.hilo > *{grid-row:1; min-width:0}
+.hilo:hover{border-color:var(--accent)}
+.hilo.sel, .hilo-m.sel{border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent)}
+.hilo .hn{grid-column:1; padding:0 6px; font-size:13.5px; font-weight:600; line-height:1.3}
+.tnm{margin-left:5px; font-weight:700; color:var(--bib)}
+/* La línea que une los textos: del centro de la primera columna al de la última (--n: columnas que abarca) */
+.hilo .hl{position:relative; align-self:stretch}
+.hilo .hl::before{content:''; position:absolute; top:50%; left:calc(50% / var(--n)); right:calc(50% / var(--n));
+  border-top:2px solid color-mix(in srgb, var(--bib) 55%, transparent)}
+.hilo.ip .hl::before{border-top:2px dashed var(--int)}
+.hilo .hc{position:relative; display:flex; flex-wrap:wrap; justify-content:center; gap:3px}
+.pt{padding:1px 6px; font-size:11.5px; font-weight:700; line-height:1.4; white-space:nowrap; border-radius:999px; color:var(--bib);
+  background:color-mix(in srgb, var(--bib) 12%, var(--surface)); border:1.5px solid var(--bib)}
+.pt.ip{color:var(--int); background:color-mix(in srgb, var(--int) 12%, var(--surface)); border-style:dashed; border-color:var(--int)}
+.leyenda .pt{display:inline-block}
+/* En el celular: una tarjeta por hilo */
+.hilos-m{display:grid; gap:8px}
+.hilos-m .grupo{margin:8px 2px 0}
+.hilo-m{display:block; width:100%; padding:9px 11px; font:inherit; text-align:left; cursor:pointer; color:var(--text);
+  background:var(--surface); border:1.5px solid var(--line); border-radius:10px}
+.hilo-m.ip{border-style:dashed; border-color:var(--int)}
+.hilo-m .hn{display:block; margin-bottom:6px; font-size:14.5px; font-weight:700; line-height:1.3}
+.hilo-m .pts{display:flex; flex-wrap:wrap; gap:4px}
+/* Ficha de un hilo */
+ul.citas{list-style:none; margin:4px 0 0; padding:0; display:grid; gap:7px}
+ul.citas a.ref{white-space:nowrap}
+ul.pares{margin:4px 0 0; padding-left:18px}
+ul.ecos{list-style:none; margin:6px 0 0; padding:0; display:grid; gap:5px; font-size:14px}
+ul.ecos button{font:inherit; text-align:left; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px}
+ul.ecos small{margin-left:6px; color:var(--muted); font-size:12.5px}
+#ficha .sup.ip{margin-top:4px; color:var(--int)}
+@media (max-width: 559px){
+  .tabs button{padding:6px 10px; font-size:13.5px}
+}
+
 footer{max-width:1760px; margin:0 auto; padding:0 16px 28px; font-size:13px; color:var(--muted)}
 footer a{color:inherit; text-underline-offset:2px}
 @media (max-width: 559px){
@@ -287,6 +332,7 @@ footer a{color:inherit; text-underline-offset:2px}
   <nav class="tabs" id="tabs" role="tablist" aria-label="Vistas">
     <button role="tab" id="tab-cuadro" aria-selected="true" aria-controls="cuadro">Cuadro</button>
     <button role="tab" id="tab-reyes" aria-selected="false" aria-controls="cuadro">Los dos reyes</button>
+    <button role="tab" id="tab-conexiones" aria-selected="false" aria-controls="cuadro">Conexiones</button>
   </nav>
   <button id="noBib" class="nobib" type="button" aria-pressed="false"
     title="Muestra también la explicación de las publicaciones de los testigos de Jehová, que no está en la Biblia">Mostrar lo que no está en la Biblia</button>
@@ -315,7 +361,8 @@ footer a{color:inherit; text-underline-offset:2px}
 <script src="daniel.js"></script>
 <script>
 /* ===================== DANIEL EN GRÁFICOS =====================
-   Dos pestañas: el cuadro de correspondencias y «Los dos reyes» (Daniel 11:1–12:1, más abajo).
+   Tres pestañas: el cuadro de correspondencias, «Los dos reyes» (Daniel 11:1–12:1) y «Conexiones»
+   (las dos últimas, más abajo).
    El cuadro de correspondencias, con los datos de daniel.js:
    - Sin «Mostrar lo que no está en la Biblia»: cada profecía en su columna, con sus símbolos en el
      orden del texto, lo que dice el texto y lo que explica la propia Biblia. Las columnas no se
@@ -338,13 +385,15 @@ const deCol = c => DN_CELDAS.filter(x => x.c === c).sort((a, b) => a.o - b.o);
 const deFila = f => DN_CELDAS.filter(x => x.f === f).sort((a, b) => DN_COLUMNAS.indexOf(COL[a.c]) - DN_COLUMNAS.indexOf(COL[b.c]) || a.o - b.o);
 const GRUPOS = [['pot', 'Las siete potencias mundiales'], ['fin', 'Otros gobiernos humanos'], ['reino', 'Dios y su Reino']];
 
-// Lo elegido: {t:'s'|'f'|'c', id} en el cuadro; {t:'r'|'h', id} en «Los dos reyes» (un pasaje o un periodo sin rey)
+// Lo elegido: {t:'s'|'f'|'c', id} en el cuadro; {t:'r'|'h', id} en «Los dos reyes» (un pasaje o un periodo
+// sin rey); {t:'x', id} en «Conexiones» (un hilo)
 let sel = {t:'c', id:DN_COLUMNAS[0].id};
-// La pestaña ('cuadro' o 'reyes') y, en «Los dos reyes», la explicación que se ve: 'ahora' (2020) o 'antes' (1999)
+// La pestaña ('cuadro', 'reyes' o 'conexiones') y, en «Los dos reyes», la explicación que se ve: 'ahora' (2020) o 'antes' (1999)
 let pestana = 'cuadro', VISTA = 'ahora';
 const REY = Object.fromEntries(DN_REYES.map(x => [x.id, x]));
 DN_REYES_HUECOS.forEach((h, k) => { h.id = 'h' + (k + 1); });
 const HUECO = Object.fromEntries(DN_REYES_HUECOS.map(h => [h.id, h]));
+const HILO = Object.fromEntries(DN_HILOS.map(h => [h.id, h]));
 
 /* ---------- Referencias bíblicas (enlaces a la TNM en wol.jw.org) ---------- */
 const TNMB = (n, c, v) => `https://wol.jw.org/es/wol/b/r4/lp-s/nwt/${n}/${c}` + (v ? `#v=${n}:${c}:${v}` : '');
@@ -389,10 +438,10 @@ function pintarModo(){
   const m = $('modo');
   m.classList.toggle('con', VER_INT);
   $('noBib').setAttribute('aria-pressed', VER_INT);
-  $('tab-cuadro').setAttribute('aria-selected', pestana === 'cuadro');
-  $('tab-reyes').setAttribute('aria-selected', pestana === 'reyes');
-  $('cuadro').setAttribute('aria-label', pestana === 'reyes' ? 'Los dos reyes' : 'Cuadro de las profecías');
+  for (const p of ['cuadro', 'reyes', 'conexiones']) $('tab-' + p).setAttribute('aria-selected', pestana === p);
+  $('cuadro').setAttribute('aria-label', {cuadro:'Cuadro de las profecías', reyes:'Los dos reyes', conexiones:'Conexiones entre las profecías'}[pestana]);
   if (pestana === 'reyes') return pintarModoReyes();
+  if (pestana === 'conexiones') return pintarModoHilos();
   poner(m,
     el('span', {className:'ic', textContent:VER_INT ? '💡' : '📖'}),
     el('div', {}, VER_INT
@@ -417,6 +466,7 @@ function ponerInt(v){
   try { v ? localStorage.setItem('noBiblico', '1') : localStorage.removeItem('noBiblico'); } catch (e) {}
   if (!v && sel.t === 'f') sel = {t:'c', id:DN_COLUMNAS[0].id};   // las filas son interpretación
   if (!v && sel.t === 'h') sel = {t:'r', id:HUECO[sel.id].tras};   // los periodos sin rey, también
+  if (!v && sel.t === 'x' && HILO[sel.id].ip) sel = {t:'x', id:hilosVisibles()[0].id};   // y los hilos que no usan las mismas palabras
   pintarTodo();
 }
 $('noBib').addEventListener('click', () => ponerInt(!VER_INT));
@@ -524,6 +574,7 @@ function fichaSimbolo(x){
               el('small', {textContent:y.i.c}))))
             : el('span', {className:'nada', textContent:'No habla de este gobierno'}));
       }))] : null,
+    ecos(hilosDeSimbolo(x)),
     el('div', {className:'ir'},
       x.ap ? el('a', {href:'apocalipsis.html#s=' + x.ap, textContent:'Ver este símbolo en «Apocalipsis en gráficos» →'}) : null,
       VER_INT && f.p ? el('a', {href:'linea.html#p=' + f.p, textContent:`Ver ${f.n.toLowerCase().startsWith('potencia') ? 'la ' + f.n.toLowerCase() : f.n} en la línea de tiempo →`}) : null,
@@ -572,7 +623,7 @@ function pintarFicha(){
   const f = $('ficha');
   const x = sel.t === 's' ? CELDA[sel.id] : null;
   poner(f, cerrar(),
-    sel.t === 'r' ? fichaPasaje(REY[sel.id]) : sel.t === 'h' ? fichaHueco(HUECO[sel.id]) :
+    sel.t === 'r' ? fichaPasaje(REY[sel.id]) : sel.t === 'h' ? fichaHueco(HUECO[sel.id]) : sel.t === 'x' ? fichaHilo(HILO[sel.id]) :
     sel.t === 's' ? fichaSimbolo(x) : sel.t === 'f' ? fichaFila(FIL[sel.id]) : fichaColumna(COL[sel.id]));
   f.scrollTop = 0;
 }
@@ -769,6 +820,7 @@ function fichaPasaje(x){
       x.s99 ? caja('int s99', '📕 Solo lo explica el libro de Daniel (1999)', el('p', {}, enlazar(x.s99.t)),
         el('p', {className:'fuente'}, 'Las publicaciones más recientes no explican esta parte. ', enlaceFuente(x.s99))) : null,
       el('div', {className:'ir'}, el('a', {href:'nueva-luz.html#t=reyes', textContent:'Cómo se ha ido ajustando su explicación («Nueva luz») →'}))] : null,
+    ecos(hilosDeVersos(VERSOS.slice(VERSOS.indexOf(x.vs[0]), VERSOS.indexOf(x.vs[1]) + 1).map(v => 'Da ' + v))),
     navegarReyes()];
 }
 function fichaHueco(h){
@@ -781,13 +833,135 @@ function fichaHueco(h){
 }
 function irPestana(p, s){
   pestana = p;
-  sel = s || (p === 'reyes' ? {t:'r', id:DN_REYES[0].id} : {t:'c', id:DN_COLUMNAS[0].id});
+  sel = s || (p === 'reyes' ? {t:'r', id:DN_REYES[0].id} : p === 'conexiones' ? {t:'x', id:hilosVisibles()[0].id} : {t:'c', id:DN_COLUMNAS[0].id});
   pintarModo();
   elegir(sel, !!s);
-  if (!s){ history.replaceState(null, '', p === 'reyes' ? '#reyes' : location.pathname + location.search); scrollTo(0, 0); }
+  if (!s){ history.replaceState(null, '', p === 'cuadro' ? location.pathname + location.search : '#' + p); scrollTo(0, 0); }
+  else if (p !== 'cuadro'){ const fila = $('f-' + s.id); if (fila) fila.scrollIntoView({block:'center'}); }
 }
-$('tab-cuadro').addEventListener('click', () => pestana !== 'cuadro' && irPestana('cuadro'));
-$('tab-reyes').addEventListener('click', () => pestana !== 'reyes' && irPestana('reyes'));
+for (const p of ['cuadro', 'reyes', 'conexiones']) $('tab-' + p).addEventListener('click', () => pestana !== p && irPestana(p));
+
+/* ===================== CONEXIONES (los hilos) =====================
+   Palabras e imágenes de Daniel que se repiten en otras partes de Daniel, en Mateo y en Apocalipsis.
+   En la PC, una fila por hilo y una columna por capítulo de Daniel (y Mateo y Apocalipsis): cada
+   texto es un punto con su referencia, y una línea une los puntos. En el celular, una tarjeta por hilo.
+   Que los textos usen las mismas palabras es bíblico. Con «Mostrar lo que no está en la Biblia» se
+   ven además los textos que solo relacionan las publicaciones (borde punteado: los ip de un hilo y
+   los hilos ip) y, en la ficha, qué dicen las publicaciones. */
+const hilosVisibles = () => DN_HILOS.filter(h => VER_INT || !h.ip);
+const citasDe = h => h.c.filter(c => VER_INT || !c.ip);
+const colHilo = r => { const m = String(r).match(/^(\S+) (\d+):/); return m[1] === 'Da' ? `Da ${m[2]}` : m[1]; };
+const COLS_H = DN_HILO_COLS.map(c => c[0]);
+const sinLibro = r => String(r).replace(/^\S+ /, '');
+// Los versículos de una cita de un solo capítulo: «Da 7:4-6» → ['Da 7:4', 'Da 7:5', 'Da 7:6']; «Ap 10:5, 6» → […]
+function versosCita(r){
+  const m = String(r).match(/^(\S+) (\d+):(.+)$/);
+  return m[3].split(',').flatMap(t => {
+    const [a, b] = t.trim().split(/[-–]/).map(Number);
+    return Array.from({length:(b || a) - a + 1}, (_, k) => `${m[1]} ${m[2]}:${a + k}`);
+  });
+}
+const punto = (c, h, completo) => el('span', {className:'pt' + (c.ip || h.ip ? ' ip' : ''), textContent:completo ? c.r : sinLibro(c.r),
+  title:(c.ip || h.ip ? 'Lo relacionan las publicaciones: ' : '') + c.r});
+
+function pintarModoHilos(){
+  poner($('modo'),
+    el('span', {className:'ic', textContent:VER_INT ? '💡' : '📖'}),
+    el('div', {}, VER_INT
+      ? [el('p', {}, el('b', {textContent:'Ves también lo que dicen las publicaciones, que no está en la Biblia.'})),
+         el('p', {}, 'En la ficha de cada hilo, qué significan los textos según las publicaciones de los testigos de Jehová, y si los relacionan. Con borde punteado, los textos que no usan las mismas palabras: solo los relacionan las publicaciones. ',
+           el('button', {type:'button', textContent:'Ver solo lo que dice la Biblia', onclick:() => ponerInt(false)}))]
+      : [el('p', {}, el('b', {textContent:'Ves solo lo que dice la Biblia: textos que usan las mismas palabras o las mismas imágenes.'})),
+         el('p', {}, 'Cada hilo une un texto de Daniel con otros de Daniel, de Mateo y de Apocalipsis que dicen algo con las mismas palabras. Que hablen de lo mismo, y qué significan, es interpretación de las publicaciones.'),
+         el('button', {type:'button', className:'activar', textContent:'Mostrar lo que dicen las publicaciones', onclick:() => ponerInt(true)})]));
+  $('ayuda').textContent = (ANCHO.matches
+    ? 'Cada fila es una expresión o una imagen que se repite; las columnas son los capítulos de Daniel, Mateo y Apocalipsis. '
+    : 'Cada tarjeta es una expresión o una imagen que se repite. ') + 'Toca una para leer los textos y ver lo que tienen en común.';
+  poner($('leyenda'),
+    el('span', {}, el('span', {className:'pt', textContent:'7:13'}), 'Un texto bíblico'),
+    el('span', {}, el('span', {className:'tnm', textContent:'＋'}), 'La Traducción del Nuevo Mundo los relaciona con una referencia'),
+    VER_INT ? el('span', {}, el('span', {className:'pt ip', textContent:'11:7'}), 'Lo relacionan las publicaciones (no usan las mismas palabras)') : null);
+}
+function filaHilo(h){
+  const cs = citasDe(h);
+  const porCol = COLS_H.map(id => cs.filter(c => colHilo(c.r) === id));
+  const usadas = porCol.flatMap((xs, k) => xs.length ? [k] : []);
+  const a = usadas[0], b = usadas[usadas.length - 1];
+  return el('button', {type:'button', className:'hilo' + (h.ip ? ' ip' : '') + (sel.t === 'x' && sel.id === h.id ? ' sel' : ''),
+      id:'f-' + h.id, onclick:() => elegir({t:'x', id:h.id})},
+    el('span', {className:'hn'}, h.n, h.tnm ? el('span', {className:'tnm', title:'La Traducción del Nuevo Mundo relaciona estos textos con una referencia', textContent:'＋'}) : null),
+    el('span', {className:'hl', ariaHidden:'true', style:`grid-column:${a + 2} / ${b + 3}; --n:${b - a + 1}`}),
+    porCol.map((xs, k) => xs.length ? el('span', {className:'hc', style:`grid-column:${k + 2}`}, xs.map(c => punto(c, h))) : null));
+}
+function pintarHilos(){
+  const grupos = DN_HILO_GRUPOS.map(([g, nombre]) => [nombre, hilosVisibles().filter(h => h.g === g)]).filter(([, hs]) => hs.length);
+  if (!ANCHO.matches)
+    return el('div', {className:'hilos-m'}, grupos.map(([nombre, hs]) => [
+      el('h2', {className:'grupo', textContent:nombre}),
+      hs.map(h => el('button', {type:'button', className:'hilo-m' + (h.ip ? ' ip' : '') + (sel.t === 'x' && sel.id === h.id ? ' sel' : ''),
+          id:'f-' + h.id, onclick:() => elegir({t:'x', id:h.id})},
+        el('span', {className:'hn'}, h.n, h.tnm ? el('span', {className:'tnm', textContent:'＋'}) : null),
+        el('span', {className:'pts'}, [...citasDe(h)].sort((x, y) => COLS_H.indexOf(colHilo(x.r)) - COLS_H.indexOf(colHilo(y.r))).map(c => punto(c, h, true)))))]));
+  const cols = 'minmax(170px, 1.6fr) ' + COLS_H.map(id => id === 'Ap' ? 'minmax(0, 1.8fr)' : 'minmax(0, 1fr)').join(' ');
+  return el('div', {className:'hilos', style:`--hcols:${cols}`},
+    el('div', {className:'cab-h'}, el('span', {textContent:'Lo que se repite'}),
+      DN_HILO_COLS.map(([id, n]) => el('span', {textContent:n, title:id === 'Mt' || id === 'Ap' ? n : n.replace('Da', 'Daniel')}))),
+    grupos.map(([nombre, hs]) => [el('div', {className:'grupo', textContent:nombre}), hs.map(filaHilo)]));
+}
+
+/* ---------- Ficha de un hilo ---------- */
+const listaCitas = cs => el('ul', {className:'citas'}, cs.map(c => el('li', {}, refs(c.r, true), ' ', c.b)));
+const corto = t => t.length > 30 ? t.slice(0, 28).trimEnd() + '…' : t;
+function fichaHilo(h){
+  const lista = hilosVisibles(), i = lista.indexOf(h);
+  const bib = h.ip ? h.c : h.c.filter(c => !c.ip), ip = h.ip ? [] : h.c.filter(c => c.ip);
+  // Los pasajes de «Los dos reyes» en los que está algún texto del hilo
+  const pasajes = DN_REYES.filter(x => {
+    const vs = new Set(VERSOS.slice(VERSOS.indexOf(x.vs[0]), VERSOS.indexOf(x.vs[1]) + 1).map(v => 'Da ' + v));
+    return bib.some(c => versosCita(c.r).some(v => vs.has(v)));
+  });
+  return [
+    el('p', {className:'sup', textContent:'Conexiones · ' + DN_HILO_GRUPOS.find(g => g[0] === h.g)[1]}),
+    el('h2', {textContent:h.n}),
+    h.ip ? el('p', {className:'sup ip', textContent:'Las palabras son distintas: estos textos solo los relacionan las publicaciones.'}) : null,
+    caja('bib', '📖 Lo que dice el texto', listaCitas(bib)),
+    h.comun ? caja('bib', '📖 Lo que tienen en común', el('p', {}, enlazar(h.comun))) : null,
+    h.tnm ? caja('bib', '＋ Las referencias de la Traducción del Nuevo Mundo',
+      el('p', {}, 'Los traductores pusieron una referencia («+») que lleva de un texto al otro:'),
+      el('ul', {className:'pares'}, h.tnm.map(([de, a]) => el('li', {}, refs(de, true), ' → ', refs(a, true)))),
+      el('p', {className:'fuente', textContent:'Las referencias relacionan los textos, pero no explican lo que significan.'})) : null,
+    VER_INT ? [
+      ip.length ? caja('int', '💡 Otros textos que relacionan las publicaciones', listaCitas(ip),
+        el('p', {className:'fuente', textContent:'No usan las mismas palabras: la relación es de las publicaciones.'})) : null,
+      h.i ? cajaInt(h.i) : null] : null,
+    h.cel ? [el('h3', {textContent:'En el cuadro de las profecías'}),
+      el('ul', {className:'ecos'}, h.cel.map(id => CELDA[id]).map(x => el('li', {},
+        el('button', {type:'button', textContent:nombreSim(x), onclick:() => irPestana('cuadro', {t:'s', id:primeroDe(x).id})}),
+        el('small', {textContent:x.r}))))] : null,
+    el('div', {className:'ir'},
+      pasajes.map(x => el('a', {href:'#r=' + x.id, textContent:`Ver ${x.r.replace(/^Da /, 'Daniel ')} en «Los dos reyes» →`,
+        onclick:e => { e.preventDefault(); irPestana('reyes', {t:'r', id:x.id}); }})),
+      (h.apx || []).map(id => el('a', {href:'apocalipsis.html#x=' + id,
+        textContent:`Ver Apocalipsis ${id.split('-').slice(0, 2).join(':')} en «Apocalipsis en gráficos» →`})),
+      VER_INT && h.nl ? el('a', {href:'nueva-luz.html#t=' + h.nl, textContent:'Cómo se ha ido ajustando su explicación («Nueva luz») →'}) : null),
+    navegar(lista, i, k => corto(k.n), k => elegir({t:'x', id:k.id}))];
+}
+// «Se repite en otros textos»: en la ficha de un símbolo o de un pasaje, los hilos en los que está
+function hilosDeSimbolo(x){
+  const ids = (!VER_INT && x.gr) ? deCol(x.c).filter(y => y.gr === x.gr).map(y => y.id) : [x.id];
+  return hilosVisibles().filter(h => (h.cel || []).some(id => ids.includes(id)));
+}
+function hilosDeVersos(vs){
+  const set = new Set(vs);
+  return hilosVisibles().filter(h => citasDe(h).some(c => versosCita(c.r).some(v => set.has(v))));
+}
+function ecos(hs){
+  if (!hs.length) return null;
+  return [el('h3', {textContent:'Se repite en otros textos'}),
+    el('ul', {className:'ecos'}, hs.map(h => el('li', {},
+      el('button', {type:'button', textContent:h.n, onclick:() => irPestana('conexiones', {t:'x', id:h.id})}),
+      el('small', {textContent:[...new Set(citasDe(h).map(c => colHilo(c.r)))].map(c => c === 'Mt' ? 'Mateo' : c === 'Ap' ? 'Apocalipsis' : c).join(' · ')}))))];
+}
 
 /* ---------- Elegir, abrir y cerrar ---------- */
 const LATERAL = matchMedia('(min-width: 1280px)');
@@ -804,7 +978,7 @@ function elegir(s, abrir = true){
   if (abrir) abrirFicha();
 }
 function pintarCuadroYMarcas(){
-  poner($('cuadro'), pestana === 'reyes' ? pintarReyes() : VER_INT ? pintarCuadro() : pintarColumnas());
+  poner($('cuadro'), pestana === 'reyes' ? pintarReyes() : pestana === 'conexiones' ? pintarHilos() : VER_INT ? pintarCuadro() : pintarColumnas());
 }
 
 function pintarTodo(){
@@ -812,7 +986,7 @@ function pintarTodo(){
   pintarCuadroYMarcas();
   pintarFicha();
 }
-ANCHO.addEventListener('change', () => { if (VER_INT && pestana === 'cuadro'){ pintarModo(); pintarCuadroYMarcas(); } });
+ANCHO.addEventListener('change', () => { if ((VER_INT && pestana === 'cuadro') || pestana === 'conexiones'){ pintarModo(); pintarCuadroYMarcas(); } });
 LATERAL.addEventListener('change', () => { if (LATERAL.matches) $('velo').hidden = true; });
 
 const ponerCab = () => document.documentElement.style.setProperty('--head', $('head').offsetHeight + 'px');
@@ -825,6 +999,8 @@ addEventListener('resize', ponerCab);
   if (h.has('reyes')) pestana = 'reyes', sel = {t:'r', id:DN_REYES[0].id};
   else if (h.get('r') && REY[h.get('r')]) { pestana = 'reyes'; sel = {t:'r', id:h.get('r')}; abrir = true; }
   else if (h.get('h') && HUECO[h.get('h')] && VER_INT) { pestana = 'reyes'; sel = {t:'h', id:h.get('h')}; abrir = true; }
+  else if (h.has('conexiones')) pestana = 'conexiones', sel = {t:'x', id:hilosVisibles()[0].id};
+  else if (h.get('x') && HILO[h.get('x')] && (VER_INT || !HILO[h.get('x')].ip)) { pestana = 'conexiones'; sel = {t:'x', id:h.get('x')}; abrir = true; }
   else if (h.get('s') && CELDA[h.get('s')]) { sel = {t:'s', id:h.get('s')}; abrir = true; }
   else if (h.get('f') && FIL[h.get('f')] && VER_INT) { sel = {t:'f', id:h.get('f')}; abrir = true; }
   else if (h.get('c') && COL[h.get('c')]) { sel = {t:'c', id:h.get('c')}; abrir = true; }
@@ -832,7 +1008,7 @@ addEventListener('resize', ponerCab);
   pintarTodo();
   ponerCab();   // las pestañas pueden cambiar el alto de la cabecera
   if (abrir) abrirFicha();
-  if (abrir && pestana === 'reyes'){
+  if (abrir && pestana !== 'cuadro'){
     const fila = $('f-' + sel.id);
     if (fila) fila.scrollIntoView({block:'center'});
   }

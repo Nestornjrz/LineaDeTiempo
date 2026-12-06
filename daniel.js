@@ -51,7 +51,8 @@
      ap      opcional: id del símbolo en apocalipsis.js (enlace a «Apocalipsis en gráficos»).
      nl      opcional: id del tema de nueva-luz.js, si no es el de la columna.
 
-   «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS) se explica más abajo, sobre sus datos.
+   «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS) y «CONEXIONES» (DN_HILO_GRUPOS, DN_HILO_COLS y
+   DN_HILOS) se explican más abajo, sobre sus datos.
 
    Después de cambiar este archivo, ejecuta: node herramientas/validar-daniel.cjs */
 
@@ -647,4 +648,280 @@ const DN_REYES_HUECOS = [
   {tras:'da11-25', sin:'ambos', modo:'antes', tipo:'calla', n:'El libro no dice quiénes fueron los reyes', de:275, a:1871, aprox:true, fecha:'Del siglo III a 1871',
    t:'Después de Aureliano, «otros gobernantes romanos lo reemplazaron». El libro repasa la historia de esos siglos (la caída de Roma en 476 y el Sacro Imperio Romano, que según algunos historiadores empezó con Carlomagno en el año 800 y terminó en 1806), pero no dice quiénes fueron el rey del norte y el rey del sur. En el siglo XIX, «el nuevo rey del norte, Alemania, se había presentado en la escena mundial»; Gran Bretaña, un imperio desde el siglo XVII, aparece como rey del sur a finales del siglo XIX.',
    f:'Prestemos atención a las profecías de Daniel, cap. 14, párr. 20-27; cap. 15, párr. 2', u:'1101999034'},
+];
+
+/* ===================== CONEXIONES (los hilos) =====================
+   La pestaña «Conexiones» de daniel.html: palabras, expresiones e imágenes de las profecías de Daniel
+   que se repiten en otras partes de Daniel, en Mateo y en Apocalipsis. Cada hilo junta los textos en
+   los que aparece; que dos textos usen las mismas palabras es lo que dice la Biblia. Qué significa
+   cada uno, y si las publicaciones los relacionan, es interpretación y solo se ve con «Mostrar lo que
+   no está en la Biblia». Incluye las conexiones con Daniel de CONEXIONES (apocalipsis.js).
+
+   DN_HILO_GRUPOS  [id, nombre] de los grupos de hilos, en orden.
+   DN_HILO_COLS    [id, nombre] de las columnas del gráfico: los capítulos de Daniel, Mateo y Apocalipsis.
+
+   DN_HILOS    los hilos:
+     id      estable, en minúsculas y con guiones.
+     g       el grupo (DN_HILO_GRUPOS).
+     n       el nombre, con las palabras del texto.
+     c       los textos: {r, b}, la referencia y una cita literal y corta de la TNM (2019), entre «».
+             ip: true si no usa las mismas palabras y solo lo relacionan las publicaciones (solo se ve
+             con la interpretación).
+     comun   lo que tienen en común los textos, sin interpretar (bíblico).
+     i       opcional: lo que dicen las publicaciones {t, f, u, cambio}. Si no relacionan los textos,
+             lo dice (cada uno se explica por separado).
+     ip      true si todo el hilo es interpretación (las palabras son distintas).
+     tnm     opcional: los pares [de, a] en los que la TNM remite de un texto del hilo a otro con una
+             referencia (marca «+»; ver referencias-tnm.js). Bíblico: se ve siempre.
+     cel     opcional: los símbolos del cuadro (DN_CELDAS, 'da7-5'…) que salen en los textos del hilo.
+     nl      opcional: el tema de nueva-luz.js con sus ajustes.
+     apx     opcional: las conexiones de tipo «palabras» de CONEXIONES (apocalipsis.js) que están en el
+             hilo, para enlazarlas con «Apocalipsis en gráficos» (apocalipsis.html#x=<id>). */
+
+const DN_HILO_GRUPOS = [
+  ['gob', 'Los gobiernos y sus bestias'],
+  ['tiempo', 'Los tiempos'],
+  ['reino', 'Dios, su Hijo y su Reino'],
+];
+const DN_HILO_COLS = [
+  ['Da 2', 'Da 2'], ['Da 3', 'Da 3'], ['Da 4', 'Da 4'], ['Da 7', 'Da 7'], ['Da 8', 'Da 8'], ['Da 9', 'Da 9'],
+  ['Da 10', 'Da 10'], ['Da 11', 'Da 11'], ['Da 12', 'Da 12'], ['Mt', 'Mateo'], ['Ap', 'Apocalipsis'],
+];
+
+const DN_HILOS = [
+  // ===== Los gobiernos y sus bestias =====
+  {id:'bestias-mar', g:'gob', n:'Bestias que salen del mar: león, oso y leopardo',
+   c:[{r:'Da 7:3', b:'«cuatro bestias enormes salieron del mar»'},
+      {r:'Da 7:4-6', b:'«La primera era como un león» … «una segunda bestia, que era como un oso» … «Era como un leopardo»'},
+      {r:'Da 7:17', b:'«Estas cuatro bestias enormes son cuatro reyes que surgirán de la tierra»'},
+      {r:'Ap 13:1', b:'«vi una bestia salvaje que subía del mar»'},
+      {r:'Ap 13:2', b:'«parecía un leopardo, pero sus pies eran como de oso y su boca como de león»'},
+      {r:'Ap 11:7', b:'«la bestia salvaje que sube del abismo guerreará contra ellos»', ip:true}],
+   comun:'En Daniel salen del mar cuatro bestias: un león, un oso, un leopardo y una cuarta bestia. En Apocalipsis sube del mar una sola bestia, que parece un leopardo, con pies de oso y boca de león. Daniel mismo dice que sus bestias son reyes (Da 7:17).',
+   i:{t:'Como Daniel explica que las bestias son reyes, las publicaciones entienden que las de Apocalipsis también representan gobiernos. Las bestias de Daniel 7 son potencias mundiales, una detrás de otra; la de Apocalipsis 13 reúne sus rasgos, así que no es un solo imperio, sino todos los gobiernos que han dominado a la humanidad. La bestia que sube del abismo (Ap 11:7) también es un sistema político producido por Satanás.',
+      f:'La Atalaya, mayo de 2022, «El mensaje de Apocalipsis para los enemigos de Dios», párr. 4 y 6; Apocalipsis... ¡se acerca su magnífica culminación!, cap. 25, párr. 20, y cap. 28, párr. 3', u:'2022401'},
+   cel:['da7-1', 'da7-2', 'da7-3', 'da7-4', 'ap-1'],
+   apx:['13-1-da7-3', '13-2-da7-4']},
+
+  {id:'diez-cuernos', g:'gob', n:'Una bestia con 10 cuernos',
+   c:[{r:'Da 7:7', b:'«Era diferente de todas las bestias anteriores y tenía 10 cuernos»'},
+      {r:'Da 7:24', b:'«Los 10 cuernos son 10 reyes que saldrán de ese reino»'},
+      {r:'Ap 12:3', b:'«un dragón grande de color de fuego que tenía 7 cabezas y 10 cuernos»'},
+      {r:'Ap 13:1', b:'«Tenía 10 cuernos y 7 cabezas»'},
+      {r:'Ap 17:3', b:'«tenía 7 cabezas y 10 cuernos»'},
+      {r:'Ap 17:12', b:'«Los 10 cuernos que viste representan 10 reyes»'}],
+   comun:'En los dos libros hay una bestia con 10 cuernos (en Apocalipsis, también el dragón), y en los dos el propio texto dice que los 10 cuernos son 10 reyes (Da 7:24; Ap 17:12).',
+   i:{t:'Según las publicaciones, en la Biblia el número diez suele indicar un grupo completo. Los 10 cuernos de la cuarta bestia de Daniel son todos los gobiernos que surgieron del Imperio romano cuando empezó a fragmentarse, a partir del siglo V. Los de la bestia de color rojo escarlata de Apocalipsis 17 son todos los gobiernos que apoyan a esa bestia, la ONU, y gobiernan con ella «por una hora», poco antes de Armagedón. Las cabezas y los cuernos del dragón indican que Satanás está detrás de la bestia política.',
+      f:'La Atalaya, 15 de junio de 2012, «Jehová revela “las cosas que tienen que suceder dentro de poco”», párr. 3 y nota a; La Atalaya, noviembre de 2025, «Preguntas de los lectores», pág. 31; Apocalipsis... ¡se acerca su magnífica culminación!, cap. 27', u:'2012443'},
+   cel:['da7-5', 'ap-13'],
+   apx:['13-1-da7-7']},
+
+  {id:'boca-arrogante', g:'gob', n:'Una boca que habla con arrogancia y les hace la guerra a los santos',
+   tnm:[['Ap 13:6', 'Da 7:25']],
+   c:[{r:'Da 7:8', b:'«este cuerno tenía ojos como los de un ser humano y una boca que hablaba con arrogancia»'},
+      {r:'Da 7:21', b:'«aquel cuerno les hacía la guerra a los santos y los iba venciendo»'},
+      {r:'Da 7:25', b:'«Hablará en contra del Altísimo y continuamente acosará a los santos del Supremo»'},
+      {r:'Ap 13:5', b:'«Se le dio una boca que decía cosas arrogantes y blasfemias»'},
+      {r:'Ap 13:6', b:'«abrió su boca para decir blasfemias contra Dios»'},
+      {r:'Ap 13:7', b:'«Se le permitió guerrear contra los santos y vencerlos»'}],
+   comun:'En Daniel, un cuerno pequeño; en Apocalipsis, la bestia que sube del mar. Los dos tienen una boca que habla con arrogancia, hablan contra Dios y les hacen la guerra a los santos hasta vencerlos.',
+   i:{t:'Según «Magnífica culminación», los 42 meses en que actúa la bestia de Apocalipsis 13 (Ap 13:5) son lo mismo que los tres tiempos y medio en que el cuerno de la profecía de Daniel acosa a los santos (Da 7:25). Ese cuerno es Gran Bretaña y, en su última etapa, la potencia angloamericana, y los santos son los cristianos ungidos. El libro de Daniel (1999) fecha esos tres tiempos y medio de diciembre de 1914 a junio de 1918.',
+      f:'Apocalipsis... ¡se acerca su magnífica culminación!, cap. 28, párr. 21 y 22; La Atalaya, 15 de junio de 2012, «Jehová revela “las cosas que tienen que suceder dentro de poco”», párr. 4 y 5; Prestemos atención a las profecías de Daniel, cap. 9, párr. 25-31', u:'1101988028'},
+   cel:['da7-6', 'ap-1']},
+
+  {id:'estrellas', g:'gob', n:'Estrellas que caen a la tierra',
+   c:[{r:'Da 8:10', b:'«hizo que algunos del ejército y algunas de las estrellas cayeran a la tierra, y los pisoteó»'},
+      {r:'Ap 12:4', b:'«su cola arrastraba la tercera parte de las estrellas del cielo, y las arrojó a la tierra»'}],
+   comun:'En Daniel, el cuerno pequeño hace caer a la tierra algunas estrellas; en Apocalipsis, el dragón arrastra con la cola la tercera parte de las estrellas y las arroja a la tierra.',
+   i:{t:'La misma imagen, con dos explicaciones distintas. Las estrellas que hace caer el cuerno pequeño de Daniel 8 son los cristianos ungidos («el pueblo formado por los santos», Da 8:24), a los que persiguió la potencia angloamericana. Las que arrastra el dragón «pueden representar a ángeles»: los que Satanás extravió y se convirtieron en demonios.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 10, párr. 16-22; Apocalipsis... ¡se acerca su magnífica culminación!, cap. 27, párr. 9', u:'1101999029'},
+   cel:['da8-4']},
+
+  {id:'estatua-imagen', g:'gob', n:'Adorar la estatua o morir',
+   c:[{r:'Da 3:1', b:'«El rey Nabucodonosor hizo una estatua de oro de 60 codos de alto y 6 codos de ancho»'},
+      {r:'Da 3:5, 6', b:'«tienen que caer de rodillas y adorar la estatua de oro» … «el que no caiga de rodillas y la adore será arrojado de inmediato en el horno de fuego»'},
+      {r:'Ap 13:15', b:'«se le permitió darle aliento de vida a la imagen de la bestia salvaje» … «hiciera matar a todos los que se negaran a adorar a la imagen de la bestia salvaje»'},
+      {r:'Ap 13:18', b:'«su número es 666»', ip:true}],
+   comun:'En los dos se manda adorar una estatua o una imagen, y a los que no la adoren se les condena a muerte.',
+   i:{t:'«Magnífica culminación» compara las dos: la imagen de la bestia «No es una estatua sin vida, como la que erigió Nabucodonosor en las llanuras de Dura». Es la Sociedad de Naciones y, después, la ONU, y hace que se mate a quienes no la adoran. También relaciona el 666 (Ap 13:18) con la estatua de oro de 60 codos de alto y 6 de ancho: el seis se relaciona con los enemigos de Jehová y, como no llega a siete, el 666 representa una imperfección muy grande.',
+      f:'Apocalipsis... ¡se acerca su magnífica culminación!, cap. 28, párr. 29-31 y 33', u:'1101988028'},
+   cel:['ap-10']},
+
+  {id:'babilonia', g:'gob', n:'Babilonia la Grande',
+   tnm:[['Ap 18:10', 'Da 4:30']],
+   c:[{r:'Da 4:30', b:'«¿No es esta Babilonia la Grande, la que yo mismo he construido para la casa real con mi propia fuerza y poder»'},
+      {r:'Ap 14:8', b:'«¡Babilonia la Grande ha caído!»'},
+      {r:'Ap 17:5', b:'«Babilonia la Grande, la madre de las prostitutas y de las cosas repugnantes de la tierra»'},
+      {r:'Ap 18:10', b:'«tú, la gran ciudad, Babilonia, la poderosa ciudad»'}],
+   comun:'El mismo nombre: Babilonia la Grande. En Daniel, la ciudad de la que presume Nabucodonosor; en Apocalipsis, una gran ciudad que cae, y el nombre que lleva escrito en la frente una mujer.',
+   i:{t:'Babilonia la Grande es el imperio mundial de la religión falsa, «la parte religiosa de la organización de Satanás». Nació hace más de 4.000 años en la antigua ciudad de Babilonia, y abarca todas las religiones que conservan las enseñanzas y prácticas religiosas de la antigua Babilonia. En los capítulos que la explican, «Magnífica culminación» no cita Daniel 4:30.',
+      f:'Apocalipsis... ¡se acerca su magnífica culminación!, cap. 30, párr. 1 y 2; cap. 33, párr. 3', u:'1101988030'},
+   nl:'babilonia'},
+
+  {id:'bestia-fuego', g:'gob', n:'La bestia, echada al fuego',
+   c:[{r:'Da 7:11', b:'«mataron a la bestia y destruyeron su cuerpo, y la echaron en el fuego»'},
+      {r:'Ap 19:20', b:'«la bestia salvaje fue atrapada, y junto con ella el falso profeta» … «los dos fueron arrojados al lago de fuego que arde con azufre»'}],
+   comun:'En los dos, la bestia acaba en el fuego.',
+   i:{t:'Según el libro de Daniel, el cuerno pequeño, la potencia angloamericana, es el mismo «falso profeta» de Apocalipsis (Ap 16:13; 19:20), y «correrá la misma suerte que el Imperio romano»: la destrucción total. Según «Magnífica culminación», el lago de fuego no es un lugar de tortura eterna: es «símbolo de destrucción completa, final, un lugar del cual no se regresa».',
+      f:'Prestemos atención a las profecías de Daniel, cap. 9, párr. 25, 34 y 35; Apocalipsis... ¡se acerca su magnífica culminación!, cap. 39, párr. 24', u:'1101999028'},
+   cel:['da7-4', 'da7-6', 'ap-9']},
+
+  {id:'fuego-cielo', g:'gob', n:'Fuego del cielo y gran destrucción', ip:true,
+   c:[{r:'Da 8:24', b:'«Causará daño de un modo extraordinario»'},
+      {r:'Ap 13:13', b:'«hasta hace bajar fuego del cielo a la tierra a la vista de la humanidad»'}],
+   i:{t:'Las palabras son distintas, pero La Atalaya los relaciona: según la nota de Daniel 8:24, el cuerno pequeño, la potencia angloamericana, «causará gran destrucción»; las dos bombas atómicas con las que terminó la Segunda Guerra Mundial fueron ese «fuego del cielo» que hace bajar la bestia de dos cuernos.',
+      f:'La Atalaya, mayo de 2022, «El mensaje de Apocalipsis para los enemigos de Dios», párr. 9', u:'2022401'},
+   cel:['da8-4', 'ap-9']},
+
+  // ===== Los tiempos =====
+  {id:'tiempo-tiempos', g:'tiempo', n:'Un tiempo, tiempos y la mitad de un tiempo',
+   c:[{r:'Da 7:25', b:'«ellos serán entregados en sus manos por un tiempo, tiempos y la mitad de un tiempo»'},
+      {r:'Da 12:7', b:'«Pasará un tiempo fijado, tiempos fijados y la mitad de un tiempo»'},
+      {r:'Ap 12:14', b:'«donde tiene que ser alimentada lejos de la presencia de la serpiente por un tiempo y tiempos y medio tiempo»'},
+      {r:'Ap 11:2', b:'«pisotearán la ciudad santa por 42 meses»', ip:true},
+      {r:'Ap 11:3', b:'«Haré que mis dos testigos profeticen 1.260 días»', ip:true},
+      {r:'Ap 12:6', b:'«donde sería alimentada por 1.260 días»', ip:true},
+      {r:'Ap 13:5', b:'«se le dio autoridad para actuar por 42 meses»', ip:true}],
+   comun:'La misma expresión de tiempo en Daniel 7, en Daniel 12 y en Apocalipsis 12.',
+   i:{t:'Según las publicaciones, son tres tiempos y medio: tres años y medio de 360 días, es decir, 1.260 días o 42 meses. El libro de Daniel (1999) dice que Da 7:25 y Da 12:7 hablan del mismo periodo, de diciembre de 1914 a junio de 1918, y «Magnífica culminación» relaciona con él los 42 meses de la bestia (Ap 13:5). Los 42 meses y los 1.260 días de Apocalipsis 11 caben, según La Atalaya de 2014, entre 1914 y principios de 1919, sin fechas exactas. En cambio, los 1.260 días y el «tiempo y tiempos y medio tiempo» de Apocalipsis 12, en que la mujer es alimentada en el desierto, son otro periodo: de la primavera de 1919 al otoño de 1922.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 17, párr. 16-18, y cap. 9, párr. 28-31; Apocalipsis... ¡se acerca su magnífica culminación!, cap. 27, párr. 26, y cap. 28, párr. 22; La Atalaya, 15 de noviembre de 2014, «Preguntas de los lectores»', u:'1101999037',
+      cambio:'«Magnífica culminación» fechaba los 1.260 días de Apocalipsis 11 de diciembre de 1914 a junio de 1918, como los de Daniel. Desde La Atalaya del 15 de noviembre de 2014 ya no se dan esas fechas exactas: caben entre 1914 y principios de 1919.'},
+   cel:['da7-6'], nl:'templo'},
+
+  {id:'sellado', g:'tiempo', n:'En secreto hasta el tiempo del fin',
+   c:[{r:'Da 8:17', b:'«la visión es para el tiempo del fin»'},
+      {r:'Da 8:26', b:'«tú debes mantener la visión en secreto, porque se refiere a días todavía muy lejanos»'},
+      {r:'Da 12:4', b:'«mantén en secreto estas palabras y sella el libro hasta el tiempo del fin. Muchos lo examinarán con cuidado, y el conocimiento verdadero se hará abundante»'},
+      {r:'Da 12:9', b:'«estas palabras tienen que mantenerse en secreto y selladas hasta el tiempo del fin»'},
+      {r:'Ap 22:10', b:'«No guardes en secreto las palabras de la profecía de este rollo, ya que el tiempo fijado está cerca»'}],
+   comun:'A Daniel se le dice que mantenga en secreto y sellada su profecía hasta el tiempo del fin. A Juan, en cambio, que no guarde en secreto la profecía de su rollo, porque el tiempo fijado está cerca.',
+   i:{t:'Según el libro de Daniel, gran parte de lo que escribió Daniel quedó «secreto y sellado, es decir, oculto a la comprensión humana» hasta el tiempo del fin. En este tiempo el conocimiento verdadero se ha hecho abundante: por ejemplo, se ha entendido que el Hijo del hombre empezó a reinar en 1914, quiénes son las bestias y qué es «la cosa repugnante». De Apocalipsis 22:10, «Magnífica culminación» dice que los ungidos no han sellado las palabras de la profecía: ya el primer número de La Atalaya, en 1879, comentaba muchos versículos de Apocalipsis.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 17, párr. 13 y 14; Apocalipsis... ¡se acerca su magnífica culminación!, cap. 44, párr. 3 y 4', u:'1101999037'}},
+
+  {id:'cosa-repugnante', g:'tiempo', n:'El sacrificio constante y la cosa repugnante y devastadora',
+   c:[{r:'Da 8:11', b:'«se le quitó el sacrificio constante al Príncipe y se derribó su santuario bien establecido»'},
+      {r:'Da 9:27', b:'«sobre el ala de cosas repugnantes estará el que causa devastación»'},
+      {r:'Da 11:31', b:'«quitarán el sacrificio constante» … «pondrán la cosa repugnante y devastadora»'},
+      {r:'Da 12:11', b:'«desde el momento en el que se quite el sacrificio constante y se ponga la cosa repugnante y devastadora, pasarán 1.290 días»'},
+      {r:'Mt 24:15', b:'«cuando vean la cosa repugnante y devastadora, de la que habló el profeta Daniel, de pie en un lugar santo»'}],
+   comun:'Daniel habla varias veces de quitar el sacrificio constante y de poner la cosa repugnante y devastadora. Jesús usa la misma expresión y dice que de ella «habló el profeta Daniel» (Mt 24:15).',
+   i:{t:'Según el libro de Daniel, Daniel 9:27 se cumplió en el siglo primero: la cosa repugnante fueron las legiones romanas que en el año 66 rodearon Jerusalén con sus estandartes idolátricos, como había advertido Jesús (Mt 24:15, 16), y la devastación llegó en el año 70. La de Daniel 11:31 y 12:11 es la Sociedad de Naciones y, después, la ONU, que los dos reyes ayudaron a colocar: «repugnante» porque promete la paz mundial, que solo el Reino de Dios puede traer, y «devastadora» porque tendrá un papel central en destruir las religiones falsas. Estará «de pie en un lugar santo» (Mt 24:15) cuando ataque a Babilonia la Grande. Según el libro de Daniel, los 1.290 días fueron de enero de 1919 a septiembre de 1922.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 11, párr. 29 y 30, y cap. 17, párr. 21 y 22; La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del fin», párr. 17 y 18; La Atalaya, 1 de mayo de 1999, «“Use discernimiento el lector”», párr. 9-17', u:'1101999030'},
+   cel:['da11-8', 'da11-9'], nl:'gran-tribulacion'},
+
+  {id:'angustia', g:'tiempo', n:'Un tiempo de angustia como no ha habido otro',
+   c:[{r:'Da 12:1', b:'«habrá un tiempo de angustia como el que no habrá habido desde que comenzó a existir una nación hasta ese tiempo»'},
+      {r:'Mt 24:21', b:'«habrá una gran tribulación. Desde el principio del mundo hasta ahora, no ha habido una tribulación igual, y nunca más la habrá»'}],
+   comun:'Los dos anuncian un tiempo de angustia o de tribulación como no ha habido otro igual.',
+   i:{t:'El «tiempo de angustia» de Daniel es la «gran tribulación» de la que habló Jesús. Terminará en Armagedón, cuando Miguel, Jesucristo, «se levante» para destruir a sus enemigos. El libro de Daniel ya relacionaba Da 12:1 con Mt 24:21.',
+      f:'La Atalaya, mayo de 2020, «¿Quién es “el rey del norte” hoy en día?», párr. 17 y 18; Prestemos atención a las profecías de Daniel, cap. 17, párr. 6', u:'2020401'},
+   cel:['da11-12'], nl:'gran-tribulacion'},
+
+  // ===== Dios, su Hijo y su Reino =====
+  {id:'revela', g:'reino', n:'Dios revela lo que va a suceder',
+   tnm:[['Ap 1:1', 'Da 2:28']],
+   c:[{r:'Da 2:28', b:'«hay un Dios en los cielos que revela los secretos, y él le ha anunciado al rey Nabucodonosor lo que va a suceder en la parte final de los días»'},
+      {r:'Da 2:45', b:'«El Gran Dios le ha revelado al rey lo que sucederá en el futuro»'},
+      {r:'Ap 1:1', b:'«Una revelación de Jesucristo, que Dios le dio, para mostrarles a sus esclavos las cosas que tienen que suceder dentro de poco»'}],
+   comun:'En los dos libros es Dios quien revela lo que va a suceder: a Nabucodonosor, en un sueño que explica Daniel; a sus esclavos, por medio de Jesucristo y de su ángel.'},
+
+  {id:'hijo-hombre', g:'reino', n:'Alguien parecido a un hijo del hombre, con las nubes',
+   tnm:[['Ap 1:7', 'Mt 24:30'], ['Ap 1:13', 'Da 7:13'], ['Ap 14:14', 'Da 7:13']],
+   c:[{r:'Da 7:13', b:'«vi venir con las nubes de los cielos a alguien parecido a un hijo del hombre»'},
+      {r:'Da 7:14', b:'«recibió dominio, honra y un reino»'},
+      {r:'Mt 24:30', b:'«verán al Hijo del Hombre viniendo sobre las nubes del cielo con poder y gran gloria»'},
+      {r:'Ap 1:7', b:'«Vendrá con las nubes y todo ojo lo verá»'},
+      {r:'Ap 1:13', b:'«vi a alguien como un hijo del hombre»'},
+      {r:'Ap 14:14', b:'«había alguien parecido a un hijo del hombre sentado en la nube; llevaba una corona de oro en la cabeza»'}],
+   comun:'Alguien parecido a un hijo del hombre que viene con las nubes. En Mateo, Jesús habla del Hijo del Hombre que vendrá sobre las nubes del cielo.',
+   i:{t:'El que es parecido a un hijo del hombre es Jesucristo resucitado y glorificado, que se llamaba a sí mismo «el Hijo del Hombre». En 1914 recibió el Reino (Da 7:14), y el que Juan ve sentado en la nube es el mismo Rey mesiánico que vio Daniel. Que «viene» con las nubes quiere decir que viene a ejecutar los juicios de Jehová.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 9, párr. 33, 36 y 37; Apocalipsis... ¡se acerca su magnífica culminación!, cap. 4, párr. 6, y cap. 30, párr. 22', u:'1101999028'},
+   cel:['da7-7'],
+   apx:['14-14-da7-13']},
+
+  {id:'cabello-lana', g:'reino', n:'Cabello blanco como la lana',
+   c:[{r:'Da 7:9', b:'«Su ropa era blanca como la nieve, y su cabello era como la lana limpia»'},
+      {r:'Ap 1:14', b:'«su cabeza y su cabello eran blancos como la lana blanca, como la nieve»'}],
+   comun:'El Anciano de Días, en Daniel, y el que es como un hijo del hombre, en Apocalipsis, se describen con las mismas imágenes: la lana y la nieve.',
+   i:{t:'Según el libro de Daniel, el Anciano de Días es Jehová Dios. Según «Magnífica culminación», el que habla con Juan es Jesucristo glorificado, y su cabello blanco «indica sabiduría que proviene de una vida larga». Al explicar estos versículos, ninguno de los dos libros compara los dos textos.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 9, párr. 33; Apocalipsis... ¡se acerca su magnífica culminación!, cap. 5, párr. 10', u:'1101988005'}},
+
+  {id:'hombre-lino', g:'reino', n:'Un cinturón de oro, ojos de fuego y pies de cobre',
+   c:[{r:'Da 10:5', b:'«vi a un hombre vestido de lino y con un cinturón de oro de Ufaz en la cintura»'},
+      {r:'Da 10:6', b:'«sus ojos eran como antorchas encendidas, sus brazos y pies parecían cobre pulido y el sonido de sus palabras era como el sonido de una multitud»'},
+      {r:'Ap 1:13', b:'«vestido con una túnica que le llegaba hasta los pies, y llevaba una banda de oro a la altura del pecho»'},
+      {r:'Ap 1:14', b:'«sus ojos eran como una llama de fuego»'},
+      {r:'Ap 1:15', b:'«Sus pies eran como el cobre refinado cuando brilla en el horno, y su voz era como el sonido de muchas aguas»'}],
+   comun:'Los dos llevan algo de oro en la cintura o en el pecho, tienen los ojos como fuego y los pies como cobre brillante, y su voz suena como una multitud o como muchas aguas.',
+   i:{t:'Según el libro de Daniel, el hombre vestido de lino es «un ángel de alto rango» que servía en la presencia de Jehová; no se dice su nombre. El que ve Juan es Jesucristo glorificado: sus ojos ardientes muestran que es perspicaz y está alerta, y sus pies, como cobre fino, recuerdan cuán «hermosos» fueron sus pies cuando predicaba en la Tierra. Al explicar estos versículos, ninguno de los dos libros compara los dos textos.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 12, párr. 13 y nota a; Apocalipsis... ¡se acerca su magnífica culminación!, cap. 5, párr. 9-11', u:'1101999031'}},
+
+  {id:'juramento', g:'reino', n:'Levanta la mano y jura por el que vive para siempre',
+   c:[{r:'Da 12:7', b:'«Él levantó su mano derecha y su mano izquierda hacia los cielos y juró por el que vive para siempre»'},
+      {r:'Ap 10:5, 6', b:'«levantó su mano derecha hacia el cielo» … «juró por el que vive para siempre jamás» … «Ya no habrá más demora»'}],
+   comun:'Un ser celestial levanta la mano hacia el cielo y jura «por el que vive para siempre». En Daniel, para anunciar un plazo («un tiempo fijado, tiempos fijados y la mitad de un tiempo»); en Apocalipsis, para anunciar que ya no habrá más demora.',
+   i:{t:'Según el libro de Daniel, el hombre vestido de lino es un ángel, y el plazo por el que jura fue de diciembre de 1914 a junio de 1918. Según «Magnífica culminación», el ángel fuerte de Apocalipsis 10 «Evidentemente es Jesucristo glorificado», que no jura por sí mismo, sino por Jehová; y «Ya no habrá más demora» quiere decir que ha llegado el tiempo de Jehová para llevar a su culminación su secreto sagrado. Al explicar estos versículos, ninguno de los dos libros compara los dos textos.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 12, párr. 13, y cap. 17, párr. 16-18; Apocalipsis... ¡se acerca su magnífica culminación!, cap. 24, párr. 3 y 10-12', u:'1101988024'}},
+
+  {id:'miguel', g:'reino', n:'Miguel',
+   tnm:[['Ap 12:7', 'Da 10:13'], ['Ap 12:7', 'Da 12:1']],
+   c:[{r:'Da 10:13', b:'«Miguel, uno de los príncipes más importantes, vino a ayudarme»'},
+      {r:'Da 10:21', b:'«Miguel, el príncipe de ustedes»'},
+      {r:'Da 12:1', b:'«se levantará Miguel, el gran príncipe que está de pie a favor de tu pueblo»'},
+      {r:'Ap 12:7', b:'«Miguel y sus ángeles lucharon contra el dragón»'}],
+   comun:'El mismo nombre: Miguel. En Daniel, un príncipe que ayuda al ángel y que está de pie a favor del pueblo de Daniel; en Apocalipsis, el que lucha con sus ángeles contra el dragón.',
+   i:{t:'Miguel es otro nombre de Jesucristo. Desde 1914 está «de pie» a favor del pueblo de Dios como Rey; después de empezar a gobernar, echó del cielo a Satanás (Ap 12:7-9), y «se levantará» en Armagedón para destruir a sus enemigos.',
+      f:'La Atalaya, mayo de 2020, «¿Quién es “el rey del norte” hoy en día?», párr. 17 y 18; Apocalipsis... ¡se acerca su magnífica culminación!, cap. 27, y cap. 29, párr. 2', u:'2020401'},
+   cel:['da11-12'],
+   apx:['12-7-da12-1']},
+
+  {id:'miriadas', g:'reino', n:'Millares de millares ante el trono',
+   tnm:[['Ap 5:11', 'Da 7:10']],
+   c:[{r:'Da 7:10', b:'«Había mil millares que le servían y diez mil veces diez mil que estaban de pie ante él»'},
+      {r:'Ap 5:11', b:'«oí la voz de muchos ángeles alrededor del trono» … «Eran miríadas de miríadas y millares de millares»'}],
+   comun:'Delante del trono de Dios hay millares de millares y decenas de miles de decenas de miles. En Apocalipsis, el texto dice que son ángeles.',
+   i:{t:'«Magnífica culminación» dice que son «la vasta hueste celestial de la organización de Jehová». El libro de Daniel cita Daniel 7:10 sin explicar quiénes son.',
+      f:'Apocalipsis... ¡se acerca su magnífica culminación!, cap. 15, párr. 20; Prestemos atención a las profecías de Daniel, cap. 9, párr. 3', u:'1101988015'}},
+
+  {id:'libros', g:'reino', n:'Se abren los libros; los anotados en el libro',
+   tnm:[['Ap 20:12', 'Da 12:1']],
+   c:[{r:'Da 7:10', b:'«El Tribunal tomó asiento y se abrieron libros»'},
+      {r:'Da 12:1', b:'«se salvará tu pueblo, todo el que esté anotado en el libro»'},
+      {r:'Ap 20:12', b:'«se abrieron rollos. Pero se abrió otro rollo: el rollo de la vida»'},
+      {r:'Ap 20:15', b:'«los que no aparecían inscritos en el libro de la vida fueron arrojados al lago de fuego»'}],
+   comun:'En los dos se abren libros (rollos) en un juicio, y se salvan los que están anotados en el libro.',
+   i:{t:'El rollo de la vida es «un registro de los que van encaminados a recibir vida eterna de Jehová», como «todo el que esté anotado en el libro» de Daniel; durante el Reinado de Mil Años se escribirán más nombres. Los otros rollos que se abren parecen ser los requisitos detallados de Jehová para la humanidad durante los mil años. De los libros de Daniel 7:10, el libro de Daniel dice que Jehová, que existe desde siempre, conoce toda la historia humana como si estuviera escrita en un libro.',
+      f:'Apocalipsis... ¡se acerca su magnífica culminación!, cap. 41, párr. 11 y 14; Prestemos atención a las profecías de Daniel, cap. 9, párr. 33', u:'1101988041'},
+   cel:['da11-12'],
+   apx:['20-12-da12-1']},
+
+  {id:'reino-eterno', g:'reino', n:'Un reino que nunca será destruido',
+   tnm:[['Ap 11:15', 'Da 2:44'], ['Ap 11:15', 'Da 7:14']],
+   c:[{r:'Da 2:44', b:'«el Dios del cielo establecerá un reino que nunca será destruido» … «será el único que permanecerá para siempre»'},
+      {r:'Da 7:14', b:'«su reino no será destruido»'},
+      {r:'Ap 11:15', b:'«El reino del mundo ha llegado a ser el Reino de nuestro Señor y de su Cristo, y él reinará para siempre jamás»'}],
+   comun:'Un reino que Dios establece, que pone fin a los reinos del mundo o los reemplaza, y que dura para siempre.',
+   i:{t:'Es el Reino mesiánico de Dios, con Jesucristo como Rey. Se estableció en el cielo en octubre de 1914, cuando terminaron «los tiempos señalados de las naciones», y pronto, en Armagedón, acabará con los gobiernos humanos y gobernará toda la Tierra.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 4, párr. 33 y 35, y cap. 9, párr. 36 y 37; La Atalaya, julio de 2022, «El Reino de Dios ya está gobernando», párr. 3', u:'1101999023'},
+   cel:['da2-6', 'da7-7']},
+
+  {id:'santos-reino', g:'reino', n:'Tronos, y los santos que reciben el reino',
+   tnm:[['Ap 22:5', 'Da 7:18']],
+   c:[{r:'Da 7:9', b:'«se colocaron tronos»'},
+      {r:'Da 7:18', b:'«los santos del Supremo recibirán el reino y poseerán el reino para siempre»'},
+      {r:'Da 7:22', b:'«llegó el tiempo fijado para que los santos tomaran posesión del reino»'},
+      {r:'Ap 20:4', b:'«Vi tronos, y a los que se sentaron en ellos se les dio autoridad para juzgar» … «reinaron con el Cristo por 1.000 años»'},
+      {r:'Ap 22:5', b:'«ellos reinarán para siempre jamás»'}],
+   comun:'Se colocan tronos, y unos fieles (en Daniel, «los santos») reciben el reino y reinan para siempre.',
+   i:{t:'Los santos que reciben el Reino son los 144.000 cristianos ungidos, que resucitan para gobernar con Jesucristo desde el cielo. Según «Magnífica culminación», los que reinan con Cristo por mil años son los santos que, según Daniel, reciben el reino junto con el que es «como un hijo del hombre».',
+      f:'Prestemos atención a las profecías de Daniel, cap. 9, párr. 27 y 38; Apocalipsis... ¡se acerca su magnífica culminación!, cap. 40, párr. 9', u:'1101988040'},
+   cel:['da7-8'], nl:'ungidos',
+   apx:['20-4-da7-18']},
+
+  {id:'brillaran', g:'reino', n:'Brillarán como las estrellas',
+   c:[{r:'Da 12:3', b:'«Los perspicaces brillarán tanto como el cielo, y los que llevan a muchos a la justicia brillarán como las estrellas, para siempre jamás»'},
+      {r:'Mt 13:43', b:'«En ese tiempo, los justos brillarán en el Reino de su Padre tanto como el sol»'}],
+   comun:'Los perspicaces (en Daniel) y los justos (en Mateo) brillarán como las estrellas o como el sol.',
+   i:{t:'Según el libro de Daniel, los perspicaces son el resto ungido, «los santos del Supremo», que en el tiempo del fin han resplandecido como iluminadores en sentido espiritual; brillarán en el sentido más pleno durante el Reinado de Mil Años. El libro dice que Jesús profetizó lo mismo de ellos en Mateo 13:43.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 17, párr. 11 y 12', u:'1101999037'}},
 ];
