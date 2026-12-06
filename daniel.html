@@ -5,7 +5,7 @@
 <script src="analitica.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel en gráficos · Personajes de la Biblia</title>
-<meta name="description" content="Las profecías de Daniel en un cuadro: la estatua del sueño de Nabucodonosor, las cuatro bestias, el carnero y el macho de las cabras, el rey del norte y el rey del sur, y las bestias de Apocalipsis. Lo que dice la Biblia, separado de su interpretación.">
+<meta name="description" content="Las profecías de Daniel en un cuadro: la estatua del sueño de Nabucodonosor, las cuatro bestias, el carnero y el macho de las cabras, el rey del norte y el rey del sur, y las bestias de Apocalipsis. Y Daniel 11, pasaje por pasaje, con los dos reyes en una línea de años. Lo que dice la Biblia, separado de su interpretación.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
@@ -188,6 +188,89 @@ ul.otros small{display:block; color:var(--int); font-size:12.5px}
 }
 @media (min-width: 1280px){ #velo{display:none} }
 
+/* ---------- Pestañas ---------- */
+.tabs{display:flex; gap:4px; padding:3px; background:var(--grid); border-radius:10px}
+.tabs button{font:inherit; font-size:14px; font-weight:600; padding:6px 14px; cursor:pointer; border:0; border-radius:8px;
+  color:var(--muted); background:none}
+.tabs button[aria-selected="true"]{color:var(--text); background:var(--surface); box-shadow:0 1px 3px rgba(0,0,0,.15)}
+
+/* ---------- Los dos reyes (Daniel 11:1–12:1) ---------- */
+:root{--kn:var(--c-prof); --ks:var(--c-israel)}
+.kn{color:var(--kn); font-weight:700} .ks{color:var(--ks); font-weight:700}
+.vista{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 12px; font-size:14px}
+.seg{display:inline-flex; gap:3px; padding:3px; background:var(--grid); border-radius:10px}
+.seg button{font:inherit; font-size:13.5px; font-weight:600; padding:5px 12px; cursor:pointer; border:0; border-radius:8px; color:var(--muted); background:none}
+.seg button[aria-pressed="true"]{color:var(--text); background:var(--surface); box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.vista .nota{color:var(--muted); font-size:13px}
+
+/* Sin la interpretación: el texto, pasaje por pasaje */
+.pasajes{list-style:none; margin:0; padding:0; display:grid; gap:8px; max-width:110ch}
+.pasaje{display:block; width:100%; padding:10px 14px; font:inherit; text-align:left; cursor:pointer; color:var(--text);
+  background:color-mix(in srgb, var(--bib) 5%, var(--surface)); border:1.5px solid color-mix(in srgb, var(--bib) 35%, transparent); border-radius:10px}
+.pasaje:hover{border-color:var(--bib)}
+.pasaje.sel{border-color:var(--bib); box-shadow:0 0 0 2px color-mix(in srgb, var(--bib) 35%, transparent)}
+.pasaje .r{display:block; margin-bottom:3px; font-size:13px; font-weight:700; color:var(--bib)}
+.texto{margin:0; font-size:15px; line-height:1.55}
+.texto sup{font-size:10.5px; font-weight:700; color:var(--muted); margin-right:2px}
+
+/* Con la interpretación: una fila por pasaje (texto, quién es y cuándo) */
+.reyes{--cols:minmax(0, 1.05fr) minmax(0, .8fr) minmax(0, 2.3fr);
+  background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:0 6px 6px}
+.cab-r, .fila{display:grid; grid-template-columns:var(--cols); gap:10px; align-items:center}
+.cab-r{position:sticky; top:var(--head, 56px); z-index:5; padding:8px 8px 6px; background:var(--surface);
+  border-bottom:2px solid var(--line); font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.4px}
+.fila{width:100%; margin-top:4px; padding:7px 8px; font:inherit; text-align:left; cursor:pointer; color:var(--text);
+  background:var(--bg); border:1px solid transparent; border-radius:8px}
+.fila:hover{border-color:var(--accent)}
+.fila.sel{border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent)}
+.fila.otra{background:color-mix(in srgb, var(--int) 9%, var(--bg))}
+.fila .r{font-size:13.5px; font-weight:700; color:var(--bib)}
+.fila .giro{margin-left:6px; font-size:12px}
+.fila .b{display:block; margin-top:2px; font-size:13px; line-height:1.35}
+.quien{display:flex; flex-direction:column; gap:1px; font-size:13px; line-height:1.3}
+.quien .ko{font-weight:700; color:var(--muted)}
+.quien .fecha{margin-top:2px; font-size:12px; color:var(--muted)}
+.quien small{font-weight:400; font-style:italic; color:var(--int)}
+.fila.hueco{background:none; border:1px dashed var(--line)}
+.fila.hueco .que{grid-column:1 / 3; font-size:13px; font-style:italic; color:var(--muted)}
+.fila.hueco .que b{font-style:normal; color:var(--text)}
+
+/* La línea de años: escala comprimida (antigüedad · primeros siglos · corte · desde 1850 · futuro) */
+.eje, .gantt{position:relative; height:30px}
+.eje{height:22px; text-transform:none; letter-spacing:0; font-weight:600}
+.eje span{position:absolute; bottom:2px; transform:translateX(-50%); white-space:nowrap; font-size:11px}
+.eje span.izq{transform:none}
+.gantt .corte, .eje .corte{position:absolute; top:0; bottom:0;
+  background:repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--muted) 30%, transparent) 4px 5px)}
+.gantt .fut{position:absolute; top:0; bottom:0; right:0; background:color-mix(in srgb, var(--int) 8%, transparent); border-left:1px dashed color-mix(in srgb, var(--int) 50%, transparent)}
+.gantt .linea{position:absolute; top:0; bottom:0; width:1px; background:var(--grid)}
+.gantt .hoy{position:absolute; top:0; bottom:0; width:2px; background:color-mix(in srgb, var(--accent) 60%, transparent)}
+.barra{position:absolute; height:10px; min-width:4px; border-radius:3px}
+.barra.n{top:3px; background:var(--kn)} .barra.s{top:17px; background:var(--ks)}
+.barra.o{top:9px; height:12px; background:var(--muted)}
+.barra.h{background:none; border:1.5px dashed var(--muted)}
+.barra.h.n{border-color:var(--kn)} .barra.h.s{border-color:var(--ks)}
+.barra.aprox{-webkit-mask-image:linear-gradient(90deg, transparent, #000 8px, #000 calc(100% - 8px), transparent);
+  mask-image:linear-gradient(90deg, transparent, #000 8px, #000 calc(100% - 8px), transparent)}
+.barra.aprox.ini{-webkit-mask-image:linear-gradient(90deg, transparent, #000 14px); mask-image:linear-gradient(90deg, transparent, #000 14px)}
+.leyenda .tri{font-weight:700}
+.leyenda .rayas{display:inline-block; width:22px; height:10px; border:1.5px dashed var(--muted); border-radius:3px}
+.leyenda .difuso{display:inline-block; width:22px; height:10px; border-radius:3px; background:var(--muted);
+  -webkit-mask-image:linear-gradient(90deg, transparent, #000 60%); mask-image:linear-gradient(90deg, transparent, #000 60%)}
+
+/* Ficha de un pasaje */
+.quienes{list-style:none; margin:4px 0 6px; padding:0; display:grid; gap:2px; font-size:14px}
+.caja.s99{border-style:dotted}
+.caja .ded{margin-top:6px; padding:6px 9px; font-size:13.5px; border-radius:6px; border:1px dashed var(--int)}
+
+@media (max-width: 759px){
+  .reyes{--cols:minmax(0, 1fr)}
+  .cab-r .t-col{display:none}
+  .fila{gap:5px}
+  .fila.hueco .que{grid-column:auto}
+  .eje span.menor{display:none}
+}
+
 footer{max-width:1760px; margin:0 auto; padding:0 16px 28px; font-size:13px; color:var(--muted)}
 footer a{color:inherit; text-underline-offset:2px}
 @media (max-width: 559px){
@@ -201,6 +284,10 @@ footer a{color:inherit; text-underline-offset:2px}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>
   </a>
   <h1>Daniel en gráficos</h1>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Vistas">
+    <button role="tab" id="tab-cuadro" aria-selected="true" aria-controls="cuadro">Cuadro</button>
+    <button role="tab" id="tab-reyes" aria-selected="false" aria-controls="cuadro">Los dos reyes</button>
+  </nav>
   <button id="noBib" class="nobib" type="button" aria-pressed="false"
     title="Muestra también la explicación de las publicaciones de los testigos de Jehová, que no está en la Biblia">Mostrar lo que no está en la Biblia</button>
 </header>
@@ -228,6 +315,7 @@ footer a{color:inherit; text-underline-offset:2px}
 <script src="daniel.js"></script>
 <script>
 /* ===================== DANIEL EN GRÁFICOS =====================
+   Dos pestañas: el cuadro de correspondencias y «Los dos reyes» (Daniel 11:1–12:1, más abajo).
    El cuadro de correspondencias, con los datos de daniel.js:
    - Sin «Mostrar lo que no está en la Biblia»: cada profecía en su columna, con sus símbolos en el
      orden del texto, lo que dice el texto y lo que explica la propia Biblia. Las columnas no se
@@ -250,8 +338,13 @@ const deCol = c => DN_CELDAS.filter(x => x.c === c).sort((a, b) => a.o - b.o);
 const deFila = f => DN_CELDAS.filter(x => x.f === f).sort((a, b) => DN_COLUMNAS.indexOf(COL[a.c]) - DN_COLUMNAS.indexOf(COL[b.c]) || a.o - b.o);
 const GRUPOS = [['pot', 'Las siete potencias mundiales'], ['fin', 'Otros gobiernos humanos'], ['reino', 'Dios y su Reino']];
 
-// Lo elegido: {t:'s'|'f'|'c', id}
+// Lo elegido: {t:'s'|'f'|'c', id} en el cuadro; {t:'r'|'h', id} en «Los dos reyes» (un pasaje o un periodo sin rey)
 let sel = {t:'c', id:DN_COLUMNAS[0].id};
+// La pestaña ('cuadro' o 'reyes') y, en «Los dos reyes», la explicación que se ve: 'ahora' (2020) o 'antes' (1999)
+let pestana = 'cuadro', VISTA = 'ahora';
+const REY = Object.fromEntries(DN_REYES.map(x => [x.id, x]));
+DN_REYES_HUECOS.forEach((h, k) => { h.id = 'h' + (k + 1); });
+const HUECO = Object.fromEntries(DN_REYES_HUECOS.map(h => [h.id, h]));
 
 /* ---------- Referencias bíblicas (enlaces a la TNM en wol.jw.org) ---------- */
 const TNMB = (n, c, v) => `https://wol.jw.org/es/wol/b/r4/lp-s/nwt/${n}/${c}` + (v ? `#v=${n}:${c}:${v}` : '');
@@ -296,6 +389,10 @@ function pintarModo(){
   const m = $('modo');
   m.classList.toggle('con', VER_INT);
   $('noBib').setAttribute('aria-pressed', VER_INT);
+  $('tab-cuadro').setAttribute('aria-selected', pestana === 'cuadro');
+  $('tab-reyes').setAttribute('aria-selected', pestana === 'reyes');
+  $('cuadro').setAttribute('aria-label', pestana === 'reyes' ? 'Los dos reyes' : 'Cuadro de las profecías');
+  if (pestana === 'reyes') return pintarModoReyes();
   poner(m,
     el('span', {className:'ic', textContent:VER_INT ? '💡' : '📖'}),
     el('div', {}, VER_INT
@@ -319,6 +416,7 @@ function ponerInt(v){
   VER_INT = v;
   try { v ? localStorage.setItem('noBiblico', '1') : localStorage.removeItem('noBiblico'); } catch (e) {}
   if (!v && sel.t === 'f') sel = {t:'c', id:DN_COLUMNAS[0].id};   // las filas son interpretación
+  if (!v && sel.t === 'h') sel = {t:'r', id:HUECO[sel.id].tras};   // los periodos sin rey, también
   pintarTodo();
 }
 $('noBib').addEventListener('click', () => ponerInt(!VER_INT));
@@ -446,7 +544,10 @@ function fichaColumna(c){
       el('span', {className:'col-n', textContent:x.r}),
       el('span', {}, el('button', {type:'button', textContent:nombreSim(x), onclick:() => elegir({t:'s', id:x.id})}),
         VER_INT ? el('small', {textContent:x.i.c}) : x.bx ? el('small', {style:'color:var(--bib)', textContent:'📖 ' + x.bx.t}) : null)))),
-    VER_INT && c.nl ? el('div', {className:'ir'}, el('a', {href:'nueva-luz.html#t=' + c.nl, textContent:'Cómo se ha ido ajustando su explicación («Nueva luz») →'})) : null,
+    el('div', {className:'ir'},
+      c.id === 'da11' ? el('a', {href:'#reyes', textContent:'Ver el texto pasaje por pasaje («Los dos reyes») →',
+        onclick:e => { e.preventDefault(); irPestana('reyes'); }}) : null,
+      VER_INT && c.nl ? el('a', {href:'nueva-luz.html#t=' + c.nl, textContent:'Cómo se ha ido ajustando su explicación («Nueva luz») →'}) : null),
     navegar(DN_COLUMNAS, i, k => k.n, k => elegir({t:'c', id:k.id}))];
 }
 function fichaFila(f){
@@ -471,9 +572,222 @@ function pintarFicha(){
   const f = $('ficha');
   const x = sel.t === 's' ? CELDA[sel.id] : null;
   poner(f, cerrar(),
+    sel.t === 'r' ? fichaPasaje(REY[sel.id]) : sel.t === 'h' ? fichaHueco(HUECO[sel.id]) :
     sel.t === 's' ? fichaSimbolo(x) : sel.t === 'f' ? fichaFila(FIL[sel.id]) : fichaColumna(COL[sel.id]));
   f.scrollTop = 0;
 }
+
+/* ===================== LOS DOS REYES (Daniel 11:1–12:1) =====================
+   Sin la interpretación: el texto de la TNM, pasaje por pasaje, con «rey del norte» y «rey del sur»
+   resaltados. Con ella: una fila por pasaje con la cita corta, quién es cada rey según las
+   publicaciones y una barra en una línea de años comprimida; entre los pasajes, los periodos sin rey.
+   Se puede ver la explicación actual (2020) o la del libro de 1999 (VISTA). */
+const N = '▲', S = '▼';
+// El rey del norte y el rey del sur, resaltados dentro del texto bíblico
+function resaltar(t){
+  return String(t).split(/(rey del norte|rey del sur)/).map((p, k) =>
+    k % 2 ? el('span', {className:p.endsWith('norte') ? 'kn' : 'ks', textContent:p}) : p);
+}
+const VERSOS = Object.keys(DN_DA11);
+function versos(x){
+  const [i0, i1] = x.vs.map(v => VERSOS.indexOf(v));
+  return VERSOS.slice(i0, i1 + 1).flatMap(v => [el('sup', {textContent:v.split(':')[1]}), resaltar(DN_DA11[v]), ' ']);
+}
+const ident = x => VISTA === 'antes' && x.antes ? x.antes : x.i;
+const huecosTras = id => DN_REYES_HUECOS.filter(h => h.tras === id && (!h.modo || h.modo === VISTA));
+// Todo lo que se ve, en orden: los pasajes y, con la interpretación, los periodos sin rey
+const orden = () => DN_REYES.flatMap(x => [{t:'r', id:x.id}, ...(VER_INT ? huecosTras(x.id).map(h => ({t:'h', id:h.id})) : [])]);
+
+/* ---------- Fechas ---------- */
+const anoTxt = y => y < 0 ? `${-y} a.e.c.` : y < 1000 ? `${y} e.c.` : String(y);
+function fechaTxt(d){
+  if (d.fecha) return d.fecha;
+  const c = d.aprox ? 'c. ' : '';
+  if (d.de == null) return 'En el futuro';
+  if (d.a == null) return `Desde ${c}${anoTxt(d.de)}` + (d.fut ? ' hasta Armagedón' : '');
+  if (d.a < 0) return `${c}${-d.de}–${-d.a} a.e.c.`;
+  if (d.de < 0) return `${c}${-d.de} a.e.c.–${anoTxt(d.a)}`;
+  if (d.a < 1000) return `${c}${d.de}–${d.a} e.c.`;
+  return `${c}${anoTxt(d.de)}–${d.a}`;
+}
+
+/* ---------- La línea de años ----------
+   Una escala por tramos: [desde, hasta, ancho en %]. Los años de Persia (antes de Alejandro) van más
+   apretados, el cuarto tramo es el corte de los siglos sin reyes (300-1850) y el último, el futuro. */
+const HOY = new Date().getFullYear();
+const EJE = [[-545, -340, 9], [-340, 0, 27], [0, 300, 11], [300, 1850, 4], [1850, HOY + 4, 40], [HOY + 4, HOY + 30, 9]];
+const FUT = 100 - EJE[EJE.length - 1][2];
+function xpos(y){
+  let x = 0;
+  for (const [a, b, w] of EJE){ if (y <= b) return x + Math.max(0, y - a) / (b - a) * w; x += w; }
+  return 100;
+}
+const MARCAS = [[-539, '539 a.e.c.', 'izq'], [-200, '200 a.e.c.'], [0, '1 e.c.'], [300, '300', 'menor'],
+  [1871, '1871'], [1914, '1914', 'menor'], [1945, '1945'], [1991, '1991', 'menor']];
+const pct = v => v.toFixed(2) + '%';
+function fondoGantt(){
+  return [
+    MARCAS.map(([y]) => el('span', {className:'linea', style:`left:${pct(xpos(y))}`})),
+    el('span', {className:'corte', style:`left:${pct(xpos(300))}; width:${pct(xpos(1850) - xpos(300))}`}),
+    el('span', {className:'fut', style:`left:${pct(FUT)}`}),
+    el('span', {className:'hoy', style:`left:${pct(xpos(HOY))}`, title:`Hoy (${HOY})`})];
+}
+function eje(){
+  return el('div', {className:'eje', ariaHidden:'true'},
+    el('span', {className:'corte', style:`left:${pct(xpos(300))}; width:${pct(xpos(1850) - xpos(300))}`, title:'Los siglos sin rey del norte ni rey del sur, comprimidos'}),
+    MARCAS.map(([y, t, c]) => el('span', {className:c || '', style:`left:${pct(xpos(y))}`, textContent:t})),
+    el('span', {style:`left:${pct(xpos(HOY))}`, textContent:'Hoy'}),
+    el('span', {className:'menor', style:`left:${pct((FUT + 100) / 2 + 1)}`, textContent:'Futuro'}));
+}
+// Una barra: d tiene de, a, fut y aprox; carril 'n', 's' u 'o' (el pasaje no habla de los dos reyes)
+function barra(d, carril, titulo, hueco = false){
+  const x0 = d.de == null ? FUT + 1 : xpos(d.de);
+  const x1 = d.fut ? 100 : d.a == null ? xpos(HOY) : xpos(d.a);
+  // Aproximada: se difumina por los dos lados, o solo al principio si llega hasta hoy o al futuro
+  const aprox = !d.aprox ? '' : hueco || d.a == null || d.fut ? ' aprox ini' : ' aprox';
+  return el('span', {className:`barra ${carril}` + (hueco ? ' h' : '') + aprox,
+    style:`left:${pct(x0)}; width:${pct(Math.max(x1 - x0, .6))}`, title:titulo});
+}
+function ganttPasaje(x){
+  const d = ident(x), f = fechaTxt(d);
+  return el('div', {className:'gantt'}, fondoGantt(),
+    d.norte ? barra(d, 'n', `${N} Rey del norte: ${d.norte} · ${f}`) : null,
+    d.sur ? barra(d, 's', `${S} Rey del sur: ${d.sur} · ${f}`) : null,
+    !d.norte && !d.sur ? barra(d, 'o', `${d.otro} · ${f}`) : null);
+}
+function ganttHueco(h){
+  const t = `${h.n} · ${fechaTxt(h)}`;
+  return el('div', {className:'gantt'}, fondoGantt(),
+    h.sin !== 'sur' ? barra(h, 'n', t, true) : null,
+    h.sin !== 'norte' ? barra(h, 's', t, true) : null);
+}
+
+/* ---------- La vista ---------- */
+function pintarModoReyes(){
+  poner($('modo'),
+    el('span', {className:'ic', textContent:VER_INT ? '💡' : '📖'}),
+    el('div', {}, VER_INT
+      ? [el('p', {}, el('b', {textContent:'Ves también la interpretación de las publicaciones, que no está en la Biblia.'})),
+         el('p', {}, 'Quién es el rey del norte y el rey del sur en cada pasaje, y cuándo, según las publicaciones de los testigos de Jehová. Puedes ver la explicación actual (La Atalaya de mayo de 2020) o la del libro «Prestemos atención a las profecías de Daniel» (1999). ',
+           el('button', {type:'button', textContent:'Ver solo lo que dice la Biblia', onclick:() => ponerInt(false)}))]
+      : [el('p', {}, el('b', {textContent:'Ves solo lo que dice la Biblia: Daniel 11:1–12:1, pasaje por pasaje.'})),
+         el('p', {}, 'El ángel habla de «el rey del norte» y de «el rey del sur», pero no dice quiénes son: solo nombra a Persia y a Grecia (Da 11:2). Quién es cada rey, y cuándo, es interpretación de las publicaciones.'),
+         el('button', {type:'button', className:'activar', textContent:'Mostrar quién es cada rey', onclick:() => ponerInt(true)})]));
+  $('ayuda').textContent = VER_INT
+    ? 'Toca un pasaje para leerlo completo y ver lo que pasó. Los marcados con 🔄 se explicaban de otra manera en 1999. La línea de años está comprimida: los siglos sin reyes ocupan poco.'
+    : 'Toca un pasaje para verlo en la ficha.';
+  poner($('leyenda'),
+    el('span', {}, el('span', {className:'muestra bib'}), 'Lo que dice la Biblia'),
+    el('span', {}, el('span', {className:'kn', textContent:N}), el('span', {className:'kn', textContent:'rey del norte'})),
+    el('span', {}, el('span', {className:'ks', textContent:S}), el('span', {className:'ks', textContent:'rey del sur'})),
+    VER_INT ? [
+      el('span', {}, el('span', {className:'muestra int'}), 'Según las publicaciones (no está en la Biblia)'),
+      el('span', {}, el('span', {className:'rayas'}), 'Sin rey, o el libro no dice cuál'),
+      el('span', {}, el('span', {className:'difuso'}), 'Fecha aproximada')] : null);
+}
+function pintarVista(){
+  return el('div', {className:'vista'},
+    el('span', {className:'seg', role:'group', ariaLabel:'Qué explicación ver'},
+      el('button', {type:'button', ariaPressed:String(VISTA === 'ahora'), textContent:'Ahora (2020)', onclick:() => ponerVista('ahora')}),
+      el('button', {type:'button', ariaPressed:String(VISTA === 'antes'), textContent:'Antes (1999)', onclick:() => ponerVista('antes')})),
+    el('span', {className:'nota', textContent:VISTA === 'antes'
+      ? 'Así lo explicaba el libro de Daniel (1999). Las filas marcadas son las que cambiaron.'
+      : 'La explicación actual, sobre todo de La Atalaya de mayo de 2020.'}));
+}
+function ponerVista(v){
+  VISTA = v;
+  if (sel.t === 'h' && HUECO[sel.id].modo && HUECO[sel.id].modo !== v) sel = {t:'r', id:HUECO[sel.id].tras};
+  elegir(sel, false);
+}
+function filaPasaje(x){
+  const d = ident(x);
+  const nombre = (k, marca, clase) => d[k] ? el('span', {className:clase}, `${marca} ${d[k]}`,
+    d.ded && d.ded.q === k ? el('small', {textContent:' (deducción)'}) : null) : null;
+  return el('button', {type:'button', className:'fila' + (VISTA === 'antes' && x.antes ? ' otra' : '') + (sel.t === 'r' && sel.id === x.id ? ' sel' : ''),
+      id:'f-' + x.id, onclick:() => elegir({t:'r', id:x.id})},
+    el('span', {},
+      el('span', {className:'r', textContent:x.r}),
+      x.antes ? el('span', {className:'giro', textContent:'🔄', title:'El libro de 1999 lo explicaba de otra manera'}) : null,
+      el('span', {className:'b'}, resaltar(x.b))),
+    el('span', {className:'quien'},
+      nombre('norte', N, 'kn'), nombre('sur', S, 'ks'),
+      !d.norte && !d.sur ? el('span', {className:'ko', textContent:d.otro}) : null,
+      el('span', {className:'fecha', textContent:fechaTxt(d)})),
+    ganttPasaje(x));
+}
+function filaHueco(h){
+  return el('button', {type:'button', className:'fila hueco' + (sel.t === 'h' && sel.id === h.id ? ' sel' : ''),
+      id:'f-' + h.id, onclick:() => elegir({t:'h', id:h.id})},
+    el('span', {className:'que'}, el('b', {textContent:h.n}), ' · ' + fechaTxt(h)),
+    ganttHueco(h));
+}
+function pintarReyes(){
+  if (!VER_INT)
+    return el('ol', {className:'pasajes'}, DN_REYES.map(x => el('li', {},
+      el('button', {type:'button', className:'pasaje' + (sel.t === 'r' && sel.id === x.id ? ' sel' : ''), id:'f-' + x.id,
+          onclick:() => elegir({t:'r', id:x.id})},
+        el('span', {className:'r', textContent:x.r}), el('p', {className:'texto'}, versos(x))))));
+  return [pintarVista(),
+    el('div', {className:'reyes'},
+      el('div', {className:'cab-r'},
+        el('span', {className:'t-col', textContent:'El texto'}), el('span', {className:'t-col', textContent:'Quién es'}), eje()),
+      DN_REYES.map(x => [filaPasaje(x), huecosTras(x.id).map(filaHueco)]))];
+}
+
+/* ---------- Fichas ---------- */
+const enlaceFuente = d => el('p', {className:'fuente'}, 'Fuente: ', el('a', {href:enlaceWol(String(d.u)), target:'_blank', rel:'noopener', textContent:d.f}));
+function cajaExplicacion(x, cual){
+  const d = cual === 'antes' ? x.antes : x.i;
+  const titulo = cual === 'antes' ? '🔄 Antes: el libro de Daniel (1999)' : x.antes ? '💡 Ahora: según las publicaciones' : '💡 Según las publicaciones';
+  return caja('int', titulo,
+    el('ul', {className:'quienes'},
+      d.norte ? el('li', {}, el('span', {className:'kn', textContent:`${N} Rey del norte: `}), d.norte, d.ded && d.ded.q === 'norte' ? ' (deducción)' : '') : null,
+      d.sur ? el('li', {}, el('span', {className:'ks', textContent:`${S} Rey del sur: `}), d.sur, d.ded && d.ded.q === 'sur' ? ' (deducción)' : '') : null,
+      !d.norte && !d.sur ? el('li', {}, el('b', {textContent:'De quién habla: '}), d.otro) : null,
+      el('li', {}, el('b', {textContent:'Cuándo: '}), fechaTxt(d))),
+    d.ded ? el('p', {className:'ded'}, el('b', {textContent:'Deducción: '}), enlazar(d.ded.t)) : null,
+    d.t ? el('p', {}, enlazar(d.t)) : null,
+    d.cambio ? el('p', {className:'ajuste'}, el('b', {textContent:'Ajuste: '}), enlazar(d.cambio)) : null,
+    d.f ? enlaceFuente(d) : null);
+}
+function navegarReyes(){
+  const lista = orden(), i = lista.findIndex(s => s.t === sel.t && s.id === sel.id);
+  const nombre = s => s.t === 'r' ? REY[s.id].r : fechaTxt(HUECO[s.id]);
+  return navegar(lista, i, nombre, s => elegir(s));
+}
+function fichaPasaje(x){
+  const cap = x.vs[0].split(':')[0];
+  const explicaciones = VISTA === 'antes' && x.antes ? ['antes', 'ahora'] : x.antes ? ['ahora', 'antes'] : ['ahora'];
+  return [
+    el('p', {className:'sup'}, el('button', {type:'button', textContent:'Daniel 11', onclick:() => irPestana('cuadro', {t:'c', id:'da11'})}),
+      ' · El rey del norte y el rey del sur'),
+    el('h2', {textContent:x.r.replace(/^Da /, 'Daniel ')}),
+    caja('bib', '📖 Lo que dice el texto', el('p', {className:'texto'}, versos(x)),
+      el('p', {className:'fuente'}, 'Léelo en la Traducción del Nuevo Mundo: ', enlaceRef('Da', +cap, +x.vs[0].split(':')[1], `Daniel ${cap}`))),
+    VER_INT ? [
+      explicaciones.map(c => cajaExplicacion(x, c)),
+      x.s99 ? caja('int s99', '📕 Solo lo explica el libro de Daniel (1999)', el('p', {}, enlazar(x.s99.t)),
+        el('p', {className:'fuente'}, 'Las publicaciones más recientes no explican esta parte. ', enlaceFuente(x.s99))) : null,
+      el('div', {className:'ir'}, el('a', {href:'nueva-luz.html#t=reyes', textContent:'Cómo se ha ido ajustando su explicación («Nueva luz») →'}))] : null,
+    navegarReyes()];
+}
+function fichaHueco(h){
+  return [
+    el('p', {className:'sup', textContent:'Los dos reyes · ' + (h.modo === 'antes' ? 'según el libro de Daniel (1999)' : h.modo === 'ahora' ? 'según la explicación actual' : 'según las publicaciones')}),
+    el('h2', {textContent:h.n}),
+    el('p', {className:'sup', textContent:fechaTxt(h)}),
+    cajaInt(h),
+    navegarReyes()];
+}
+function irPestana(p, s){
+  pestana = p;
+  sel = s || (p === 'reyes' ? {t:'r', id:DN_REYES[0].id} : {t:'c', id:DN_COLUMNAS[0].id});
+  pintarModo();
+  elegir(sel, !!s);
+  if (!s){ history.replaceState(null, '', p === 'reyes' ? '#reyes' : location.pathname + location.search); scrollTo(0, 0); }
+}
+$('tab-cuadro').addEventListener('click', () => pestana !== 'cuadro' && irPestana('cuadro'));
+$('tab-reyes').addEventListener('click', () => pestana !== 'reyes' && irPestana('reyes'));
 
 /* ---------- Elegir, abrir y cerrar ---------- */
 const LATERAL = matchMedia('(min-width: 1280px)');
@@ -484,13 +798,13 @@ addEventListener('keydown', e => { if (e.key === 'Escape') cerrarFicha(); });
 
 function elegir(s, abrir = true){
   sel = s;
-  history.replaceState(null, '', '#' + {s:'s', f:'f', c:'c'}[s.t] + '=' + s.id);
+  history.replaceState(null, '', '#' + s.t + '=' + s.id + ('rh'.includes(s.t) && VISTA === 'antes' ? '&v=antes' : ''));
   pintarCuadroYMarcas();
   pintarFicha();
   if (abrir) abrirFicha();
 }
 function pintarCuadroYMarcas(){
-  poner($('cuadro'), VER_INT ? pintarCuadro() : pintarColumnas());
+  poner($('cuadro'), pestana === 'reyes' ? pintarReyes() : VER_INT ? pintarCuadro() : pintarColumnas());
 }
 
 function pintarTodo(){
@@ -498,7 +812,7 @@ function pintarTodo(){
   pintarCuadroYMarcas();
   pintarFicha();
 }
-ANCHO.addEventListener('change', () => { if (VER_INT){ pintarModo(); pintarCuadroYMarcas(); } });
+ANCHO.addEventListener('change', () => { if (VER_INT && pestana === 'cuadro'){ pintarModo(); pintarCuadroYMarcas(); } });
 LATERAL.addEventListener('change', () => { if (LATERAL.matches) $('velo').hidden = true; });
 
 const ponerCab = () => document.documentElement.style.setProperty('--head', $('head').offsetHeight + 'px');
@@ -507,12 +821,21 @@ addEventListener('resize', ponerCab);
 (function leerHash(){
   const h = new URLSearchParams(location.hash.slice(1));
   let abrir = false;
-  if (h.get('s') && CELDA[h.get('s')]) { sel = {t:'s', id:h.get('s')}; abrir = true; }
+  if (h.get('v') === 'antes') VISTA = 'antes';
+  if (h.has('reyes')) pestana = 'reyes', sel = {t:'r', id:DN_REYES[0].id};
+  else if (h.get('r') && REY[h.get('r')]) { pestana = 'reyes'; sel = {t:'r', id:h.get('r')}; abrir = true; }
+  else if (h.get('h') && HUECO[h.get('h')] && VER_INT) { pestana = 'reyes'; sel = {t:'h', id:h.get('h')}; abrir = true; }
+  else if (h.get('s') && CELDA[h.get('s')]) { sel = {t:'s', id:h.get('s')}; abrir = true; }
   else if (h.get('f') && FIL[h.get('f')] && VER_INT) { sel = {t:'f', id:h.get('f')}; abrir = true; }
   else if (h.get('c') && COL[h.get('c')]) { sel = {t:'c', id:h.get('c')}; abrir = true; }
   ponerCab();
   pintarTodo();
+  ponerCab();   // las pestañas pueden cambiar el alto de la cabecera
   if (abrir) abrirFicha();
+  if (abrir && pestana === 'reyes'){
+    const fila = $('f-' + sel.id);
+    if (fila) fila.scrollIntoView({block:'center'});
+  }
 })();
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:'){

@@ -1,7 +1,7 @@
 # «Daniel en gráficos»: lo que falta
 
-Estado al 5 de diciembre de 2026 (commit 08b2a49): está hecho el **cuadro de correspondencias**
-(`daniel.html`, `daniel.js`, `herramientas/validar-daniel.cjs`):
+Estado al 5 de diciembre de 2026: están hechos el **cuadro de correspondencias** (commit 08b2a49) y la
+pestaña **«Los dos reyes»** (`daniel.html`, `daniel.js`, `herramientas/validar-daniel.cjs`). El cuadro tiene:
 
 - 5 columnas: Daniel 2, 7, 8, 11 (con 12:1) y Apocalipsis 13 y 17.
 - 11 filas: las 7 potencias, todos los gobiernos, los reyes del norte, la ONU y Dios y su Reino.
@@ -9,52 +9,27 @@ Estado al 5 de diciembre de 2026 (commit 08b2a49): está hecho el **cuadro de co
 
 Lo siguiente, en este orden:
 
-## 1. Pestaña «Los dos reyes» (lo próximo)
+## 1. Pestaña «Los dos reyes» (hecha)
 
-**Idea.** Daniel 11:1–12:1 en dos carriles sobre una línea de años: el rey del norte arriba y el
-rey del sur abajo. Se dibujan los tramos del texto y los periodos sin rey. Al tocar un tramo se
-abre una ficha con:
+Hecha el 5 de diciembre de 2026: Daniel 11:1–12:1 en 22 pasajes (`DN_REYES`, con el texto de la TNM
+en `DN_DA11`) y 6 periodos sin rey (`DN_REYES_HUECOS`), con la explicación actual y la del libro de
+1999 («Ahora» y «Antes»). Las 7 dudas se resolvieron así, de acuerdo con el usuario:
 
-- los versículos y la cita de la TNM;
-- quién es cada rey según las publicaciones;
-- lo que pasó;
-- la fuente y, si lo hay, el ajuste de 2020.
+1. Periodo sin rey del sur (30 a.e.c.–1870): con una nota que dice que sale de juntar el libro de 1999
+   y *La Atalaya* de mayo de 2020.
+2. Periodo sin rey del norte: «Del siglo II a 1871», con el comienzo difuminado.
+3. Fechas que no dan las publicaciones (Augusto desde 30 a.e.c., Da 11:10-12 desde 223 a.e.c., Da
+   11:13-19 desde 201 a.e.c.): aproximadas, y el texto explica de dónde salen.
+4. Da 11:40-43 desde c. 1991, con la explicación.
+5. Da 11:31b: la Unión Soviética, marcada como deducción (`ded`).
+6. Da 11:41b-43: pasaje aparte con la explicación del libro de 1999 («Solo lo explica el libro de
+   Daniel (1999)», `s99`).
+7. Informes de Da 11:44: *La Atalaya* de mayo de 2020 (art. 20, párr. 14 y 15) sí da una posibilidad
+   (el severo mensaje de condena, el granizo de Ap 16:21); la de 1999 va en «Antes».
 
-Sin «Mostrar lo que no está en la Biblia», solo se ve el texto por tramos (lo que dice cada pasaje
-del rey del norte y del rey del sur), sin identidades ni años. Con la pestaña habrá que añadir las
-pestañas en la cabecera de `daniel.html` (como en `nueva-luz.html`).
-
-**Datos.** Están en [daniel-dos-reyes-borrador.js](daniel-dos-reyes-borrador.js): 21 tramos y 3
-periodos sin rey. Las citas de la TNM están comprobadas. Hay que pasarlos a `daniel.js` (por ejemplo,
-como `DN_REYES`), ampliar el validador y describirlo en `AGENTS.md`.
-
-**Dudas por decidir con el usuario antes de programar:**
-
-1. **Periodo sin rey del sur (30 a.e.c.–1870).** Junta dos publicaciones; ninguna lo dice de una
-   vez. El libro de Daniel (1999) dice que Egipto deja de ser el rey del sur en 30 a.e.c. y pone
-   después a Zenobia (siglo III). *La Atalaya* de mayo de 2020 quita a Zenobia y dice que entre el
-   siglo II y finales del XIX no hubo reyes.
-2. **Inicio del periodo sin rey del norte.** Se puso el año 100, marcado como aproximado. Las
-   publicaciones solo dicen «en algún momento del siglo segundo», y el libro todavía contaba como
-   rey del norte a los sucesores de Tiberio hasta Adriano (murió en 138).
-3. **Fechas que no dan las publicaciones:**
-   - Augusto como rey del norte desde 30 a.e.c. (aproximado: es el año en que Egipto pasa a Roma).
-   - Da 11:10-12 desde 223 a.e.c., el comienzo del reinado de Antíoco III según *Perspicacia*,
-     «Frigia».
-   - Da 11:13-19 desde 201 a.e.c., deducido de «dieciséis años o más» después de Rafia (217 a.e.c.).
-4. **Da 11:40-43 desde 1991 (aproximado).** *La Atalaya* de mayo de 2020 (art. 19, párr. 3) dice
-   que Da 11:40–12:1 trata del periodo que empieza en la década de 1990. Pero el art. 20, párr. 5,
-   lo llama «visión general del tiempo del fin», con ejemplos de los nazis y de la Unión Soviética.
-5. **Da 11:31b.** Que el rey del norte de 1945 fuera la Unión Soviética se deduce del gráfico de
-   2020 («En 1945») y del libro (fue miembro fundador de la ONU). El texto de 2020 solo dice que los
-   dos reyes «cooperaron».
-6. **Da 11:41b-43** (Edom, Moab y Ammón; Egipto, los libios y los etíopes). Solo los explica el libro
-   de 1999 (cap. 16, párr. 17-19), no *La Atalaya* de 2020, así que se dejaron fuera. Decidir si se
-   ponen como «según el libro de 1999».
-7. **Da 11:44, 45, «informes desde el naciente».** El libro decía que podían ser Jehová poniendo en
-   el corazón de los gobernantes destruir a Babilonia la Grande. Desde *La Atalaya* de noviembre de
-   2025, lo que Dios les pone en el corazón (Ap 17:17) es darle su autoridad a la bestia. Buscar si
-   alguna publicación reciente explica esos informes.
+Ideas para más adelante: que las filas sin cambio también muestren en «Antes» el vocabulario del libro
+(«bloque comunista», «potencia angloamericana»), y enlazar cada rey con su potencia en la línea de
+tiempo.
 
 ## 2. Conexiones entre las profecías
 

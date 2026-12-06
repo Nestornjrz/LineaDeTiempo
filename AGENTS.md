@@ -181,7 +181,14 @@ se marca como tal y no se mezcla con lo bíblico:
     gobiernos. Usa la explicación más reciente (La Atalaya del 15 de junio de 2012 para la estatua y
     la de mayo de 2020 para el rey del norte) y el vocabulario de la TNM actual («estatua», «bestia
     salvaje», «macho de las cabras»). Lo que diga de un símbolo de Apocalipsis (`ap`) debe coincidir
-    con `apocalipsis.js`, y lo de las potencias, con `datos.js`. Después de cambiar `daniel.js`,
+    con `apocalipsis.js`, y lo de las potencias, con `datos.js`.
+    La pestaña «Los dos reyes» es Daniel 11:1–12:1 pasaje por pasaje (`DN_REYES`, con el texto de la
+    TNM en `DN_DA11`). Sin «Mostrar lo que no está en la Biblia», solo se ve el texto, con «rey del
+    norte» y «rey del sur» resaltados. Con esa opción, cada pasaje lleva quién es cada rey y cuándo
+    (`i`), con una barra en una línea de años comprimida, y entre los pasajes van los periodos sin rey
+    (`DN_REYES_HUECOS`). Se puede ver la explicación actual (*La Atalaya* de mayo de 2020) o la del
+    libro de 1999 (`antes`, filas con 🔄); lo que solo explica ese libro va en `s99`, y una
+    identificación que se deduce y no lo dicen las publicaciones lleva `ded`. Después de cambiar `daniel.js`,
     ejecuta `node herramientas/validar-daniel.cjs`.
   - `datos.js`: los datos que comparten las secciones (`CATS`, `GRUPOS`,
     `PEOPLE`, `JUICIO`, `EVENTS` y `JW`). Cada entrada de `PEOPLE` tiene un `id`

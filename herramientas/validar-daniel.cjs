@@ -4,12 +4,14 @@
 // bíblicas (libro, capítulo y versículo), que lo bíblico (s, b, bx) no lleve interpretación de las
 // publicaciones (que va siempre en «i», con su fuente), y los enlaces a las otras secciones: las
 // potencias de datos.js, los símbolos de apocalipsis.js y los temas de nueva-luz.js.
+// En «Los dos reyes» (DN_DA11, DN_REYES y DN_REYES_HUECOS) comprueba que los pasajes cubran Daniel
+// 11:1–12:1 en orden, que cada cita corta esté literalmente en el texto de la TNM, y las fechas.
 // Termina con código 1 si encuentra errores.
 const fs = require('fs');
 const path = require('path');
 
 const leer = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS} = new Function(leer('daniel.js') + '\nreturn {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS};')();
+const {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_DA11, DN_REYES, DN_REYES_HUECOS} = new Function(leer('daniel.js') + '\nreturn {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_DA11, DN_REYES, DN_REYES_HUECOS};')();
 const {PEOPLE} = new Function(leer('datos.js') + '\nreturn {PEOPLE};')();
 const AP = new Function(leer('apocalipsis.js') + '\nreturn {LIBROS, SIMBOLOS, AP_CAPS};')();
 const {NUEVA_LUZ} = new Function(leer('nueva-luz.js') + '\nreturn {NUEVA_LUZ};')();
@@ -184,7 +186,83 @@ for (const c of DN_COLUMNAS){
   });
 }
 
+// ---------- Los dos reyes: Daniel 11:1–12:1 ----------
+const VERSOS = Object.keys(DN_DA11);
+const esperados = [...Array(45)].map((_, k) => `11:${k + 1}`).concat('12:1');
+if (VERSOS.join() !== esperados.join()) error('DN_DA11: tiene que tener los versículos 11:1 a 11:45 y 12:1, en orden');
+for (const [k, t] of Object.entries(DN_DA11)){
+  if (!t || t.length < 20) error(`DN_DA11 ${k}: el texto está vacío o cortado`);
+  if (/[<>*+]|&[a-z]+;/.test(t)) error(`DN_DA11 ${k}: el texto tiene restos de HTML, notas o referencias`);
+}
+// Lo que va entre «» tiene que estar, palabra por palabra, en los versículos del pasaje («…» separa trozos)
+const normal = t => t.replace(/[”“"]/g, '').replace(/\s+/g, ' ').toLowerCase();
+function literal(b, texto, quien){
+  for (const cita of String(b).matchAll(/«([^»]+)»/g))
+    for (const trozo of cita[1].split('…').map(x => x.trim()).filter(Boolean))
+      if (!normal(texto).includes(normal(trozo))) error(`${quien}: «${trozo}» no está literalmente en el texto de la TNM del pasaje`);
+}
+const ANO = v => v === null || (Number.isInteger(v) && v !== 0 && v >= -600 && v <= 2100);
+function identidad(x, quien, esAntes){
+  for (const k of ['norte', 'sur']) if (!(k in x)) error(`${quien}: falta ${k} (null si no hay)`);
+    else if (x[k] !== null && (typeof x[k] !== 'string' || !x[k].trim())) error(`${quien}: ${k} debe ser un nombre o null`);
+  if (!x.norte && !x.sur && !x.otro) error(`${quien}: si no hay rey del norte ni del sur, otro dice de quién habla el pasaje`);
+  for (const k of ['de', 'a']) if (!(k in x)) error(`${quien}: falta ${k} (null si no hay)`); else if (!ANO(x[k])) error(`${quien}: ${k} = ${x[k]} no es un año válido`);
+  if (x.de == null && !x.fut) error(`${quien}: sin fecha de inicio (de), tiene que ser futuro (fut)`);
+  if (x.de != null && x.a != null && x.a < x.de) error(`${quien}: termina (${x.a}) antes de empezar (${x.de})`);
+  if (x.ded && (!['norte', 'sur'].includes(x.ded.q) || !x.ded.t)) error(`${quien}: ded tiene que ser {q:'norte'|'sur', t}`);
+  if (x.ded && !x[x.ded.q]) error(`${quien}: la deducción (ded) es de ${x.ded.q}, que no tiene nombre`);
+  if (x.t || !esAntes) interpretacion({t:x.t, f:x.f, u:x.u, cambio:x.cambio}, quien, false);
+  else if (x.f || x.u) error(`${quien}: tiene fuente pero no texto (t)`);
+  const permitidos = new Set(['norte', 'sur', 'otro', 'de', 'a', 'fut', 'aprox', 'fecha', 'ded', 't', 'f', 'u', 'cambio']);
+  for (const campo of Object.keys(x)) if (!permitidos.has(campo)) aviso(`${quien}: el campo «${campo}» no se usa`);
+  if (esAntes && (x.ded || x.cambio)) error(`${quien}: lo de 1999 (antes) no lleva ded ni cambio`);
+}
+const REYES = new Map();
+let fin = -1;
+DN_REYES.forEach((x, k) => {
+  const q = `pasaje ${x.id || k}`;
+  if (!idValido(x.id) || !/^da1[12]-\d+[ab]?$/.test(x.id)) error(`${q}: el id debe ser como 'da11-5' o 'da11-30b'`);
+  if (REYES.has(x.id)) error(`${q}: el id está repetido`);
+  REYES.set(x.id, x);
+  const m = String(x.r).match(/^Da (\d+):(\d+)([ab])?(?:(?:-|, )(\d+)([ab])?)?$/);
+  if (!m) error(`${q}: no entiendo la referencia «${x.r}»`);
+  else referencias(x.r.replace(/(\d)[ab]\b/g, '$1'), q);
+  if (!Array.isArray(x.vs) || x.vs.length !== 2 || !x.vs.every(v => v in DN_DA11)) return error(`${q}: vs tiene que ser [primer, último] versículo de DN_DA11`);
+  const [i0, i1] = x.vs.map(v => VERSOS.indexOf(v));
+  if (i1 < i0) error(`${q}: vs va al revés`);
+  if (m){
+    const c = m[1], v0 = m[2], v1 = m[4] || m[2];
+    if (x.vs[0] !== `${c}:${v0}` || x.vs[1] !== `${c}:${v1}`) error(`${q}: vs (${x.vs}) no coincide con r (${x.r})`);
+    // Los pasajes siguen el texto: empiezan donde terminó el anterior (o en el mismo versículo, si es una parte «b»)
+    const empiezaEnB = m[3] === 'b';
+    if (empiezaEnB ? i0 !== fin : i0 !== fin + 1) error(`${q}: no sigue al pasaje anterior (hay un hueco o se repite un versículo)`);
+    fin = i1;
+  }
+  const texto = VERSOS.slice(i0, i1 + 1).map(v => DN_DA11[v]).join(' ');
+  biblico(x.b, q + ' (b)');
+  literal(x.b, texto, q + ' (b)');
+  if (!x.i) error(`${q}: falta la explicación actual (i)`); else identidad(x.i, q + ' (i)', false);
+  if (x.antes){
+    identidad(x.antes, q + ' (antes)', true);
+    if (!x.antes.t && !x.s99) error(`${q} (antes): falta lo que decía el libro (t)`);
+    if (x.antes.u && !/^110199903\d$/.test(String(x.antes.u))) aviso(`${q} (antes): el enlace no es un capítulo del libro de Daniel`);
+  }
+  if (x.s99) interpretacion(x.s99, q + ' (s99)', false);
+  for (const campo of Object.keys(x)) if (!['id', 'r', 'vs', 'b', 'i', 'antes', 's99'].includes(campo)) aviso(`${q}: el campo «${campo}» no se usa`);
+});
+if (fin !== VERSOS.length - 1) error('DN_REYES: los pasajes no llegan hasta Da 12:1');
+DN_REYES_HUECOS.forEach((h, k) => {
+  const q = `hueco ${k + 1} (tras ${h.tras})`;
+  if (!REYES.has(h.tras)) error(`${q}: el pasaje «${h.tras}» no existe`);
+  if (!['norte', 'sur', 'ambos'].includes(h.sin)) error(`${q}: sin tiene que ser norte, sur o ambos`);
+  if (h.modo != null && !['ahora', 'antes'].includes(h.modo)) error(`${q}: modo tiene que ser ahora o antes`);
+  if (!['sin', 'calla'].includes(h.tipo)) error(`${q}: tipo tiene que ser sin o calla`);
+  if (!h.n) error(`${q}: falta el título (n)`);
+  if (!ANO(h.de) || !ANO(h.a) || h.de == null || h.a == null || h.a <= h.de) error(`${q}: las fechas (de, a) no son válidas`);
+  interpretacion(h, q, false);
+});
+
 for (const a of avisos) console.log('Aviso: ' + a);
 for (const e of errores) console.log('ERROR: ' + e);
-console.log(`\n${DN_COLUMNAS.length} columnas, ${DN_FILAS.length} filas, ${DN_CELDAS.length} símbolos. ${errores.length} errores, ${avisos.length} avisos.`);
+console.log(`\n${DN_COLUMNAS.length} columnas, ${DN_FILAS.length} filas, ${DN_CELDAS.length} símbolos, ${DN_REYES.length} pasajes de Daniel 11 y ${DN_REYES_HUECOS.length} periodos sin rey. ${errores.length} errores, ${avisos.length} avisos.`);
 process.exit(errores.length ? 1 : 0);

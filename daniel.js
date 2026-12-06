@@ -51,6 +51,8 @@
      ap      opcional: id del símbolo en apocalipsis.js (enlace a «Apocalipsis en gráficos»).
      nl      opcional: id del tema de nueva-luz.js, si no es el de la columna.
 
+   «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS) se explica más abajo, sobre sus datos.
+
    Después de cambiar este archivo, ejecuta: node herramientas/validar-daniel.cjs */
 
 const DN_LIBROS = {
@@ -383,4 +385,266 @@ const DN_CELDAS = [
    i:{c:'Jesucristo, el Rey del Reino de Dios',
       t:'El Cordero es Jesucristo. Los 10 cuernos se oponen a él porque quieren conservar su soberanía en vez de aceptar el Reino de Dios. Como no pueden alcanzarlo en el cielo, atacan a sus hermanos ungidos que siguen en la Tierra; pero el Cordero los vencerá, y con él vencerán «los que son llamados, escogidos y fieles», los ungidos, al mantenerse íntegros. Es lo mismo que anuncia Daniel 2:44: el Reino de Dios hará añicos a esos reinos.',
       f:'Apocalipsis... ¡se acerca su magnífica culminación!, cap. 35, párr. 13 y 14', u:'1101988035'}},
+];
+
+/* ===================== LOS DOS REYES (Daniel 11:1–12:1) =====================
+   La pestaña «Los dos reyes» de daniel.html: el texto de Daniel 11:1–12:1 por pasajes, en el orden
+   del texto, y, con «Mostrar lo que no está en la Biblia», quién es cada rey según las publicaciones
+   y cuándo, en una línea de años. Se puede ver la explicación actual (La Atalaya de mayo de 2020) o
+   la del libro «Prestemos atención a las profecías de Daniel» (1999).
+
+   DN_DA11     el texto de Daniel 11:1–12:1 en la TNM (2019), versículo por versículo ('11:1'…'12:1'),
+               copiado de wol.jw.org sin las notas ni las referencias. Bíblico.
+
+   DN_REYES    los pasajes, en el orden del texto:
+     id      'da11-5', 'da11-30b'… (estable).
+     r       los versículos («Da 11:29, 30a»; a y b son la primera y la segunda parte del versículo).
+     vs      [primer versículo, último versículo] de DN_DA11 que se muestran completos.
+     b       una cita literal y corta del pasaje, entre «» (bíblico; tiene que estar en DN_DA11).
+     i       la explicación actual de las publicaciones:
+             norte, sur  quién es el rey del norte y el del sur en el pasaje (null si no hay).
+             otro        si el pasaje no habla de los dos reyes, de quién habla (Darío, Alejandro…).
+             de, a       años con signo (negativo = a.e.c.). a: null = hasta hoy. de: null = en el futuro.
+             fut         true si llega al futuro (Armagedón).
+             aprox       alguna de las dos fechas es aproximada o deducida (se explica en t).
+             fecha       opcional: cómo se escribe la fecha, si no basta con de y a.
+             ded         opcional: {q:'norte'|'sur', t}: esa identificación es una deducción, y por qué.
+             t, f, u     lo que pasó, la publicación y el documento de wol.
+             cambio      opcional: lo que se decía antes y desde cuándo se explica como ahora.
+     antes   opcional, si el libro de 1999 lo explicaba de otra manera: los mismos campos (norte, sur,
+             otro, de, a, fut, aprox, fecha, t, f, u). Esas filas llevan 🔄.
+     s99     opcional: una explicación que solo da el libro de 1999 (las publicaciones más recientes no
+             la dan): {t, f, u}. Se ve en las dos vistas, con la etiqueta «Solo lo explica el libro de 1999».
+
+   DN_REYES_HUECOS  los periodos sin rey del norte o sin rey del sur, que solo se ven con la interpretación:
+     tras    el id del pasaje después del cual se muestran.
+     sin     'norte', 'sur' o 'ambos'.
+     modo    'ahora' o 'antes' si solo vale en una de las dos explicaciones (si no, en las dos).
+     tipo    'sin': no hubo rey; 'calla': el libro no dice quién fue el rey o el texto no habla de él.
+     n       el título que se ve en la tabla y en la ficha.
+     de, a, aprox, fecha, t, f, u   como en «i». */
+
+const DN_DA11 = {
+  '11:1':'”Y yo, en el primer año de Darío el medo, me puse de pie para apoyarlo y fortalecerlo.',
+  '11:2':'Lo que te voy a decir es verdad: ”¡Mira! Surgirán tres reyes más en Persia, y el cuarto acumulará mayores riquezas que todos los demás. Y, cuando se vuelva fuerte debido a sus riquezas, movilizará todo contra el reino de Grecia.',
+  '11:3':'”Y surgirá un rey poderoso que gobernará con gran poder y hará lo que quiera.',
+  '11:4':'Sin embargo, cuando haya surgido, su reino será fragmentado y esparcido hacia los cuatro vientos de los cielos, pero no será para sus descendientes ni será tan poderoso como cuando él gobernaba. Su reino será arrancado de raíz y pasará a otros que no son estos.',
+  '11:5':'”Y el rey del sur, es decir, uno de sus príncipes, se volverá fuerte. Pero otro se impondrá y gobernará con gran poder, con una autoridad mucho mayor que la del anterior.',
+  '11:6':'”Años después, ellos harán una alianza, y la hija del rey del sur irá adonde está el rey del norte para establecer el pacto. Pero ella no conservará el poder de su brazo. Y él no se mantendrá en pie, ni tampoco su brazo. Ella será entregada, ella y los que la llevaron, y el que causó su nacimiento, y el que la hizo fuerte en esos tiempos.',
+  '11:7':'Y en lugar de él surgirá un brote de las raíces de ella. Entonces él saldrá al ejército y saldrá contra la fortaleza del rey del norte, los atacará y vencerá.',
+  '11:8':'También se llevará a Egipto los dioses de ellos, sus imágenes de metal, sus valiosos objetos de plata y de oro, y cautivos. Y durante algunos años se mantendrá alejado del rey del norte,',
+  '11:9':'quien saldrá contra el reino del rey del sur, pero regresará a su propia tierra.',
+  '11:10':'”Sin embargo, sus hijos se prepararán para la guerra y reunirán un ejército grande y numeroso. Él avanzará y se extenderá como una inundación. Pero volverá atrás y luchará hasta llegar a su fortaleza.',
+  '11:11':'”El rey del sur se enojará y saldrá a luchar contra él, es decir, contra el rey del norte. Este reunirá a una gran multitud, pero esta caerá en manos del otro.',
+  '11:12':'Y se llevarán a la multitud. El corazón de él se enorgullecerá, y él hará caer a decenas de miles; pero no aprovechará su fuerte posición.',
+  '11:13':'”Y el rey del norte regresará y reunirá a una multitud más grande que la primera. Al cabo de cierto tiempo, después de algunos años, saldrá con un ejército enorme y con muchos recursos.',
+  '11:14':'En esos tiempos se levantarán muchos contra el rey del sur. ”Y los violentos de tu pueblo serán empujados a tratar de hacer realidad una visión, pero tropezarán.',
+  '11:15':'”Entonces el rey del norte saldrá, levantará una rampa de ataque y capturará una ciudad fortificada. Y los brazos del sur no resistirán, ni tampoco sus mejores hombres. No tendrán fuerzas para resistir.',
+  '11:16':'El que sale contra él hará lo que quiera, y nadie podrá hacerle frente. Se plantará en la Tierra Hermosa y tendrá en su mano la capacidad de exterminar.',
+  '11:17':'Estará resuelto a salir con todas las fuerzas de su reino, y habrá un pacto con él; y él hará lo que se proponga. En cuanto a la hija de las mujeres, a él se le permitirá destruirla. Ella no resistirá y no continuará siendo de él.',
+  '11:18':'Y él dirigirá su atención hacia las tierras costeras y conquistará muchas. Pero un comandante pondrá fin a las humillaciones que este le causó, y esas humillaciones acabarán. Y hará que sus humillaciones se vuelvan sobre él.',
+  '11:19':'Entonces él dirigirá su atención a las fortalezas de su propio país, pero tropezará y caerá, y no lo encontrarán.',
+  '11:20':'”En su lugar surgirá alguien que hará pasar un exactor por el reino espléndido, pero a los pocos días será destruido, aunque no será con furia ni en una guerra.',
+  '11:21':'”En su lugar surgirá alguien despreciado, y no le darán la majestad del reino. Llegará en un tiempo de seguridad y se apoderará del reino con halagos.',
+  '11:22':'A causa de él, los brazos de la inundación serán arrasados y destruidos, y lo mismo le pasará al Líder del pacto.',
+  '11:23':'Y, debido a la alianza que ellos hicieron con él, este actuará con engaños, se alzará y se volverá poderoso mediante una nación pequeña.',
+  '11:24':'Durante un tiempo de seguridad entrará en las regiones más ricas de la provincia y hará lo que no hicieron sus padres ni los padres de ellos. Repartirá el botín, los despojos y las riquezas entre ellos. También tramará planes malvados contra fortalezas, pero solo durante un tiempo.',
+  '11:25':'”Y él reunirá fuerzas y valor para ir contra el rey del sur con un gran ejército, y el rey del sur se preparará para la guerra con un ejército inmensamente grande y poderoso. Pero él no se mantendrá en pie, porque tramarán planes malvados contra él.',
+  '11:26':'Y los que comen sus manjares lo harán caer. ”Su ejército será arrasado y muchos caerán muertos.',
+  '11:27':'”En cuanto a estos dos reyes, su corazón se inclinará a hacer lo que es malo, y ellos se sentarán a una misma mesa diciéndose mentiras el uno al otro. Pero nada tendrá éxito, porque el fin es todavía para el tiempo fijado.',
+  '11:28':'”Y él regresará a su país con una gran cantidad de riquezas, y su corazón estará en contra del pacto santo. Hará lo que se proponga y regresará a su país.',
+  '11:29':'”Al tiempo fijado volverá a ir contra el sur. Pero esta vez no será como antes,',
+  '11:30':'porque las naves de Kitim irán contra él, y él será humillado. ”Entonces regresará y descargará su furia contra el pacto santo y hará lo que se proponga. Él regresará y prestará atención a los que dejan el pacto santo.',
+  '11:31':'Se alzarán brazos procedentes de él, y ellos profanarán el santuario, la fortaleza, y quitarán el sacrificio constante. ”Y pondrán la cosa repugnante y devastadora.',
+  '11:32':'”Con halagos él llevará a la apostasía a los que actúan perversamente contra el pacto. Pero el pueblo que conoce a su Dios vencerá y hará lo que se proponga.',
+  '11:33':'Y los perspicaces de entre la gente harán entender a muchos. Durante unos días se les hará tropezar con espada y con fuego, con cautiverio y con saqueo.',
+  '11:34':'Pero, cuando se les haga tropezar, recibirán un poco de ayuda. Muchos se les unirán con halagos.',
+  '11:35':'Y se hará tropezar a algunos de los perspicaces para hacer una refinación debido a ellos y para hacer una purificación y un blanqueamiento hasta el tiempo del fin; porque esto es todavía para el tiempo fijado.',
+  '11:36':'”El rey hará lo que quiera; se ensalzará y se engrandecerá por encima de todos los dioses, y dirá cosas sorprendentes contra el Dios de dioses. Y tendrá éxito hasta que la furia llegue a su fin, porque lo que está decidido tiene que suceder.',
+  '11:37':'No mostrará respeto por el Dios de sus padres, ni mostrará respeto por el deseo de las mujeres ni por ningún otro dios, sino que se engrandecerá por encima de todos.',
+  '11:38':'En cambio, le dará gloria al dios de las fortalezas. Con oro, plata, piedras preciosas y cosas valiosas le dará gloria a un dios que sus padres no conocieron.',
+  '11:39':'Hará lo que se proponga contra las fortalezas más reforzadas, junto con un dios extranjero. Les dará gloria a los que lo apoyen y hará que ellos gobiernen a muchos. Repartirá el suelo a cambio de un precio.',
+  '11:40':'”En el tiempo del fin, el rey del sur se envolverá en un conflicto con él. Entonces el rey del norte arremeterá contra él con carros, jinetes y muchas naves. Invadirá los países y pasará como una inundación.',
+  '11:41':'También invadirá la Tierra Hermosa. Se hará tropezar a muchos países. Pero estos son los que se librarán de su mano: Edom, Moab y la parte principal de los ammonitas.',
+  '11:42':'Él seguirá extendiendo su mano contra los países, y la tierra de Egipto no se librará.',
+  '11:43':'Controlará los tesoros escondidos de oro y plata y todas las cosas valiosas de Egipto. Y los libios y los etíopes seguirán sus pasos.',
+  '11:44':'”Pero lo inquietarán informes desde el este y desde el norte, y saldrá furioso a aniquilar y destruir a muchos.',
+  '11:45':'Colocará sus tiendas reales entre el gran mar y la santa montaña de la Tierra Hermosa. Y llegará a su fin, y no tendrá quien lo ayude.',
+  '12:1':'”Durante ese tiempo se levantará Miguel, el gran príncipe que está de pie a favor de tu pueblo. Y habrá un tiempo de angustia como el que no habrá habido desde que comenzó a existir una nación hasta ese tiempo. Durante ese tiempo se salvará tu pueblo, todo el que esté anotado en el libro.',
+};
+
+const DN_REYES = [
+  {id:'da11-1', r:'Da 11:1', vs:['11:1', '11:1'],
+   b:'«en el primer año de Darío el medo, me puse de pie para apoyarlo y fortalecerlo»',
+   i:{norte:null, sur:null, otro:'Darío el medo', de:-539, a:-538,
+      t:'El ángel sitúa el comienzo del mensaje en el primer año de Darío el medo (539/538 a.e.c.). Según el libro de Daniel, el ángel no apoyó a Darío, sino a Miguel, el príncipe del pueblo de Daniel, en su lucha contra el demonio que era el príncipe de Medopersia.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 13, párr. 3', u:'1101999032'}},
+
+  {id:'da11-2', r:'Da 11:2', vs:['11:2', '11:2'],
+   b:'«Surgirán tres reyes más en Persia, y el cuarto acumulará mayores riquezas que todos los demás»',
+   i:{norte:null, sur:null, otro:'Ciro el Grande, Cambises II, Darío I y Jerjes I (Persia)', de:-539, a:-475,
+      t:'Los tres reyes son Ciro el Grande, Cambises II y Darío I; el cuarto, Jerjes I, el rey Asuero de Ester. En 480 a.e.c. Jerjes lanzó contra Grecia una enorme expedición, pero los griegos lo vencieron en Salamina y, en 479 a.e.c., en Platea. Murió a fines de 475 a.e.c.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 13, párr. 4-7; «Toda Escritura es inspirada de Dios y provechosa», Estudio 3, sobre la muerte de Jerjes', u:'1101999032'}},
+
+  {id:'da11-3', r:'Da 11:3', vs:['11:3', '11:3'],
+   b:'«surgirá un rey poderoso que gobernará con gran poder y hará lo que quiera»',
+   i:{norte:null, sur:null, otro:'Alejandro Magno (Grecia)', de:-336, a:-323,
+      t:'Alejandro Magno subió al trono de Macedonia en 336 a.e.c., venció a Darío III en Gaugamela, y Grecia se convirtió en la potencia mundial. Murió en Babilonia en 323 a.e.c.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 13, párr. 8 y 9', u:'1101999032'}},
+
+  {id:'da11-4', r:'Da 11:4', vs:['11:4', '11:4'],
+   b:'«su reino será fragmentado y esparcido hacia los cuatro vientos de los cielos»',
+   i:{norte:null, sur:null, otro:'Los cuatro generales de Alejandro', de:-323, a:-301,
+      t:'El reino no pasó a su familia: su hermano y sus hijos fueron asesinados (en 317, 311 y 309 a.e.c.). Para 301 a.e.c., tras la batalla de Ipsos, cuatro de sus generales gobernaban el imperio: Casandro, Lisímaco, Seleuco I Nicátor y Tolomeo Lago.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 13, párr. 9-11', u:'1101999032'}},
+
+  {id:'da11-5', r:'Da 11:5', vs:['11:5', '11:5'],
+   b:'«el rey del sur, es decir, uno de sus príncipes, se volverá fuerte. Pero otro se impondrá»',
+   i:{norte:'Seleuco I Nicátor (Siria)', sur:'Tolomeo I (Egipto)', de:-305, a:-281,
+      t:'De los cuatro reinos, solo dos siguieron teniendo un papel destacado. Tolomeo I, que se proclamó rey en 305 a.e.c., fue el primer rey del sur; Seleuco I Nicátor, rey de Siria, prevaleció sobre él y gobernó con gran poder. Fue asesinado en 281 a.e.c. Los títulos «rey del norte» y «rey del sur» se daban a los gobernantes que estaban al norte y al sur del pueblo de Daniel. Al principio del conflicto, Judá estaba bajo el rey del sur, y lo estuvo hasta 198 a.e.c.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 13, párr. 12-17', u:'1101999032'}},
+
+  {id:'da11-6', r:'Da 11:6', vs:['11:6', '11:6'],
+   b:'«la hija del rey del sur irá adonde está el rey del norte para establecer el pacto»',
+   i:{norte:'Antíoco II', sur:'Tolomeo II', de:-250, a:-246,
+      t:'En 250 a.e.c. los dos reyes hicieron un acuerdo: Antíoco II se divorció de Laodice y se casó con Berenice, hija de Tolomeo II. Cuando Tolomeo II murió (246 a.e.c.), Antíoco II volvió con Laodice; ella hizo matar a Berenice y a su hijo, y envenenó a Antíoco II.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 13, párr. 18-20', u:'1101999032'}},
+
+  {id:'da11-7', r:'Da 11:7-9', vs:['11:7', '11:9'],
+   b:'«surgirá un brote de las raíces de ella»',
+   i:{norte:'Seleuco II', sur:'Tolomeo III', de:-246, a:-242, aprox:true,
+      t:'Tolomeo III, hermano de Berenice, vengó su muerte: tomó la parte fortificada de Antioquía, mató a Laodice y volvió a Egipto con los dioses que los persas se habían llevado y con un gran botín. Seleuco II entró en el reino del rey del sur, pero fue derrotado y, alrededor de 242 a.e.c., volvió a Antioquía.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 13, párr. 21-23', u:'1101999032'}},
+
+  {id:'da11-10', r:'Da 11:10-12', vs:['11:10', '11:12'],
+   b:'«sus hijos se prepararán para la guerra y reunirán un ejército grande y numeroso»',
+   i:{norte:'Seleuco III y Antíoco III', sur:'Tolomeo IV', de:-223, a:-217, aprox:true,
+      t:'Seleuco III fue asesinado antes de cumplir tres años de reinado, y su hermano Antíoco III atacó al rey del sur y conquistó ciudades de Judá. En 217 a.e.c., en Rafia, Tolomeo IV derrotó a su ejército, pero no aprovechó la victoria. (La fecha de inicio es aproximada: 223 a.e.c. es el comienzo del reinado de Antíoco III según Perspicacia, «Frigia»; el reinado de Seleuco III, anterior, no tiene fecha en las publicaciones.)',
+      f:'Prestemos atención a las profecías de Daniel, cap. 13, párr. 24-26; Perspicacia para comprender las Escrituras, «Frigia»', u:'1101999032'}},
+
+  {id:'da11-13', r:'Da 11:13-19', vs:['11:13', '11:19'],
+   b:'«el rey del norte regresará y reunirá a una multitud más grande que la primera»',
+   i:{norte:'Antíoco III (Antíoco el Grande)', sur:'Tolomeo V', de:-201, a:-187, aprox:true,
+      t:'Unos dieciséis años después de Rafia, Antíoco III volvió con un ejército mayor. En 198 a.e.c. tomó Sidón, y Judá («la Tierra Hermosa») pasó del rey del sur al del norte. Presionado por Roma, casó a su hija Cleopatra I con Tolomeo V (193 a.e.c.), pero ella se puso de parte de su esposo. Roma, «un comandante», lo venció (Magnesia, 190 a.e.c.); murió en 187 a.e.c. Le sucedieron Seleuco IV y Antíoco IV; a Tolomeo V, Tolomeo VI. (La fecha de inicio es aproximada: se deduce de «dieciséis años o más» después de Rafia, en 217 a.e.c.)',
+      f:'Prestemos atención a las profecías de Daniel, cap. 13, párr. 27-36 y cuadro «Los reyes de Daniel 11:5-19»', u:'1101999032'}},
+
+  {id:'da11-20', r:'Da 11:20', vs:['11:20', '11:20'],
+   b:'«surgirá alguien que hará pasar un exactor por el reino espléndido»',
+   i:{norte:'Augusto (el Imperio romano)', sur:null, de:-30, a:14, aprox:true,
+      t:'Octavio, César Augusto, el primer emperador romano, ocupó el lugar de Antíoco IV: el rey del norte pasó a ser el Imperio romano. En 2 a.e.c. ordenó un censo («un exactor»), y por ese decreto Jesús nació en Belén. Murió en agosto del año 14 de una enfermedad, no asesinado ni en una guerra. (La fecha de inicio es aproximada: el libro no dice en qué año pasa a ser el rey del norte; 30 a.e.c. es el año en que Egipto pasa a Roma.)',
+      f:'Prestemos atención a las profecías de Daniel, cap. 14, párr. 4-6 y recuadro «Se honra a uno y se desprecia al otro»', u:'1101999034'}},
+
+  {id:'da11-21', r:'Da 11:21-24', vs:['11:21', '11:24'],
+   b:'«surgirá alguien despreciado, y no le darán la majestad del reino»',
+   i:{norte:'Tiberio', sur:null, de:14, a:37,
+      t:'Tiberio, el hijastro al que Augusto despreciaba, se apoderó del reino manipulando al Senado. En su reinado se destruyó al «Líder del pacto»: Jesús fue ejecutado en el año 33. Se hizo poderoso mediante la guardia pretoriana y murió en marzo del 37, considerado un tirano.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 14, párr. 7-15', u:'1101999034'}},
+
+  {id:'da11-25', r:'Da 11:25, 26', vs:['11:25', '11:26'],
+   b:'«el rey del sur se preparará para la guerra con un ejército inmensamente grande y poderoso»',
+   i:{norte:'El Imperio alemán', sur:'Gran Bretaña; en la Primera Guerra Mundial, su alianza con Estados Unidos', de:1871, a:1918,
+      t:'En 1871, un año después de que Charles Russell y sus compañeros formaran su grupo de estudio de la Biblia, reapareció el rey del norte: el Imperio alemán, que desafió la supremacía de Gran Bretaña. Para 1870, Gran Bretaña tenía el ejército más poderoso y era el mayor imperio del mundo. En la Primera Guerra Mundial, Gran Bretaña y Estados Unidos formaron una poderosa alianza militar, que reunió «un ejército inmensamente grande y poderoso». Funcionarios de alto rango del imperio («los que comen sus manjares») ayudaron a derrocar la monarquía, y el ejército alemán fue arrasado.',
+      f:'La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del fin», párr. 7-10 y nota b', u:'2020400',
+      cambio:'El libro de Daniel (1999) aplicaba estos versículos al emperador romano Aureliano (rey del norte) y a la reina Zenobia de Palmira (rey del sur), en el siglo III. Desde La Atalaya de mayo de 2020 (nota b) «ya no parece apropiado» decirlo: entre el siglo II y finales del XIX no hubo rey del norte ni rey del sur.'},
+   antes:{norte:'Aureliano, emperador romano', sur:'Zenobia, reina de Palmira', de:269, a:275,
+      t:'Según el libro, «el emperador romano Aureliano personificó al rey del norte», y «Septimia Zenobia, reina de la colonia romana de Palmira, representó al rey del sur». En 269 el ejército de Palmira invadió Egipto. Aureliano derrotó a Zenobia en 272, Palmira se entregó y, en 274, Zenobia desfiló en la procesión triunfal de Aureliano en Roma. En 275, cuando Aureliano se disponía a lanzar una ofensiva contra los persas, unos oficiales, entre ellos «los que comían de su mesa», tramaron su asesinato y lo mataron. La primera confrontación con el rey del sur que predice la profecía después de Tiberio «no se produjo hasta el siglo III».',
+      f:'Prestemos atención a las profecías de Daniel, cap. 14, párr. 15-20 y recuadro «Zenobia, la reina guerrera de Palmira»', u:'1101999034'}},
+
+  {id:'da11-27', r:'Da 11:27, 28', vs:['11:27', '11:28'],
+   b:'«se sentarán a una misma mesa diciéndose mentiras el uno al otro»',
+   i:{norte:'El Imperio alemán', sur:'Gran Bretaña', de:1871, a:1914,
+      t:'Antes de la Primera Guerra Mundial, Alemania y Gran Bretaña se decían que deseaban la paz, pero era mentira: en 1914 estalló la guerra. En las décadas anteriores, Alemania había acumulado riquezas y era la segunda economía del mundo. Según el libro de Daniel, se sentaron «a una misma mesa» al hacerse miembros del Tribunal Permanente de Arbitraje de La Haya (conferencias de 1898 y 1907).',
+      f:'La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del fin», párr. 11; Prestemos atención a las profecías de Daniel, cap. 15, párr. 2-9', u:'2020400'}},
+
+  {id:'da11-29', r:'Da 11:29, 30a', vs:['11:29', '11:30'],
+   b:'«las naves de Kitim irán contra él, y él será humillado»',
+   i:{norte:'El Imperio alemán', sur:'Gran Bretaña y, después, su alianza con Estados Unidos', de:1914, a:1918,
+      t:'Alemania decidió luchar contra el rey del sur, pero fue derrotada. Según el libro de Daniel, «las naves de Kitim» fueron sobre todo las de Gran Bretaña, reforzadas después por Estados Unidos, que le declaró la guerra a Alemania en 1917; Alemania admitió su derrota en noviembre de 1918. En esa guerra, tanto el gobierno alemán como el británico persiguieron a los siervos de Dios que se negaron a combatir.',
+      f:'La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del fin», párr. 11 y 12; Prestemos atención a las profecías de Daniel, cap. 15, párr. 10-15', u:'2020400'}},
+
+  {id:'da11-30b', r:'Da 11:30b, 31a', vs:['11:30', '11:31'],
+   b:'«profanarán el santuario, la fortaleza, y quitarán el sacrificio constante»',
+   i:{norte:'Alemania; desde 1933, la Alemania nazi', sur:'La alianza de Gran Bretaña y Estados Unidos', de:1918, a:1945,
+      t:'Después de la derrota de 1918 vinieron en Alemania años de inestabilidad y la Gran Depresión, y Hitler fue nombrado canciller en enero de 1933. En la década de 1930 y sobre todo en la Segunda Guerra Mundial, el rey del norte atacó al pueblo de Dios: prohibió la obra y la predicación (eso es quitar «el sacrificio constante»), mató a cientos de siervos de Jehová y envió a miles a campos de concentración. Según el libro de Daniel, los «brazos» son las fuerzas militares con las que el rey del norte combatió al rey del sur. Alemania se rindió el 7 de mayo de 1945.',
+      f:'La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del fin», párr. 13; Prestemos atención a las profecías de Daniel, cap. 15, párr. 16-22', u:'2020400'}},
+
+  {id:'da11-31b', r:'Da 11:31b', vs:['11:31', '11:31'],
+   b:'«Y pondrán la cosa repugnante y devastadora»',
+   i:{norte:'La Unión Soviética y sus aliados', sur:'La alianza de Gran Bretaña y Estados Unidos', de:1945, a:null,
+      ded:{q:'norte', t:'La Atalaya de mayo de 2020 dice que los dos reyes cooperaron para colocar «la cosa repugnante», pero no dice quién era el rey del norte en ese momento. Que fuera la Unión Soviética se deduce de su gráfico «Reyes rivales en el tiempo del fin», que pone la ONU en 1945, cuando la Unión Soviética ya ocupaba ese papel (Da 11:32-39), y del libro de Daniel, que la cuenta entre los miembros de la ONU.'},
+      t:'Los dos reyes cooperaron para colocar «la cosa repugnante y devastadora»: la Organización de las Naciones Unidas, fundada el 24 de octubre de 1945. Antes había sido la Sociedad de Naciones, inactiva durante la Segunda Guerra Mundial. Es «repugnante» porque promete la paz mundial, que solo el Reino de Dios puede traer, y «devastadora» porque tendrá un papel central en destruir las religiones falsas.',
+      f:'La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del fin», párr. 17 y 18, y gráfico «Reyes rivales en el tiempo del fin»; Prestemos atención a las profecías de Daniel, cap. 15, párr. 24', u:'2020400'},
+   antes:{norte:'El III Reich de Hitler', sur:'La potencia angloamericana', de:1945, a:null,
+      t:'En el cuadro del libro, Da 11:30b, 31 es el III Reich de Hitler, y el rey del sur, la potencia angloamericana. «La cosa repugnante» es la ONU: al fundarse, el 24 de octubre de 1945, «la cosa repugnante que el ángel había predicho —las Naciones Unidas— estaba ‘puesta en el lugar’». El libro no dice quién la pone.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 15, párr. 23-25 y cuadro de la pág. 268', u:'1101999035'}},
+
+  {id:'da11-32', r:'Da 11:32-35', vs:['11:32', '11:35'],
+   b:'«el pueblo que conoce a su Dios vencerá y hará lo que se proponga»',
+   i:{norte:'La Unión Soviética y sus aliados', sur:'La alianza de Gran Bretaña y Estados Unidos', de:1945, a:1991,
+      t:'Después de la Segunda Guerra Mundial, la Unión Soviética y sus aliados se convirtieron en el rey del norte: prohibieron la predicación y enviaron a miles de testigos al destierro, pero no pudieron detener la obra. Según el libro de Daniel, los que «actúan perversamente contra el pacto» son los líderes de la cristiandad, que buscaron la amistad del gobierno soviético. Cuando la Unión Soviética cayó en 1991, el pueblo de Dios recibió «un poco de ayuda»: un periodo de libertad para predicar.',
+      f:'La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del fin», párr. 14, 15 y nota f; «¿Quién es “el rey del norte” hoy en día?», párr. 3; Prestemos atención a las profecías de Daniel, cap. 16, párr. 3-10', u:'2020400'}},
+
+  {id:'da11-36', r:'Da 11:36-39', vs:['11:36', '11:39'],
+   b:'«No mostrará respeto por el Dios de sus padres»',
+   i:{norte:'La Unión Soviética y sus aliados', sur:'La alianza de Gran Bretaña y Estados Unidos', de:1945, a:1991,
+      t:'La Unión Soviética intentó acabar con las religiones (ya en 1918 había hecho que se enseñara el ateísmo en las escuelas). Dio gloria al «dios de las fortalezas»: gastó enormes cantidades de dinero en su ejército y produjo miles de armas nucleares. Con el tiempo, los dos reyes acumularon armamento suficiente para aniquilar a miles de millones de personas.',
+      f:'La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del fin», párr. 16', u:'2020400'}},
+
+  {id:'da11-40', r:'Da 11:40, 41a', vs:['11:40', '11:41'],
+   b:'«En el tiempo del fin, el rey del sur se envolverá en un conflicto con él»',
+   i:{norte:'Rusia y sus aliados', sur:'La alianza de Gran Bretaña y Estados Unidos', de:1991, a:null, aprox:true,
+      t:'Tras la caída de la Unión Soviética (1991), poco a poco Rusia y sus aliados se convirtieron en el rey del norte. El pasaje da una visión general del tiempo del fin: los dos reyes siguen luchando por controlar el mundo (la OTAN, la carrera armamentista, guerras en África, Asia y América Latina, la guerra cibernética). El rey del norte ha invadido una y otra vez «la Tierra Hermosa», hoy el lugar simbólico donde el pueblo de Dios adora y predica: lo hicieron la Alemania nazi, la Unión Soviética y, en 2017, Rusia, que prohibió la obra y las publicaciones. En 2018 el Cuerpo Gobernante identificó a Rusia y sus aliados como el rey del norte. (La fecha es aproximada: La Atalaya dice que Da 11:40–12:1 trata del periodo que empieza en la década de 1990, pero también lo llama una visión general del tiempo del fin, con ejemplos de antes.)',
+      f:'La Atalaya, mayo de 2020, «¿Quién es “el rey del norte” hoy en día?», párr. 3-9; «“El rey del norte” en el tiempo del fin», párr. 3; La Atalaya, agosto de 2023, «Las profecías bíblicas: mucho que aprender», párr. 15 y 16', u:'2020401',
+      cambio:'El libro de Daniel (1999) aplicaba estos versículos al bloque comunista en la Guerra Fría. Desde La Atalaya de mayo de 2020 se explican como una visión general del tiempo del fin, y el rey del norte de hoy son Rusia y sus aliados (identificados así en 2018).'},
+   antes:{norte:'El bloque comunista', sur:'La potencia angloamericana', de:1948, a:1989,
+      t:'El conflicto es la Guerra Fría, «que se extendió de 1948 a 1989». El «empuje» del rey del sur incluye el tratado de paz punitivo que impuso al rey del norte de entonces tras la Primera Guerra Mundial, y después la OTAN y el espionaje; el rey del norte respondió con expansionismo y guerras en África, Asia y América Latina. «Entrará en la tierra de la Decoración [la heredad espiritual del pueblo de Jehová]»: persiguió a los cristianos verdaderos.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 16, párr. 2 y 15, 16', u:'1101999036'}},
+
+  {id:'da11-41b', r:'Da 11:41b-43', vs:['11:41', '11:43'],
+   b:'«estos son los que se librarán de su mano: Edom, Moab y la parte principal de los ammonitas»',
+   i:{norte:'Rusia y sus aliados', sur:'La alianza de Gran Bretaña y Estados Unidos', de:1991, a:null, aprox:true,
+      t:'La Atalaya de mayo de 2020 trata Da 11:40-43 como una visión general del tiempo del fin, pero no explica quiénes son Edom, Moab y Ammón, ni Egipto, los libios y los etíopes.',
+      f:'La Atalaya, mayo de 2020, «¿Quién es “el rey del norte” hoy en día?», párr. 5', u:'2020401'},
+   antes:{norte:'El bloque comunista', sur:'La potencia angloamericana («Egipto»)', de:1948, a:1989,
+      t:'El rey del norte seguía siendo el bloque comunista, y «Egipto», el rey del sur.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 16, párr. 17-19', u:'1101999036'},
+   s99:{t:'«En la antigüedad, Edom, Moab y Ammón estaban ubicados entre los dominios del rey del sur egipcio y los del rey del norte sirio.» «En tiempos modernos, representan a las naciones y organizaciones que el rey del norte no fue capaz de conquistar, aunque lo intentó.» «Egipto» es el rey del sur, que no se libró de los efectos: sufrió «una notable derrota en Vietnam». Los libios y los etíopes «bien pudieran prefigurar a las naciones que, en sentido geográfico, son vecinas del “Egipto” moderno (el rey del sur)» y que a veces han seguido al rey del norte. Controlar «los tesoros escondidos» de Egipto: el rey del norte ha influido mucho en la manera en que el rey del sur ha usado sus recursos económicos.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 16, párr. 17-19', u:'1101999036'}},
+
+  {id:'da11-44', r:'Da 11:44, 45', vs:['11:44', '11:45'],
+   b:'«lo inquietarán informes desde el este y desde el norte, y saldrá furioso a aniquilar y destruir a muchos»',
+   i:{norte:'Rusia y sus aliados, con las naciones de Gog de Magog', sur:'La alianza de Gran Bretaña y Estados Unidos', de:null, a:null, fut:true,
+      t:'Futuro. Es posible que describa el ataque final contra el pueblo de Dios: después del estallido de la gran tribulación, los reyes de la tierra formarán una coalición, «Gog de la tierra de Magog». Antes, los siervos de Jehová proclamarán un severo mensaje de condena, como una tormenta de granizo (Ap 16:21): «Es posible que este mensaje severo y el ataque final de los enemigos de Dios sean los mismos acontecimientos que menciona Daniel 11:44, 45». Los «muchos» que el rey del norte quiere destruir parecen ser los siervos de Jehová. El ataque desatará Armagedón: el rey del norte «llegará a su fin», igual que las otras naciones de Gog de Magog. El rey del sur tampoco desaparece a manos del rey del norte: seguirá existiendo hasta Armagedón.',
+      f:'La Atalaya, mayo de 2020, «¿Quién es “el rey del norte” hoy en día?», párr. 10 y 13-16', u:'2020401',
+      cambio:'El libro de Daniel (1999) decía que el rey del norte de estos versículos estaba «todavía por surgir», que los informes «desde el naciente» podrían ser el acto de Jehová de poner en el corazón de los gobernantes destruir a Babilonia la Grande, y que Gog era Satanás. Desde La Atalaya del 15 de mayo de 2015, Gog es una coalición de naciones, y desde la de mayo de 2020 el rey del norte de estos versículos es el de hoy.'},
+   antes:{norte:'Todavía por surgir', sur:'La potencia angloamericana', de:null, a:null, fut:true,
+      t:'La disolución de la Unión Soviética, en diciembre de 1991, «supuso un serio revés para el rey del norte». ¿Quién lo sería en Da 11:44, 45? «Solo el tiempo responderá estas preguntas». De los informes «desde el naciente» dice que la expresión «bien pudiera aludir al acto de Jehová de poner en el corazón de los líderes humanos» el deseo de destruir a la gran ramera religiosa, Babilonia la Grande; pero «el contenido exacto de los informes “desde el naciente y desde el norte” lo determinará únicamente Dios». El ataque contra el pueblo de Dios es el de Gog, que según el libro es Satanás.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 16, párr. 20-27 y cuadro de la pág. 284', u:'1101999036'}},
+
+  {id:'da12-1', r:'Da 12:1', vs:['12:1', '12:1'],
+   b:'«se levantará Miguel, el gran príncipe que está de pie a favor de tu pueblo»',
+   i:{norte:null, sur:null, otro:'Miguel: Jesucristo, Rey desde 1914', de:1914, a:null, fut:true,
+      t:'Miguel es Jesucristo. Está «de pie» a favor del pueblo de Dios desde 1914, cuando se estableció su Reino en los cielos, y «se levantará» para destruir a sus enemigos en Armagedón, al final del «tiempo de angustia» (la gran tribulación). Se salvará «todo el que esté anotado en el libro»: los que sirven a Jehová y a Jesús.',
+      f:'La Atalaya, mayo de 2020, «¿Quién es “el rey del norte” hoy en día?», párr. 17 y 18', u:'2020401'}},
+];
+
+const DN_REYES_HUECOS = [
+  {tras:'da11-13', sin:'norte', tipo:'sin', n:'Sin rey del norte', de:-163, a:-30, aprox:true,
+   t:'En 168 a.e.c. Roma obligó a Antíoco IV a salir de Egipto, y eso puso fin a la confrontación entre el rey del norte sirio y el rey del sur egipcio. Antíoco IV fue el último rey sirio que hizo de rey del norte: después de su muerte (163 a.e.c.), los reyes seléucidas que siguieron gobernando Siria ya no ocupan esa posición, porque Roma domina; Siria fue provincia romana desde 64 a.e.c. Los Tolomeos siguen siendo el rey del sur hasta 30 a.e.c. El siguiente rey del norte es Augusto (Da 11:20), cuando Roma ya ha subyugado a Siria y a Egipto. (El final es aproximado: el libro no da el año exacto en que Augusto pasa a ser el rey del norte.)',
+   f:'Prestemos atención a las profecías de Daniel, cap. 14, párr. 1-4', u:'1101999034'},
+  {tras:'da11-13', sin:'sur', modo:'ahora', tipo:'sin', n:'Sin rey del sur', de:-30, a:1870,
+   t:'En 30 a.e.c. Egipto pasó a ser provincia romana y dejó de ser el rey del sur. El libro de Daniel (1999) ponía después a la reina Zenobia de Palmira como rey del sur en el siglo III (Da 11:25, 26), pero desde La Atalaya de mayo de 2020 ya no se dice eso: entre el siglo II y finales del XIX no hubo rey del norte ni rey del sur. El siguiente rey del sur es Gran Bretaña, que para 1870 era el mayor imperio del mundo. (Ninguna de las dos publicaciones lo dice todo de una vez: el periodo sale de juntar lo que dicen las dos.)',
+   f:'Prestemos atención a las profecías de Daniel, cap. 14, párr. 3 y 15; La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del fin», párr. 5, 7 y nota b', u:'2020400'},
+  {tras:'da11-13', sin:'sur', modo:'antes', tipo:'calla', n:'El libro no nombra ningún rey del sur', de:-30, a:269,
+   t:'En 30 a.e.c. Egipto pasó a ser provincia romana y dejó de ser el rey del sur. El libro no nombra a ningún rey del sur hasta Zenobia: la primera confrontación del rey del norte romano con el rey del sur que predice la profecía «no se produjo hasta el siglo III».',
+   f:'Prestemos atención a las profecías de Daniel, cap. 14, párr. 3 y 15', u:'1101999034'},
+  {tras:'da11-21', sin:'ambos', modo:'ahora', tipo:'sin', n:'Sin rey del norte ni rey del sur', de:100, a:1871, aprox:true, fecha:'Del siglo II a 1871',
+   t:'En algún momento del siglo II, la congregación cayó en manos de cristianos falsos, y hasta finales del siglo XIX no hubo un grupo organizado de siervos de Dios a los que atacar: por eso en ese tiempo no hubo rey del norte ni rey del sur. Ya no se dice que el emperador Aureliano fuera el rey del norte ni que la reina Zenobia fuera el rey del sur, como decía el libro de Daniel. El rey del norte reaparece en 1871 con el Imperio alemán. (La fecha de inicio es aproximada: las publicaciones solo dicen «el siglo segundo».)',
+   f:'La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del fin», párr. 5, 6 y 9, y nota b', u:'2020400'},
+  {tras:'da11-21', sin:'norte', modo:'antes', tipo:'calla', n:'Los sucesores de Tiberio, de los que el texto no habla', de:37, a:269, fecha:'Del 37 al siglo III',
+   t:'Según el libro, «entre los sucesores de Tiberio que personificaron al rey del norte figuraron Cayo César (Calígula), Claudio I, Nerón, Vespasiano, Tito, Domiciano, Nerva, Trajano y Adriano». El texto de Daniel no habla de ellos: pasa de Tiberio (Da 11:21-24) a la confrontación del siglo III (Da 11:25).',
+   f:'Prestemos atención a las profecías de Daniel, cap. 14, párr. 15', u:'1101999034'},
+  {tras:'da11-25', sin:'ambos', modo:'antes', tipo:'calla', n:'El libro no dice quiénes fueron los reyes', de:275, a:1871, aprox:true, fecha:'Del siglo III a 1871',
+   t:'Después de Aureliano, «otros gobernantes romanos lo reemplazaron». El libro repasa la historia de esos siglos (la caída de Roma en 476 y el Sacro Imperio Romano, que según algunos historiadores empezó con Carlomagno en el año 800 y terminó en 1806), pero no dice quiénes fueron el rey del norte y el rey del sur. En el siglo XIX, «el nuevo rey del norte, Alemania, se había presentado en la escena mundial»; Gran Bretaña, un imperio desde el siglo XVII, aparece como rey del sur a finales del siglo XIX.',
+   f:'Prestemos atención a las profecías de Daniel, cap. 14, párr. 20-27; cap. 15, párr. 2', u:'1101999034'},
 ];
