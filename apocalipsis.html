@@ -496,6 +496,38 @@ tr.int .fila{color:var(--int)}
 @media (max-width: 559px){ .tabs{flex-wrap:wrap} .tabs button{white-space:nowrap; padding:6px 9px} }
 .nota a{color:inherit; text-underline-offset:2px}
 
+/* ---------- Escuchar ---------- */
+.esc{max-width:680px}
+.esc-ctl{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-bottom:14px; font-size:14px}
+.esc-ctl label{display:flex; align-items:center; gap:6px; color:var(--muted)}
+.esc-ctl select{font:inherit; font-size:14px; padding:5px 8px; color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:8px}
+.esc-ahora{text-align:center}
+.esc-ref{margin:0 0 8px; font-size:28px; font-weight:700}
+.esc-idi{display:flex; justify-content:center; gap:6px; margin-bottom:12px}
+.esc-idi span{font-size:13px; font-weight:600; padding:2px 11px; color:var(--muted); border:1px solid var(--line); border-radius:999px}
+.esc-idi span.on{color:var(--surface); background:var(--bib); border-color:var(--bib)}
+.esc-barra{max-width:420px; height:5px; margin:0 auto 16px; overflow:hidden; background:var(--grid); border-radius:3px}
+.esc-barra i{display:block; width:0; height:100%; background:var(--bib)}
+.esc-btns{display:flex; justify-content:center; align-items:center; gap:10px}
+.esc-btns button{display:grid; place-items:center; width:48px; height:48px; padding:0; cursor:pointer; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:50%}
+.esc-btns button:hover{border-color:var(--accent)}
+.esc-btns svg{width:22px; height:22px}
+.esc-btns .play{width:64px; height:64px; color:var(--surface); background:var(--accent); border-color:var(--accent)}
+.esc-btns .play svg{width:28px; height:28px}
+.esc-btns .rep[aria-pressed="true"]{color:var(--accent); border-color:var(--accent); box-shadow:inset 0 0 0 1.5px var(--accent)}
+.esc-estado{min-height:1.4em; margin:10px 0 0; font-size:13.5px; color:var(--muted)}
+.esc-marca{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:12px}
+.esc-marca button{font:inherit; font-size:13.5px; padding:6px 11px; cursor:pointer; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:8px}
+.esc-marca button:hover{border-color:var(--accent)}
+.esc h3{margin:0 0 10px; font-size:15px}
+.esc-vers{display:grid; grid-template-columns:repeat(auto-fill, minmax(44px, 1fr)); gap:6px}
+.esc-vers button{position:relative; height:38px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:8px}
+.esc-vers button:hover{border-color:var(--accent)}
+.esc-vers button.sel{color:var(--surface); background:var(--accent); border-color:var(--accent)}
+.esc-vers button.marca::after{content:'🔖'; position:absolute; top:-8px; right:-5px; font-size:12px}
+.esc-leer{margin:12px 0 0; font-size:13.5px; color:var(--muted)}
+.esc-leer a{color:var(--bib); font-weight:600; text-underline-offset:2px}
+
 footer{max-width:1680px; margin:0 auto; padding:0 16px 28px; font-size:13px; color:var(--muted)}
 footer a{color:inherit; text-underline-offset:2px}
 @media (max-width: 559px){
@@ -517,6 +549,7 @@ footer a{color:inherit; text-underline-offset:2px}
     <button role="tab" id="tab-cuando" aria-selected="false" aria-controls="p-cuando">Cuándo</button>
     <button role="tab" id="tab-quien" aria-selected="false" aria-controls="p-quien">Quién<span class="tl"> aparece</span></button>
     <button role="tab" id="tab-conex" aria-selected="false" aria-controls="p-conex">Conexiones</button>
+    <button role="tab" id="tab-escuchar" aria-selected="false" aria-controls="p-escuchar">Escuchar</button>
   </nav>
   <button id="noBib" class="nobib" type="button" aria-pressed="false"
     title="Muestra también la explicación de las publicaciones de los testigos de Jehová, que no está en la Biblia">Mostrar lo que no está en la Biblia</button>
@@ -589,6 +622,37 @@ footer a{color:inherit; text-underline-offset:2px}
     <div class="bloque" id="conexDet"></div>
     <div id="conexLista"></div>
   </section>
+
+  <!-- Escuchar: el audio de la TNM de jw.org, versículo por versículo, en español y en inglés -->
+  <section id="p-escuchar" role="tabpanel" aria-labelledby="tab-escuchar" hidden>
+    <p class="ayuda">Escucha Apocalipsis versículo por versículo, en español, en inglés o primero en un idioma y luego en el otro. Es el audio de la Traducción del Nuevo Mundo de jw.org, así que hace falta conexión a internet. Toca un versículo para empezar desde ahí, y pon un marcador para seguir otro día donde te quedaste.</p>
+    <div class="esc">
+      <div class="esc-ctl">
+        <label>Capítulo <select id="escCap"></select></label>
+        <label>Idioma <select id="escModo"></select></label>
+        <label>Velocidad <select id="escVel"></select></label>
+      </div>
+      <div class="bloque esc-ahora">
+        <p class="esc-ref" id="escRef"></p>
+        <div class="esc-idi" id="escIdi"></div>
+        <div class="esc-barra" aria-hidden="true"><i id="escBarra"></i></div>
+        <div class="esc-btns">
+          <button type="button" id="escAnt" title="Versículo anterior" aria-label="Versículo anterior"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5h2.5v14H5zM19 5v14L8.5 12z"/></svg></button>
+          <button type="button" id="escPlay" class="play" title="Escuchar" aria-label="Escuchar"></button>
+          <button type="button" id="escSig" title="Versículo siguiente" aria-label="Versículo siguiente"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 5H19v14h-2.5zM5 5v14l10.5-7z"/></svg></button>
+          <button type="button" id="escStop" title="Parar (vuelve al principio del versículo)" aria-label="Parar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button>
+          <button type="button" id="escRep" class="rep" aria-pressed="false" title="Repetir el versículo" aria-label="Repetir el versículo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
+        </div>
+        <p class="esc-estado" id="escEstado" role="status"></p>
+        <div class="esc-marca" id="escMarca"></div>
+      </div>
+      <div class="bloque">
+        <h3 id="escTitVers"></h3>
+        <div class="esc-vers" id="escVers"></div>
+        <p class="esc-leer" id="escLeer"></p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -600,6 +664,7 @@ footer a{color:inherit; text-underline-offset:2px}
 
 <script src="apocalipsis.js"></script>
 <script src="referencias-tnm.js"></script>
+<script src="audio-biblia.js"></script>
 <script>
 /* ===================== APOCALIPSIS EN GRÁFICOS =====================
    Dos vistas con los datos de apocalipsis.js:
@@ -1542,9 +1607,246 @@ function cmpDetalle(c){
   ];
 }
 
+/* ===================== ESCUCHAR =====================
+   El audio de la TNM de jw.org (audio-biblia.js), versículo por versículo: en español, en inglés o
+   en los dos seguidos («pasos»: es → en, o en → es). Hay un reproductor por idioma; cada uno salta
+   al principio del versículo y se para al final (las marcas del propio audio de jw.org). Solo se
+   pueden elegir los capítulos que ya están en audio-biblia.js (herramientas/bajar-audio.cjs).
+   Se recuerdan el idioma, la velocidad y «repetir» (localStorage «apEscuchar») y el marcador
+   (localStorage «apMarcador», «capítulo:versículo»); al volver, se empieza en el marcador. */
+const AUDIO_AP = (typeof AUDIO_BIBLIA !== 'undefined' && AUDIO_BIBLIA[66]) || {};
+const CAPS_AUDIO = Object.keys(AUDIO_AP).map(Number).sort((a, b) => a - b);
+const NOMBRE_IDI = {es:'Español', en:'English'};
+const MODOS_ESC = [['es-en', 'Español y luego inglés'], ['en-es', 'Inglés y luego español'], ['es', 'Solo español'], ['en', 'Solo inglés']];
+const VELS_ESC = [0.75, 0.9, 1, 1.15, 1.3];
+const escCfg = Object.assign({modo:'es-en', vel:1, rep:false},
+  (() => { try { return JSON.parse(localStorage.getItem('apEscuchar')) || {}; } catch (e) { return {}; } })());
+if (!MODOS_ESC.some(m => m[0] === escCfg.modo)) escCfg.modo = 'es-en';
+if (!VELS_ESC.includes(escCfg.vel)) escCfg.vel = 1;
+const guardarEsc = () => { try { localStorage.setItem('apEscuchar', JSON.stringify(escCfg)); } catch (e) {} };
+const hayVers = (c, v) => !!AUDIO_AP[c] && v >= 1 && v <= AP_CAPS[c - 1];
+let marcador = (() => {
+  try { const m = (localStorage.getItem('apMarcador') || '').match(/^(\d+):(\d+)$/); return m && hayVers(+m[1], +m[2]) ? [+m[1], +m[2]] : null; }
+  catch (e) { return null; }
+})();
+const esc = {c:marcador ? marcador[0] : (CAPS_AUDIO[0] || 1), v:marcador ? marcador[1] : 1,
+  paso:0,          // qué idioma del modo toca ahora (0 o 1)
+  sonando:false,   // el usuario le dio a escuchar (aunque esté cargando o entre dos pasos)
+  enCurso:false,   // el paso empezó y no terminó (la pausa lo deja a medias)
+  listo:false,     // el paso ya está sonando desde su principio (antes no se vigila el final)
+  ini:0, fin:0, turno:0, capPintado:0};
+const players = {};
+let actual = null, relojEsc = null, esperaEsc = null;
+const idiomasEsc = () => escCfg.modo.split('-');
+const ICO_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
+const ICO_PAUSA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+const estadoEsc = t => { $('escEstado').textContent = t; };
+
+function reproductor(l){
+  let a = players[l];
+  if (!a){
+    a = players[l] = new Audio();
+    a.preload = 'auto';
+    a.addEventListener('timeupdate', vigilarEsc);
+    a.addEventListener('waiting', () => { if (esc.sonando && a === actual) estadoEsc('Cargando…'); });
+    a.addEventListener('playing', () => { if (a === actual) estadoEsc(''); });
+    a.addEventListener('error', () => {
+      if (esc.sonando && a === actual){ pausarEsc(); esc.enCurso = false; estadoEsc('No se pudo cargar el audio. Revisa la conexión a internet.'); }
+    });
+  }
+  const u = AUDIO_AP[esc.c][l].u;
+  if (a.dataset.u !== u){ a.dataset.u = u; a.src = u; }
+  return a;
+}
+// En el iPhone, un audio solo puede sonar solo (sin tocar la pantalla) si ya sonó una vez al tocarla:
+// al primer toque se arrancan los reproductores del modo, en silencio, y se paran.
+function desbloquear(){
+  for (const l of idiomasEsc()){
+    const a = reproductor(l);
+    if (a.dataset.ok) continue;
+    a.dataset.ok = '1'; a.muted = true;
+    const p = a.play();
+    if (p) p.then(() => { if (a !== actual || !esc.enCurso) a.pause(); }).catch(() => {});
+  }
+}
+const metadatos = a => a.readyState >= 1 ? Promise.resolve() : new Promise((ok, mal) => {
+  const fin = f => () => { a.removeEventListener('loadedmetadata', bien); a.removeEventListener('error', error); f(); };
+  const bien = fin(ok), error = fin(() => mal(new Error('audio')));
+  a.addEventListener('loadedmetadata', bien); a.addEventListener('error', error);
+});
+
+// Toca el paso actual (esc.paso) del versículo actual desde el principio
+async function tocarPaso(){
+  clearTimeout(esperaEsc);
+  const turno = ++esc.turno, l = idiomasEsc()[esc.paso];
+  const [ini, dur] = AUDIO_AP[esc.c][l].v[esc.v - 1];
+  for (const k in players) if (k !== l) players[k].pause();
+  const a = reproductor(l);
+  actual = a; esc.ini = ini; esc.fin = ini + dur; esc.enCurso = true; esc.sonando = true; esc.listo = false;
+  pintarEsc();
+  try { await metadatos(a); } catch (e) { return; }     // el error lo avisa el reproductor
+  if (turno !== esc.turno) return;
+  a.defaultPlaybackRate = a.playbackRate = escCfg.vel;
+  a.currentTime = ini;
+  a.muted = false;
+  try { await a.play(); }
+  catch (e){ if (turno === esc.turno){ esc.sonando = false; pintarEsc(); estadoEsc('Toca ▶ para escuchar.'); } return; }
+  if (turno !== esc.turno) return;
+  esc.listo = true;
+  if (!relojEsc) relojEsc = setInterval(vigilarEsc, 50);
+  ponerMediaSession(l);
+}
+// Mueve la barra y, al llegar al final del versículo, pasa al paso siguiente
+function vigilarEsc(){
+  if (!actual || !esc.enCurso || !esc.listo) return;
+  const t = actual.currentTime;
+  $('escBarra').style.width = Math.max(0, Math.min(100, (t - esc.ini) / (esc.fin - esc.ini) * 100)) + '%';
+  if (esc.sonando && !actual.paused && t >= esc.fin - 0.02){
+    actual.pause(); esc.enCurso = false;
+    siguientePaso();
+  }
+}
+function siguientePaso(){
+  if (++esc.paso >= idiomasEsc().length){
+    esc.paso = 0;
+    if (!escCfg.rep){
+      if (esc.v < AP_CAPS[esc.c - 1]) esc.v++;
+      else if (AUDIO_AP[esc.c + 1]) { esc.c++; esc.v = 1; }
+      else {
+        esc.sonando = false; pintarEsc();
+        estadoEsc(`Fin del capítulo ${esc.c}.` + (esc.c < 22 ? ' El capítulo siguiente se agregará pronto.' : ''));
+        return;
+      }
+    }
+  }
+  pintarEsc();
+  // Una pausa corta entre los dos idiomas y un poco más larga entre versículos
+  esperaEsc = setTimeout(() => { if (esc.sonando) tocarPaso(); }, esc.paso ? 450 : 700);
+}
+function pausarEsc(){
+  esc.sonando = false; esc.turno++; clearTimeout(esperaEsc);
+  for (const k in players) players[k].pause();
+  pintarEsc();
+}
+function escucharOPausar(){
+  if (esc.sonando) return pausarEsc();
+  if (!CAPS_AUDIO.length) return;
+  desbloquear();
+  // Si se pausó a mitad de un versículo, sigue desde ahí
+  if (esc.enCurso && actual && actual.readyState >= 1 && actual.currentTime >= esc.ini - 0.5 && actual.currentTime < esc.fin - 0.05){
+    esc.sonando = true; esc.listo = true; actual.muted = false;
+    actual.play().then(() => { if (!relojEsc) relojEsc = setInterval(vigilarEsc, 50); }).catch(() => { esc.sonando = false; pintarEsc(); });
+    pintarEsc(); estadoEsc('');
+    return;
+  }
+  tocarPaso();
+}
+// Va a un versículo; si estaba sonando (o seguir es true), lo toca desde el principio
+function irAVersiculo(c, v, seguir = esc.sonando){
+  if (!hayVers(c, v)) return;
+  const sonaba = seguir;
+  pausarEsc();
+  esc.c = c; esc.v = v; esc.paso = 0; esc.enCurso = false;
+  $('escBarra').style.width = '0';
+  estadoEsc('');
+  if (sonaba){ desbloquear(); tocarPaso(); } else pintarEsc();
+}
+function versiculoVecino(d){
+  let {c, v} = esc;
+  v += d;
+  if (v < 1){ if (!AUDIO_AP[c - 1]) return; c--; v = AP_CAPS[c - 1]; }
+  else if (v > AP_CAPS[c - 1]){ if (!AUDIO_AP[c + 1]) return; c++; v = 1; }
+  irAVersiculo(c, v);
+}
+function pararEsc(){
+  pausarEsc(); esc.paso = 0; esc.enCurso = false;
+  $('escBarra').style.width = '0'; estadoEsc('');
+}
+
+function ponerMediaSession(l){
+  if (!('mediaSession' in navigator)) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({title:`Apocalipsis ${esc.c}:${esc.v}`, artist:NOMBRE_IDI[l],
+      album:'Traducción del Nuevo Mundo (jw.org)', artwork:[{src:'icons/icon-512.png', sizes:'512x512', type:'image/png'}]});
+  } catch (e) {}
+}
+if ('mediaSession' in navigator){
+  const accion = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch (e) {} };
+  accion('play', () => { if (!esc.sonando) escucharOPausar(); });
+  accion('pause', () => { if (esc.sonando) pausarEsc(); });
+  accion('stop', pararEsc);
+  accion('previoustrack', () => versiculoVecino(-1));
+  accion('nexttrack', () => versiculoVecino(1));
+}
+
+function pintarEsc(){
+  const {c, v} = esc;
+  $('escPlay').innerHTML = esc.sonando ? ICO_PAUSA : ICO_PLAY;
+  $('escPlay').title = esc.sonando ? 'Pausa' : 'Escuchar';
+  $('escPlay').setAttribute('aria-label', $('escPlay').title);
+  if ('mediaSession' in navigator) try { navigator.mediaSession.playbackState = esc.sonando ? 'playing' : 'paused'; } catch (e) {}
+  $('escRep').setAttribute('aria-pressed', escCfg.rep);
+  if (!CAPS_AUDIO.length){ $('escRef').textContent = 'Todavía no hay audio'; return; }
+  $('escCap').value = c;
+  $('escRef').textContent = `Apocalipsis ${c}:${v}`;
+  const ids = idiomasEsc();
+  $('escIdi').replaceChildren(...ids.map((l, i) => el('span', {className:esc.enCurso || esc.sonando ? (i === esc.paso ? 'on' : '') : '', textContent:NOMBRE_IDI[l]})));
+  // Los versículos del capítulo (se rehacen solo al cambiar de capítulo)
+  if (esc.capPintado !== c){
+    esc.capPintado = c;
+    $('escTitVers').textContent = `Versículos del capítulo ${c}`;
+    $('escVers').replaceChildren(...Array.from({length:AP_CAPS[c - 1]}, (_, i) =>
+      el('button', {type:'button', textContent:i + 1, title:`Escuchar Apocalipsis ${c}:${i + 1}`, onclick:() => irAVersiculo(c, i + 1, true)})));
+  }
+  [...$('escVers').children].forEach((b, i) => {
+    b.classList.toggle('sel', i + 1 === v);
+    b.classList.toggle('marca', !!marcador && marcador[0] === c && marcador[1] === i + 1);
+    b.setAttribute('aria-current', i + 1 === v ? 'true' : 'false');
+  });
+  $('escLeer').replaceChildren(`Leer ${c}:${v}: `,
+    el('a', {href:TNM(c, v), target:'_blank', rel:'noopener', textContent:'en español'}), ' · ',
+    el('a', {href:`https://wol.jw.org/en/wol/b/r1/lp-e/nwtsty/66/${c}#v=66:${c}:${v}`, target:'_blank', rel:'noopener', textContent:'in English'}));
+  // Marcador
+  const aqui = marcador && marcador[0] === c && marcador[1] === v;
+  $('escMarca').replaceChildren(...[
+    aqui ? el('span', {className:'esc-estado', textContent:'🔖 Tu marcador está en este versículo'}) :
+      el('button', {type:'button', textContent:'🔖 Poner el marcador aquí', onclick:() => {
+        marcador = [esc.c, esc.v];
+        try { localStorage.setItem('apMarcador', `${esc.c}:${esc.v}`); } catch (e) {}
+        pintarEsc();
+      }}),
+    marcador && !aqui ? el('button', {type:'button', textContent:`Ir al marcador (${marcador[0]}:${marcador[1]})`, onclick:() => irAVersiculo(marcador[0], marcador[1], false)}) : null,
+    marcador ? el('button', {type:'button', textContent:'Quitar el marcador', onclick:() => {
+      marcador = null;
+      try { localStorage.removeItem('apMarcador'); } catch (e) {}
+      pintarEsc();
+    }}) : null].filter(Boolean));
+}
+
+(function iniciarEsc(){
+  $('escCap').replaceChildren(...AP_CAPS.map((_, i) => el('option', {value:i + 1, disabled:!AUDIO_AP[i + 1],
+    textContent:`${i + 1}` + (AUDIO_AP[i + 1] ? '' : ' (pronto)')})));
+  $('escModo').replaceChildren(...MODOS_ESC.map(([k, t]) => el('option', {value:k, textContent:t})));
+  $('escModo').value = escCfg.modo;
+  $('escVel').replaceChildren(...VELS_ESC.map(x => el('option', {value:x, textContent:x === 1 ? 'Normal' : `${String(x).replace('.', ',')}×`})));
+  $('escVel').value = escCfg.vel;
+  $('escCap').addEventListener('change', e => irAVersiculo(+e.target.value, 1, false));
+  $('escModo').addEventListener('change', e => { escCfg.modo = e.target.value; guardarEsc(); irAVersiculo(esc.c, esc.v); });
+  $('escVel').addEventListener('change', e => {
+    escCfg.vel = +e.target.value; guardarEsc();
+    for (const k in players) players[k].defaultPlaybackRate = players[k].playbackRate = escCfg.vel;
+  });
+  $('escRep').addEventListener('click', () => { escCfg.rep = !escCfg.rep; guardarEsc(); pintarEsc(); });
+  $('escPlay').addEventListener('click', escucharOPausar);
+  $('escStop').addEventListener('click', pararEsc);
+  $('escAnt').addEventListener('click', () => versiculoVecino(-1));
+  $('escSig').addEventListener('click', () => versiculoVecino(1));
+  pintarEsc();
+})();
+
 /* ===================== PESTAÑAS E INICIO ===================== */
 function verPestana(t){
-  for (const x of ['estructura', 'comparar', 'simbolos', 'cuando', 'quien', 'conex']){
+  for (const x of ['estructura', 'comparar', 'simbolos', 'cuando', 'quien', 'conex', 'escuchar']){
     $('tab-' + x).setAttribute('aria-selected', x === t);
     $('p-' + x).hidden = x !== t;
   }
@@ -1560,6 +1862,7 @@ $('tab-simbolos').addEventListener('click', () => { verPestana('simbolos'); hist
 $('tab-cuando').addEventListener('click', () => { verPestana('cuando'); history.replaceState(null, '', '#cuando'); });
 $('tab-quien').addEventListener('click', () => { verPestana('quien'); history.replaceState(null, '', '#quien'); });
 $('tab-conex').addEventListener('click', () => { verPestana('conex'); history.replaceState(null, '', '#conexiones'); });
+$('tab-escuchar').addEventListener('click', () => { verPestana('escuchar'); history.replaceState(null, '', '#escuchar'); });
 
 function pintarTodo(){
   pintarModo(); pintarLibro(); pintarFicha(); pintarSimbolos(); pintarCuando(); pintarQuien(); pintarConex(); pintarComparar();
@@ -1582,6 +1885,7 @@ pintarFiltroVis();
   else if (h.has('comparar')){ if (COMPARAR.some(c => c.id === h.get('comparar'))) selC = h.get('comparar'); verPestana('comparar'); }
   else if (h.get('c') && CUMPL.some(c => c.id === h.get('c'))) verCumplimiento(h.get('c'));
   else if (h.has('cuando')) verPestana('cuando');
+  else if (h.has('escuchar')) verPestana('escuchar');
   else if (h.has('conexiones') || h.get('x')){
     if (h.get('x') && CONEX.some(c => c.id === h.get('x'))) selX = h.get('x');
     verPestana('conex');

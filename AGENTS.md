@@ -156,6 +156,15 @@ se marca como tal y no se mezcla con lo bíblico:
     TNM antigua. Después de cambiar `apocalipsis.js`, ejecuta
     `node herramientas/validar-apocalipsis.cjs`: comprueba las referencias y que lo bíblico no
     lleve interpretación.
+    La pestaña «Escuchar» reproduce el audio de la TNM de jw.org versículo por versículo: en
+    español, en inglés o en los dos seguidos (primero uno y luego el otro), con anterior, siguiente,
+    parar, repetir, velocidad y un marcador (`localStorage` «apMarcador»; el idioma, la velocidad y
+    «repetir», en «apEscuchar»). El audio no se copia: se escucha desde jw.org. `audio-biblia.js`
+    (`AUDIO_BIBLIA[libro][capítulo][idioma]`) guarda solo la dirección de cada MP3 y dónde empieza y
+    cuánto dura cada versículo (las marcas del propio audio). Lo genera
+    `node herramientas/bajar-audio.cjs 66 <capítulo…>`, que conserva los capítulos ya bajados; solo
+    se pueden elegir los capítulos que están en ese archivo. Se van agregando de uno en uno, a
+    pedido del usuario.
   - `nueva-luz.html` y `nueva-luz.js`: «Nueva luz», cómo las publicaciones han ido ajustando su
     explicación de algunas profecías y enseñanzas. La fuente principal es el índice «Aclaración de
     creencias» de wol.jw.org y los artículos a los que remite. Cada tema (`NUEVA_LUZ`) tiene sus
