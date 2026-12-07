@@ -161,7 +161,9 @@ se marca como tal y no se mezcla con lo bíblico:
     parar, repetir, velocidad y un marcador (`localStorage` «apMarcador»; el idioma, la velocidad y
     «repetir», en «apEscuchar»). El audio no se copia: se escucha desde jw.org. `audio-biblia.js`
     (`AUDIO_BIBLIA[libro][capítulo][idioma]`) guarda solo la dirección de cada MP3 y dónde empieza y
-    cuánto dura cada versículo (las marcas del propio audio). Lo genera
+    cuánto dura cada versículo (las marcas del propio audio) y el texto de cada versículo, copiado
+    de wol.jw.org letra por letra (TNM 2019 en español y NWT 2013 en inglés, las ediciones del
+    audio), que se ve mientras suena y en la columna del capítulo. Lo genera
     `node herramientas/bajar-audio.cjs 66 <capítulo…>`, que conserva los capítulos ya bajados; solo
     se pueden elegir los capítulos que están en ese archivo. Se van agregando de uno en uno, a
     pedido del usuario.

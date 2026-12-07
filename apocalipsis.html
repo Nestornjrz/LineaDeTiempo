@@ -497,7 +497,13 @@ tr.int .fila{color:var(--int)}
 .nota a{color:inherit; text-underline-offset:2px}
 
 /* ---------- Escuchar ---------- */
-.esc{max-width:680px}
+.esc{display:grid; gap:0 24px; align-items:start}
+@media (min-width: 1100px){
+  .esc{grid-template-columns:minmax(440px, 600px) minmax(0, 1fr)}
+  .esc-izq{position:sticky; top:calc(var(--head, 56px) + 12px)}
+  .esc-ahora .esc-txt{display:none}       /* en la PC, el texto se lee en la columna del capítulo */
+}
+@media (max-width: 1099px){ .esc{max-width:680px} }
 .esc-ctl{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-bottom:14px; font-size:14px}
 .esc-ctl label{display:flex; align-items:center; gap:6px; color:var(--muted)}
 .esc-ctl select{font:inherit; font-size:14px; padding:5px 8px; color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:8px}
@@ -526,6 +532,22 @@ tr.int .fila{color:var(--int)}
 .esc-vers button.sel{color:var(--surface); background:var(--accent); border-color:var(--accent)}
 .esc-vers button.marca::after{content:'🔖'; position:absolute; top:-8px; right:-5px; font-size:12px}
 .esc-leer{margin:12px 0 0; font-size:13.5px; color:var(--muted)}
+/* El texto del versículo que suena (en la tarjeta) y el del capítulo */
+.esc-txt{display:grid; gap:8px; margin:0 0 14px; text-align:left}
+.esc-txt p, .ev p{margin:0; white-space:pre-line; line-height:1.5}
+.esc-txt p{padding:8px 12px; font-size:16px; color:var(--muted); border-left:3px solid var(--line); border-radius:0 8px 8px 0}
+.esc-txt p.on{color:var(--text); background:var(--grid); border-left-color:var(--bib)}
+.et-idi{display:block; margin-bottom:2px; font-size:11.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--muted)}
+.esc-cap{display:grid; gap:2px}
+.ev{display:grid; grid-template-columns:28px minmax(0, 1fr) minmax(0, 1fr); gap:6px 16px; width:100%; padding:8px 10px; font:inherit; font-size:15px;
+  text-align:left; cursor:pointer; color:var(--text); background:none; border:0; border-left:3px solid transparent; border-radius:0 8px 8px 0}
+.ev:hover{background:var(--grid)}
+.ev .n{font-weight:700; color:var(--muted)}
+.ev.sel{background:var(--grid); border-left-color:var(--accent)}
+.ev.sel .n{color:var(--accent)}
+.ev p.on{text-decoration:underline; text-decoration-color:var(--bib); text-decoration-thickness:2px; text-underline-offset:4px}
+@media (max-width: 759px){ .ev{grid-template-columns:24px minmax(0, 1fr)} .ev p + p{grid-column:2; color:var(--muted)} }
+.esc-fuente{margin:12px 0 0; font-size:12.5px; color:var(--muted)}
 .esc-leer a{color:var(--bib); font-weight:600; text-underline-offset:2px}
 
 footer{max-width:1680px; margin:0 auto; padding:0 16px 28px; font-size:13px; color:var(--muted)}
@@ -625,8 +647,9 @@ footer a{color:inherit; text-underline-offset:2px}
 
   <!-- Escuchar: el audio de la TNM de jw.org, versículo por versículo, en español y en inglés -->
   <section id="p-escuchar" role="tabpanel" aria-labelledby="tab-escuchar" hidden>
-    <p class="ayuda">Escucha Apocalipsis versículo por versículo, en español, en inglés o primero en un idioma y luego en el otro. Es el audio de la Traducción del Nuevo Mundo de jw.org, así que hace falta conexión a internet. Toca un versículo para empezar desde ahí, y pon un marcador para seguir otro día donde te quedaste.</p>
+    <p class="ayuda">Escucha Apocalipsis versículo por versículo, en español, en inglés o primero en un idioma y luego en el otro. Es el audio de la Traducción del Nuevo Mundo de jw.org, así que hace falta conexión a internet. Mientras suena, se ve el texto del versículo. Toca un versículo para empezar desde ahí, y pon un marcador para seguir otro día donde te quedaste.</p>
     <div class="esc">
+     <div class="esc-izq">
       <div class="esc-ctl">
         <label>Capítulo <select id="escCap"></select></label>
         <label>Idioma <select id="escModo"></select></label>
@@ -635,6 +658,7 @@ footer a{color:inherit; text-underline-offset:2px}
       <div class="bloque esc-ahora">
         <p class="esc-ref" id="escRef"></p>
         <div class="esc-idi" id="escIdi"></div>
+        <div class="esc-txt" id="escTxt"></div>
         <div class="esc-barra" aria-hidden="true"><i id="escBarra"></i></div>
         <div class="esc-btns">
           <button type="button" id="escAnt" title="Versículo anterior" aria-label="Versículo anterior"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5h2.5v14H5zM19 5v14L8.5 12z"/></svg></button>
@@ -650,6 +674,12 @@ footer a{color:inherit; text-underline-offset:2px}
         <h3 id="escTitVers"></h3>
         <div class="esc-vers" id="escVers"></div>
         <p class="esc-leer" id="escLeer"></p>
+      </div>
+     </div>
+      <div class="bloque">
+        <h3 id="escTitCap"></h3>
+        <div class="esc-cap" id="escCapTxt"></div>
+        <p class="esc-fuente">Texto de wol.jw.org: Traducción del Nuevo Mundo (revisión del 2019) y New World Translation (2013 Revision), las ediciones del audio. Toca un versículo para escucharlo.</p>
       </div>
     </div>
   </section>
@@ -1789,14 +1819,32 @@ function pintarEsc(){
   if (!CAPS_AUDIO.length){ $('escRef').textContent = 'Todavía no hay audio'; return; }
   $('escCap').value = c;
   $('escRef').textContent = `Apocalipsis ${c}:${v}`;
-  const ids = idiomasEsc();
-  $('escIdi').replaceChildren(...ids.map((l, i) => el('span', {className:esc.enCurso || esc.sonando ? (i === esc.paso ? 'on' : '') : '', textContent:NOMBRE_IDI[l]})));
-  // Los versículos del capítulo (se rehacen solo al cambiar de capítulo)
+  const ids = idiomasEsc(), activo = esc.enCurso || esc.sonando, suena = activo ? ids[esc.paso] : null;
+  $('escIdi').replaceChildren(...ids.map(l => el('span', {className:l === suena ? 'on' : '', textContent:NOMBRE_IDI[l]})));
+  // El texto del versículo: primero el idioma del modo (o los dos, en su orden), y el otro después
+  const orden = ids.length > 1 ? ids : [ids[0], ids[0] === 'es' ? 'en' : 'es'];
+  const parrafo = (l, ...extra) => el('p', {lang:l, className:l === suena ? 'on' : ''}, ...extra, AUDIO_AP[c][l].t ? AUDIO_AP[c][l].t[v - 1] : '');
+  $('escTxt').replaceChildren(...orden.map(l => parrafo(l, el('span', {className:'et-idi', textContent:NOMBRE_IDI[l]}))));
+  // Los versículos del capítulo y su texto (se rehacen solo al cambiar de capítulo)
   if (esc.capPintado !== c){
     esc.capPintado = c;
     $('escTitVers').textContent = `Versículos del capítulo ${c}`;
     $('escVers').replaceChildren(...Array.from({length:AP_CAPS[c - 1]}, (_, i) =>
       el('button', {type:'button', textContent:i + 1, title:`Escuchar Apocalipsis ${c}:${i + 1}`, onclick:() => irAVersiculo(c, i + 1, true)})));
+    $('escTitCap').textContent = `Apocalipsis ${c}`;
+    $('escCapTxt').replaceChildren(...Array.from({length:AP_CAPS[c - 1]}, (_, i) =>
+      el('button', {type:'button', className:'ev', title:`Escuchar Apocalipsis ${c}:${i + 1}`, onclick:() => irAVersiculo(c, i + 1, true)},
+        el('span', {className:'n', textContent:i + 1}), ...['es', 'en'].map(l => el('p', {lang:l, textContent:AUDIO_AP[c][l].t ? AUDIO_AP[c][l].t[i] : ''})))));
+  }
+  [...$('escCapTxt').children].forEach((b, i) => {
+    b.classList.toggle('sel', i + 1 === v);
+    b.querySelectorAll('p').forEach(p => p.classList.toggle('on', i + 1 === v && p.lang === suena));
+  });
+  // En la PC, el capítulo sigue al versículo que suena
+  const fila = $('escCapTxt').children[v - 1];
+  if (esc.sonando && fila && esc.siguiendo !== `${c}:${v}` && innerWidth >= 1100 && !$('p-escuchar').hidden){
+    esc.siguiendo = `${c}:${v}`;
+    fila.scrollIntoView({block:'nearest', behavior:'smooth'});
   }
   [...$('escVers').children].forEach((b, i) => {
     b.classList.toggle('sel', i + 1 === v);
