@@ -1695,6 +1695,10 @@ function reproductor(l){
     a = players[l] = new Audio();
     a.preload = 'auto';
     a.addEventListener('timeupdate', vigilarEsc);
+    // Si el archivo se acaba antes que la marca del versículo (pasa con el último), también es el final
+    a.addEventListener('ended', () => {
+      if (a === actual && esc.sonando && esc.enCurso && esc.listo){ esc.enCurso = false; siguientePaso(); }
+    });
     a.addEventListener('waiting', () => { if (esc.sonando && a === actual) estadoEsc('Cargando…'); });
     a.addEventListener('playing', () => { if (a === actual) estadoEsc(''); });
     a.addEventListener('error', () => {
@@ -1733,6 +1737,7 @@ async function tocarPaso(){
   pintarEsc();
   try { await metadatos(a); } catch (e) { return; }     // el error lo avisa el reproductor
   if (turno !== esc.turno) return;
+  if (a.duration > 0) esc.fin = Math.min(esc.fin, a.duration - 0.05);   // la marca no puede pasar del final del archivo
   a.defaultPlaybackRate = a.playbackRate = escCfg.vel;
   a.currentTime = ini;
   a.muted = false;
