@@ -103,7 +103,7 @@ a.juego-op{text-decoration:none}
 .carta .asa{color:var(--muted); font-size:18px; line-height:1; letter-spacing:-2px}
 .carta .txt{display:flex; flex-direction:column; min-width:0; flex:1}
 .carta .txt span{font-weight:600; line-height:1.2; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2}
-.carta small{color:var(--muted); font-size:12.5px}
+.carta small{color:var(--muted); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .carta .mover{display:flex; flex-direction:column; gap:2px}
 .carta .mover button{
   width:30px; height:22px; padding:0; font-size:11px; cursor:pointer; color:var(--muted);
@@ -423,6 +423,12 @@ a.juego-op{text-decoration:none}
     </div>
     <h2 class="grupo">Con Daniel</h2>
     <div class="juegos">
+      <button class="juego-op" data-juego="dnOrden">
+        <span class="ico" aria-hidden="true">🐏</span>
+        <h2>Ordena las profecías de Daniel</h2>
+        <p>Pon los símbolos de cada profecía en el orden en que aparecen en el texto: la estatua de la cabeza a los pies, las bestias, los cuernos… Si incluyes lo que no está en la Biblia, también las potencias mundiales y los reyes del norte.</p>
+        <span class="rec"></span>
+      </button>
       <button class="juego-op" data-juego="daniel">
         <span class="ico" aria-hidden="true">🦁</span>
         <h2>Los símbolos de Daniel</h2>
@@ -486,7 +492,7 @@ const NIVELES = {
 };
 const JUEGOS = {orden:{n:'¿Quién vino primero?', rondas:8}, parentesco:{n:'¿Qué parentesco tienen?', rondas:5}, quien:{n:'¿Quién soy?', rondas:8},
   pueblos:{n:'¿De qué pueblo era?', rondas:6}, sopa:{n:'Sopa de letras', rondas:3}, rueda:{n:'La rueda de los nombres', rondas:3}, emojis:{n:'¿Quién es por los dibujos?', rondas:8}, apOrden:{n:'Ordena el Apocalipsis', rondas:8}, apSimbolos:{n:'Los símbolos de Apocalipsis', rondas:6},
-  daniel:{n:'Los símbolos de Daniel', rondas:6}};
+  dnOrden:{n:'Ordena las profecías de Daniel', rondas:6}, daniel:{n:'Los símbolos de Daniel', rondas:6}};
 const BONO = 2;   // puntos extra por una ronda perfecta
 
 // Preferencias del dispositivo (con try: en modo privado puede fallar el almacenamiento)
@@ -2202,13 +2208,137 @@ function preguntaDaniel(){
   });
 }
 
+/* ===================== JUEGO 11: ORDENA LAS PROFECÍAS DE DANIEL =====================
+   Tarjetas que se arrastran hasta ponerlas en orden (preguntaOrden), con tres clases de rondas:
+   - «¿En qué orden aparecen?»: los símbolos de una profecía (DN_CELDAS), en el orden del texto (o).
+     Es lo que dice la Biblia. Cada ronda es otra profecía: en fácil, Daniel 2, 7 y 8; en medio,
+     también Daniel 11; en difícil, también Apocalipsis 13 y 17. Las 7 cabezas salen como una sola,
+     y no salen los símbolos que el texto ya nombra antes de su pasaje (DN_ORDEN_FUERA).
+   - «Las potencias mundiales»: en fácil, las siete potencias (DN_FILAS); en medio y difícil, los
+     símbolos que las representan, uno por potencia (en difícil, también una de las 7 cabezas, con su
+     número).
+   - «Los reyes del norte»: los de «Los dos reyes» (DN_REYES), por el año en que empiezan, cada uno una
+     vez. Sin el de Da 11:31b (es una deducción y la Unión Soviética ya sale en Da 11:32) ni el futuro
+     (Da 11:44). En fácil, desde Augusto. No se juntan dos con el mismo rey (Antíoco III está en dos).
+   Las potencias y los reyes son interpretación: solo salen con «Mostrar lo que no está en la Biblia». */
+const DN_ORDEN_K = {facil:3, medio:4, dificil:5};
+const DN_ORDEN_TIPOS = {bib:['texto', 'texto', 'texto', 'texto', 'texto', 'texto'],
+                        pub:['texto', 'potencias', 'reyes', 'texto', 'potencias', 'reyes']};
+const DN_TEXTO_COLS = {facil:['da2', 'da7', 'da8'], medio:['da2', 'da7', 'da8', 'da11'], dificil:['da2', 'da7', 'da8', 'da11', 'ap']};
+// Los 10 cuernos y el Cordero de Apocalipsis 17 ya se nombran en Apocalipsis 13 (13:1 y 13:8)
+const DN_ORDEN_FUERA = new Set(['ap-13', 'ap-14']);
+const DN_POTENCIAS = DN_FILAS.filter(f => f.g === 'pot');
+// Los reyes del norte, cada uno una vez: desde su primer pasaje hasta el último
+const DN_NORTE = (() => {
+  const m = new Map();
+  for (const x of DN_REYES){
+    const i = x.i;
+    if (!i.norte || i.de == null || (i.ded && i.ded.q === 'norte')) continue;
+    const o = m.get(i.norte);
+    if (!o) m.set(i.norte, {x, n:i.norte, y:i.de, a:i.a, aprox:!!i.aprox, col:'var(--c-reyes)', etq:'Rey del norte', etqFin:dnRef(x.r)});
+    else o.a = o.a == null || i.a == null ? null : Math.max(o.a, i.a);
+  }
+  return [...m.values()];
+})();
+// Fechas como en «Los dos reyes»: «305–281 a.e.c.», «c. 30 a.e.c.–14 e.c.», «1871–1918», «Desde c. 1991»
+const dnAno = y => y < 0 ? `${-y} a.e.c.` : y < 1000 ? `${y} e.c.` : String(y);
+function dnFecha(d){
+  const c = d.aprox ? 'c. ' : '';
+  if (d.a == null) return `Desde ${c}${dnAno(d.y)}`;
+  if (d.a < 0) return `${c}${-d.y}–${-d.a} a.e.c.`;
+  if (d.y < 0) return `${c}${-d.y} a.e.c.–${dnAno(d.a)}`;
+  if (d.a < 1000) return `${c}${d.y}–${d.a} e.c.`;
+  return `${c}${dnAno(d.y)}–${d.a}`;
+}
+// Los reyes con número que salen en un nombre: «Seleuco III y Antíoco III» → Seleuco III, Antíoco III
+const dnRegios = n => n.match(/\p{Lu}\p{L}+ [IVX]+\b/gu) || [];
+const dnVerso = r => String(r).match(/(\d+):(\d+)/).slice(1).map(Number);
+const dnLista = (texto, correcto, txt, href) => {
+  const p = el('p', 'camino', texto);
+  correcto.forEach((e, i) => p.append(...(i ? [', '] : []), enlace(txt(e), href(e))));
+  return p;
+};
+
+// k tarjetas al azar, con años (y) distintos, que no estén ya en orden; ok: otra condición entre dos
+function dnOrdenar(pool, k, ok = () => true){
+  for (let intento = 0; intento < 400; intento++){
+    const out = [];
+    for (const e of barajar(pool)){
+      if (out.every(o => o.y !== e.y && ok(o, e))) out.push(e);
+      if (out.length === k) break;
+    }
+    if (out.length === k && out.some((e, i) => i && e.y < out[i - 1].y)) return out;
+  }
+  return null;
+}
+let dnColsPartida = [];   // las profecías que faltan por salir en la partida
+function modoTexto(){
+  if (!dnColsPartida.length) dnColsPartida = barajar(DN_TEXTO_COLS[nivel]);
+  const c = DN_COL.get(dnColsPartida.shift());
+  const pool = DN_CELDAS.filter(x => x.c === c.id && dnPrimero(x) && !DN_ORDEN_FUERA.has(dnId(x)))
+    .map(x => ({x, n:x.gr || x.s, y:x.o, col:'var(--c-prof)', etq:c.n, etqFin:dnRef(x.r)}));
+  return {
+    ronda: () => dnOrdenar(pool, DN_ORDEN_K[nivel]),
+    pregunta: `¿En qué orden aparecen en ${c.n}?`,
+    ayuda: `Arrastra las tarjetas para ponerlas en el orden en que aparecen en el texto de ${c.n} (${dnMinus(c.s)}): lo primero arriba y lo último abajo.`,
+    dato: e => String(e.x.r).replace(/^\S+ /, ''),
+    hueco: (ant, e) => {
+      const [c1, v1] = dnVerso(ant.x.r), [c2, v2] = dnVerso(e.x.r);
+      return c1 !== c2 ? `más adelante: capítulo ${c2}` : v1 === v2 ? 'después, en el mismo versículo' : 'más adelante en el capítulo';
+    },
+    fin(r, correcto){
+      r.append(dnLista('Verlos en «Daniel en gráficos»: ', correcto, e => `${e.n} (${dnRef(e.x.r)})`, e => 'daniel.html#s=' + dnId(e.x)));
+    },
+  };
+}
+function modoPotencias(){
+  const simbolos = nivel !== 'facil', idx = f => DN_POTENCIAS.indexOf(f);
+  const pool = !simbolos ? DN_POTENCIAS.map(f => ({f, n:f.n, y:idx(f), col:'var(--c-potencia)', etq:'Potencia mundial', etqFin:'Potencia mundial'}))
+    : DN_CELDAS.filter(x => DN_FIL.get(x.f).g === 'pot' && (nivel === 'dificil' || (!x.gr && ['da2', 'da7', 'da8'].includes(x.c))))
+        .map(x => { const f = DN_FIL.get(x.f); return {x, f, n:dnNombreGob(x), y:idx(f), col:'var(--c-potencia)', etq:DN_COL.get(x.c).n, etqFin:f.n.length > 20 ? f.nc : f.n}; });
+  return {
+    ronda: () => dnOrdenar(pool, DN_ORDEN_K[nivel], (a, b) => !(a.x && a.x.gr && b.x.gr)),
+    pregunta: simbolos ? '¿En qué orden gobernaron las potencias que representan?' : '¿En qué orden fueron potencias mundiales?',
+    ayuda: (simbolos ? 'Cada símbolo representa una potencia mundial. Ordénalos según cuándo gobernó esa potencia, de la más antigua (arriba) a la más reciente (abajo).'
+                     : 'Ordena las potencias mundiales de la profecía bíblica, de la más antigua (arriba) a la más reciente (abajo).') +
+      ' Esto no está en la Biblia: es la explicación de las publicaciones de los testigos de Jehová.',
+    dato: e => e.f.an,
+    hueco: (ant, e) => e.y - ant.y === 1 ? 'la potencia siguiente' : `${e.y - ant.y} potencias después`,
+    fin(r, correcto){
+      r.append(simbolos ? dnLista('Verlos en «Daniel en gráficos»: ', correcto, e => `${e.n} (${e.etq}): ${e.f.n}`, e => 'daniel.html#s=' + dnId(e.x))
+                        : dnLista('Verlas en «Daniel en gráficos»: ', correcto, e => e.f.n, e => 'daniel.html#f=' + e.f.id),
+        el('p', 'camino', 'La Biblia identifica algunos de estos gobiernos (el rey de Babilonia en Da 2:37, 38; Media y Persia y Grecia en Da 8:20, 21), pero que sean siete potencias mundiales, cuáles son y sus fechas es la explicación de las publicaciones (sobre todo «Prestemos atención a las profecías de Daniel» y La Atalaya del 15 de junio de 2012).'));
+    },
+  };
+}
+function modoReyes(){
+  const pool = nivel === 'facil' ? DN_NORTE.filter(e => e.y >= -30) : DN_NORTE;
+  return {
+    ronda: () => dnOrdenar(pool, DN_ORDEN_K[nivel], (a, b) => !dnRegios(a.n).some(t => dnRegios(b.n).includes(t))),
+    pregunta: '¿Quién fue antes el rey del norte?',
+    ayuda: 'Ordena a los reyes del norte de Daniel 11, del más antiguo (arriba) al más reciente (abajo). Esto no está en la Biblia: quién es cada rey lo explican las publicaciones de los testigos de Jehová.',
+    dato: dnFecha,
+    hueco: (ant, e) => { const n = anios(ant.y, e.y); return `${ant.aprox || e.aprox ? 'unos ' : ''}${n} ${n === 1 ? 'año' : 'años'} después`; },
+    fin(r, correcto){
+      r.append(dnLista('Verlos en «Los dos reyes»: ', correcto, e => `${e.n} (${dnRef(e.x.r)})`, e => 'daniel.html#r=' + e.x.id),
+        el('p', 'camino', 'La Biblia no los nombra: solo habla del «rey del norte». Quién fue cada uno es la explicación de las publicaciones (La Atalaya de mayo de 2020 y, para los reyes antiguos, «Prestemos atención a las profecías de Daniel»).'));
+      if (correcto.some(e => e.aprox)) r.append(el('p', 'camino', '«c.» y «unos» indican una fecha aproximada: las publicaciones no dan el año exacto.'));
+    },
+  };
+}
+function preguntaDnOrden(){
+  if (ronda === 1) dnColsPartida = [];
+  const tipo = DN_ORDEN_TIPOS[NO_BIBLICO ? 'pub' : 'bib'][(ronda - 1) % DN_ORDEN_TIPOS.bib.length];
+  return preguntaOrden(tipo === 'potencias' ? modoPotencias() : tipo === 'reyes' ? modoReyes() : modoTexto());
+}
+
 /* ===================== PARTIDA ===================== */
 let juego = null, ronda = 0, puntos = 0, racha = 0, perfectas = 0, comprobar = null, respondida = false;
 const GENERADORES = {orden:() => preguntaOrden(MODO_LINEA), parentesco:preguntaParentesco, quien:preguntaQuien, pueblos:preguntaPueblos,
-  sopa:preguntaSopa, rueda:preguntaRueda, emojis:preguntaEmojis, apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos, daniel:preguntaDaniel};
+  sopa:preguntaSopa, rueda:preguntaRueda, emojis:preguntaEmojis, apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos, dnOrden:preguntaDnOrden, daniel:preguntaDaniel};
 // Puntos máximos de una partida: cada tarjeta o unión vale 1, y cada ronda perfecta suma el bono
 const POR_RONDA = {orden:() => ORDEN[nivel].k, parentesco:() => PARENT[nivel].pares, quien:() => QUIEN_PISTAS, pueblos:() => PUEBLO_PARES[nivel],
-  sopa:() => SOPA[nivel].n, rueda:() => RUEDA[nivel].n, emojis:() => EMO_PUNTOS, apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel], daniel:() => DN_PARES[nivel]};
+  sopa:() => SOPA[nivel].n, rueda:() => RUEDA[nivel].n, emojis:() => EMO_PUNTOS, apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel], dnOrden:() => DN_ORDEN_K[nivel], daniel:() => DN_PARES[nivel]};
 const maximo = j => JUEGOS[j].rondas * (POR_RONDA[j]() + BONO);
 
 function empezar(j){

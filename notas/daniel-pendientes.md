@@ -67,11 +67,15 @@ rondas de unir; 3, 4 o 5 parejas según el nivel):
   fácil, solo Daniel 2, 7 y 8; en medio, también Daniel 11; en difícil, también Apocalipsis (cada
   cabeza con su número: «La 1.ª de las 7 cabezas»).
 
-Ideas que quedan para otro juego (de ordenar, como «Ordena el Apocalipsis»):
+También hecho el 6 de diciembre de 2026: «Ordena las profecías de Daniel» (6 rondas de tarjetas que
+se ordenan, como «Ordena el Apocalipsis»; 3, 4 o 5 tarjetas según el nivel):
 
-- «Ordena las potencias» (solo con la interpretación).
-- «Ordena los reyes del norte» (con `DN_REYES`; solo con la interpretación).
-- Sin la interpretación: ordenar los símbolos de una profecía en el orden del texto (`o`).
+- «¿En qué orden aparecen?» (bíblico): los símbolos de una profecía en el orden del texto (`o`); cada
+  ronda, otra profecía (fácil: Daniel 2, 7 y 8; medio: también 11; difícil: también Apocalipsis). No
+  salen los 10 cuernos ni el Cordero de Apocalipsis 17, que el texto ya nombra en Apocalipsis 13.
+- Con «Mostrar lo que no está en la Biblia», en las rondas 2, 3, 5 y 6: las potencias mundiales (en
+  fácil, sus nombres; en medio y difícil, los símbolos que las representan) y los reyes del norte de
+  `DN_REYES` (11, cada uno una vez; sin el de Da 11:31b, que es una deducción, ni el futuro).
 
 ## 4. Mejoras pequeñas (hechas el 6 de diciembre de 2026)
 
