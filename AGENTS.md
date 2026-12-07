@@ -158,8 +158,10 @@ se marca como tal y no se mezcla con lo bíblico:
     lleve interpretación.
     La pestaña «Escuchar» reproduce el audio de la TNM de jw.org versículo por versículo: en
     español, en inglés o en los dos seguidos (primero uno y luego el otro), con anterior, siguiente,
-    parar, repetir, velocidad y un marcador (`localStorage` «apMarcador»; el idioma, la velocidad y
-    «repetir», en «apEscuchar»). El audio no se copia: se escucha desde jw.org. `audio-biblia.js`
+    parar, repetir, velocidad y un marcador (`localStorage` «apMarcador»; las opciones, en
+    «apEscuchar»). Es para aprender los dos idiomas: tiene «Tiempo para repetir» (un silencio, del
+    largo del versículo, después de cada idioma, para decirlo en voz alta) y «Texto» (ocultar el
+    inglés, el español o los dos: el texto oculto se destapa al terminar de oírlo o al tocarlo). El audio no se copia: se escucha desde jw.org. `audio-biblia.js`
     (`AUDIO_BIBLIA[libro][capítulo][idioma]`) guarda solo la dirección de cada MP3 y dónde empieza y
     cuánto dura cada versículo (las marcas del propio audio) y el texto de cada versículo, copiado
     de wol.jw.org letra por letra (TNM 2019 en español y NWT 2013 en inglés, las ediciones del

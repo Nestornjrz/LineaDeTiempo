@@ -547,6 +547,12 @@ tr.int .fila{color:var(--int)}
 .ev.sel .n{color:var(--accent)}
 .ev p.on{text-decoration:underline; text-decoration-color:var(--bib); text-decoration-thickness:2px; text-underline-offset:4px}
 @media (max-width: 759px){ .ev{grid-template-columns:24px minmax(0, 1fr)} .ev p + p{grid-column:2; color:var(--muted)} }
+.esc-barra.rep i{background:var(--accent)}
+.oculto{filter:blur(5px); cursor:pointer; user-select:none}
+.oculto:hover{filter:blur(4px)}
+.esc-txt p.tapado{position:relative}
+.esc-txt p.tapado::after{content:'Toca para ver'; position:absolute; inset:0; display:grid; place-items:center; font-size:13px; font-weight:700; color:var(--text)}
+.esc-txt p.tapado .tx{filter:blur(5px); user-select:none}
 .esc-fuente{margin:12px 0 0; font-size:12.5px; color:var(--muted)}
 .esc-leer a{color:var(--bib); font-weight:600; text-underline-offset:2px}
 
@@ -647,13 +653,15 @@ footer a{color:inherit; text-underline-offset:2px}
 
   <!-- Escuchar: el audio de la TNM de jw.org, versículo por versículo, en español y en inglés -->
   <section id="p-escuchar" role="tabpanel" aria-labelledby="tab-escuchar" hidden>
-    <p class="ayuda">Escucha Apocalipsis versículo por versículo, en español, en inglés o primero en un idioma y luego en el otro. Es el audio de la Traducción del Nuevo Mundo de jw.org, así que hace falta conexión a internet. Mientras suena, se ve el texto del versículo. Toca un versículo para empezar desde ahí, y pon un marcador para seguir otro día donde te quedaste.</p>
+    <p class="ayuda">Escucha Apocalipsis versículo por versículo, en español, en inglés o primero en un idioma y luego en el otro. Es el audio de la Traducción del Nuevo Mundo de jw.org, así que hace falta conexión a internet. Mientras suena, se ve el texto del versículo. Para aprender, puedes dejar un tiempo para repetir cada versículo en voz alta y ocultar el texto para escuchar primero sin leer. Toca un versículo para empezar desde ahí, y pon un marcador para seguir otro día donde te quedaste.</p>
     <div class="esc">
      <div class="esc-izq">
       <div class="esc-ctl">
         <label>Capítulo <select id="escCap"></select></label>
         <label>Idioma <select id="escModo"></select></label>
         <label>Velocidad <select id="escVel"></select></label>
+        <label title="Después de cada idioma, un silencio para que digas el versículo en voz alta">Tiempo para repetir <select id="escPausa"></select></label>
+        <label title="El texto oculto se ve al terminar de oírlo, o al tocarlo">Texto <select id="escOcultar"></select></label>
       </div>
       <div class="bloque esc-ahora">
         <p class="esc-ref" id="escRef"></p>
@@ -1649,10 +1657,19 @@ const CAPS_AUDIO = Object.keys(AUDIO_AP).map(Number).sort((a, b) => a - b);
 const NOMBRE_IDI = {es:'Español', en:'English'};
 const MODOS_ESC = [['es-en', 'Español y luego inglés'], ['en-es', 'Inglés y luego español'], ['es', 'Solo español'], ['en', 'Solo inglés']];
 const VELS_ESC = [0.75, 0.9, 1, 1.15, 1.3];
-const escCfg = Object.assign({modo:'es-en', vel:1, rep:false},
+// Tiempo para repetir: el silencio después de cada idioma, en veces lo que dura el versículo
+const PAUSAS_ESC = [[0, 'No'], [1, 'Sí'], [1.5, 'Sí, más largo']];
+// Texto oculto: los idiomas que no se ven hasta terminar de oírlos (o hasta tocarlos)
+const OCULTAR_ESC = [['', 'Ver todo'], ['en', 'Ocultar el inglés'], ['es', 'Ocultar el español'], ['es-en', 'Ocultar los dos']];
+const escCfg = Object.assign({modo:'es-en', vel:1, rep:false, pausa:0, ocultar:''},
   (() => { try { return JSON.parse(localStorage.getItem('apEscuchar')) || {}; } catch (e) { return {}; } })());
 if (!MODOS_ESC.some(m => m[0] === escCfg.modo)) escCfg.modo = 'es-en';
 if (!VELS_ESC.includes(escCfg.vel)) escCfg.vel = 1;
+if (!PAUSAS_ESC.some(x => x[0] === escCfg.pausa)) escCfg.pausa = 0;
+if (!OCULTAR_ESC.some(x => x[0] === escCfg.ocultar)) escCfg.ocultar = '';
+const vistos = new Set();   // «c:v:idioma» de los textos ocultos que ya se destaparon
+const oculto = (c, v, l) => escCfg.ocultar.split('-').includes(l) && !vistos.has(`${c}:${v}:${l}`);
+const destapar = (c, v, l) => { vistos.add(`${c}:${v}:${l}`); pintarEsc(); };
 const guardarEsc = () => { try { localStorage.setItem('apEscuchar', JSON.stringify(escCfg)); } catch (e) {} };
 const hayVers = (c, v) => !!AUDIO_AP[c] && v >= 1 && v <= AP_CAPS[c - 1];
 let marcador = (() => {
@@ -1728,6 +1745,10 @@ async function tocarPaso(){
 }
 // Mueve la barra y, al llegar al final del versículo, pasa al paso siguiente
 function vigilarEsc(){
+  if (esc.repite){   // la barra baja mientras dura el tiempo para repetir
+    $('escBarra').style.width = Math.max(0, 100 - (performance.now() - esc.repite.t0) / esc.repite.ms * 100) + '%';
+    return;
+  }
   if (!actual || !esc.enCurso || !esc.listo) return;
   const t = actual.currentTime;
   $('escBarra').style.width = Math.max(0, Math.min(100, (t - esc.ini) / (esc.fin - esc.ini) * 100)) + '%';
@@ -1736,7 +1757,28 @@ function vigilarEsc(){
     siguientePaso();
   }
 }
+// Al terminar un idioma: se destapa su texto y, si se pidió, queda un silencio para repetirlo
 function siguientePaso(){
+  const l = idiomasEsc()[esc.paso];
+  vistos.add(`${esc.c}:${esc.v}:${l}`);
+  if (escCfg.pausa){
+    const ms = (esc.fin - esc.ini) * escCfg.pausa * 1000 + 500;
+    esc.repite = {t0:performance.now(), ms};
+    $('escBarra').parentNode.classList.add('rep');
+    pintarEsc();
+    estadoEsc(`🗣️ Ahora tú: repite el versículo en ${l === 'es' ? 'español' : 'inglés'}`);
+    if (!relojEsc) relojEsc = setInterval(vigilarEsc, 50);
+    esperaEsc = setTimeout(() => { finRepite(); estadoEsc(''); avanzarPaso(); }, ms);
+    return;
+  }
+  avanzarPaso();
+}
+function finRepite(){
+  esc.repite = null;
+  $('escBarra').parentNode.classList.remove('rep');
+  $('escBarra').style.width = '0';
+}
+function avanzarPaso(){
   if (++esc.paso >= idiomasEsc().length){
     esc.paso = 0;
     if (!escCfg.rep){
@@ -1754,6 +1796,7 @@ function siguientePaso(){
   esperaEsc = setTimeout(() => { if (esc.sonando) tocarPaso(); }, esc.paso ? 450 : 700);
 }
 function pausarEsc(){
+  if (esc.repite){ finRepite(); estadoEsc(''); }
   esc.sonando = false; esc.turno++; clearTimeout(esperaEsc);
   for (const k in players) players[k].pause();
   pintarEsc();
@@ -1823,8 +1866,12 @@ function pintarEsc(){
   $('escIdi').replaceChildren(...ids.map(l => el('span', {className:l === suena ? 'on' : '', textContent:NOMBRE_IDI[l]})));
   // El texto del versículo: primero el idioma del modo (o los dos, en su orden), y el otro después
   const orden = ids.length > 1 ? ids : [ids[0], ids[0] === 'es' ? 'en' : 'es'];
-  const parrafo = (l, ...extra) => el('p', {lang:l, className:l === suena ? 'on' : ''}, ...extra, AUDIO_AP[c][l].t ? AUDIO_AP[c][l].t[v - 1] : '');
-  $('escTxt').replaceChildren(...orden.map(l => parrafo(l, el('span', {className:'et-idi', textContent:NOMBRE_IDI[l]}))));
+  $('escTxt').replaceChildren(...orden.map(l => {
+    const tapado = oculto(c, v, l);
+    return el('p', {lang:l, className:(l === suena ? 'on' : '') + (tapado ? ' tapado' : ''), title:tapado ? 'Toca para ver el texto' : '',
+      onclick:tapado ? () => destapar(c, v, l) : null},
+      el('span', {className:'et-idi', textContent:NOMBRE_IDI[l]}), el('span', {className:'tx', textContent:AUDIO_AP[c][l].t ? AUDIO_AP[c][l].t[v - 1] : ''}));
+  }));
   // Los versículos del capítulo y su texto (se rehacen solo al cambiar de capítulo)
   if (esc.capPintado !== c){
     esc.capPintado = c;
@@ -1834,11 +1881,17 @@ function pintarEsc(){
     $('escTitCap').textContent = `Apocalipsis ${c}`;
     $('escCapTxt').replaceChildren(...Array.from({length:AP_CAPS[c - 1]}, (_, i) =>
       el('button', {type:'button', className:'ev', title:`Escuchar Apocalipsis ${c}:${i + 1}`, onclick:() => irAVersiculo(c, i + 1, true)},
-        el('span', {className:'n', textContent:i + 1}), ...['es', 'en'].map(l => el('p', {lang:l, textContent:AUDIO_AP[c][l].t ? AUDIO_AP[c][l].t[i] : ''})))));
+        el('span', {className:'n', textContent:i + 1}), ...['es', 'en'].map(l => el('p', {lang:l, textContent:AUDIO_AP[c][l].t ? AUDIO_AP[c][l].t[i] : '',
+          // Un texto oculto se destapa al tocarlo (sin hacer sonar el versículo)
+          onclick:e => { if (oculto(c, i + 1, l)){ e.stopPropagation(); destapar(c, i + 1, l); } }})))));
   }
   [...$('escCapTxt').children].forEach((b, i) => {
     b.classList.toggle('sel', i + 1 === v);
-    b.querySelectorAll('p').forEach(p => p.classList.toggle('on', i + 1 === v && p.lang === suena));
+    b.querySelectorAll('p').forEach(p => {
+      p.classList.toggle('on', i + 1 === v && p.lang === suena);
+      p.classList.toggle('oculto', oculto(c, i + 1, p.lang));
+      p.title = oculto(c, i + 1, p.lang) ? 'Toca para ver el texto' : '';
+    });
   });
   // En la PC, el capítulo sigue al versículo que suena
   const fila = $('escCapTxt').children[v - 1];
@@ -1878,6 +1931,12 @@ function pintarEsc(){
   $('escModo').value = escCfg.modo;
   $('escVel').replaceChildren(...VELS_ESC.map(x => el('option', {value:x, textContent:x === 1 ? 'Normal' : `${String(x).replace('.', ',')}×`})));
   $('escVel').value = escCfg.vel;
+  $('escPausa').replaceChildren(...PAUSAS_ESC.map(([k, t]) => el('option', {value:k, textContent:t})));
+  $('escPausa').value = escCfg.pausa;
+  $('escPausa').addEventListener('change', e => { escCfg.pausa = +e.target.value; guardarEsc(); });
+  $('escOcultar').replaceChildren(...OCULTAR_ESC.map(([k, t]) => el('option', {value:k, textContent:t})));
+  $('escOcultar').value = escCfg.ocultar;
+  $('escOcultar').addEventListener('change', e => { escCfg.ocultar = e.target.value; vistos.clear(); guardarEsc(); pintarEsc(); });
   $('escCap').addEventListener('change', e => irAVersiculo(+e.target.value, 1, false));
   $('escModo').addEventListener('change', e => { escCfg.modo = e.target.value; guardarEsc(); irAVersiculo(esc.c, esc.v); });
   $('escVel').addEventListener('change', e => {
