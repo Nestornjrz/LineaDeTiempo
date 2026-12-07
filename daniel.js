@@ -51,8 +51,8 @@
      ap      opcional: id del símbolo en apocalipsis.js (enlace a «Apocalipsis en gráficos»).
      nl      opcional: id del tema de nueva-luz.js, si no es el de la columna.
 
-   «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS) y «CONEXIONES» (DN_HILO_GRUPOS, DN_HILO_COLS y
-   DN_HILOS) se explican más abajo, sobre sus datos.
+   «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS), «CONEXIONES» (DN_HILO_GRUPOS, DN_HILO_COLS y
+   DN_HILOS) y el juego de juegos.html (DN_JUEGO) se explican más abajo, sobre sus datos.
 
    Después de cambiar este archivo, ejecuta: node herramientas/validar-daniel.cjs */
 
@@ -924,4 +924,43 @@ const DN_HILOS = [
    comun:'Los perspicaces (en Daniel) y los justos (en Mateo) brillarán como las estrellas o como el sol.',
    i:{t:'Según el libro de Daniel, los perspicaces son el resto ungido, «los santos del Supremo», que en el tiempo del fin han resplandecido como iluminadores en sentido espiritual; brillarán en el sentido más pleno durante el Reinado de Mil Años. El libro dice que Jesús profetizó lo mismo de ellos en Mateo 13:43.',
       f:'Prestemos atención a las profecías de Daniel, cap. 17, párr. 11 y 12', u:'1101999037'}},
+];
+
+/* ===================== EL JUEGO «LOS SÍMBOLOS DE DANIEL» (juegos.html) =====================
+   El juego tiene tres clases de rondas. Dos salen solas de DN_COLUMNAS, DN_FILAS y DN_CELDAS:
+   «¿De qué profecía es?» (cada símbolo con su profecía; bíblico) y «¿Qué gobierno es?» (cada
+   símbolo con su fila; es interpretación y solo sale con «Mostrar lo que no está en la Biblia»).
+   La tercera, «¿Qué dice la Biblia?», se completa una frase con lo que explica la propia Biblia:
+
+   DN_JUEGO    las frases:
+     k       el símbolo de DN_CELDAS que explica ('da8-1': la columna y el orden).
+     q       el comienzo de la frase, con palabras propias (bíblico: sin interpretación).
+     a       lo que la completa: un trozo literal de lo que explica la Biblia (bx) de ese símbolo.
+             Si q dice «representa», la frase desde «represent…» hasta a también es literal.
+   Después de cambiarlas, ejecuta: node herramientas/validar-daniel.cjs */
+
+const DN_JUEGO = [
+  // Daniel 2: la estatua
+  {k:'da2-1', q:'Daniel le dice al rey Nabucodonosor que él mismo es', a:'la cabeza de oro'},
+  {k:'da2-2', q:'El pecho y los brazos de plata: después de Nabucodonosor surgirá', a:'otro reino inferior'},
+  {k:'da2-3', q:'El vientre y los muslos de cobre: un tercer reino que', a:'gobernará toda la tierra'},
+  {k:'da2-4', q:'El cuarto reino, el de hierro, será', a:'fuerte como el hierro'},
+  {k:'da2-5', q:'Con los pies de hierro y barro, el reino será', a:'en parte fuerte y en parte frágil'},
+  {k:'da2-6', q:'Con la piedra que se cortó de la montaña, el Dios del cielo establecerá', a:'un reino que nunca será destruido'},
+  // Daniel 7: las cuatro bestias
+  {k:'da7-1', q:'Las cuatro bestias enormes que salen del mar son', a:'cuatro reyes'},
+  {k:'da7-4', q:'La cuarta bestia es un cuarto reino que será', a:'diferente de todos los demás reinos'},
+  {k:'da7-5', q:'Los 10 cuernos de la cuarta bestia son', a:'10 reyes que saldrán de ese reino'},
+  {k:'da7-6', q:'El cuerno pequeño es otro rey, que', a:'humillará a 3 reyes'},
+  {k:'da7-8', q:'Los que recibirán el reino y lo poseerán para siempre son', a:'los santos del Supremo'},
+  // Daniel 8: el carnero y el macho de las cabras
+  {k:'da8-1', q:'El carnero de dos cuernos representa a', a:'los reyes de Media y Persia'},
+  {k:'da8-2', q:'El macho peludo de las cabras representa al', a:'rey de Grecia'},
+  {k:'da8-2', q:'El gran cuerno del macho de las cabras representa al', a:'primer rey'},
+  {k:'da8-3', q:'Los cuatro cuernos que salen en lugar del gran cuerno son cuatro reinos, pero', a:'no tendrán su mismo poder'},
+  // Apocalipsis 17
+  {k:'ap-2', q:'Las 7 cabezas de la bestia salvaje representan', a:'7 montañas'},
+  {k:'ap-2', q:'El ángel le explica a Juan que hay 7 reyes: 5 han caído,', a:'uno es y el otro todavía no ha llegado'},
+  {k:'ap-12', q:'La bestia salvaje que era pero ya no es también es un octavo rey, que', a:'surge de los 7 y se encamina a la destrucción'},
+  {k:'ap-13', q:'Los 10 cuernos de la bestia salvaje de color rojo escarlata recibirán autoridad como reyes', a:'por una hora junto con la bestia salvaje'},
 ];

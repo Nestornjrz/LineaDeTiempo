@@ -5,7 +5,7 @@
 <script src="analitica.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juegos · Personajes de la Biblia</title>
-<meta name="description" content="Juegos con los personajes de la Biblia y con Apocalipsis: ordénalos en el tiempo, une cada uno con su parentesco o con su pueblo, búscalos en una sopa de letras, forma sus nombres con una rueda de letras, adivínalos por sus emojis y descubre qué representan los símbolos.">
+<meta name="description" content="Juegos con los personajes de la Biblia y con Apocalipsis: ordénalos en el tiempo, une cada uno con su parentesco o con su pueblo, búscalos en una sopa de letras, forma sus nombres con una rueda de letras, adivínalos por sus emojis y descubre qué representan los símbolos de Daniel y Apocalipsis.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
@@ -157,8 +157,10 @@ a.juego-op{text-decoration:none}
 /* Respuestas largas (símbolos de Apocalipsis): dos columnas iguales y texto a la izquierda */
 .unir.textos{grid-template-columns:minmax(0, 1fr) minmax(0, 1fr)}
 .unir.textos .nodo.der{justify-content:flex-start; font-weight:600; line-height:1.3}
-/* Pista debajo del nombre (¿De qué pueblo era?) */
+/* Pista debajo del nombre (¿De qué pueblo era?, Los símbolos de Daniel) */
 .nodo .q .sub{display:block; margin-top:2px; font-size:12.5px; line-height:1.25; color:var(--muted)}
+.nodo.der .q{text-align:center}
+.nodo.der .q .sub{font-weight:400}
 
 /* ---------- Juego 5: ¿Quién soy? ---------- */
 .quien .pistas{list-style:none; margin:0; padding:0; display:grid; gap:8px}
@@ -345,7 +347,7 @@ a.juego-op{text-decoration:none}
 <main>
   <!-- Menú: nivel y juego -->
   <section id="menu">
-    <p class="intro">Las preguntas salen de los datos de la línea de tiempo, del árbol genealógico y de «Apocalipsis en gráficos». Al responder verás la explicación, con los textos bíblicos.</p>
+    <p class="intro">Las preguntas salen de los datos de la línea de tiempo, del árbol genealógico, de «Apocalipsis en gráficos» y de «Daniel en gráficos». Al responder verás la explicación, con los textos bíblicos.</p>
     <div class="niveles" id="niveles" role="group" aria-label="Nivel"></div>
     <p class="nivel-desc" id="nivelDesc"></p>
     <div class="juegos">
@@ -419,8 +421,17 @@ a.juego-op{text-decoration:none}
         <span class="rec"></span>
       </button>
     </div>
+    <h2 class="grupo">Con Daniel</h2>
+    <div class="juegos">
+      <button class="juego-op" data-juego="daniel">
+        <span class="ico" aria-hidden="true">🦁</span>
+        <h2>Los símbolos de Daniel</h2>
+        <p>Une cada símbolo (la estatua, las bestias, los cuernos…) con su profecía y completa lo que dice de él la propia Biblia. Si incluyes lo que no está en la Biblia, también con el gobierno que representa.</p>
+        <span class="rec"></span>
+      </button>
+    </div>
     <label class="nob"><input type="checkbox" id="noBib">
-      <span>Incluir lo que no está en la Biblia: parentescos y pueblos que se deducen (según «Perspicacia»), personajes históricos y, en los símbolos de Apocalipsis, la explicación de las publicaciones. Es la misma opción del árbol genealógico.</span></label>
+      <span>Incluir lo que no está en la Biblia: parentescos y pueblos que se deducen (según «Perspicacia»), personajes históricos y, en los símbolos de Apocalipsis y de Daniel, la explicación de las publicaciones. Es la misma opción del árbol genealógico.</span></label>
   </section>
 
   <!-- Una partida -->
@@ -458,6 +469,7 @@ a.juego-op{text-decoration:none}
 <script src="datos.js"></script>
 <script src="parentesco.js"></script>
 <script src="apocalipsis.js"></script>
+<script src="daniel.js"></script>
 <script src="emojis.js"></script>
 <script>
 /* Juegos. Las preguntas se generan con los datos de datos.js (fechas de PEOPLE y EVENTS, y los
@@ -473,7 +485,8 @@ const NIVELES = {
   dificil: {n:'Difícil', d:'Todos los personajes, fechas cercanas entre sí, parentescos lejanos y por matrimonio (suegro, yerno, cuñado).'},
 };
 const JUEGOS = {orden:{n:'¿Quién vino primero?', rondas:8}, parentesco:{n:'¿Qué parentesco tienen?', rondas:5}, quien:{n:'¿Quién soy?', rondas:8},
-  pueblos:{n:'¿De qué pueblo era?', rondas:6}, sopa:{n:'Sopa de letras', rondas:3}, rueda:{n:'La rueda de los nombres', rondas:3}, emojis:{n:'¿Quién es por los dibujos?', rondas:8}, apOrden:{n:'Ordena el Apocalipsis', rondas:8}, apSimbolos:{n:'Los símbolos de Apocalipsis', rondas:6}};
+  pueblos:{n:'¿De qué pueblo era?', rondas:6}, sopa:{n:'Sopa de letras', rondas:3}, rueda:{n:'La rueda de los nombres', rondas:3}, emojis:{n:'¿Quién es por los dibujos?', rondas:8}, apOrden:{n:'Ordena el Apocalipsis', rondas:8}, apSimbolos:{n:'Los símbolos de Apocalipsis', rondas:6},
+  daniel:{n:'Los símbolos de Daniel', rondas:6}};
 const BONO = 2;   // puntos extra por una ronda perfecta
 
 // Preferencias del dispositivo (con try: en modo privado puede fallar el almacenamiento)
@@ -810,7 +823,8 @@ function preguntaParentesco(){
 
 /* Unir cada pregunta (izquierda) con su respuesta (derecha) con líneas. El modo (m) da:
    qs (cada una con su respuesta en «t», distinta en cada pregunta), los textos, cómo se escribe cada
-   lado (izq, der), la explicación de cada respuesta (explicar) y, si hace falta, una clase (clase). */
+   lado (izq, un elemento; der, un texto o un elemento), la explicación de cada respuesta (explicar)
+   y, si hace falta, una clase (clase). */
 function preguntaUnir(m){
   const qs = m.qs;
   $('pregunta').textContent = m.pregunta;
@@ -834,11 +848,11 @@ function preguntaUnir(m){
   });
   const terminos = barajar(qs.map(q => q.t));
   const nodosD = terminos.map((t, i) => {
-    const b = el('button', 'nodo der', m.der(t));
+    const b = el('button', 'nodo der');
     b.type = 'button';
     b.dataset.t = t;
     b.style.animationDelay = (i * 60 + 120) + 'ms';
-    b.append(el('span', 'dot'));
+    b.append(m.der(t), el('span', 'dot'));   // der: un texto o un elemento (con subtítulo)
     der.append(b);
     return b;
   });
@@ -2083,13 +2097,118 @@ function preguntaEmojis(){
   };
 }
 
+/* ===================== JUEGO 10: LOS SÍMBOLOS DE DANIEL =====================
+   Sale de «Daniel en gráficos» (daniel.js). Se juega uniendo, con tres clases de rondas:
+   - «¿De qué profecía es?»: cada símbolo, con una cita corta del texto, con la profecía en la que
+     aparece (DN_COLUMNAS). Es lo que dice la Biblia. Los símbolos que el texto no distingue entre
+     sí (gr: las 7 cabezas) salen como uno solo, con el nombre del grupo.
+   - «¿Qué dice la Biblia?»: se completa una frase con lo que explica la propia Biblia (DN_JUEGO:
+     q + a, con a copiado literalmente de bx).
+   - «¿Qué gobierno es?»: cada símbolo con el gobierno que representa según las publicaciones
+     (DN_FILAS). No está en la Biblia: solo sale con «Mostrar lo que no está en la Biblia», en las
+     rondas pares. En fácil, solo con Daniel 2, 7 y 8; en medio, también con Daniel 11; en
+     difícil, también con Apocalipsis.
+   En una ronda no se repiten las respuestas ni los nombres de los símbolos (hay dos «cuernos
+   pequeños» y dos «10 cuernos»), y sale como mucho una de las 7 cabezas. En fácil y medio, las
+   respuestas llevan debajo el nombre de la profecía o los años del gobierno; en difícil, no. */
+const DN_PARES = {facil:3, medio:4, dificil:5};
+const DN_TIPOS = {bib:['profecia', 'biblia', 'profecia', 'biblia', 'profecia', 'biblia'],
+                  pub:['profecia', 'gobierno', 'biblia', 'gobierno', 'profecia', 'gobierno']};
+const DN_GOB_COLS = {facil:['da2', 'da7', 'da8'], medio:['da2', 'da7', 'da8', 'da11']};
+const DN_COL = new Map(DN_COLUMNAS.map(c => [c.id, c])), DN_FIL = new Map(DN_FILAS.map(f => [f.id, f]));
+const dnId = x => `${x.c}-${x.o}`;
+const DN_CELDA = new Map(DN_CELDAS.map(x => [dnId(x), x]));
+// El primero de un grupo (gr) en su profecía
+const dnPrimero = x => !x.gr || DN_CELDAS.filter(y => y.c === x.c && y.gr === x.gr).every(y => y.o >= x.o);
+// «Da 2:34, 35» → «Daniel 2:34, 35»; «Ap 13:1; 17:3» → «Apocalipsis 13:1; 17:3»
+const dnRef = r => String(r).replace(/\b([A-Z][a-z]*) (?=\d)/g, (m, abr) => DN_LIBROS[abr] ? DN_LIBROS[abr][1] + ' ' : m);
+// Enlace a la TNM en wol.jw.org, en el primer versículo de la referencia
+function dnEnlaceRef(r){
+  const m = String(r).match(/^(\S+) (\d+):(\d+)/);
+  return m && DN_LIBROS[m[1]] ? enlace(dnRef(r), TNMB(DN_LIBROS[m[1]][0], +m[2], +m[3])) : el('span', '', dnRef(r));
+}
+// En «¿Qué gobierno es?», cada una de las 7 cabezas lleva su número (el de las publicaciones)
+const dnNombreGob = x => { const k = x.gr && (x.i.c.match(/^\d+\.ª/) || [])[0]; return k ? `La ${k} de las 7 cabezas` : x.s; };
+const dnMinus = t => t.charAt(0).toLowerCase() + t.slice(1);
+const tipoDaniel = () => DN_TIPOS[NO_BIBLICO ? 'pub' : 'bib'][(ronda - 1) % DN_TIPOS.bib.length];
+
+// n preguntas al azar, sin repetir la respuesta (t) ni el nombre (lab); ok: otra condición
+function dnElegir(pool, n, ok = () => true){
+  const out = [];
+  for (const y of barajar(pool)){
+    if (out.some(o => o.t === y.t || normal(o.lab) === normal(y.lab)) || !ok(y, out)) continue;
+    out.push(y);
+    if (out.length === n) break;
+  }
+  return out;
+}
+function rondaDaniel(tipo){
+  const n = DN_PARES[nivel];
+  if (tipo === 'biblia') return dnElegir(DN_JUEGO.map(j => ({...j, x:DN_CELDA.get(j.k), t:j.a, lab:j.q})), n);
+  if (tipo === 'profecia') return dnElegir(DN_CELDAS.filter(dnPrimero).map(x => ({x, t:x.c, lab:x.gr || x.s})), n);
+  const cols = DN_GOB_COLS[nivel];
+  return dnElegir(DN_CELDAS.filter(x => !cols || cols.includes(x.c)).map(x => ({x, t:x.f, lab:dnNombreGob(x)})), n,
+    (y, out) => !(y.x.gr && out.some(o => o.x.gr)));
+}
+function preguntaDaniel(){
+  const tipo = tipoDaniel(), qs = rondaDaniel(tipo);
+  // El nombre y, debajo, en pequeño, una pista
+  const conSub = (txt, sub) => { const s = el('span', 'q'); s.append(el('b', '', txt)); if (sub) s.append(el('small', 'sub', sub)); return s; };
+  const pie = (...kids) => { const p = el('p', 'camino'); kids.forEach((k, i) => p.append(...(i ? [' · '] : []), k)); return p; };
+  const enDaniel = x => enlace('Verlo en «Daniel en gráficos»', 'daniel.html#s=' + dnId(x));
+  if (tipo === 'profecia') return preguntaUnir({
+    qs,
+    pregunta: '¿De qué profecía es?',
+    ayuda: 'Une cada símbolo con la profecía en la que aparece: arrastra desde el punto de uno hasta una profecía (o toca uno y después la otra). Debajo de cada símbolo va lo que dice el texto.',
+    izq: q => conSub(q.lab, String(q.x.b).split(' … ')[0]),
+    der: t => { const c = DN_COL.get(t); return nivel === 'dificil' ? c.n : conSub(c.n, c.s); },
+    explicar(q){
+      const x = q.x, c = DN_COL.get(x.c), cuerpo = el('div'), p = el('p');
+      p.append(el('b', '', q.lab), ` · ${c.n} (${dnMinus(c.s)})`);
+      cuerpo.append(p, el('p', 'camino', x.b), pie(dnEnlaceRef(x.r), enDaniel(x)));
+      return cuerpo;
+    },
+  });
+  if (tipo === 'biblia') return preguntaUnir({
+    qs,
+    clase: 'textos',
+    pregunta: '¿Qué dice la Biblia?',
+    ayuda: 'La propia Biblia explica algunos símbolos de Daniel y de Apocalipsis. Une cada frase con las palabras que la completan.',
+    izq: q => el('span', 'q', q.q.replace(/,$/, '') + '…'),
+    der: t => `«${t}»`,
+    explicar(q){
+      const x = q.x, cuerpo = el('div');
+      cuerpo.append(el('p', '', `${q.q} «${q.a}».`), el('p', 'camino', 'Lo dice la Biblia: ' + x.bx.t), pie(dnEnlaceRef(x.bx.r), enDaniel(x)));
+      return cuerpo;
+    },
+  });
+  return preguntaUnir({
+    qs,
+    pregunta: '¿Qué gobierno es, según las publicaciones?',
+    ayuda: 'Esto no está en la Biblia: es la explicación de las publicaciones de los testigos de Jehová (sobre todo «Prestemos atención a las profecías de Daniel» y La Atalaya). Une cada símbolo con el gobierno que representa.',
+    izq: q => conSub(q.lab, dnRef(q.x.r)),
+    der: t => { const f = DN_FIL.get(t), n = f.n.length <= 32 ? f.n : f.nc; return nivel === 'dificil' ? n : conSub(n, f.an); },
+    explicar(q){
+      const x = q.x, f = DN_FIL.get(x.f), cuerpo = el('div'), p = el('p');
+      p.append(el('b', '', q.lab), ` (${dnRef(x.r)}) · ${f.n}`);
+      cuerpo.append(p, el('p', 'camino', x.i.t));
+      if (x.nb) cuerpo.append(el('p', 'camino', `La propia Biblia dice qué gobierno es: ${x.bx.t} (${dnRef(x.bx.r)}).`));
+      if (x.i.cambio) cuerpo.append(el('p', 'camino', 'Ajuste posterior: ' + x.i.cambio));
+      const fte = el('p', 'camino', 'Fuente: ');
+      fte.append(enlace(x.i.f, WOL(x.i.u)));
+      cuerpo.append(fte, pie(enDaniel(x), ...(f.p ? [enlace('Ver la potencia en la línea de tiempo', 'linea.html#p=' + f.p)] : [])));
+      return cuerpo;
+    },
+  });
+}
+
 /* ===================== PARTIDA ===================== */
 let juego = null, ronda = 0, puntos = 0, racha = 0, perfectas = 0, comprobar = null, respondida = false;
 const GENERADORES = {orden:() => preguntaOrden(MODO_LINEA), parentesco:preguntaParentesco, quien:preguntaQuien, pueblos:preguntaPueblos,
-  sopa:preguntaSopa, rueda:preguntaRueda, emojis:preguntaEmojis, apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos};
+  sopa:preguntaSopa, rueda:preguntaRueda, emojis:preguntaEmojis, apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos, daniel:preguntaDaniel};
 // Puntos máximos de una partida: cada tarjeta o unión vale 1, y cada ronda perfecta suma el bono
 const POR_RONDA = {orden:() => ORDEN[nivel].k, parentesco:() => PARENT[nivel].pares, quien:() => QUIEN_PISTAS, pueblos:() => PUEBLO_PARES[nivel],
-  sopa:() => SOPA[nivel].n, rueda:() => RUEDA[nivel].n, emojis:() => EMO_PUNTOS, apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel]};
+  sopa:() => SOPA[nivel].n, rueda:() => RUEDA[nivel].n, emojis:() => EMO_PUNTOS, apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel], daniel:() => DN_PARES[nivel]};
 const maximo = j => JUEGOS[j].rondas * (POR_RONDA[j]() + BONO);
 
 function empezar(j){

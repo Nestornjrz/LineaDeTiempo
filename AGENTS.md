@@ -68,11 +68,11 @@ se marca como tal y no se mezcla con lo bíblico:
     «¿Qué parentesco tienen?» (`parentesco`, `sangre`, `termino`…). Lo usan el árbol y los
     juegos; se carga después de `datos.js`.
   - `juegos.html`: los juegos («¿Quién vino primero?», «¿Qué parentesco tienen?», «¿Quién soy?»,
-    «¿De qué pueblo era?», «Sopa de letras», «La rueda de los nombres», «¿Quién es por los dibujos?» y, con Apocalipsis, «Ordena el Apocalipsis» y «Los símbolos de Apocalipsis»),
+    «¿De qué pueblo era?», «Sopa de letras», «La rueda de los nombres», «¿Quién es por los dibujos?», con Apocalipsis, «Ordena el Apocalipsis» y «Los símbolos de Apocalipsis» y, con Daniel, «Los símbolos de Daniel»),
     con niveles fácil, medio y difícil. Las
     preguntas se generan con los datos (fechas de PEOPLE y EVENTS, el parentesco de FAMILIA, los
     miembros `mi` de los pueblos y las potencias mundiales, y las
-    visiones, series y símbolos de `apocalipsis.js`), así que no hay que escribirlas a mano; respetan
+    visiones, series y símbolos de `apocalipsis.js` y los de `daniel.js`), así que no hay que escribirlas a mano; respetan
     «Mostrar lo que no está en la Biblia». En «¿De qué pueblo era?» se une cada persona con su pueblo
     (y, en las rondas 3 y 6, cada gobernante con su potencia); en el nombre y en la pista se tapan con
     «…» las palabras que delatan la respuesta, y si una persona está en dos pueblos (Og), en una ronda
@@ -197,7 +197,11 @@ se marca como tal y no se mezcla con lo bíblico:
     lo dice. Los textos que no usan las mismas palabras y solo relacionan las publicaciones llevan
     `ip` (y `ip` en el hilo si todo él es así). `tnm` son los pares en los que la TNM remite de un
     texto a otro (`referencias-tnm.js`). Tienen que estar todas las conexiones con Daniel de
-    `CONEXIONES` (`apocalipsis.js`); las de tipo «palabras», en `apx`. Después de cambiar
+    `CONEXIONES` (`apocalipsis.js`); las de tipo «palabras», en `apx`.
+    El juego «Los símbolos de Daniel» (`juegos.html`) une cada símbolo con su profecía (bíblico) y
+    completa frases con lo que explica la propia Biblia (`DN_JUEGO`: `q` + `a`, con `a` copiado
+    literalmente de `bx`); con «Mostrar lo que no está en la Biblia», en las rondas pares, une cada
+    símbolo con su gobierno (las filas del cuadro). Después de cambiar
     `daniel.js`, ejecuta `node herramientas/validar-daniel.cjs`.
   - `datos.js`: los datos que comparten las secciones (`CATS`, `GRUPOS`,
     `PEOPLE`, `JUICIO`, `EVENTS` y `JW`). Cada entrada de `PEOPLE` tiene un `id`

@@ -1,7 +1,8 @@
 # «Daniel en gráficos»: lo que falta
 
-Estado al 5 de diciembre de 2026: están hechos el **cuadro de correspondencias** (commit 08b2a49), la
-pestaña **«Los dos reyes»** (commit 0259040) y la pestaña **«Conexiones»** (`daniel.html`, `daniel.js`,
+Estado al 6 de diciembre de 2026: están hechos el **cuadro de correspondencias** (commit 08b2a49), la
+pestaña **«Los dos reyes»** (commit 0259040), la pestaña **«Conexiones»** y el juego **«Los símbolos de
+Daniel»** (`daniel.html`, `daniel.js`,
 `herramientas/validar-daniel.cjs`). El cuadro tiene:
 
 - 5 columnas: Daniel 2, 7, 8, 11 (con 12:1) y Apocalipsis 13 y 17.
@@ -54,12 +55,23 @@ o 2 Tesalonicenses), si las publicaciones los relacionan.
 
 ## 3. Un juego (en `juegos.html`)
 
-Ideas, que se generarían con `DN_CELDAS` como los otros juegos:
+Hecho el 6 de diciembre de 2026: «Los símbolos de Daniel», en el grupo «Con Daniel» del menú (6
+rondas de unir; 3, 4 o 5 parejas según el nivel):
 
-- «¿Qué gobierno es?»: unir cada símbolo con su gobierno. Solo con «Mostrar lo que no está en la
-  Biblia»; sin ella, unir cada símbolo con su profecía o con lo que explica la propia Biblia.
-- «Ordena las potencias».
-- «Ordena los reyes del norte».
+- «¿De qué profecía es?» (bíblico): cada símbolo, con una cita corta del texto, con su profecía.
+  Las 7 cabezas salen como una sola.
+- «¿Qué dice la Biblia?» (bíblico): se completa una frase con lo que explica la propia Biblia
+  (`DN_JUEGO` en `daniel.js`: 19 frases; `validar-daniel.cjs` comprueba que la respuesta sea literal
+  de `bx`).
+- «¿Qué gobierno es?»: solo con «Mostrar lo que no está en la Biblia», en las rondas pares. En
+  fácil, solo Daniel 2, 7 y 8; en medio, también Daniel 11; en difícil, también Apocalipsis (cada
+  cabeza con su número: «La 1.ª de las 7 cabezas»).
+
+Ideas que quedan para otro juego (de ordenar, como «Ordena el Apocalipsis»):
+
+- «Ordena las potencias» (solo con la interpretación).
+- «Ordena los reyes del norte» (con `DN_REYES`; solo con la interpretación).
+- Sin la interpretación: ordenar los símbolos de una profecía en el orden del texto (`o`).
 
 ## 4. Mejoras pequeñas (hechas el 6 de diciembre de 2026)
 

@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 
 const leer = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS} = new Function(leer('daniel.js') + '\nreturn {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS};')();
+const {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO} = new Function(leer('daniel.js') + '\nreturn {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO: typeof DN_JUEGO === "undefined" ? [] : DN_JUEGO};')();
 const {PEOPLE} = new Function(leer('datos.js') + '\nreturn {PEOPLE};')();
 const AP = new Function(leer('apocalipsis.js') + '\nreturn {LIBROS, SIMBOLOS, AP_CAPS, CONEXIONES};')();
 const {REFERENCIAS_TNM} = new Function(leer('referencias-tnm.js') + '\nreturn {REFERENCIAS_TNM};')();
@@ -364,7 +364,34 @@ for (const c of AP.CONEXIONES.filter(c => c.libro === 'Daniel')){
     error(`la conexión ${c.id} de apocalipsis.js es de tipo «palabras»: falta en el apx de su hilo`);
 }
 
+// ---------- El juego «Los símbolos de Daniel» (juegos.html) ----------
+// Las frases de «¿Qué dice la Biblia?» (DN_JUEGO) no llevan interpretación, y la respuesta (a) es un
+// trozo literal de lo que explica la propia Biblia (bx) del símbolo
+const sinTildes = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').toLowerCase().trim();
+// Los trozos de las citas de bx: lo que va entre «», cortado por las omisiones («[…]» y «…»)
+const trozos = t => [...String(t).matchAll(/«([^»]+)»/g)].flatMap(m => m[1].split(/\[…\]|…/)).map(sinTildes).filter(Boolean);
+const CELDA_DE = new Map(DN_CELDAS.map(x => [`${x.c}-${x.o}`, x]));
+const respuestas = new Map();
+DN_JUEGO.forEach((j, k) => {
+  const q = `DN_JUEGO ${k + 1} (${j.k})`;
+  const x = CELDA_DE.get(j.k);
+  if (!x) return error(`${q}: «${j.k}» no es un símbolo de DN_CELDAS`);
+  if (!j.q || !j.a) return error(`${q}: la frase necesita las dos partes (q y a)`);
+  if (!x.bx) return error(`${q}: la respuesta (a) solo vale si la propia Biblia explica el símbolo (bx)`);
+  const partes = trozos(x.bx.t);
+  if (!partes.some(t => t.includes(sinTildes(j.a)))) error(`${q}: «${j.a}» no está, letra por letra, en lo que explica la Biblia (bx): ${x.bx.t}`);
+  // Si la frase dice «representa», desde «represent…» hasta la respuesta es cita literal
+  const m = String(j.q).match(/represent.*$/i);
+  if (m && !partes.some(t => t.includes(sinTildes(`${m[0]} ${j.a}`)))) error(`${q}: «${m[0]} ${j.a}» no está, letra por letra, en lo que explica la Biblia (bx)`);
+  biblico(String(j.q).replace(/represent.*$/i, ''), `${q} (q)`, false);
+  biblico(j.a, `${q} (a)`, false);
+  const clave = sinTildes(j.a);
+  if (respuestas.has(clave)) aviso(`${q}: la respuesta «${j.a}» ya la tiene la frase ${respuestas.get(clave)}`);
+  respuestas.set(clave, k + 1);
+  for (const campo of Object.keys(j)) if (!['k', 'q', 'a'].includes(campo)) aviso(`${q}: el campo «${campo}» no se usa`);
+});
+
 for (const a of avisos) console.log('Aviso: ' + a);
 for (const e of errores) console.log('ERROR: ' + e);
-console.log(`\n${DN_COLUMNAS.length} columnas, ${DN_FILAS.length} filas, ${DN_CELDAS.length} símbolos, ${DN_REYES.length} pasajes de Daniel 11, ${DN_REYES_HUECOS.length} periodos sin rey y ${DN_HILOS.length} conexiones. ${errores.length} errores, ${avisos.length} avisos.`);
+console.log(`\n${DN_COLUMNAS.length} columnas, ${DN_FILAS.length} filas, ${DN_CELDAS.length} símbolos, ${DN_REYES.length} pasajes de Daniel 11, ${DN_REYES_HUECOS.length} periodos sin rey, ${DN_HILOS.length} conexiones y ${DN_JUEGO.length} frases del juego. ${errores.length} errores, ${avisos.length} avisos.`);
 process.exit(errores.length ? 1 : 0);
