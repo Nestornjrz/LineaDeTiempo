@@ -177,6 +177,16 @@ se marca como tal y no se mezcla con lo bíblico:
     «Vocabulario de Apocalipsis» (`juegos.html`, también con `juegos.html#vocab=<capítulo>`) las une
     del español al inglés y al revés, por capítulo o de todo el libro. Después de cambiar
     `vocabulario.js`, ejecuta `node herramientas/validar-vocabulario.cjs`.
+    «Escuchar por: Partes» divide los versículos largos en frases (`partes-biblia.js`,
+    `PARTES_BIBLIA[66][capítulo][versículo]` = cortes `[inicio en español, inicio en inglés, segundo en
+    español, segundo en inglés]`): suena cada parte en un idioma y luego en el otro, y «Repetir»,
+    «Anterior», «Siguiente» y «Tiempo para repetir» van de parte en parte. Solo se corta donde los dos
+    idiomas tienen la misma frase (las partes van de a pares), y el inicio de cada parte se escribe tal
+    cual está en el texto. Los segundos los busca `node herramientas/partes-audio.cjs 66 <capítulo>
+    <cortes.json>` en el audio: las palabras que reconoce Whisper (`herramientas/partes-audio.py`,
+    con Python, faster-whisper, miniaudio y numpy), ajustadas a la pausa en la que caen; hay que
+    revisarlos a oído. Se van haciendo de un capítulo por vez. Los capítulos sin partes se escuchan por
+    versículos. Después de cambiar `partes-biblia.js`, ejecuta `node herramientas/validar-partes.cjs`.
   - `nueva-luz.html` y `nueva-luz.js`: «Nueva luz», cómo las publicaciones han ido ajustando su
     explicación de algunas profecías y enseñanzas. La fuente principal es el índice «Aclaración de
     creencias» de wol.jw.org y los artículos a los que remite. Cada tema (`NUEVA_LUZ`) tiene sus
