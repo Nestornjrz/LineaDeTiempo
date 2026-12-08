@@ -78,5 +78,18 @@ const PARTES_BIBLIA = {
       20: [["Si alguien oye", "If anyone hears", 245.09, 277.45], ["entraré en su casa", "I will come into his house", 248.26, 281.31]],
       21: [["así como yo vencí", "just as I conquered", 257.07, 294.28]],
     },
+    4: {
+      1: [["y la primera voz", "and the first voice", 6.86, 9.1]],
+      2: [["Y entonces vi un trono", "and look! a throne", 24.78, 25.29], ["y alguien estaba sentado", "and someone was seated", 27.56, 29.45]],
+      3: [["y alrededor del trono", "and all around the throne", 35.7, 38.45]],
+      4: [["y en estos tronos", "and on these thrones", 45.7, 48.34], ["Llevaban ropas blancas", "dressed in white garments", 50.19, 52.48]],
+      5: [["y había siete lámparas", "and there were seven lamps", 59.52, 63.11], ["Estas representan", "and these mean", 63.82, 67.47]],
+      6: [["En medio del trono", "In the midst of the throne", 73.86, 77.86]],
+      7: [["el segundo ser viviente", "and the second living creature", 86.05, 91.33], ["el tercer ser viviente", "and the third living creature", 89.78, 95], ["el cuarto ser viviente", "and the fourth living creature", 94.4, 99.02]],
+      8: [["que estaban llenas", "they were full of eyes", 102.5, 109.94], ["Y constantemente", "And continuously", 106.36, 113.72], ["“Santo, santo", "“Holy, holy", 111.86, 119.79]],
+      9: [["al que vive", "the One who lives", 127.39, 135.89]],
+      10: [["y adoran", "and worship", 135.37, 143.6], ["Arrojando sus coronas", "and they cast", 138.53, 147.12]],
+      11: [["porque tú creaste", "because you created", 148.79, 159], ["y por tu voluntad", "and because of your will", 151.79, 161.9]],
+    },
   },
 };
