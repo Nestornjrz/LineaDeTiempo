@@ -68,7 +68,7 @@ se marca como tal y no se mezcla con lo bíblico:
     «¿Qué parentesco tienen?» (`parentesco`, `sangre`, `termino`…). Lo usan el árbol y los
     juegos; se carga después de `datos.js`.
   - `juegos.html`: los juegos («¿Quién vino primero?», «¿Qué parentesco tienen?», «¿Quién soy?»,
-    «¿De qué pueblo era?», «Sopa de letras», «La rueda de los nombres», «¿Quién es por los dibujos?», con Apocalipsis, «Ordena el Apocalipsis», «Los símbolos de Apocalipsis» y «Vocabulario de Apocalipsis» y, con Daniel, «Ordena las profecías de Daniel» y «Los símbolos de Daniel»),
+    «¿De qué pueblo era?», «Sopa de letras», «La rueda de los nombres», «¿Quién es por los dibujos?», con Apocalipsis, «Ordena el Apocalipsis», «Los símbolos de Apocalipsis», «Vocabulario de Apocalipsis» y «Dictado de Apocalipsis» y, con Daniel, «Ordena las profecías de Daniel» y «Los símbolos de Daniel»),
     con niveles fácil, medio y difícil. Las
     preguntas se generan con los datos (fechas de PEOPLE y EVENTS, el parentesco de FAMILIA, los
     miembros `mi` de los pueblos y las potencias mundiales, y las
@@ -177,6 +177,11 @@ se marca como tal y no se mezcla con lo bíblico:
     «Vocabulario de Apocalipsis» (`juegos.html`, también con `juegos.html#vocab=<capítulo>`) las une
     del español al inglés y al revés, por capítulo o de todo el libro. Después de cambiar
     `vocabulario.js`, ejecuta `node herramientas/validar-vocabulario.cjs`.
+    El juego «Dictado de Apocalipsis» (`juegos.html`, también con `juegos.html#dictado=<capítulo>`)
+    hace sonar una parte (o, en difícil, un versículo) en inglés o en español y hay que escribirla; en
+    fácil se completan 3 huecos, primero con las palabras del vocabulario. Se compara palabra por palabra
+    con el texto de `audio-biblia.js`, sin importar mayúsculas, tildes, puntuación ni los signos de los
+    nombres en inglés; una letra de más o de menos es «casi». No necesita datos propios.
     «Escuchar por: Partes» divide los versículos largos en frases (`partes-biblia.js`,
     `PARTES_BIBLIA[66][capítulo][versículo]` = cortes `[inicio en español, inicio en inglés, segundo en
     español, segundo en inglés]`): suena cada parte en un idioma y luego en el otro, y «Repetir»,

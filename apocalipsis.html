@@ -568,7 +568,7 @@ tr.int .fila{color:var(--int)}
 .esc-voc-lista [lang="es"]{font-weight:700}
 .esc-voc-lista [lang="en"]{color:var(--bib); font-weight:600}
 .esc-voc-lista .r{font-size:12.5px; color:var(--muted)}
-.esc-voc .jugar{display:inline-block; margin-top:12px; padding:8px 14px; font-size:14px; font-weight:700; text-decoration:none; color:var(--surface); background:var(--accent); border-radius:8px}
+.esc-voc .jugar{display:inline-block; margin:12px 8px 0 0; padding:8px 14px; font-size:14px; font-weight:700; text-decoration:none; color:var(--surface); background:var(--accent); border-radius:8px}
 mark.voc{color:inherit; background:none; text-decoration:underline dotted; text-decoration-color:var(--bib); text-decoration-thickness:2px; text-underline-offset:3px}
 mark.voc.on{background:color-mix(in srgb, var(--bib) 22%, transparent); text-decoration-style:solid; border-radius:3px}
 .esc-leer a{color:var(--bib); font-weight:600; text-underline-offset:2px}
@@ -1940,7 +1940,8 @@ function pintarVoc(c){
     el('div', {className:'esc-voc-lista'}, ...lista.map(([es, en, v], k) =>
       el('button', {type:'button', title:`Escuchar Apocalipsis ${c}:${v}`, onclick:() => { esc.voc = k; irAVersiculo(c, v, true); }},
         el('span', {lang:'es', textContent:es}), el('span', {lang:'en', textContent:en}), el('span', {className:'r', textContent:`${c}:${v}`})))),
-    el('a', {className:'jugar', href:`juegos.html#vocab=${c}`, textContent:'🎮 Practica: une las palabras'}));
+    el('a', {className:'jugar', href:`juegos.html#vocab=${c}`, textContent:'🎮 Practica: une las palabras'}),
+    el('a', {className:'jugar', href:`juegos.html#dictado=${c}`, textContent:'✍️ Dictado de este capítulo'}));
 }
 
 function pintarEsc(){

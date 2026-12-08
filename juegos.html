@@ -5,7 +5,7 @@
 <script src="analitica.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juegos · Personajes de la Biblia</title>
-<meta name="description" content="Juegos con los personajes de la Biblia y con Apocalipsis: ordénalos en el tiempo, une cada uno con su parentesco o con su pueblo, búscalos en una sopa de letras, forma sus nombres con una rueda de letras, adivínalos por sus emojis y descubre qué representan los símbolos de Daniel y Apocalipsis.">
+<meta name="description" content="Juegos con los personajes de la Biblia y con Apocalipsis: ordénalos en el tiempo, une cada uno con su parentesco o con su pueblo, búscalos en una sopa de letras, forma sus nombres con una rueda de letras, adivínalos por sus emojis, descubre qué representan los símbolos de Daniel y Apocalipsis y practica inglés con el vocabulario y el dictado de Apocalipsis.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
@@ -64,6 +64,35 @@ a.juego-op{text-decoration:none}
 .grupo{margin:26px 0 12px; font-size:15px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px}
 .voc-cap{margin:12px 0 0; font-size:14px; color:var(--muted)}
 .voc-cap select{font:inherit; padding:5px 8px; color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:8px}
+/* ---------- Juego 13: dictado ---------- */
+.voc-cap label + select + label{margin-left:10px}
+.dic{display:grid; gap:12px}
+.dic-ref{margin:0; font-size:13.5px; font-weight:700; color:var(--muted)}
+.dic-audio{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.dic-audio .btn{height:44px; padding:0 18px; font-size:15.5px}
+.dic-audio .lento[aria-pressed="true"]{border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent)}
+.dic-estado{font-size:14px; color:var(--muted)}
+.dic-barra{height:4px; border-radius:2px; background:var(--grid); overflow:hidden}
+.dic-barra i{display:block; height:100%; width:0; background:var(--accent)}
+.dic-huecos{margin:0; padding:12px 14px; font-size:17px; line-height:2.2; background:var(--surface); border:1px solid var(--line); border-radius:12px}
+.dic-huecos input{width:calc(var(--w) * .62em + 18px); max-width:100%; box-sizing:border-box; margin:0 2px; padding:2px 6px; font:inherit; color:var(--text);
+  background:color-mix(in srgb, var(--accent) 10%, var(--bg)); border:none; border-bottom:2px solid var(--accent); border-radius:6px 6px 0 0}
+.dic-huecos input:focus{outline:2px solid var(--accent); outline-offset:1px}
+.dic textarea{width:100%; box-sizing:border-box; padding:12px 14px; font:inherit; font-size:17px; line-height:1.5; color:var(--text); resize:vertical;
+  background:var(--surface); border:1.5px solid var(--line); border-radius:12px}
+.dic textarea:focus{outline:none; border-color:var(--accent)}
+.dic input:disabled, .dic textarea:disabled{opacity:.75}
+#resultado .titulo.casi{color:var(--text)}
+#resultado .dic-res{margin:6px 0 4px; font-size:16.5px; line-height:2.3}
+.dic-res span{border-radius:4px; padding:1px 2px}
+.dic-res .bien{color:var(--good); font-weight:700}
+.dic-res .casi, .dic-res .mal{font-weight:700}
+.dic-res .casi{background:color-mix(in srgb, var(--tibio) 30%, transparent)}
+.dic-res .mal{color:var(--bad); background:color-mix(in srgb, var(--bad) 12%, transparent)}
+.dic-res rt{font-size:11.5px; font-weight:400; color:var(--muted); text-decoration:line-through}
+.dic-res .falta{color:var(--muted); text-decoration:underline dotted 2px; text-underline-offset:4px}
+#resultado .dic-trad{margin-top:8px; font-size:14.5px}
+.dic-trad .et{font-weight:700; color:var(--muted)}
 #resultado mark.voc{color:inherit; font-weight:700; background:color-mix(in srgb, var(--accent) 20%, transparent); border-radius:3px; padding:0 2px}
 .nob{display:flex; gap:8px; align-items:flex-start; margin-top:22px; font-size:14px; color:var(--muted)}
 .nob input{margin-top:3px}
@@ -429,8 +458,15 @@ a.juego-op{text-decoration:none}
         <p>Une cada palabra en español con su traducción al inglés, y al revés: las palabras de cada capítulo, tal como están en la Traducción del Nuevo Mundo y en la New World Translation.</p>
         <span class="rec"></span>
       </button>
+      <button class="juego-op" data-juego="dictado">
+        <span class="ico" aria-hidden="true">✍️</span>
+        <h2>Dictado de Apocalipsis</h2>
+        <p>Escucha una frase del audio de jw.org, en inglés o en español, y escríbela. En fácil completas las palabras que faltan; en difícil, el versículo entero. Hace falta internet.</p>
+        <span class="rec"></span>
+      </button>
     </div>
-    <p class="voc-cap"><label for="vocabCap">Vocabulario del capítulo</label> <select id="vocabCap"></select></p>
+    <p class="voc-cap"><label for="vocabCap">Capítulo (vocabulario y dictado)</label> <select id="vocabCap"></select>
+      <label for="dictadoIdi">Dictado en</label> <select id="dictadoIdi"></select></p>
     <h2 class="grupo">Con Daniel</h2>
     <div class="juegos">
       <button class="juego-op" data-juego="dnOrden">
@@ -489,6 +525,7 @@ a.juego-op{text-decoration:none}
 <script src="emojis.js"></script>
 <script src="audio-biblia.js"></script>
 <script src="vocabulario.js"></script>
+<script src="partes-biblia.js"></script>
 <script>
 /* Juegos. Las preguntas se generan con los datos de datos.js (fechas de PEOPLE y EVENTS, y los
    miembros de los pueblos y las potencias) y con el cálculo de parentesco de parentesco.js, así que
@@ -505,7 +542,7 @@ const NIVELES = {
 const JUEGOS = {orden:{n:'¿Quién vino primero?', rondas:8}, parentesco:{n:'¿Qué parentesco tienen?', rondas:5}, quien:{n:'¿Quién soy?', rondas:8},
   pueblos:{n:'¿De qué pueblo era?', rondas:6}, sopa:{n:'Sopa de letras', rondas:3}, rueda:{n:'La rueda de los nombres', rondas:3}, emojis:{n:'¿Quién es por los dibujos?', rondas:8}, apOrden:{n:'Ordena el Apocalipsis', rondas:8}, apSimbolos:{n:'Los símbolos de Apocalipsis', rondas:6},
   dnOrden:{n:'Ordena las profecías de Daniel', rondas:6}, daniel:{n:'Los símbolos de Daniel', rondas:6},
-  vocab:{n:'Vocabulario de Apocalipsis', rondas:6}};
+  vocab:{n:'Vocabulario de Apocalipsis', rondas:6}, dictado:{n:'Dictado de Apocalipsis', rondas:6}};
 const BONO = 2;   // puntos extra por una ronda perfecta
 
 // Preferencias del dispositivo (con try: en modo privado puede fallar el almacenamiento)
@@ -2414,13 +2451,289 @@ function preguntaVocab(){
   s.addEventListener('change', () => { vocabCap = +s.value; guardar('vocabCap', vocabCap); });
 })();
 
+/* ===================== JUEGO 13: DICTADO DE APOCALIPSIS =====================
+   Suena una frase de Apocalipsis en inglés o en español (el audio de la Traducción del Nuevo Mundo de
+   jw.org: el MP3 y dónde empieza cada versículo están en audio-biblia.js, y las partes de cada versículo,
+   en partes-biblia.js) y se escribe lo que se oyó. Fácil: se completan 3 huecos de una parte (primero
+   las palabras del vocabulario del capítulo, de vocabulario.js); medio: se escribe una parte entera;
+   difícil: un versículo entero. Se compara palabra por palabra con el texto, sin importar mayúsculas,
+   tildes, puntuación ni los signos de pronunciación de los nombres en inglés (ʹ ·); una palabra con una
+   letra de más o de menos cuenta como «casi» (medio punto). El capítulo es el del vocabulario (vocabCap)
+   y el idioma se elige en el menú (localStorage «dictadoIdi»; «alt» = una ronda en cada idioma).
+   Hace falta internet: el audio se escucha desde jw.org. */
+const DIC = {facil:{k:3, min:6, max:26}, medio:{k:5, min:4, max:14}, dificil:{k:5, min:6, max:30}};
+const DIC_IDIOMAS = [['en', 'Inglés'], ['es', 'Español'], ['alt', 'Inglés y español (una ronda cada uno)']];
+const DIC_NOMBRE = {es:'español', en:'inglés'};
+const DIC_AUDIO = (typeof AUDIO_BIBLIA !== 'undefined' && AUDIO_BIBLIA[66]) || {};
+const DIC_PARTES = (typeof PARTES_BIBLIA !== 'undefined' && PARTES_BIBLIA[66]) || {};
+let dicIdi = leer('dictadoIdi', 'en');
+if (!DIC_IDIOMAS.some(x => x[0] === dicIdi)) dicIdi = 'en';
+let dicLento = leer('dictadoLento', false) === true;
+let dicMazo = {};
+// Palabras de un texto: letras y números, con lo que va dentro de ellas (144,000 · 12.000 · man’s · Ephʹe·sus)
+const DIC_PAL = /[\p{L}\p{N}ʹ·]+(?:['’.,][\p{L}\p{N}ʹ·]+)*/gu;
+const dicNormal = w => w.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[ʹ·'’.,]/g, '');
+const dicPalabras = t => [...t.matchAll(DIC_PAL)].map(m => ({w:m[0], i:m.index, n:dicNormal(m[0])}));
+// «Casi»: una letra de más, de menos o cambiada (dos, en las palabras largas)
+function dicCasi(a, b){
+  if (Math.min(a.length, b.length) < 4 || Math.abs(a.length - b.length) > 2) return false;
+  let prev = Array.from({length:b.length + 1}, (_, j) => j);
+  for (let i = 1; i <= a.length; i++){
+    const fila = [i];
+    for (let j = 1; j <= b.length; j++) fila[j] = Math.min(prev[j] + 1, fila[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = fila;
+  }
+  return prev[b.length] <= (a.length >= 8 ? 2 : 1);
+}
+// Las partes de un versículo en un idioma: su texto y de qué segundo a qué segundo suenan en el MP3
+function dicTrozos(c, v, l){
+  const A = DIC_AUDIO[c][l], t = A.t[v - 1], [ini, dur] = A.v[v - 1];
+  const cortes = (DIC_PARTES[c] && DIC_PARTES[c][v]) || [], i = l === 'es' ? 0 : 1;
+  const pos = [0, ...cortes.map(x => t.indexOf(x[i])), t.length], seg = [ini, ...cortes.map(x => x[i + 2]), ini + dur];
+  return pos.slice(0, -1).map((p, k) => ({c, v, l, k, n:pos.length - 1, t:t.slice(p, pos[k + 1]).trim(), ini:seg[k], fin:seg[k + 1]}));
+}
+const dicVersiculo = (c, v, l) => { const [ini, dur] = DIC_AUDIO[c][l].v[v - 1]; return {c, v, l, k:0, n:1, t:DIC_AUDIO[c][l].t[v - 1].trim(), ini, fin:ini + dur}; };
+// Huecos posibles de una parte (fácil): las palabras del vocabulario del versículo y las palabras largas que no son nombres
+function dicHuecos(x){
+  const voc = (VOCAB_AP[x.c] || []).filter(p => p[2] === x.v).map(p => p[x.l === 'es' ? 0 : 1]);
+  const delVoc = [];
+  let pos = 0;
+  for (const [s, j] of marcasVocab(x.t, voc)){ if (j >= 0) delVoc.push({ini:pos, fin:pos + s.length}); pos += s.length; }
+  const otras = dicPalabras(x.t).filter(p => p.w.length >= 5 && /^\p{Ll}/u.test(p.w) && !/\d/.test(p.w))
+    .map(p => ({ini:p.i, fin:p.i + p.w.length})).filter(p => !delVoc.some(r => p.ini < r.fin && r.ini < p.fin));
+  return {delVoc, otras};
+}
+function dicCandidatos(l){
+  const caps = vocabCap ? [vocabCap] : Object.keys(DIC_AUDIO).map(Number), cfg = DIC[nivel], out = [];
+  for (const c of caps) for (let v = 1; v <= DIC_AUDIO[c][l].t.length; v++){
+    for (const x of nivel === 'dificil' ? [dicVersiculo(c, v, l)] : dicTrozos(c, v, l)){
+      const n = dicPalabras(x.t).length;
+      if (n < cfg.min || n > cfg.max) continue;
+      if (nivel === 'facil'){ const h = dicHuecos(x); if (h.delVoc.length + h.otras.length < cfg.k) continue; }
+      out.push(x);
+    }
+  }
+  return out;
+}
+function dicElegir(l){
+  if (ronda === 1) dicMazo = {};
+  if (!dicMazo[l] || !dicMazo[l].length) dicMazo[l] = barajar(dicCandidatos(l));
+  return dicMazo[l].pop();
+}
+
+// El reproductor: suena solo el trozo de la frase
+const dicAudio = new Audio();
+dicAudio.preload = 'auto';
+let dicTramo = null, dicReloj = null, dicTurno = 0, dicUI = null;
+const dicMetadatos = a => a.readyState >= 1 ? Promise.resolve() : new Promise((ok, mal) => {
+  const fin = f => () => { a.removeEventListener('loadedmetadata', bien); a.removeEventListener('error', error); f(); };
+  const bien = fin(ok), error = fin(() => mal(new Error('audio')));
+  a.addEventListener('loadedmetadata', bien); a.addEventListener('error', error);
+});
+function dicPintar(suena, txt){
+  if (!dicUI) return;
+  dicUI.play.textContent = suena ? '⏸ Pausa' : '▶ Escuchar';
+  dicUI.lento.setAttribute('aria-pressed', dicLento);
+  if (txt !== undefined) dicUI.estado.textContent = txt;
+}
+function dicParar(){
+  dicTurno++; dicAudio.pause();
+  clearInterval(dicReloj); dicReloj = null;
+  dicPintar(false);
+}
+function dicTocar(){
+  if (!dicTramo) return;
+  if (dicReloj || !dicAudio.paused) return dicParar();
+  const turno = ++dicTurno, {ini, fin} = dicTramo, u = DIC_AUDIO[dicTramo.c][dicTramo.l].u;
+  if (dicAudio.dataset.u !== u){ dicAudio.dataset.u = u; dicAudio.src = u; }
+  // En el iPhone el audio tiene que arrancar dentro del toque: arranca en silencio mientras carga
+  dicAudio.muted = true;
+  const p = dicAudio.play();
+  if (p) p.catch(() => {});
+  dicPintar(true, dicAudio.readyState >= 1 ? '' : 'Cargando…');
+  dicReloj = setInterval(() => {
+    if (turno !== dicTurno || dicAudio.muted || !(dicAudio.duration > 0)) return;
+    const hasta = Math.min(fin, dicAudio.duration - 0.05);
+    if (dicUI) dicUI.barra.style.width = Math.max(0, Math.min(100, (dicAudio.currentTime - ini) / (hasta - ini) * 100)) + '%';
+    if (dicAudio.currentTime >= hasta - 0.02 || dicAudio.ended) dicParar();
+  }, 50);
+  dicMetadatos(dicAudio).then(() => {
+    if (turno !== dicTurno) return;
+    dicAudio.defaultPlaybackRate = dicAudio.playbackRate = dicLento ? 0.75 : 1;
+    dicAudio.currentTime = ini;
+    dicAudio.muted = false;
+    return dicAudio.play();
+  }).then(() => { if (turno === dicTurno) dicPintar(true, ''); })
+    .catch(() => {
+      if (turno !== dicTurno) return;
+      dicParar();
+      dicPintar(false, navigator.onLine === false || dicAudio.error ? 'No se pudo cargar el audio. Revisa la conexión a internet.' : 'Toca «▶ Escuchar».');
+    });
+}
+
+// Compara lo escrito con el texto, palabra por palabra (distancia de edición entre las dos listas)
+function dicComparar(orig, mio){
+  const n = orig.length, m = mio.length;
+  const coste = (a, b) => a.n === b.n ? 0 : dicCasi(a.n, b.n) ? 0.4 : 1;
+  const d = Array.from({length:n + 1}, (_, i) => Array.from({length:m + 1}, (_, j) => i + j));
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + coste(orig[i - 1], mio[j - 1]));
+  const res = Array(n), sobran = [];
+  // Se recorre desde el final: ante un empate, la palabra que falta se pone al final (si se escribió solo el
+  // principio, lo que falta es lo último, y no una palabra repetida de más adelante)
+  for (let i = n, j = m; i > 0 || j > 0; ){
+    if (i > 0 && d[i][j] === d[i - 1][j] + 1){ res[i - 1] = {tipo:'falta'}; i--; }
+    else if (i > 0 && j > 0 && d[i][j] === d[i - 1][j - 1] + coste(orig[i - 1], mio[j - 1])){
+      const c = coste(orig[i - 1], mio[j - 1]);
+      res[i - 1] = {tipo:c === 0 ? 'bien' : c < 1 ? 'casi' : 'mal', tuyo:mio[j - 1].w};
+      i--; j--;
+    }
+    else { sobran.unshift(mio[j - 1].w); j--; }
+  }
+  return {res, sobran};
+}
+const dicValor = r => r.tipo === 'bien' ? 1 : r.tipo === 'casi' ? 0.5 : 0;
+// El texto con cada palabra marcada según el resultado (marcas: [{ini, fin, tipo, tuyo}])
+function dicTextoMarcado(t, marcas, lang){
+  const p = el('p', 'dic-res');
+  p.lang = lang;
+  let i = 0;
+  for (const x of marcas){
+    if (x.ini > i) p.append(t.slice(i, x.ini));
+    const s = el('span', x.tipo);
+    // Lo que se escribió mal va encima de la palabra, en pequeño y tachado
+    if ((x.tipo === 'mal' || x.tipo === 'casi') && x.tuyo){ const r = el('ruby', '', t.slice(x.ini, x.fin)); r.append(el('rt', '', x.tuyo)); s.append(r); }
+    else s.textContent = t.slice(x.ini, x.fin);
+    if (x.tipo === 'mal' || x.tipo === 'falta') s.title = x.tipo === 'falta' ? 'Faltó esta palabra' : `Escribiste «${x.tuyo}»`;
+    p.append(s);
+    i = x.fin;
+  }
+  if (i < t.length) p.append(t.slice(i));
+  return p;
+}
+
+function preguntaDictado(){
+  const l = dicIdi === 'alt' ? (ronda % 2 ? 'en' : 'es') : dicIdi, otro = l === 'es' ? 'en' : 'es';
+  const x = dicElegir(l), cfg = DIC[nivel];
+  dicParar();
+  dicTramo = x;
+  const ref = `Apocalipsis ${x.c}:${x.v}` + (x.n > 1 ? ` (parte ${x.k + 1} de ${x.n})` : '');
+  $('pregunta').textContent = nivel === 'facil' ? `Completa lo que oyes en ${DIC_NOMBRE[l]}` : `Escribe lo que oyes en ${DIC_NOMBRE[l]}`;
+  $('ayuda').textContent = (nivel === 'facil' ? 'Escucha la frase y escribe las palabras que faltan.' :
+    nivel === 'medio' ? 'Escucha la frase y escríbela.' : 'Escucha el versículo y escríbelo entero.') +
+    ' Puedes escucharla las veces que quieras, y más despacio. No importan las mayúsculas, las tildes ni la puntuación.' +
+    (/\d/.test(x.t) ? ' Los números van con cifras.' : '');
+
+  const caja = el('div', 'dic');
+  const cab = el('p', 'dic-ref', ref);
+  const audio = el('div', 'dic-audio');
+  const play = el('button', 'btn pri', '▶ Escuchar'); play.type = 'button';
+  const lento = el('button', 'btn lento', '🐢 Más despacio'); lento.type = 'button';
+  const estado = el('span', 'dic-estado');
+  estado.setAttribute('role', 'status');
+  const pista = el('div', 'dic-barra'), barra = el('i');
+  pista.append(barra);
+  audio.append(play, lento, estado);
+  caja.append(cab, audio, pista);
+  dicUI = {play, lento, estado, barra};
+  play.addEventListener('click', dicTocar);
+  lento.addEventListener('click', () => {
+    dicLento = !dicLento; guardar('dictadoLento', dicLento);
+    dicAudio.defaultPlaybackRate = dicAudio.playbackRate = dicLento ? 0.75 : 1;
+    dicPintar(!!dicReloj);
+  });
+  const entrada = e => { Object.assign(e, {autocomplete:'off', spellcheck:false}); e.lang = l;
+    e.setAttribute('autocapitalize', 'off'); e.setAttribute('autocorrect', 'off'); return e; };
+  const alEnter = e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); if (!respondida) $('accion').click(); } };
+
+  let huecos = null, area = null;
+  if (nivel === 'facil'){
+    // 3 huecos: primero las palabras del vocabulario, y después otras palabras largas
+    const h = dicHuecos(x);
+    huecos = [...barajar(h.delVoc), ...barajar(h.otras)].reduce((a, r) => (a.length < cfg.k && !a.some(o => r.ini < o.fin + 1 && o.ini < r.fin + 1) ? [...a, r] : a), [])
+      .sort((a, b) => a.ini - b.ini);
+    const p = el('p', 'dic-huecos');
+    p.lang = l;
+    let i = 0;
+    huecos.forEach((r, k) => {
+      p.append(x.t.slice(i, r.ini));
+      const campo = entrada(el('input'));
+      campo.type = 'text';
+      campo.style.setProperty('--w', r.fin - r.ini);
+      campo.setAttribute('aria-label', `Palabra que falta ${k + 1} de ${huecos.length}`);
+      campo.addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        if (k < huecos.length - 1) huecos[k + 1].campo.focus(); else if (!respondida) $('accion').click();
+      });
+      r.campo = campo;
+      p.append(campo);
+      i = r.fin;
+    });
+    p.append(x.t.slice(i));
+    caja.append(p);
+  } else {
+    area = entrada(el('textarea'));
+    area.rows = nivel === 'medio' ? 3 : 5;
+    area.placeholder = nivel === 'medio' ? 'Escribe aquí la frase' : 'Escribe aquí el versículo';
+    area.setAttribute('aria-label', 'Lo que oíste');
+    area.addEventListener('keydown', alEnter);
+    caja.append(area);
+  }
+  $('tablero').replaceChildren(caja);
+  dicTocar();   // la primera vez suena sola (si el navegador lo deja)
+  setTimeout(() => { if (matchMedia('(pointer: fine)').matches) (area || huecos[0].campo).focus(); }, 300);
+
+  return () => {
+    caja.querySelectorAll('input, textarea').forEach(e => { e.disabled = true; });
+    let marcas, total, valor, sobran = [];
+    if (huecos){
+      marcas = huecos.map(r => {
+        const orig = dicPalabras(x.t.slice(r.ini, r.fin)).map(p => p.n).join(' '), tuyo = r.campo.value.trim();
+        const mio = dicPalabras(tuyo).map(p => p.n).join(' ');
+        const tipo = !mio ? 'falta' : mio === orig ? 'bien' : dicCasi(orig, mio) ? 'casi' : 'mal';
+        return {ini:r.ini, fin:r.fin, tipo, tuyo};
+      });
+    } else {
+      const orig = dicPalabras(x.t), cmp = dicComparar(orig, dicPalabras(area.value));
+      marcas = orig.map((p, i) => ({ini:p.i, fin:p.i + p.w.length, ...cmp.res[i]}));
+      sobran = cmp.sobran;
+    }
+    total = marcas.length;
+    valor = marcas.reduce((s, r) => s + dicValor(r), 0);
+    const perfecta = marcas.every(r => r.tipo === 'bien') && !sobran.length;
+    const pts = nivel === 'facil' ? Math.round(valor) : Math.round(valor / total * cfg.k);
+    const casi = marcas.filter(r => r.tipo === 'casi').length, bien = marcas.filter(r => r.tipo === 'bien').length;
+    const r = $('resultado');
+    r.replaceChildren(el('span', 'titulo ' + (perfecta ? 'bien' : valor / total >= 0.5 ? 'casi' : 'mal'),
+      perfecta ? '¡Perfecto!' : `${bien} de ${total} ${total === 1 ? 'palabra' : 'palabras'} bien` + (casi ? ` y ${casi} casi` : '') + '.'));
+    r.append(dicTextoMarcado(x.t, marcas, l));
+    if (sobran.length) r.append(el('p', 'camino', `Escribiste de más: ${sobran.join(' ')}`));
+    if (!perfecta) r.append(el('p', 'camino dic-ley', 'En verde, bien; en amarillo, casi, y en rojo, mal (encima, tachado, lo que escribiste); en gris y subrayado, lo que faltó.'));
+    // La misma frase en el otro idioma
+    const trad = nivel === 'dificil' ? dicVersiculo(x.c, x.v, otro) : dicTrozos(x.c, x.v, otro)[x.k];
+    if (trad){ const p = el('p', 'dic-trad'); p.lang = otro; p.append(el('span', 'et', `En ${DIC_NOMBRE[otro]}: `), trad.t); r.append(p); }
+    const pie = el('p', 'camino');
+    pie.append(`${ref} · `, enlace('🎧 Escuchar el versículo', `apocalipsis.html#escuchar=${x.c}:${x.v}`));
+    r.append(pie);
+    return {puntos:pts + (perfecta ? BONO : 0), perfecta};
+  };
+}
+(function iniciarDictado(){
+  const s = $('dictadoIdi');
+  s.replaceChildren(...DIC_IDIOMAS.map(([v, t]) => { const o = el('option', '', t); o.value = v; return o; }));
+  s.value = dicIdi;
+  s.addEventListener('change', () => { dicIdi = s.value; guardar('dictadoIdi', dicIdi); });
+  dicAudio.addEventListener('error', () => { if (dicReloj){ dicParar(); dicPintar(false, 'No se pudo cargar el audio. Revisa la conexión a internet.'); } });
+})();
+
 /* ===================== PARTIDA ===================== */
 let juego = null, ronda = 0, puntos = 0, racha = 0, perfectas = 0, comprobar = null, respondida = false;
 const GENERADORES = {orden:() => preguntaOrden(MODO_LINEA), parentesco:preguntaParentesco, quien:preguntaQuien, pueblos:preguntaPueblos,
-  sopa:preguntaSopa, rueda:preguntaRueda, emojis:preguntaEmojis, apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos, dnOrden:preguntaDnOrden, daniel:preguntaDaniel, vocab:preguntaVocab};
+  sopa:preguntaSopa, rueda:preguntaRueda, emojis:preguntaEmojis, apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos, dnOrden:preguntaDnOrden, daniel:preguntaDaniel, vocab:preguntaVocab, dictado:preguntaDictado};
 // Puntos máximos de una partida: cada tarjeta o unión vale 1, y cada ronda perfecta suma el bono
 const POR_RONDA = {orden:() => ORDEN[nivel].k, parentesco:() => PARENT[nivel].pares, quien:() => QUIEN_PISTAS, pueblos:() => PUEBLO_PARES[nivel],
-  sopa:() => SOPA[nivel].n, rueda:() => RUEDA[nivel].n, emojis:() => EMO_PUNTOS, apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel], dnOrden:() => DN_ORDEN_K[nivel], daniel:() => DN_PARES[nivel], vocab:() => VOC_PARES[nivel]};
+  sopa:() => SOPA[nivel].n, rueda:() => RUEDA[nivel].n, emojis:() => EMO_PUNTOS, apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel], dnOrden:() => DN_ORDEN_K[nivel], daniel:() => DN_PARES[nivel], vocab:() => VOC_PARES[nivel], dictado:() => DIC[nivel].k};
 const maximo = j => JUEGOS[j].rondas * (POR_RONDA[j]() + BONO);
 
 function empezar(j){
@@ -2468,6 +2781,7 @@ $('accion').addEventListener('click', () => {
   } else siguiente();
 });
 function terminar(){
+  dicParar();
   $('juego').hidden = true; $('fin').hidden = false;
   const k = `${juego}-${nivel}`, max = maximo(juego);
   const antes = records[k];
@@ -2488,6 +2802,7 @@ $('otraVez').addEventListener('click', () => empezar(juego));
 
 /* ===================== MENÚ ===================== */
 function menu(){
+  dicParar();
   $('juego').hidden = true; $('fin').hidden = true; $('menu').hidden = false;
   pintarMenu();
 }
@@ -2516,12 +2831,13 @@ noBib.addEventListener('change', () => {
   location.reload();
 });
 pintarMenu();
+// Desde la pestaña «Escuchar» de apocalipsis.html: juegos.html#vocab=3 o juegos.html#dictado=3
 (function desdeEscuchar(){
-  const m = location.hash.match(/^#vocab=(\d+)$/);
-  if (!m || !VOCAB_AP[+m[1]]) return;
-  vocabCap = +m[1]; guardar('vocabCap', vocabCap); $('vocabCap').value = vocabCap;
+  const m = location.hash.match(/^#(vocab|dictado)=(\d+)$/);
+  if (!m || !VOCAB_AP[+m[2]] || (m[1] === 'dictado' && !DIC_AUDIO[+m[2]])) return;
+  vocabCap = +m[2]; guardar('vocabCap', vocabCap); $('vocabCap').value = vocabCap;
   history.replaceState(null, '', location.pathname + location.search);
-  empezar('vocab');
+  empezar(m[1]);
 })();
 
 /* ===================== APP INSTALABLE (PWA) ===================== */
