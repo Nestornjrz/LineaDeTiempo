@@ -1791,7 +1791,7 @@ function avanzarPaso(){
       else if (AUDIO_AP[esc.c + 1]) { esc.c++; esc.v = 1; }
       else {
         esc.sonando = false; pintarEsc();
-        estadoEsc(`Fin del capítulo ${esc.c}.` + (esc.c < 22 ? ' El capítulo siguiente se agregará pronto.' : ''));
+        estadoEsc(esc.c < 22 ? `Fin del capítulo ${esc.c}. El capítulo siguiente se agregará pronto.` : 'Fin del libro de Apocalipsis.');
         return;
       }
     }

@@ -167,8 +167,7 @@ se marca como tal y no se mezcla con lo bíblico:
     de wol.jw.org letra por letra (TNM 2019 en español y NWT 2013 en inglés, las ediciones del
     audio), que se ve mientras suena y en la columna del capítulo. Lo genera
     `node herramientas/bajar-audio.cjs 66 <capítulo…>`, que conserva los capítulos ya bajados; solo
-    se pueden elegir los capítulos que están en ese archivo. Se van agregando de uno en uno, a
-    pedido del usuario.
+    se pueden elegir los capítulos que están en ese archivo. Ya están los 22 capítulos de Apocalipsis.
   - `nueva-luz.html` y `nueva-luz.js`: «Nueva luz», cómo las publicaciones han ido ajustando su
     explicación de algunas profecías y enseñanzas. La fuente principal es el índice «Aclaración de
     creencias» de wol.jw.org y los artículos a los que remite. Cada tema (`NUEVA_LUZ`) tiene sus
