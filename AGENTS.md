@@ -68,7 +68,7 @@ se marca como tal y no se mezcla con lo bíblico:
     «¿Qué parentesco tienen?» (`parentesco`, `sangre`, `termino`…). Lo usan el árbol y los
     juegos; se carga después de `datos.js`.
   - `juegos.html`: los juegos («¿Quién vino primero?», «¿Qué parentesco tienen?», «¿Quién soy?»,
-    «¿De qué pueblo era?», «Sopa de letras», «La rueda de los nombres», «¿Quién es por los dibujos?», con Apocalipsis, «Ordena el Apocalipsis» y «Los símbolos de Apocalipsis» y, con Daniel, «Ordena las profecías de Daniel» y «Los símbolos de Daniel»),
+    «¿De qué pueblo era?», «Sopa de letras», «La rueda de los nombres», «¿Quién es por los dibujos?», con Apocalipsis, «Ordena el Apocalipsis», «Los símbolos de Apocalipsis» y «Vocabulario de Apocalipsis» y, con Daniel, «Ordena las profecías de Daniel» y «Los símbolos de Daniel»),
     con niveles fácil, medio y difícil. Las
     preguntas se generan con los datos (fechas de PEOPLE y EVENTS, el parentesco de FAMILIA, los
     miembros `mi` de los pueblos y las potencias mundiales, y las
@@ -168,6 +168,15 @@ se marca como tal y no se mezcla con lo bíblico:
     audio), que se ve mientras suena y en la columna del capítulo. Lo genera
     `node herramientas/bajar-audio.cjs 66 <capítulo…>`, que conserva los capítulos ya bajados; solo
     se pueden elegir los capítulos que están en ese archivo. Ya están los 22 capítulos de Apocalipsis.
+    Un enlace `apocalipsis.html#escuchar=3:5` abre la pestaña en ese versículo.
+    Debajo de los versículos va el «Vocabulario del capítulo» (`vocabulario.js`,
+    `VOCABULARIO[66][capítulo]` = `[español, inglés, versículo]`, unas 13 parejas por capítulo): palabras
+    escritas tal cual están en el texto de su versículo (TNM 2019 y NWT 2013), con el inglés como
+    traducción del español en ese versículo y sin nombres propios. Van subrayadas en el texto
+    (`marcasVocab`, en el mismo archivo); al tocar una, suena su versículo y queda resaltada. El juego
+    «Vocabulario de Apocalipsis» (`juegos.html`, también con `juegos.html#vocab=<capítulo>`) las une
+    del español al inglés y al revés, por capítulo o de todo el libro. Después de cambiar
+    `vocabulario.js`, ejecuta `node herramientas/validar-vocabulario.cjs`.
   - `nueva-luz.html` y `nueva-luz.js`: «Nueva luz», cómo las publicaciones han ido ajustando su
     explicación de algunas profecías y enseñanzas. La fuente principal es el índice «Aclaración de
     creencias» de wol.jw.org y los artículos a los que remite. Cada tema (`NUEVA_LUZ`) tiene sus

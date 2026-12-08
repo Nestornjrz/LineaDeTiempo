@@ -554,6 +554,19 @@ tr.int .fila{color:var(--int)}
 .esc-txt p.tapado::after{content:'Toca para ver'; position:absolute; inset:0; display:grid; place-items:center; font-size:13px; font-weight:700; color:var(--text)}
 .esc-txt p.tapado .tx{filter:blur(5px); user-select:none}
 .esc-fuente{margin:12px 0 0; font-size:12.5px; color:var(--muted)}
+/* Vocabulario del capítulo: la lista y las palabras marcadas en el texto */
+.esc-voc .ayuda-voc{margin:-4px 0 10px; font-size:13.5px; color:var(--muted)}
+.esc-voc-lista{display:grid; gap:4px}
+.esc-voc-lista button{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) auto; gap:10px; align-items:baseline; width:100%; padding:7px 10px;
+  font:inherit; font-size:14.5px; text-align:left; cursor:pointer; color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:8px}
+.esc-voc-lista button:hover{border-color:var(--accent)}
+.esc-voc-lista button.sel{border-color:var(--accent); box-shadow:inset 0 0 0 1.5px var(--accent)}
+.esc-voc-lista [lang="es"]{font-weight:700}
+.esc-voc-lista [lang="en"]{color:var(--bib); font-weight:600}
+.esc-voc-lista .r{font-size:12.5px; color:var(--muted)}
+.esc-voc .jugar{display:inline-block; margin-top:12px; padding:8px 14px; font-size:14px; font-weight:700; text-decoration:none; color:var(--surface); background:var(--accent); border-radius:8px}
+mark.voc{color:inherit; background:none; text-decoration:underline dotted; text-decoration-color:var(--bib); text-decoration-thickness:2px; text-underline-offset:3px}
+mark.voc.on{background:color-mix(in srgb, var(--bib) 22%, transparent); text-decoration-style:solid; border-radius:3px}
 .esc-leer a{color:var(--bib); font-weight:600; text-underline-offset:2px}
 
 footer{max-width:1680px; margin:0 auto; padding:0 16px 28px; font-size:13px; color:var(--muted)}
@@ -683,6 +696,7 @@ footer a{color:inherit; text-underline-offset:2px}
         <div class="esc-vers" id="escVers"></div>
         <p class="esc-leer" id="escLeer"></p>
       </div>
+      <div class="bloque esc-voc" id="escVoc"></div>
      </div>
       <div class="bloque">
         <h3 id="escTitCap"></h3>
@@ -703,6 +717,7 @@ footer a{color:inherit; text-underline-offset:2px}
 <script src="apocalipsis.js"></script>
 <script src="referencias-tnm.js"></script>
 <script src="audio-biblia.js"></script>
+<script src="vocabulario.js"></script>
 <script>
 /* ===================== APOCALIPSIS EN GRÁFICOS =====================
    Dos vistas con los datos de apocalipsis.js:
@@ -1824,6 +1839,7 @@ function irAVersiculo(c, v, seguir = esc.sonando){
   if (!hayVers(c, v)) return;
   const sonaba = seguir;
   pausarEsc();
+  if (c !== esc.c) esc.voc = null;
   esc.c = c; esc.v = v; esc.paso = 0; esc.enCurso = false;
   $('escBarra').style.width = '0';
   estadoEsc('');
@@ -1857,6 +1873,36 @@ if ('mediaSession' in navigator){
   accion('nexttrack', () => versiculoVecino(1));
 }
 
+/* Vocabulario del capítulo (vocabulario.js): palabras en español y en inglés, tal como están en el
+   texto de su versículo. Van marcadas en el texto; al tocar una en la lista, suena su versículo y
+   queda resaltada (esc.voc: su posición en la lista del capítulo). El juego de unir está en juegos.html. */
+const VOCAB_AP = (typeof VOCABULARIO !== 'undefined' && VOCABULARIO[66]) || {};
+// El texto de un versículo en un idioma, con las palabras del vocabulario en <mark>
+function textoVoc(c, v, l){
+  const t = AUDIO_AP[c] && AUDIO_AP[c][l].t ? AUDIO_AP[c][l].t[v - 1] : '';
+  const lista = (VOCAB_AP[c] || []).map((p, k) => ({p, k})).filter(x => x.p[2] === v);
+  if (!lista.length || typeof marcasVocab !== 'function') return [t];
+  return marcasVocab(t, lista.map(x => x.p[l === 'es' ? 0 : 1])).map(([s, j]) => j < 0 ? s :
+    marcaVoc(s, lista[j].k));
+}
+function marcaVoc(s, k){
+  const m = el('mark', {className:'voc' + (k === esc.voc ? ' on' : ''), textContent:s});
+  m.dataset.k = k;
+  return m;
+}
+function pintarVoc(c){
+  const lista = VOCAB_AP[c] || [];
+  $('escVoc').hidden = !lista.length;
+  if (!lista.length) return;
+  $('escVoc').replaceChildren(
+    el('h3', {textContent:`Vocabulario del capítulo ${c}`}),
+    el('p', {className:'ayuda-voc', textContent:'Palabras de este capítulo en español y en inglés, tal como están en el texto, donde van subrayadas. Toca una para escuchar su versículo.'}),
+    el('div', {className:'esc-voc-lista'}, ...lista.map(([es, en, v], k) =>
+      el('button', {type:'button', title:`Escuchar Apocalipsis ${c}:${v}`, onclick:() => { esc.voc = k; irAVersiculo(c, v, true); }},
+        el('span', {lang:'es', textContent:es}), el('span', {lang:'en', textContent:en}), el('span', {className:'r', textContent:`${c}:${v}`})))),
+    el('a', {className:'jugar', href:`juegos.html#vocab=${c}`, textContent:'🎮 Practica: une las palabras'}));
+}
+
 function pintarEsc(){
   const {c, v} = esc;
   $('escPlay').innerHTML = esc.sonando ? ICO_PAUSA : ICO_PLAY;
@@ -1875,7 +1921,7 @@ function pintarEsc(){
     const tapado = oculto(c, v, l);
     return el('p', {lang:l, className:(l === suena ? 'on' : '') + (tapado ? ' tapado' : ''), title:tapado ? 'Toca para ver el texto' : '',
       onclick:tapado ? () => destapar(c, v, l) : null},
-      el('span', {className:'et-idi', textContent:NOMBRE_IDI[l]}), el('span', {className:'tx', textContent:AUDIO_AP[c][l].t ? AUDIO_AP[c][l].t[v - 1] : ''}));
+      el('span', {className:'et-idi', textContent:NOMBRE_IDI[l]}), el('span', {className:'tx'}, ...textoVoc(c, v, l)));
   }));
   // Los versículos del capítulo y su texto (se rehacen solo al cambiar de capítulo)
   if (esc.capPintado !== c){
@@ -1886,10 +1932,14 @@ function pintarEsc(){
     $('escTitCap').textContent = `Apocalipsis ${c}`;
     $('escCapTxt').replaceChildren(...Array.from({length:AP_CAPS[c - 1]}, (_, i) =>
       el('button', {type:'button', className:'ev', title:`Escuchar Apocalipsis ${c}:${i + 1}`, onclick:() => irAVersiculo(c, i + 1, true)},
-        el('span', {className:'n', textContent:i + 1}), ...['es', 'en'].map(l => el('p', {lang:l, textContent:AUDIO_AP[c][l].t ? AUDIO_AP[c][l].t[i] : '',
+        el('span', {className:'n', textContent:i + 1}), ...['es', 'en'].map(l => el('p', {lang:l,
           // Un texto oculto se destapa al tocarlo (sin hacer sonar el versículo)
-          onclick:e => { if (oculto(c, i + 1, l)){ e.stopPropagation(); destapar(c, i + 1, l); } }})))));
+          onclick:e => { if (oculto(c, i + 1, l)){ e.stopPropagation(); destapar(c, i + 1, l); } }}, ...textoVoc(c, i + 1, l))))));
+    pintarVoc(c);
   }
+  // La palabra del vocabulario elegida, resaltada en el texto y en la lista
+  $('escCapTxt').querySelectorAll('mark.voc').forEach(m => m.classList.toggle('on', +m.dataset.k === esc.voc));
+  $('escVoc').querySelectorAll('.esc-voc-lista button').forEach((b, i) => b.classList.toggle('sel', i === esc.voc));
   [...$('escCapTxt').children].forEach((b, i) => {
     b.classList.toggle('sel', i + 1 === v);
     b.querySelectorAll('p').forEach(p => {
@@ -1997,7 +2047,12 @@ pintarFiltroVis();
   else if (h.has('comparar')){ if (COMPARAR.some(c => c.id === h.get('comparar'))) selC = h.get('comparar'); verPestana('comparar'); }
   else if (h.get('c') && CUMPL.some(c => c.id === h.get('c'))) verCumplimiento(h.get('c'));
   else if (h.has('cuando')) verPestana('cuando');
-  else if (h.has('escuchar')) verPestana('escuchar');
+  else if (h.has('escuchar')){
+    // #escuchar=3:5 (o #escuchar=3): ese versículo, sin hacerlo sonar
+    const m = (h.get('escuchar') || '').match(/^(\d+)(?::(\d+))?$/);
+    if (m && hayVers(+m[1], +(m[2] || 1))) irAVersiculo(+m[1], +(m[2] || 1), false);
+    verPestana('escuchar');
+  }
   else if (h.has('conexiones') || h.get('x')){
     if (h.get('x') && CONEX.some(c => c.id === h.get('x'))) selX = h.get('x');
     verPestana('conex');
