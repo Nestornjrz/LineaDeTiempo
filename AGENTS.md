@@ -185,8 +185,10 @@ se marca como tal y no se mezcla con lo bíblico:
     cual está en el texto. Los segundos los busca `node herramientas/partes-audio.cjs 66 <capítulo>
     <cortes.json>` en el audio: las palabras que reconoce Whisper (`herramientas/partes-audio.py`,
     con Python, faster-whisper, miniaudio y numpy), ajustadas a la pausa en la que caen; hay que
-    revisarlos a oído. Se van haciendo de un capítulo por vez. Los capítulos sin partes se escuchan por
-    versículos. Después de cambiar `partes-biblia.js`, ejecuta `node herramientas/validar-partes.cjs`.
+    revisarlos a oído. Con `--pausa-min=0.2` quita los cortes que Whisper no encuentra o cuya pausa es
+    más corta en alguno de los dos idiomas (si no, cortarían una frase). Ya están los 22 capítulos; los
+    versículos cortos, y los que el inglés dice en otro orden, se escuchan enteros. Después de cambiar
+    `partes-biblia.js`, ejecuta `node herramientas/validar-partes.cjs`.
   - `nueva-luz.html` y `nueva-luz.js`: «Nueva luz», cómo las publicaciones han ido ajustando su
     explicación de algunas profecías y enseñanzas. La fuente principal es el índice «Aclaración de
     creencias» de wol.jw.org y los artículos a los que remite. Cada tema (`NUEVA_LUZ`) tiene sus

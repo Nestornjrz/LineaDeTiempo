@@ -6,6 +6,9 @@
 //                                                         {"<versículo>": [["inicio en español", "inicio en inglés"], …]}
 //   node herramientas/partes-audio.cjs 66 1               vuelve a buscar los segundos de los cortes que ya
 //                                                         están en partes-biblia.js
+//   --pausa-min=0.2 (al final)                            quita los cortes que Whisper no encuentra o cuya
+//                                                         pausa es más corta (en segundos) en alguno de los dos
+//                                                         idiomas, en lugar de dejarlos para revisar a oído
 //
 // Los cortes se eligen a mano: solo donde los dos idiomas tienen la misma frase, con las primeras palabras de
 // la parte tal cual están en el texto del versículo (audio-biblia.js). Este programa baja los dos MP3 a una
@@ -21,8 +24,10 @@ const {execFileSync} = require('child_process');
 
 const RAIZ = path.join(__dirname, '..');
 const ARCHIVO = path.join(RAIZ, 'partes-biblia.js');
-const [libro, cap, cortesF] = process.argv.slice(2).map((x, i) => i < 2 ? +x : x);
-if (!libro || !cap){ console.log('Uso: node herramientas/partes-audio.cjs <libro> <capítulo> [cortes.json]'); process.exit(1); }
+const args = process.argv.slice(2);
+const pausaMin = +(args.find(x => x.startsWith('--pausa-min='))?.split('=')[1] ?? NaN);
+const [libro, cap, cortesF] = args.filter(x => !x.startsWith('--')).map((x, i) => i < 2 ? +x : x);
+if (!libro || !cap){ console.log('Uso: node herramientas/partes-audio.cjs <libro> <capítulo> [cortes.json] [--pausa-min=0.2]'); process.exit(1); }
 
 const leer = f => fs.readFileSync(path.join(RAIZ, f), 'utf8');
 const A = new Function(leer('audio-biblia.js') + '\nreturn AUDIO_BIBLIA;')()[libro]?.[cap];
@@ -68,16 +73,24 @@ if (mal) process.exit(1);
 
   // Informe y datos
   const nuevo = {};
-  let revisar = 0;
+  let revisar = 0, quitados = 0;
   for (const v of Object.keys(cortes).map(Number).sort((a, b) => a - b)){
-    nuevo[v] = cortes[v].map(([es, en], i) => {
+    const cs = cortes[v].map(([es, en], i) => {
       const [x, y] = [res.es[v][i], res.en[v][i]];
+      if (pausaMin >= 0 && [x, y].some(r => r.t === null || !(r.pausa >= pausaMin))){
+        quitados++;
+        console.log(`✂ ${cap}:${v} «${es}» / «${en}»: quitado (${[x, y].map(r => r.t === null ? `Whisper no la encontró, oyó «${r.oido}»` : `pausa ${r.pausa || 0}`).join(' / ')})`);
+        return null;
+      }
       for (const [l, r, m] of [['es', x, es], ['en', y, en]])
         if (r.t === null || !r.pausa){ revisar++; console.log(`⚠ ${cap}:${v} (${l}) «${m}»: ${r.t === null ? `Whisper no la encontró (oyó «${r.oido}»)` : 'sin pausa: revisarlo a oído'}`); }
-      return [es, en, x.t, y.t];
-    });
-    console.log(`${cap}:${v}  ` + nuevo[v].map((c, i) => `«${c[0]}» ${c[2]} s (pausa ${res.es[v][i].pausa}) / «${c[1]}» ${c[3]} s (pausa ${res.en[v][i].pausa})`).join('  ·  '));
+      return [es, en, x.t, y.t, res.es[v][i].pausa, res.en[v][i].pausa];
+    }).filter(Boolean);
+    if (!cs.length) continue;
+    console.log(`${cap}:${v}  ` + cs.map(c => `«${c[0]}» ${c[2]} s (pausa ${c[4]}) / «${c[1]}» ${c[3]} s (pausa ${c[5]})`).join('  ·  '));
+    nuevo[v] = cs.map(c => c.slice(0, 4));
   }
+  if (quitados) console.log(`${quitados} corte(s) quitado(s) por no tener una pausa de ${pausaMin} s.`);
   if (Object.values(nuevo).flat().some(c => c[2] === null || c[3] === null)){ console.log('Hay cortes sin segundo: no se guardó nada.'); process.exit(1); }
   todas[libro] = todas[libro] || {};
   todas[libro][cap] = nuevo;
