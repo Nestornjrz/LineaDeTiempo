@@ -52,13 +52,13 @@
      nl      opcional: id del tema de nueva-luz.js, si no es el de la columna.
 
    «LA ESTATUA» (DN_ESTATUA), «EL GRAN ÁRBOL» (DN_DA4 y DN_ARBOL), «LAS BESTIAS» (DN_DA7 y DN_BESTIAS), «EL CARNERO Y EL MACHO» (DN_DA8
-   y DN_CARNERO), «LAS 70 SEMANAS» (DN_DA9 y DN_SEMANAS), «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS), «CONEXIONES» (DN_HILO_GRUPOS, DN_HILO_COLS y
+   y DN_CARNERO), «LAS 70 SEMANAS» (DN_DA9 y DN_SEMANAS), «EL TIEMPO DEL FIN» (DN_DA12 y DN_FIN), «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS), «CONEXIONES» (DN_HILO_GRUPOS, DN_HILO_COLS y
    DN_HILOS) y el juego de juegos.html (DN_JUEGO) se explican más abajo, sobre sus datos.
 
    Después de cambiar este archivo, ejecuta: node herramientas/validar-daniel.cjs */
 
 const DN_LIBROS = {
-  'Nú':[4, 'Números'], '2Cr':[14, '2 Crónicas'], 'Ne':[16, 'Nehemías'], 'Sl':[19, 'Salmos'], 'Is':[23, 'Isaías'], 'Eze':[26, 'Ezequiel'], 'Da':[27, 'Daniel'], 'Mt':[40, 'Mateo'],
+  'Nú':[4, 'Números'], '2Cr':[14, '2 Crónicas'], 'Ne':[16, 'Nehemías'], 'Sl':[19, 'Salmos'], 'Is':[23, 'Isaías'], 'Eze':[26, 'Ezequiel'], 'Da':[27, 'Daniel'], 'Job':[18, 'Job'], 'Mt':[40, 'Mateo'],
   'Lu':[42, 'Lucas'], 'Jn':[43, 'Juan'], 'Heb':[58, 'Hebreos'], 'Ap':[66, 'Apocalipsis'],
 };
 
@@ -1106,6 +1106,103 @@ const DN_REYES_HUECOS = [
   {tras:'da11-25', sin:'ambos', modo:'antes', tipo:'calla', n:'El libro no dice quiénes fueron los reyes', de:275, a:1871, aprox:true, fecha:'Del siglo III a 1871',
    t:'Después de Aureliano, «otros gobernantes romanos lo reemplazaron». El libro repasa la historia de esos siglos (la caída de Roma en 476 y el Sacro Imperio Romano, que según algunos historiadores empezó con Carlomagno en el año 800 y terminó en 1806), pero no dice quiénes fueron el rey del norte y el rey del sur. En el siglo XIX, «el nuevo rey del norte, Alemania, se había presentado en la escena mundial»; Gran Bretaña, un imperio desde el siglo XVII, aparece como rey del sur a finales del siglo XIX.',
    f:'Prestemos atención a las profecías de Daniel, cap. 14, párr. 20-27; cap. 15, párr. 2', u:'1101999034'},
+];
+
+/* ===================== EL TIEMPO DEL FIN (Daniel 12) =====================
+   La pestaña «El tiempo del fin» de daniel.html, como «Las bestias»: Daniel 12 en el orden del texto
+   (el tiempo del fin, Da 12:1-4, y cuánto tiempo pasará, Da 12:5-13), con un dibujo por fila y,
+   arriba, los días de Daniel 12. Todas las filas son propias. Usa la explicación de La Atalaya de
+   septiembre de 2022 («Se lleva “a muchos a la justicia”»), que ajustó Da 12:2 (antes, en el libro de
+   1999, un despertar espiritual en 1919: va en antes, como en nueva-luz.js, tema 'resurreccion'). Las
+   fechas de los 1.260, 1.290 y 1.335 días solo las da el libro de 1999: van en s99.
+
+   DN_DA12  el texto de Daniel 12 en la TNM (2019), como DN_DA7.
+   DN_FIN   las filas, como DN_CARNERO (g: 'fin' o 'dias'). En tr, {mil:true, fecha} es una barra
+            después de Armagedón (los mil años). */
+
+const DN_DA12 = {
+  '12:1':'”Durante ese tiempo se levantará Miguel, el gran príncipe que está de pie a favor de tu pueblo. Y habrá un tiempo de angustia como el que no habrá habido desde que comenzó a existir una nación hasta ese tiempo. Durante ese tiempo se salvará tu pueblo, todo el que esté anotado en el libro.',
+  '12:2':'Muchos de los que están dormidos en el polvo de la tierra se despertarán, algunos para vida eterna y otros para humillación y desprecio eterno.',
+  '12:3':'”Los perspicaces brillarán tanto como el cielo, y los que llevan a muchos a la justicia brillarán como las estrellas, para siempre jamás.',
+  '12:4':'”En cuanto a ti, Daniel, mantén en secreto estas palabras y sella el libro hasta el tiempo del fin. Muchos lo examinarán con cuidado, y el conocimiento verdadero se hará abundante”.',
+  '12:5':'Entonces yo, Daniel, miré y vi a otros dos de pie allí, uno en este lado del río y otro en el otro lado del río.',
+  '12:6':'Y uno le dijo al hombre vestido de lino que estaba sobre las aguas del río: “¿Cuánto tiempo pasará hasta el fin de estas cosas maravillosas?”.',
+  '12:7':'Luego oí hablar al hombre vestido de lino que estaba sobre las aguas del río. Él levantó su mano derecha y su mano izquierda hacia los cielos y juró por el que vive para siempre: “Pasará un tiempo fijado, tiempos fijados y la mitad de un tiempo. Y, cuando se termine de destruir el poder del pueblo santo, todas estas cosas finalizarán”.',
+  '12:8':'Yo oí, pero no entendí. Así que dije: “Oh, mi señor, ¿cuál será el resultado de estas cosas?”.',
+  '12:9':'Y él dijo: “Vete, Daniel, porque estas palabras tienen que mantenerse en secreto y selladas hasta el tiempo del fin.',
+  '12:10':'Muchos se purificarán, se blanquearán y serán refinados. Y los malvados actuarán perversamente y ningún malvado entenderá. Solo los perspicaces entenderán.',
+  '12:11':'”Y, desde el momento en el que se quite el sacrificio constante y se ponga la cosa repugnante y devastadora, pasarán 1.290 días.',
+  '12:12':'”¡Feliz el que se mantiene a la expectativa y que llega a los 1.335 días!',
+  '12:13':'”En cuanto a ti, sigue adelante hasta el fin. Descansarás, pero al fin de los días te levantarás para recibir tu parte”.',
+};
+
+const DN_FIN = [
+  // El tiempo del fin (Da 12:1-4)
+  {id:'da12-miguel', g:'fin', m:'piedra', s:'Miguel se levantará',
+   b:'«Durante ese tiempo se levantará Miguel, el gran príncipe que está de pie a favor de tu pueblo»', r:'Da 12:1',
+   tr:[{n:'De pie a favor del pueblo de Dios', de:1914, fut:true, fecha:'De pie desde 1914'}, {arm:true, fecha:'Se levanta en Armagedón'}],
+   i:{c:'Jesucristo, Rey desde 1914',
+      t:'Miguel es Jesús. Está de pie a favor del pueblo de Dios desde 1914, cuando fue nombrado Rey. «Se levantará» al final de la gran tribulación, es decir, en Armagedón, para acabar con este sistema malvado.',
+      f:'La Atalaya, septiembre de 2022, «Se lleva “a muchos a la justicia”», párr. 4 y 5; Prestemos atención a las profecías de Daniel, cap. 17, párr. 4-6', u:'2022568'}},
+  {id:'da12-angustia', g:'fin', m:'piedra', s:'Un tiempo de angustia como ningún otro',
+   b:'«habrá un tiempo de angustia como el que no habrá habido desde que comenzó a existir una nación hasta ese tiempo»', r:'Da 12:1',
+   tr:[{arm:true, fecha:'Termina en Armagedón'}],
+   i:{c:'La gran tribulación',
+      t:'Es la «gran tribulación» de la que habló Jesús (Mt 24:21). Todavía es futura, y al final de ella, en Armagedón, Miguel se levantará.',
+      f:'La Atalaya, septiembre de 2022, «Se lleva “a muchos a la justicia”», párr. 4 y 5; Prestemos atención a las profecías de Daniel, cap. 17, párr. 6', u:'2022568'}},
+  {id:'da12-despertar', g:'fin', m:'piedra', s:'Los que duermen en el polvo se despertarán',
+   b:'«Muchos de los que están dormidos en el polvo de la tierra se despertarán, algunos para vida eterna y otros para humillación y desprecio eterno»', r:'Da 12:2',
+   tr:[{mil:true, fecha:'Después de Armagedón, durante los mil años'}],
+   i:{c:'Una resurrección en el nuevo mundo',
+      t:'Es una resurrección literal, en el nuevo mundo, después de Armagedón: el «polvo» es la Tumba (Job 17:16). Los que resuciten y sigan aprendiendo y obedeciendo durante los 1.000 años recibirán vida eterna; los que rechacen lo que se les enseñe recibirán humillación y desprecio eterno, según lo que hagan después de resucitar (Ap 20:12).',
+      f:'La Atalaya, septiembre de 2022, «Se lleva “a muchos a la justicia”», párr. 6-8 y nota', u:'2022568',
+      cambio:'El libro sobre Daniel (1999, cap. 17) decía que era un despertar espiritual de los ungidos en 1919. La Atalaya de septiembre de 2022 explica que es una resurrección literal en el nuevo mundo y dice que así modifica lo que decía ese libro.'},
+   antes:{c:'El despertar espiritual de los ungidos (1919)',
+     tr:[{de:1919, a:1919, fecha:'1919'}],
+     t:'En 1918, el resto de los cristianos ungidos fue atacado y su obra casi se detuvo; en 1919 volvieron a la vida en sentido espiritual. Los que siguieron fieles recibirían vida, y los que después rechazaron a Cristo sufrirían oprobio.',
+     f:'Prestemos atención a las profecías de Daniel, cap. 17, párr. 8-10', u:'1101999037'}},
+  {id:'da12-brillar', g:'fin', m:'piedra', s:'Los perspicaces brillarán como las estrellas',
+   b:'«Los perspicaces brillarán tanto como el cielo, y los que llevan a muchos a la justicia brillarán como las estrellas, para siempre jamás»', r:'Da 12:3',
+   tr:[{mil:true, fecha:'Durante los mil años'}],
+   i:{c:'Los ungidos, durante los mil años',
+      t:'Los perspicaces son los cristianos ungidos (Mt 13:43). Brillarán en el Reino: durante los 1.000 años, los 144.000 dirigirán la educación de la humanidad y llevarán a la justicia a «muchos»: los que resuciten, los que sobrevivan a Armagedón y los niños que nazcan en el nuevo mundo. El libro sobre Daniel (1999) decía que los ungidos ya brillan ahora, al predicar, y que lo harán de forma más plena durante el Reinado de Mil Años.',
+      f:'La Atalaya, septiembre de 2022, «Se lleva “a muchos a la justicia”», párr. 9-12; Prestemos atención a las profecías de Daniel, cap. 17, párr. 11 y 12', u:'2022568'}},
+  {id:'da12-sellar', g:'fin', m:'piedra', s:'Sellado hasta el tiempo del fin',
+   b:'«sella el libro hasta el tiempo del fin. Muchos lo examinarán con cuidado, y el conocimiento verdadero se hará abundante»', r:'Da 12:4',
+   tr:[{de:1914, fut:true, fecha:'En el tiempo del fin, desde 1914'}],
+   i:{c:'El tiempo del fin, desde 1914',
+      t:'Gran parte de lo que escribió Daniel quedó sellado, oculto a la comprensión humana, hasta el tiempo del fin, que empezó en 1914. Desde entonces, el conocimiento verdadero se ha hecho abundante: por ejemplo, se ha entendido que el Hijo del hombre empezó a reinar en 1914.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 17, párr. 13 y 14; La Atalaya, septiembre de 2022, «Se lleva “a muchos a la justicia”», párr. 17', u:'1101999037'}},
+  // ¿Cuánto tiempo pasará? (Da 12:5-13)
+  {id:'da12-tiempos', g:'dias', m:'s7', s:'Un tiempo, tiempos y la mitad de un tiempo',
+   b:'«¿Cuánto tiempo pasará hasta el fin de estas cosas maravillosas?» … «Pasará un tiempo fijado, tiempos fijados y la mitad de un tiempo»', r:'Da 12:6, 7',
+   s99:{c:'De diciembre de 1914 a junio de 1918',
+     tr:[{de:1914, a:1918, fecha:'De diciembre de 1914 a junio de 1918'}],
+     t:'Son tres tiempos y medio: tres años y medio de 360 días, es decir, 1.260 días (Ap 11:2, 3; Da 7:25). Terminaron a mediados de 1918, cuando encarcelaron a J. F. Rutherford y a otros hermanos que dirigían la obra: así se terminó de destruir el poder del pueblo santo, porque la predicación quedó casi detenida. Contando hacia atrás, empezaron a finales de 1914. (En 2014, La Atalaya dejó de dar fechas exactas para los 1.260 días de Apocalipsis 11, pero no habló de Daniel 12).',
+     f:'Prestemos atención a las profecías de Daniel, cap. 17, párr. 15-18, y cuadro de la pág. 301', u:'1101999037'}},
+  {id:'da12-purificar', g:'dias', s:'Muchos se purificarán',
+   b:'«Muchos se purificarán, se blanquearán y serán refinados. Y los malvados actuarán perversamente y ningún malvado entenderá. Solo los perspicaces entenderán»', r:'Da 12:10',
+   i:{c:'Los siervos de Dios en el tiempo del fin',
+      t:'En el tiempo del fin, muchos se limpian y son refinados, y los perspicaces entienden la profecía. Los malvados no la entienden: no sobrevivirán a la gran tribulación ni resucitarán en el nuevo mundo.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 17, párr. 20; La Atalaya, septiembre de 2022, «Se lleva “a muchos a la justicia”», párr. 17 y 18', u:'2022568'}},
+  {id:'da12-dias1290', g:'dias', m:'s62', s:'1.290 días',
+   b:'«desde el momento en el que se quite el sacrificio constante y se ponga la cosa repugnante y devastadora, pasarán 1.290 días»', r:'Da 12:11',
+   s99:{c:'De enero de 1919 a septiembre de 1922',
+     tr:[{de:1919, a:1922, fecha:'De principios de 1919 a septiembre de 1922'}],
+     t:'El sacrificio constante, el sacrificio de alabanza de la predicación, se quitó a mediados de 1918, cuando la obra quedó casi interrumpida. La cosa repugnante es la Sociedad de Naciones, que se propuso oficialmente en enero de 1919, y después la ONU. Los 1.290 días fueron de principios de 1919 al otoño (en el hemisferio norte) de 1922: en marzo de 1919 se liberó a J. F. Rutherford y a sus compañeros, y en septiembre de 1922 la asamblea de Cedar Point (Ohio, Estados Unidos) dio un gran impulso a la predicación.',
+     f:'Prestemos atención a las profecías de Daniel, cap. 17, párr. 21-24, y cuadro de la pág. 301', u:'1101999037'}},
+  {id:'da12-dias1335', g:'dias', m:'s1', s:'1.335 días',
+   b:'«¡Feliz el que se mantiene a la expectativa y que llega a los 1.335 días!»', r:'Da 12:12',
+   s99:{c:'De septiembre de 1922 a mayo de 1926',
+     tr:[{de:1922, a:1926, fecha:'De septiembre de 1922 a mayo de 1926'}],
+     t:'El texto no dice cuándo empiezan, pero según el libro los hechos parecen indicar que siguen a los 1.290 días: del otoño de 1922 a finales de la primavera de 1926. Fueron felices los que se mantuvieron a la expectativa: dejaron de tener la mira puesta en 1925, se organizó la predicación regular de todos los publicadores, y en la asamblea de mayo de 1926 se presentó el libro «Liberación».',
+     f:'Prestemos atención a las profecías de Daniel, cap. 17, párr. 24-26, y cuadro de la pág. 301', u:'1101999037'}},
+  {id:'da12-daniel', g:'dias', m:'piedra', s:'Daniel se levantará para recibir su parte',
+   b:'«Descansarás, pero al fin de los días te levantarás para recibir tu parte»', r:'Da 12:13',
+   tr:[{mil:true, fecha:'En el nuevo mundo, durante los mil años'}],
+   i:{c:'Daniel resucitará en el nuevo mundo',
+      t:'«Descansarás» se refiere a la muerte, y «te levantarás», a la resurrección. Daniel resucitará con los justos durante el Reinado de Mil Años, después de que desaparezca toda la maldad, y su parte será su lugar en el propósito de Dios, en la Tierra convertida en un paraíso.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 18, párr. 13-24; La Atalaya, septiembre de 2022, «Se lleva “a muchos a la justicia”», párr. 20', u:'1101999038'}},
 ];
 
 /* ===================== CONEXIONES (los hilos) =====================

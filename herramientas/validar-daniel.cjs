@@ -19,7 +19,7 @@ const fs = require('fs');
 const path = require('path');
 
 const leer = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_ESTATUA, DN_DA7, DN_BESTIAS, DN_DA8, DN_CARNERO, DN_DA9, DN_SEMANAS, DN_DA4, DN_ARBOL, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO} = new Function(leer('daniel.js') + '\nreturn {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_ESTATUA, DN_DA7, DN_BESTIAS, DN_DA8, DN_CARNERO, DN_DA9, DN_SEMANAS, DN_DA4, DN_ARBOL, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO: typeof DN_JUEGO === "undefined" ? [] : DN_JUEGO};')();
+const {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_ESTATUA, DN_DA7, DN_BESTIAS, DN_DA8, DN_CARNERO, DN_DA9, DN_SEMANAS, DN_DA4, DN_ARBOL, DN_DA12, DN_FIN, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO} = new Function(leer('daniel.js') + '\nreturn {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_ESTATUA, DN_DA7, DN_BESTIAS, DN_DA8, DN_CARNERO, DN_DA9, DN_SEMANAS, DN_DA4, DN_ARBOL, DN_DA12, DN_FIN, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO: typeof DN_JUEGO === "undefined" ? [] : DN_JUEGO};')();
 const {PEOPLE} = new Function(leer('datos.js') + '\nreturn {PEOPLE};')();
 const AP = new Function(leer('apocalipsis.js') + '\nreturn {LIBROS, SIMBOLOS, AP_CAPS, CONEXIONES};')();
 const {REFERENCIAS_TNM} = new Function(leer('referencias-tnm.js') + '\nreturn {REFERENCIAS_TNM};')();
@@ -389,6 +389,7 @@ function tramos(tr, q){
   tr.forEach((t, k) => {
     const qt = `${q}, tramo ${k + 1}`;
     if (t.arm){ if (!t.fecha) error(`${qt}: la marca de Armagedón necesita su fecha (texto)`); return; }
+    if (t.mil){ if (!t.fecha) error(`${qt}: los mil años necesitan su fecha (texto)`); return; }
     if (typeof t.de !== 'number') error(`${qt}: falta el año de inicio (de)`);
     if (t.a == null && !t.fut && !t.siempre) error(`${qt}: falta el año del final (a), fut o siempre`);
     // Un solo año (a = de) es un momento: necesita su fecha en texto («Otoño de 29 e.c.»)
@@ -496,6 +497,7 @@ validarVision('DN_BESTIAS', DN_DA7, 7, DN_BESTIAS, 'da7', ['mar', 'juicio']);
 validarVision('DN_CARNERO', DN_DA8, 8, DN_CARNERO, 'da8', ['vision', 'tiempo']);
 validarVision('DN_ARBOL', DN_DA4, 4, DN_ARBOL, 'da4', ['sueno', 'cumple']);
 validarVision('DN_SEMANAS', DN_DA9, 9, DN_SEMANAS, 'da9', ['oracion', 'semanas']);
+validarVision('DN_FIN', DN_DA12, 12, DN_FIN, 'da12', ['fin', 'dias']);
 // Las fechas de Daniel 9, como las de la línea de tiempo (datos.js)
 {
   const P70 = PEOPLE.find(p => p.id === '70-semanas'), A70 = PEOPLE.find(p => p.id === '70-anos-desolacion');
@@ -541,5 +543,5 @@ DN_JUEGO.forEach((j, k) => {
 
 for (const a of avisos) console.log('Aviso: ' + a);
 for (const e of errores) console.log('ERROR: ' + e);
-console.log(`\n${DN_COLUMNAS.length} columnas, ${DN_FILAS.length} filas, ${DN_CELDAS.length} símbolos, ${DN_ESTATUA.length} partes de la estatua, ${DN_ARBOL.length} filas de Daniel 4, ${DN_BESTIAS.length} de Daniel 7, ${DN_CARNERO.length} de Daniel 8, ${DN_SEMANAS.length} de Daniel 9, ${DN_REYES.length} pasajes de Daniel 11, ${DN_REYES_HUECOS.length} periodos sin rey, ${DN_HILOS.length} conexiones y ${DN_JUEGO.length} frases del juego. ${errores.length} errores, ${avisos.length} avisos.`);
+console.log(`\n${DN_COLUMNAS.length} columnas, ${DN_FILAS.length} filas, ${DN_CELDAS.length} símbolos, ${DN_ESTATUA.length} partes de la estatua, ${DN_ARBOL.length} filas de Daniel 4, ${DN_BESTIAS.length} de Daniel 7, ${DN_CARNERO.length} de Daniel 8, ${DN_SEMANAS.length} de Daniel 9, ${DN_FIN.length} de Daniel 12, ${DN_REYES.length} pasajes de Daniel 11, ${DN_REYES_HUECOS.length} periodos sin rey, ${DN_HILOS.length} conexiones y ${DN_JUEGO.length} frases del juego. ${errores.length} errores, ${avisos.length} avisos.`);
 process.exit(errores.length ? 1 : 0);

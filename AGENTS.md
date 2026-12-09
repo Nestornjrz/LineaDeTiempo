@@ -259,6 +259,14 @@ se marca como tal y no se mezcla con lo bíblico:
     (`EJE_S`, de 607 a.e.c. a 70 e.c.); no tiene «Ahora / Antes». Un tramo de un solo año (`a` = `de`)
     es un punto. Las fechas (libro de 1999, cap. 11, y *Perspicacia*, «Setenta semanas») tienen que
     coincidir con '70-semanas' y '70-anos-desolacion' de `datos.js` (el validador lo comprueba).
+    La pestaña «El tiempo del fin» es Daniel 12 con el mismo código: lo que pasará en el tiempo del fin
+    (Da 12:1-4) y cuánto tiempo pasará (Da 12:5-13), con filas propias en `DN_FIN` (el texto, en
+    `DN_DA12`) y, arriba, los días de Daniel 12 (el tiempo, tiempos y la mitad de un tiempo, los 1.290 y
+    los 1.335 días; sin la opción, los días a escala). Tiene su propia línea de años (`EJE_F`: 1914 a
+    1926 ampliado, hoy, Armagedón sin fecha y los mil años, tramos con `mil`). Es la explicación de *La
+    Atalaya* de septiembre de 2022 («Ahora (2022) / Antes (1999)»: el despertar de Da 12:2, que es el
+    paso de 2022 de 'resurreccion' en `nueva-luz.js`); las fechas de los días solo las da el libro de
+    1999 (`s99`).
     La pestaña «Los dos reyes» es Daniel 11:1–12:1 pasaje por pasaje (`DN_REYES`, con el texto de la
     TNM en `DN_DA11`). Sin «Mostrar lo que no está en la Biblia», solo se ve el texto, con «rey del
     norte» y «rey del sur» resaltados. Con esa opción, cada pasaje lleva quién es cada rey y cuándo
