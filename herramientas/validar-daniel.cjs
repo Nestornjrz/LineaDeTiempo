@@ -219,6 +219,7 @@ function identidad(x, quien, esAntes){
   else if (x.f || x.u) error(`${quien}: tiene fuente pero no texto (t)`);
   const permitidos = new Set(['norte', 'sur', 'otro', 'de', 'a', 'fut', 'aprox', 'fecha', 'ded', 't', 'f', 'u', 'cambio', 'ln']);
   for (const campo of Object.keys(x)) if (!permitidos.has(campo)) aviso(`${quien}: el campo «${campo}» no se usa`);
+  if ('aprox' in x && ![true, 'ini', 'fin'].includes(x.aprox)) error(`${quien}: aprox tiene que ser true, 'ini' o 'fin'`);
   if (esAntes && (x.ded || x.cambio || x.ln)) error(`${quien}: lo de 1999 (antes) no lleva ded, cambio ni ln`);
   // ln: el nombre corto de cada rey en la línea de tiempo (linea.html): un texto o {n, de, a}
   if (x.ln) for (const [k, v] of Object.entries(x.ln)){
@@ -274,6 +275,7 @@ DN_REYES_HUECOS.forEach((h, k) => {
   if (!['sin', 'calla'].includes(h.tipo)) error(`${q}: tipo tiene que ser sin o calla`);
   if (!h.n) error(`${q}: falta el título (n)`);
   if (!ANO(h.de) || !ANO(h.a) || h.de == null || h.a == null || h.a <= h.de) error(`${q}: las fechas (de, a) no son válidas`);
+  if ('aprox' in h && ![true, 'ini', 'fin'].includes(h.aprox)) error(`${q}: aprox tiene que ser true, 'ini' o 'fin'`);
   interpretacion(h, q, false);
 });
 

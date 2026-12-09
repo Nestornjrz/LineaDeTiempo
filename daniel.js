@@ -407,7 +407,8 @@ const DN_CELDAS = [
              otro        si el pasaje no habla de los dos reyes, de quién habla (Darío, Alejandro…).
              de, a       años con signo (negativo = a.e.c.). a: null = hasta hoy. de: null = en el futuro.
              fut         true si llega al futuro (Armagedón).
-             aprox       alguna de las dos fechas es aproximada o deducida (se explica en t).
+             aprox       alguna de las dos fechas es aproximada o deducida (se explica en t): 'ini' si
+                         es la de inicio, 'fin' si es la del final y true si son las dos o no se sabe.
              fecha       opcional: cómo se escribe la fecha, si no basta con de y a.
              ded         opcional: {q:'norte'|'sur', t}: esa identificación es una deducción, y por qué.
              t, f, u     lo que pasó, la publicación y el documento de wol.
@@ -517,25 +518,25 @@ const DN_REYES = [
 
   {id:'da11-7', r:'Da 11:7-9', vs:['11:7', '11:9'],
    b:'«surgirá un brote de las raíces de ella»',
-   i:{norte:'Seleuco II', sur:'Tolomeo III', de:-246, a:-242, aprox:true,
+   i:{norte:'Seleuco II', sur:'Tolomeo III', de:-246, a:-242, aprox:'fin',
       t:'Tolomeo III, hermano de Berenice, vengó su muerte: tomó la parte fortificada de Antioquía, mató a Laodice y volvió a Egipto con los dioses que los persas se habían llevado y con un gran botín. Seleuco II entró en el reino del rey del sur, pero fue derrotado y, alrededor de 242 a.e.c., volvió a Antioquía.',
       f:'Prestemos atención a las profecías de Daniel, cap. 13, párr. 21-23', u:'1101999032'}},
 
   {id:'da11-10', r:'Da 11:10-12', vs:['11:10', '11:12'],
    b:'«sus hijos se prepararán para la guerra y reunirán un ejército grande y numeroso»',
-   i:{norte:'Seleuco III y Antíoco III', sur:'Tolomeo IV', de:-223, a:-217, aprox:true,
+   i:{norte:'Seleuco III y Antíoco III', sur:'Tolomeo IV', de:-223, a:-217, aprox:'ini',
       t:'Seleuco III fue asesinado antes de cumplir tres años de reinado, y su hermano Antíoco III atacó al rey del sur y conquistó ciudades de Judá. En 217 a.e.c., en Rafia, Tolomeo IV derrotó a su ejército, pero no aprovechó la victoria. (La fecha de inicio es aproximada: 223 a.e.c. es el comienzo del reinado de Antíoco III según Perspicacia, «Frigia»; el reinado de Seleuco III, anterior, no tiene fecha en las publicaciones.)',
       f:'Prestemos atención a las profecías de Daniel, cap. 13, párr. 24-26; Perspicacia para comprender las Escrituras, «Frigia»', u:'1101999032'}},
 
   {id:'da11-13', r:'Da 11:13-19', vs:['11:13', '11:19'],
    b:'«el rey del norte regresará y reunirá a una multitud más grande que la primera»',
-   i:{ln:{norte:'Antíoco III'}, norte:'Antíoco III (Antíoco el Grande)', sur:'Tolomeo V', de:-201, a:-187, aprox:true,
+   i:{ln:{norte:'Antíoco III'}, norte:'Antíoco III (Antíoco el Grande)', sur:'Tolomeo V', de:-201, a:-187, aprox:'ini',
       t:'Unos dieciséis años después de Rafia, Antíoco III volvió con un ejército mayor. En 198 a.e.c. tomó Sidón, y Judá («la Tierra Hermosa») pasó del rey del sur al del norte. Presionado por Roma, casó a su hija Cleopatra I con Tolomeo V (193 a.e.c.), pero ella se puso de parte de su esposo. Roma, «un comandante», lo venció (Magnesia, 190 a.e.c.); murió en 187 a.e.c. Le sucedieron Seleuco IV y Antíoco IV; a Tolomeo V, Tolomeo VI. (La fecha de inicio es aproximada: se deduce de «dieciséis años o más» después de Rafia, en 217 a.e.c.)',
       f:'Prestemos atención a las profecías de Daniel, cap. 13, párr. 27-36 y cuadro «Los reyes de Daniel 11:5-19»', u:'1101999032'}},
 
   {id:'da11-20', r:'Da 11:20', vs:['11:20', '11:20'],
    b:'«surgirá alguien que hará pasar un exactor por el reino espléndido»',
-   i:{norte:'Augusto (el Imperio romano)', sur:null, de:-30, a:14, aprox:true,
+   i:{norte:'Augusto (el Imperio romano)', sur:null, de:-30, a:14, aprox:'ini',
       t:'Octavio, César Augusto, el primer emperador romano, ocupó el lugar de Antíoco IV: el rey del norte pasó a ser el Imperio romano. En 2 a.e.c. ordenó un censo («un exactor»), y por ese decreto Jesús nació en Belén. Murió en agosto del año 14 de una enfermedad, no asesinado ni en una guerra. (La fecha de inicio es aproximada: el libro no dice en qué año pasa a ser el rey del norte; 30 a.e.c. es el año en que Egipto pasa a Roma.)',
       f:'Prestemos atención a las profecías de Daniel, cap. 14, párr. 4-6 y recuadro «Se honra a uno y se desprecia al otro»', u:'1101999034'}},
 
@@ -634,7 +635,7 @@ const DN_REYES = [
 ];
 
 const DN_REYES_HUECOS = [
-  {tras:'da11-13', sin:'norte', tipo:'sin', n:'Sin rey del norte', de:-163, a:-30, aprox:true,
+  {tras:'da11-13', sin:'norte', tipo:'sin', n:'Sin rey del norte', de:-163, a:-30, aprox:'fin',
    t:'En 168 a.e.c. Roma obligó a Antíoco IV a salir de Egipto, y eso puso fin a la confrontación entre el rey del norte sirio y el rey del sur egipcio. Antíoco IV fue el último rey sirio que hizo de rey del norte: después de su muerte (163 a.e.c.), los reyes seléucidas que siguieron gobernando Siria ya no ocupan esa posición, porque Roma domina; Siria fue provincia romana desde 64 a.e.c. Los Tolomeos siguen siendo el rey del sur hasta 30 a.e.c. El siguiente rey del norte es Augusto (Da 11:20), cuando Roma ya ha subyugado a Siria y a Egipto. (El final es aproximado: el libro no da el año exacto en que Augusto pasa a ser el rey del norte.)',
    f:'Prestemos atención a las profecías de Daniel, cap. 14, párr. 1-4', u:'1101999034'},
   {tras:'da11-13', sin:'sur', modo:'ahora', tipo:'sin', n:'Sin rey del sur', de:-30, a:1870,
@@ -643,7 +644,7 @@ const DN_REYES_HUECOS = [
   {tras:'da11-13', sin:'sur', modo:'antes', tipo:'calla', n:'El libro no nombra ningún rey del sur', de:-30, a:269,
    t:'En 30 a.e.c. Egipto pasó a ser provincia romana y dejó de ser el rey del sur. El libro no nombra a ningún rey del sur hasta Zenobia: la primera confrontación del rey del norte romano con el rey del sur que predice la profecía «no se produjo hasta el siglo III».',
    f:'Prestemos atención a las profecías de Daniel, cap. 14, párr. 3 y 15', u:'1101999034'},
-  {tras:'da11-21', sin:'ambos', modo:'ahora', tipo:'sin', n:'Sin rey del norte ni rey del sur', de:100, a:1871, aprox:true, fecha:'Del siglo II a 1871',
+  {tras:'da11-21', sin:'ambos', modo:'ahora', tipo:'sin', n:'Sin rey del norte ni rey del sur', de:100, a:1871, aprox:'ini', fecha:'Del siglo II a 1871',
    t:'En algún momento del siglo II, la congregación cayó en manos de cristianos falsos, y hasta finales del siglo XIX no hubo un grupo organizado de siervos de Dios a los que atacar: por eso en ese tiempo no hubo rey del norte ni rey del sur. Ya no se dice que el emperador Aureliano fuera el rey del norte ni que la reina Zenobia fuera el rey del sur, como decía el libro de Daniel. El rey del norte reaparece en 1871 con el Imperio alemán. (La fecha de inicio es aproximada: las publicaciones solo dicen «el siglo segundo».)',
    f:'La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del fin», párr. 5, 6 y 9, y nota b', u:'2020400'},
   {tras:'da11-21', sin:'norte', modo:'antes', tipo:'calla', n:'Los sucesores de Tiberio, de los que el texto no habla', de:37, a:269, fecha:'Del 37 al siglo III',

@@ -2285,20 +2285,24 @@ const DN_NORTE = (() => {
     const i = x.i;
     if (!i.norte || i.de == null || (i.ded && i.ded.q === 'norte')) continue;
     const o = m.get(i.norte);
-    if (!o) m.set(i.norte, {x, n:i.norte, y:i.de, a:i.a, aprox:!!i.aprox, col:'var(--c-reyes)', etq:'Rey del norte', etqFin:dnRef(x.r)});
-    else o.a = o.a == null || i.a == null ? null : Math.max(o.a, i.a);
+    if (!o) m.set(i.norte, {x, n:i.norte, y:i.de, a:i.a, aprox:!!i.aprox && i.aprox !== 'fin', af:i.aprox === 'fin', col:'var(--c-reyes)', etq:'Rey del norte', etqFin:dnRef(x.r)});
+    else {
+      if (o.a != null && (i.a == null || i.a >= o.a)) o.af = i.aprox === 'fin';
+      o.a = o.a == null || i.a == null ? null : Math.max(o.a, i.a);
+    }
   }
   return [...m.values()];
 })();
 // Fechas como en «Los dos reyes»: «305–281 a.e.c.», «c. 30 a.e.c.–14 e.c.», «1871–1918», «Desde c. 1991»
 const dnAno = y => y < 0 ? `${-y} a.e.c.` : y < 1000 ? `${y} e.c.` : String(y);
+// aprox: el inicio es aproximado; af: el final es aproximado
 function dnFecha(d){
-  const c = d.aprox ? 'c. ' : '';
+  const c = d.aprox ? 'c. ' : '', cf = d.af ? 'c. ' : '';
   if (d.a == null) return `Desde ${c}${dnAno(d.y)}`;
-  if (d.a < 0) return `${c}${-d.y}–${-d.a} a.e.c.`;
-  if (d.y < 0) return `${c}${-d.y} a.e.c.–${dnAno(d.a)}`;
-  if (d.a < 1000) return `${c}${d.y}–${d.a} e.c.`;
-  return `${c}${dnAno(d.y)}–${d.a}`;
+  if (d.a < 0) return `${c}${-d.y}–${cf}${-d.a} a.e.c.`;
+  if (d.y < 0) return `${c}${-d.y} a.e.c.–${cf}${dnAno(d.a)}`;
+  if (d.a < 1000) return `${c}${d.y}–${cf}${d.a} e.c.`;
+  return `${c}${dnAno(d.y)}–${cf}${d.a}`;
 }
 // Los reyes con número que salen en un nombre: «Seleuco III y Antíoco III» → Seleuco III, Antíoco III
 const dnRegios = n => n.match(/\p{Lu}\p{L}+ [IVX]+\b/gu) || [];

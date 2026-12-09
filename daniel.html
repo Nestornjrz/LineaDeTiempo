@@ -253,6 +253,7 @@ ul.otros small{display:block; color:var(--int); font-size:12.5px}
 .barra.aprox{-webkit-mask-image:linear-gradient(90deg, transparent, #000 8px, #000 calc(100% - 8px), transparent);
   mask-image:linear-gradient(90deg, transparent, #000 8px, #000 calc(100% - 8px), transparent)}
 .barra.aprox.ini{-webkit-mask-image:linear-gradient(90deg, transparent, #000 14px); mask-image:linear-gradient(90deg, transparent, #000 14px)}
+.barra.aprox.fin{-webkit-mask-image:linear-gradient(270deg, transparent, #000 14px); mask-image:linear-gradient(270deg, transparent, #000 14px)}
 .leyenda .tri{font-weight:700}
 .leyenda .rayas{display:inline-block; width:22px; height:10px; border:1.5px dashed var(--muted); border-radius:3px}
 .leyenda .difuso{display:inline-block; width:22px; height:10px; border-radius:3px; background:var(--muted);
@@ -653,13 +654,14 @@ const orden = () => DN_REYES.flatMap(x => [{t:'r', id:x.id}, ...(VER_INT ? hueco
 const anoTxt = y => y < 0 ? `${-y} a.e.c.` : y < 1000 ? `${y} e.c.` : String(y);
 function fechaTxt(d){
   if (d.fecha) return d.fecha;
-  const c = d.aprox ? 'c. ' : '';
+  // «c.» delante del inicio (aprox true o 'ini') o delante del final (aprox 'fin')
+  const c = d.aprox && d.aprox !== 'fin' ? 'c. ' : '', cf = d.aprox === 'fin' ? 'c. ' : '';
   if (d.de == null) return 'En el futuro';
   if (d.a == null) return `Desde ${c}${anoTxt(d.de)}` + (d.fut ? ' hasta Armagedón' : '');
-  if (d.a < 0) return `${c}${-d.de}–${-d.a} a.e.c.`;
-  if (d.de < 0) return `${c}${-d.de} a.e.c.–${anoTxt(d.a)}`;
-  if (d.a < 1000) return `${c}${d.de}–${d.a} e.c.`;
-  return `${c}${anoTxt(d.de)}–${d.a}`;
+  if (d.a < 0) return `${c}${-d.de}–${cf}${-d.a} a.e.c.`;
+  if (d.de < 0) return `${c}${-d.de} a.e.c.–${cf}${anoTxt(d.a)}`;
+  if (d.a < 1000) return `${c}${d.de}–${cf}${d.a} e.c.`;
+  return `${c}${anoTxt(d.de)}–${cf}${d.a}`;
 }
 
 /* ---------- La línea de años ----------
@@ -711,8 +713,10 @@ function ajustarEje(){
 function barra(d, carril, titulo, hueco = false){
   const x0 = d.de == null ? FUT + 1 : xpos(d.de);
   const x1 = d.fut ? 100 : d.a == null ? xpos(HOY) : xpos(d.a);
-  // Aproximada: se difumina por los dos lados, o solo al principio si llega hasta hoy o al futuro
-  const aprox = !d.aprox ? '' : hueco || d.a == null || d.fut ? ' aprox ini' : ' aprox';
+  // Aproximada: se difumina por el lado aproximado (aprox 'ini' o 'fin'), o por los dos (true);
+  // solo al principio si llega hasta hoy o al futuro
+  const aprox = !d.aprox ? '' : d.aprox === 'fin' ? ' aprox fin'
+              : d.aprox === 'ini' || hueco || d.a == null || d.fut ? ' aprox ini' : ' aprox';
   return el('span', {className:`barra ${carril}` + (hueco ? ' h' : '') + aprox,
     style:`left:${pct(x0)}; width:${pct(Math.max(x1 - x0, .6))}`, title:titulo});
 }

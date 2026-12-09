@@ -568,8 +568,9 @@ const enlaceWol = u => /^\d+$/.test(u) ? `https://wol.jw.org/es/wol/d/r4/lp-s/${
       const s = Math.min(...con.map(x => x.de));
       const hoy = con[con.length - 1].a === null;
       const e = hoy ? HOY : Math.max(...con.map(x => x.a).filter(a => a !== null));
-      const aS = con.some(x => x.de === s && x.r.i.aprox);
-      const aE = !hoy && con.some(x => x.a === e && x.r.i.aprox);
+      // aprox: 'ini' (el inicio), 'fin' (el final) o true (los dos)
+      const aS = con.some(x => x.de === s && x.r.i.aprox && x.r.i.aprox !== 'fin');
+      const aE = !hoy && con.some(x => x.a === e && x.r.i.aprox && x.r.i.aprox !== 'ini');
       const refs = pas.map(x => x.r.r.replace(/^Da /, '')).join('; ');
       PEOPLE.push({id:`dn-${lado}-${pas[0].r.id}`, n, c:lado, k:'dn', x:true, s, e, a:(aS ? 's' : '') + (aE ? 'e' : ''),
         hoy, dn:pas.map(x => x.r), r:'Daniel ' + refs,
