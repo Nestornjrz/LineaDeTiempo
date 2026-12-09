@@ -51,14 +51,14 @@
      ap      opcional: id del símbolo en apocalipsis.js (enlace a «Apocalipsis en gráficos»).
      nl      opcional: id del tema de nueva-luz.js, si no es el de la columna.
 
-   «LA ESTATUA» (DN_ESTATUA), «LAS BESTIAS» (DN_DA7 y DN_BESTIAS), «EL CARNERO Y EL MACHO» (DN_DA8
+   «LA ESTATUA» (DN_ESTATUA), «EL GRAN ÁRBOL» (DN_DA4 y DN_ARBOL), «LAS BESTIAS» (DN_DA7 y DN_BESTIAS), «EL CARNERO Y EL MACHO» (DN_DA8
    y DN_CARNERO), «LAS 70 SEMANAS» (DN_DA9 y DN_SEMANAS), «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS), «CONEXIONES» (DN_HILO_GRUPOS, DN_HILO_COLS y
    DN_HILOS) y el juego de juegos.html (DN_JUEGO) se explican más abajo, sobre sus datos.
 
    Después de cambiar este archivo, ejecuta: node herramientas/validar-daniel.cjs */
 
 const DN_LIBROS = {
-  '2Cr':[14, '2 Crónicas'], 'Ne':[16, 'Nehemías'], 'Sl':[19, 'Salmos'], 'Is':[23, 'Isaías'], 'Da':[27, 'Daniel'], 'Mt':[40, 'Mateo'],
+  'Nú':[4, 'Números'], '2Cr':[14, '2 Crónicas'], 'Ne':[16, 'Nehemías'], 'Sl':[19, 'Salmos'], 'Is':[23, 'Isaías'], 'Eze':[26, 'Ezequiel'], 'Da':[27, 'Daniel'], 'Mt':[40, 'Mateo'],
   'Lu':[42, 'Lucas'], 'Jn':[43, 'Juan'], 'Heb':[58, 'Hebreos'], 'Ap':[66, 'Apocalipsis'],
 };
 
@@ -431,6 +431,115 @@ const DN_ESTATUA = [
      tr:[{de:1914, siempre:true, fecha:'Desde 1914; golpeará la estatua en Armagedón'}],
      t:'Como ahora, la piedra era el Reino mesiánico de Dios: en octubre de 1914, al terminar «los tiempos señalados de las naciones», se cortó de la «montaña» de la soberanía universal de Jehová. Pero, como los dedos eran todos los gobiernos del tiempo del fin, al golpear los pies la piedra haría pedazos «a todos los reinos que esta representa»: a todos los gobiernos humanos.',
      f:'Prestemos atención a las profecías de Daniel, cap. 4, párr. 33-35', u:'1101999023'}},
+];
+
+/* ===================== EL GRAN ÁRBOL (Daniel 4) =====================
+   La pestaña «El gran árbol» de daniel.html, como «Las bestias»: el sueño del árbol (Da 4:10-18) y
+   cómo se cumplió en Nabucodonosor (Da 4:28-37), con un dibujo por fila y, arriba, los siete tiempos
+   en cuadros. Daniel 4 no está en el cuadro de las profecías: todas las filas son propias. Lo que
+   explica Daniel (Da 4:19-27) va en bx. El cumplimiento mayor (la soberanía de Jehová, de 607 a.e.c.
+   a 1914) es interpretación, del libro «Prestemos atención a las profecías de Daniel» (cap. 6) y de
+   Perspicacia («Tiempos señalados de las naciones»); las fechas tienen que coincidir con
+   'siete-tiempos' de datos.js.
+
+   DN_DA4   el texto de Daniel 4 en la TNM (2019), como DN_DA7.
+   DN_ARBOL las filas, como DN_SEMANAS (g: 'sueno' o 'cumple'). */
+
+const DN_DA4 = {
+  '4:1':'“Del rey Nabucodonosor a gente de todo pueblo, nación e idioma que vive en toda la tierra: ¡Que su paz sea abundante!',
+  '4:2':'Me complace proclamar los milagros y las cosas impresionantes que el Dios Altísimo ha hecho conmigo.',
+  '4:3':'¡Qué grandes son sus milagros y qué poderosas son las cosas impresionantes que hace! Su reino es un reino eterno, y su dominio dura generación tras generación.',
+  '4:4':'”Yo, Nabucodonosor, estaba tranquilo en mi casa y disfrutaba de prosperidad en mi palacio.',
+  '4:5':'Tuve un sueño que me dio miedo. Mientras estaba acostado en la cama, las imágenes y visiones de mi cabeza me asustaron.',
+  '4:6':'Así que di la orden de que trajeran ante mí a todos los sabios de Babilonia para que me revelaran la interpretación del sueño.',
+  '4:7':'”Entonces entraron los sacerdotes-magos, los adivinos, los caldeos y los astrólogos. Cuando les conté el sueño, no pudieron revelarme su interpretación.',
+  '4:8':'Por fin vino ante mí Daniel, llamado Beltsasar por el nombre de mi dios y en quien está el espíritu de los dioses santos. Así que le conté el sueño:',
+  '4:9':'”‘Oh, Beltsasar, jefe de los sacerdotes-magos, sé bien que el espíritu de los dioses santos está en ti y que no hay ningún secreto que se te resista. Explícame las visiones que tuve en mi sueño y su interpretación.',
+  '4:10':'”’En las visiones que tuve en mi cabeza mientras estaba en la cama, vi un árbol altísimo en medio de la tierra.',
+  '4:11':'El árbol creció y se hizo fuerte, y su copa llegó a los cielos. Podía verse desde todos los rincones de la tierra.',
+  '4:12':'Su follaje era hermoso, tenía mucho fruto y en él había comida para todos. Los animales del campo buscaban su sombra y las aves del cielo vivían en sus ramas. Todo ser vivo comía de él.',
+  '4:13':'”’Mientras veía las visiones de mi cabeza acostado en la cama, vi a un vigilante, un santo, que bajaba de los cielos.',
+  '4:14':'Y gritó: “¡Corten el árbol, córtenle las ramas, quítenle las hojas y esparzan su fruto! Que los animales huyan de debajo de él y los pájaros de sus ramas.',
+  '4:15':'Pero dejen el tocón con sus raíces en la tierra, con una atadura de hierro y de cobre, entre la hierba del campo. Que lo moje el rocío del cielo y que esté con los animales entre la vegetación de la tierra.',
+  '4:16':'Que se le cambie el corazón: en vez del de un ser humano, que se le dé el de un animal, y que pasen siete tiempos por él.',
+  '4:17':'Esto es por decreto de los vigilantes, y este veredicto es anunciado por los santos, para que todo el que vive sepa que el Altísimo es Gobernante en el reino de la humanidad y que él se lo da a quien él quiere, y sobre él coloca incluso al hombre más humilde”.',
+  '4:18':'”’Este fue el sueño que tuve yo, el rey Nabucodonosor. Ahora, oh, Beltsasar, dime su interpretación, porque ninguno de los otros sabios de mi reino puede revelarme la interpretación. Pero tú sí puedes, porque el espíritu de dioses santos está en ti’.',
+  '4:19':'”Entonces Daniel, llamado Beltsasar, se inquietó por un momento y sus pensamientos empezaron a asustarlo. ”El rey le dijo: ‘Oh, Beltsasar, no dejes que el sueño y su interpretación te asusten’. ”Beltsasar respondió: ‘Oh, mi señor, que el sueño se cumpla en los que te odian y su interpretación en tus enemigos.',
+  '4:20':'”’El árbol que viste, que se hizo grande y fuerte, cuya copa llegó a los cielos, el que se veía desde toda la tierra,',
+  '4:21':'que tenía un follaje hermoso, mucho fruto y comida para todos, bajo el que vivían los animales del campo y en cuyas ramas residían las aves del cielo,',
+  '4:22':'ese árbol eres tú, oh, rey, porque te has hecho grande y fuerte, tu grandeza ha crecido y ha llegado a los cielos, y tu dominio ha alcanzado todos los rincones de la tierra.',
+  '4:23':'”’Y el rey vio a un vigilante, un santo, que bajaba de los cielos diciendo: “Corten el árbol y acaben con él, pero dejen el tocón con sus raíces en la tierra, con una atadura de hierro y de cobre, entre la hierba del campo. Que lo moje el rocío del cielo y que esté con los animales del campo hasta que pasen siete tiempos por él”.',
+  '4:24':'Oh, rey, esta es la interpretación, y este es el decreto del Altísimo que tiene que sucederle a mi señor el rey.',
+  '4:25':'Te echarán de entre los hombres, vivirás con los animales del campo y comerás hierba como los toros. El rocío del cielo te mojará, y pasarán siete tiempos por ti, hasta que sepas que el Altísimo es Gobernante en el reino de la humanidad y que él se lo da a quien él quiere.',
+  '4:26':'”’Pero, como dijeron que se dejara el tocón del árbol con sus raíces, recuperarás tu reino cuando reconozcas que los cielos están gobernando.',
+  '4:27':'Por lo tanto, oh, rey, acepta mi consejo, por favor. Apártate de tus pecados haciendo lo que está bien; apártate de tu maldad mostrándoles compasión a los pobres. Quizás se prolongue tu prosperidad’”.',
+  '4:28':'Todo esto le sucedió al rey Nabucodonosor.',
+  '4:29':'Doce meses después, él estaba caminando en la azotea del palacio real de Babilonia.',
+  '4:30':'El rey decía: “¿No es esta Babilonia la Grande, la que yo mismo he construido para la casa real con mi propia fuerza y poder, y para la gloria de mi majestad?”.',
+  '4:31':'Mientras el rey todavía tenía estas palabras en la boca, se oyó una voz de los cielos que dijo: “Oh, rey Nabucodonosor, a ti se te dice: ‘El reino se te ha quitado',
+  '4:32':'y se te echa de entre la humanidad. Vivirás con los animales del campo y comerás hierba como los toros. Pasarán siete tiempos por ti, hasta que sepas que el Altísimo es Gobernante en el reino de la humanidad y que él se lo da a quien él quiere’”.',
+  '4:33':'En ese momento, esas palabras se cumplieron en Nabucodonosor. Él fue echado de entre la humanidad y empezó a comer hierba como los toros. Su cuerpo se mojaba con el rocío del cielo, el cabello le creció tan largo como plumas de águila y sus uñas eran como garras de pájaro.',
+  '4:34':'“Cuando terminó ese periodo, yo, Nabucodonosor, levanté la mirada hacia los cielos y recobré el juicio. Y alabé al Altísimo; alabé y le di gloria al que vive para siempre, porque su dominio es un dominio eterno y su reino dura generación tras generación.',
+  '4:35':'Comparados con él, todos los habitantes de la tierra no son nada, y él actúa según su propia voluntad con el ejército de los cielos y los habitantes de la tierra. Y no hay nadie que pueda impedírselo o que pueda decirle: ‘¿Qué has hecho?’.',
+  '4:36':'”En ese momento recobré el juicio y recuperé la gloria de mi reino, mi majestad y mi esplendor. Mis altos funcionarios y mis nobles acudieron a mí con gran interés; se me devolvió el reino, y mi grandeza aumentó todavía más.',
+  '4:37':'”Ahora yo, Nabucodonosor, alabo, ensalzo y le doy gloria al Rey de los cielos, porque todas sus obras son verdad y sus caminos son justos, y porque puede humillar a los que se comportan con orgullo”.',
+};
+
+const DN_ARBOL = [
+  // El sueño (Da 4:10-18)
+  {id:'da4-arbol', g:'sueno', s:'Un árbol altísimo en medio de la tierra',
+   b:'«vi un árbol altísimo en medio de la tierra. El árbol creció y se hizo fuerte, y su copa llegó a los cielos»', r:'Da 4:10-12',
+   bx:{t:'«ese árbol eres tú, oh, rey, porque te has hecho grande y fuerte»', r:'Da 4:22'},
+   i:{c:'La soberanía de Jehová',
+      t:'Daniel le dijo a Nabucodonosor que el árbol era él. Pero el sueño también tiene un cumplimiento mayor: el árbol representa la soberanía de Jehová, su derecho a gobernar, en especial sobre la Tierra. Durante un tiempo, Jehová la ejerció por medio de los reyes de la línea de David, que gobernaban en Jerusalén.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 6, párr. 10 y 24; Perspicacia para comprender las Escrituras, «Tiempos señalados de las naciones»', u:'1101999025'}},
+  {id:'da4-vigilante', g:'sueno', s:'Un vigilante, un santo, baja de los cielos',
+   b:'«vi a un vigilante, un santo, que bajaba de los cielos»', r:'Da 4:13',
+   i:{c:'Un ángel',
+      t:'El vigilante, «un santo», es un ángel justo que representa a Dios (Sl 103:20, 21).',
+      f:'Prestemos atención a las profecías de Daniel, cap. 6, párr. 8', u:'1101999025'}},
+  {id:'da4-cortar', g:'sueno', m:'otro', s:'«¡Corten el árbol!»',
+   b:'«¡Corten el árbol, córtenle las ramas, quítenle las hojas y esparzan su fruto!»', r:'Da 4:14',
+   tr:[{de:-607, a:-607, fecha:'607 a.e.c.'}],
+   i:{c:'La destrucción de Jerusalén (607 a.e.c.)',
+      t:'En el cumplimiento mayor, el árbol se cortó en 607 a.e.c., cuando Babilonia destruyó Jerusalén: Jehová permitió que se acabara el reino de la línea de David, la forma visible en que ejercía su soberanía sobre la Tierra.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 6, párr. 24; Perspicacia para comprender las Escrituras, «Tiempos señalados de las naciones»', u:'1101999025'}},
+  {id:'da4-tocon', g:'sueno', s:'El tocón, con una atadura de hierro y de cobre',
+   b:'«dejen el tocón con sus raíces en la tierra, con una atadura de hierro y de cobre, entre la hierba del campo»', r:'Da 4:15',
+   bx:{t:'«como dijeron que se dejara el tocón del árbol con sus raíces, recuperarás tu reino cuando reconozcas que los cielos están gobernando»', r:'Da 4:26'},
+   i:{c:'El Reino volvería a brotar',
+      t:'El tocón con sus raíces muestra que el árbol volvería a brotar. La atadura impedía que brotara mientras pasaban los siete tiempos: Jehová no permitiría que su gobierno sobre la Tierra volviera a tener un rey hasta que terminaran. Al final de ese periodo, Jehová soltó la atadura y le dio el reino a su Hijo.',
+      f:'Perspicacia para comprender las Escrituras, «Tiempos señalados de las naciones»; Prestemos atención a las profecías de Daniel, cap. 6, párr. 29', u:'1200000316'}},
+  {id:'da4-corazon', g:'sueno', s:'Un corazón de animal',
+   b:'«Que se le cambie el corazón: en vez del de un ser humano, que se le dé el de un animal»', r:'Da 4:16',
+   i:{c:'La locura de Nabucodonosor',
+      t:'En Nabucodonosor se cumplió cuando perdió la razón y vivió como un animal: su corazón humano se cambió por el de un toro (Da 4:33). El libro sobre Daniel no explica qué representa el corazón de animal en el cumplimiento mayor.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 6, párr. 9 y 18', u:'1101999025'}},
+  {id:'da4-siete', g:'sueno', m:'otro', s:'Siete tiempos',
+   b:'«que pasen siete tiempos por él»', r:'Da 4:16',
+   bx:{t:'«pasarán siete tiempos por ti, hasta que sepas que el Altísimo es Gobernante en el reino de la humanidad»', r:'Da 4:25'},
+   tr:[{de:-607, a:1914, fecha:'De 607 a.e.c. a 1914'}],
+   i:{c:'2.520 años: de 607 a.e.c. a 1914',
+      t:'En Nabucodonosor, los siete tiempos fueron siete años. En la Biblia, tres tiempos y medio son 1.260 días (Ap 12:6, 14), así que cada tiempo es un año de 360 días, y siete tiempos son 2.520 días. Contando un día por un año (Nú 14:34; Eze 4:6), en el cumplimiento mayor son 2.520 años: desde octubre de 607 a.e.c., cuando se destruyó Jerusalén, hasta octubre de 1914. Jesús los llamó «los tiempos señalados de las naciones», en los que Jerusalén sería pisoteada por las naciones (Lu 21:24).',
+      f:'Prestemos atención a las profecías de Daniel, cap. 6, párr. 25-28; Perspicacia para comprender las Escrituras, «Tiempos señalados de las naciones»; La Atalaya, 1 de octubre de 2014, «¿Cuándo comenzó a gobernar el Reino de Dios? (Primera parte)»', u:'1101999025'}},
+  {id:'da4-humilde', g:'sueno', m:'piedra', s:'El Altísimo le da el reino al hombre más humilde',
+   b:'«el Altísimo es Gobernante en el reino de la humanidad y que él se lo da a quien él quiere, y sobre él coloca incluso al hombre más humilde»', r:'Da 4:17',
+   tr:[{de:1914, siempre:true, fecha:'Desde 1914'}],
+   i:{c:'Jesucristo, Rey desde 1914',
+      t:'El hombre más humilde es Jesucristo. Cuando terminaron los siete tiempos, en 1914, Jehová le dio la gobernación: Jesús empezó a gobernar en el cielo como Rey del Reino de Dios.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 6, párr. 29', u:'1101999025'}},
+  // El sueño se cumple en Nabucodonosor (Da 4:28-37)
+  {id:'da4-locura', g:'cumple', s:'Nabucodonosor come hierba como los toros',
+   b:'«Él fue echado de entre la humanidad y empezó a comer hierba como los toros»', r:'Da 4:29-33',
+   i:{c:'Siete años de locura',
+      t:'Doce meses después del sueño, mientras se jactaba de Babilonia, Nabucodonosor perdió la razón durante siete años. El libro sobre Daniel compara sus síntomas con los de una enfermedad mental descrita por los médicos, en la que la persona cree ser un animal, y menciona un texto cuneiforme fragmentario que parece hablar de un trastorno mental del rey.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 6, párr. 15-18, 22 y 23', u:'1101999025'}},
+  {id:'da4-vuelve', g:'cumple', s:'Recobra el juicio y se le devuelve el reino',
+   b:'«levanté la mirada hacia los cielos y recobré el juicio. Y alabé al Altísimo» … «se me devolvió el reino»', r:'Da 4:34-37',
+   tr:[{de:1914, a:1914, fecha:'En el cumplimiento mayor, 1914'}],
+   i:{c:'En el cumplimiento mayor, 1914',
+      t:'Cuando pasaron los siete años, Nabucodonosor reconoció al Altísimo y recuperó su reino, aunque eso no lo convirtió en adorador de Jehová. Igual que el tocón quedó libre de su atadura, en el cumplimiento mayor Jehová soltó la atadura en 1914 y le dio el Reino a su Hijo.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 6, párr. 19-21 y 29', u:'1101999025'}},
 ];
 
 /* ===================== LAS CUATRO BESTIAS (Daniel 7) =====================

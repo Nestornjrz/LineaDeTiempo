@@ -247,6 +247,12 @@ se marca como tal y no se mezcla con lo bíblico:
     derribado y las 2.300 tardes y mañanas) va en `s99`, con su fecha: se ve en las dos vistas, marcado
     con 📕. En las fichas de la estatua y de las dos visiones hay enlaces a los símbolos que, según las
     publicaciones, representan lo mismo en las otras dos (`enlacesMismos`).
+    La pestaña «El gran árbol» es Daniel 4 con el mismo código: el sueño (Da 4:10-17) y cómo se cumplió
+    en Nabucodonosor (Da 4:28-37), con filas propias en `DN_ARBOL` (el texto, en `DN_DA4`; lo que
+    explica Daniel, Da 4:19-27, va en `bx`) y, arriba, los siete tiempos en cuadros. Con «Mostrar lo
+    que no está en la Biblia», el cumplimiento mayor (la soberanía de Jehová, de 607 a.e.c. a 1914),
+    en la línea de años de «La estatua», sin «Ahora / Antes». Los siete tiempos tienen que coincidir
+    con 'siete-tiempos' de `datos.js`.
     La pestaña «Las 70 semanas» es Daniel 9 con el mismo código: la oración de Daniel (Da 9:1-23) y las
     70 semanas (Da 9:24-27), con filas propias en `DN_SEMANAS` (el texto, en `DN_DA9`; Daniel 9 no está
     en el cuadro). Arriba van las 70 semanas en cuadros (7, 62 y 1), y la línea de años es otra
