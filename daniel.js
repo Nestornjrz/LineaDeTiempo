@@ -51,13 +51,14 @@
      ap      opcional: id del símbolo en apocalipsis.js (enlace a «Apocalipsis en gráficos»).
      nl      opcional: id del tema de nueva-luz.js, si no es el de la columna.
 
-   «LA ESTATUA» (DN_ESTATUA), «LAS BESTIAS» (DN_DA7 y DN_BESTIAS), «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS), «CONEXIONES» (DN_HILO_GRUPOS, DN_HILO_COLS y
+   «LA ESTATUA» (DN_ESTATUA), «LAS BESTIAS» (DN_DA7 y DN_BESTIAS), «EL CARNERO Y EL MACHO» (DN_DA8
+   y DN_CARNERO), «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS), «CONEXIONES» (DN_HILO_GRUPOS, DN_HILO_COLS y
    DN_HILOS) y el juego de juegos.html (DN_JUEGO) se explican más abajo, sobre sus datos.
 
    Después de cambiar este archivo, ejecuta: node herramientas/validar-daniel.cjs */
 
 const DN_LIBROS = {
-  'Sl':[19, 'Salmos'], 'Is':[23, 'Isaías'], 'Da':[27, 'Daniel'], 'Mt':[40, 'Mateo'], 'Ap':[66, 'Apocalipsis'],
+  'Sl':[19, 'Salmos'], 'Is':[23, 'Isaías'], 'Da':[27, 'Daniel'], 'Mt':[40, 'Mateo'], 'Heb':[58, 'Hebreos'], 'Ap':[66, 'Apocalipsis'],
 };
 
 const DN_COLUMNAS = [
@@ -227,6 +228,7 @@ const DN_CELDAS = [
       f:'Prestemos atención a las profecías de Daniel, cap. 10, párr. 12, y cap. 9, párr. 14', u:'1101999029'}},
   {f:'angloamericana', c:'da8', o:4, s:'El cuerno pequeño',
    b:'«de uno de ellos salió otro cuerno, uno pequeño, que creció mucho» … «hizo que algunos del ejército y algunas de las estrellas cayeran a la tierra»', r:'Da 8:9, 10',
+   bx:{t:'«en la parte final del reinado de ellos, cuando los ofensores completen sus actos, surgirá un rey de aspecto feroz»', r:'Da 8:23'},
    i:{c:'La potencia angloamericana',
       t:'Salió del más occidental de los cuatro cuernos, el de Macedonia y Grecia, que Roma conquistó; pero no es Roma, porque Roma dejó de existir antes del «tiempo fijado del fin» (Da 8:19). Es Gran Bretaña, que fue provincia romana y cuya cultura viene de la de Grecia y Roma, y después la potencia angloamericana: el «rey de aspecto feroz» que surge «en la parte final del reinado de ellos» (Da 8:23). El ejército y las estrellas que hace caer son los cristianos ungidos, «el pueblo formado por los santos» (Da 8:24), a los que persiguió en la Segunda Guerra Mundial; según el libro sobre Daniel, las 2.300 tardes y mañanas (Da 8:14) fueron de junio de 1938 a octubre de 1944. «Causará gran destrucción» (Da 8:24, nota): las dos bombas atómicas con las que terminó la Segunda Guerra Mundial, fruto del trabajo de científicos británicos y estadounidenses.',
       f:'Prestemos atención a las profecías de Daniel, cap. 10, párr. 16-22 y 25-28; La Atalaya, 15 de junio de 2012, «Jehová revela “las cosas que tienen que suceder dentro de poco”», nota c; La Atalaya, mayo de 2022, «El mensaje de Apocalipsis para los enemigos de Dios», párr. 9', u:'1101999029',
@@ -525,6 +527,83 @@ const DN_BESTIAS = [
       f:'Prestemos atención a las profecías de Daniel, cap. 9, párr. 35', u:'1101999028'}},
   {id:'da7-7', g:'juicio', tr:[{de:1914, siempre:true}]},
   {id:'da7-8', g:'juicio'},
+];
+
+/* ===================== EL CARNERO Y EL MACHO DE LAS CABRAS (Daniel 8) =====================
+   La pestaña «El carnero y el macho» de daniel.html, como «Las bestias»: la visión de Daniel 8 en el
+   orden del texto (Da 8:3-14), con un dibujo por fila; lo que explica Gabriel (Da 8:19-26) va en bx.
+   Lo que solo explica el libro de 1999 (el sacrificio constante y las 2.300 tardes y mañanas: las
+   publicaciones posteriores no lo vuelven a explicar) va en s99 y se ve en las dos vistas.
+
+   DN_DA8      el texto de Daniel 8 en la TNM (2019), como DN_DA7.
+   DN_CARNERO  las filas, como DN_BESTIAS (g: 'vision' o 'tiempo'), y además:
+     m       opcional, en las filas propias: el color de la barra ('cobre'…; si no, el de la fila del cuadro).
+     s99     opcional: lo que solo explica el libro de 1999: c, t, f, u y tr. */
+
+const DN_DA8 = {
+  '8:1':'En el tercer año del reinado del rey Belsasar, yo, Daniel, tuve una visión después de la que ya había tenido.',
+  '8:2':'Tuve la visión y, mientras miraba, estaba en el castillo de Susa, que está en la provincia de Elam. Tuve la visión, y yo estaba al lado de la corriente de agua del Ulái.',
+  '8:3':'Cuando levanté la vista, resulta que había un carnero de pie delante de la corriente de agua, y tenía dos cuernos. Los dos cuernos eran altos, pero uno era más alto que el otro, y el más alto había crecido más tarde.',
+  '8:4':'Vi al carnero dando cornadas hacia el oeste, hacia el norte y hacia el sur. Ningún animal salvaje podía hacerle frente y nadie podía librar a otros de su poder. Hizo lo que quiso y se engrandeció.',
+  '8:5':'Seguí mirando y entonces vi a un macho de las cabras que venía desde el oeste cruzando la superficie de toda la tierra sin tocar el suelo. Y este macho tenía un cuerno prominente entre los ojos.',
+  '8:6':'Iba hacia el carnero de dos cuernos que yo había visto de pie delante de la corriente de agua. Corría hacia él con toda su furia.',
+  '8:7':'Lo vi lanzarse contra el carnero lleno de furia. Golpeó al carnero y le rompió los dos cuernos, de modo que el carnero quedó incapaz de hacerle frente. Tiró al carnero al suelo y lo pisoteó, y nadie pudo librarlo de su poder.',
+  '8:8':'Entonces el macho de las cabras se engrandeció muchísimo, pero, tan pronto como se volvió poderoso, el gran cuerno se rompió, y cuatro cuernos prominentes salieron en su lugar orientados hacia los cuatro vientos de los cielos.',
+  '8:9':'Y de uno de ellos salió otro cuerno, uno pequeño, que creció mucho hacia el sur, hacia el este y hacia la Tierra Hermosa.',
+  '8:10':'Creció tanto que llegó al ejército de los cielos e hizo que algunos del ejército y algunas de las estrellas cayeran a la tierra, y los pisoteó.',
+  '8:11':'Llegó incluso a desafiar al Príncipe del ejército, y se le quitó el sacrificio constante al Príncipe y se derribó su santuario bien establecido.',
+  '8:12':'Y, debido a la ofensa, un ejército fue entregado junto con el sacrificio constante, y el cuerno siguió echando por tierra la verdad. Así lo hizo y tuvo éxito.',
+  '8:13':'También oí a un santo hablando, y otro santo le preguntó al que estaba hablando: “¿Cuánto durará la visión sobre el sacrificio constante y la ofensa que causa devastación y el pisoteo del lugar santo y del ejército?”.',
+  '8:14':'Entonces él me dijo: “Hasta que pasen 2.300 tardes y mañanas; entonces el lugar santo de veras recobrará su debida condición”.',
+  '8:15':'De repente, mientras yo, Daniel, miraba la visión y trataba de entenderla, vi enfrente de mí a alguien con apariencia de hombre.',
+  '8:16':'Entonces oí la voz de un hombre en medio del Ulái que gritó: “Gabriel, haz que él entienda lo que vio”.',
+  '8:17':'Así que él vino adonde yo estaba, pero, cuando se acercó, yo estaba tan aterrado que caí rostro a tierra. Me dijo: “Entiende, oh, hijo del hombre, que la visión es para el tiempo del fin”.',
+  '8:18':'Pero, mientras me hablaba, me quedé profundamente dormido con la cara en el suelo. Por lo tanto, él me tocó e hizo que me pusiera de pie donde yo estaba.',
+  '8:19':'Luego me dijo: “Mira, te voy a hacer entender lo que sucederá en la parte final del tiempo de la ira, porque sucederá en el tiempo fijado del fin.',
+  '8:20':'”El carnero de dos cuernos que viste representa a los reyes de Media y Persia.',
+  '8:21':'El macho peludo de las cabras representa al rey de Grecia, y el gran cuerno que estaba entre sus ojos representa al primer rey.',
+  '8:22':'En lugar del cuerno que se rompió salieron cuatro. Pues bien, de la nación de este rey saldrán cuatro reinos, pero no tendrán su mismo poder.',
+  '8:23':'”Y en la parte final del reinado de ellos, cuando los ofensores completen sus actos, surgirá un rey de aspecto feroz que entiende declaraciones ambiguas.',
+  '8:24':'Se volverá muy poderoso, pero no por su propio poder. Causará daño de un modo extraordinario y tendrá éxito en lo que haga. Hará daño a los poderosos y también al pueblo formado por los santos.',
+  '8:25':'Con astucia recurrirá a los engaños para tener éxito, se engrandecerá en su corazón y causará daño a muchos durante un tiempo de seguridad. Hasta se levantará contra el Príncipe de príncipes, pero será destrozado sin intervención de manos humanas.',
+  '8:26':'”Lo que se dijo en la visión acerca de las tardes y las mañanas es cierto, pero tú debes mantener la visión en secreto, porque se refiere a días todavía muy lejanos”.',
+  '8:27':'Yo, Daniel, quedé agotado y estuve enfermo durante varios días. Luego me levanté y reanudé mi trabajo para el rey; pero la visión me dejó aturdido y nadie podía entenderla.',
+};
+
+const DN_CARNERO = [
+  {id:'da8-1', g:'vision', tr:[{de:-539, a:-331}],
+   nf:'El libro sobre Daniel dice que en 550 a.e.c. Ciro, el gobernante de Persia, venció al rey medo Astiages. La barra empieza en 539 a.e.c., cuando Medopersia llegó a ser la potencia mundial, como en la línea de tiempo.'},
+  {id:'da8-2', g:'vision',
+   tr:[{n:'Grecia', de:-331, a:-30, fecha:'Grecia, 331–30 a.e.c.'},
+       {n:'Alejandro Magno, el gran cuerno', de:-336, a:-323, fecha:'Alejandro Magno, 336–323 a.e.c.'}]},
+  {id:'da8-choque', g:'vision', m:'cobre', s:'El macho derriba al carnero',
+   b:'«Golpeó al carnero y le rompió los dos cuernos» … «Tiró al carnero al suelo y lo pisoteó»', r:'Da 8:6, 7',
+   tr:[{de:-334, a:-331, fecha:'De 334 a 331 a.e.c.'}],
+   i:{c:'Alejandro vence a Medopersia',
+      t:'En 334 a.e.c., Alejandro Magno salió del oeste y avanzó contra el Imperio persa tan rápido que parecía no tocar el suelo. En 331 a.e.c. venció a Darío III, el último rey persa, y así Grecia se convirtió en la nueva potencia mundial: el carnero ya no pudo hacerle frente.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 10, párr. 11, y cap. 4, párr. 18', u:'1101999029'}},
+  {id:'da8-3', g:'vision', tr:[{de:-323, a:-30, aprox:'ini', fecha:'Después de 323 a.e.c.; el último cayó en 30 a.e.c.'}],
+   nf:'El libro sobre Daniel no da un año en que se establecieron los cuatro reinos: dice que «con el tiempo» cuatro de los generales de Alejandro se repartieron su imperio. La barra empieza difuminada en la muerte de Alejandro (323 a.e.c.) y termina cuando cayó el último de esos reinos, el de los Tolomeos en Egipto (30 a.e.c.).'},
+  {id:'da8-4', g:'vision', tr:[{de:1914, fut:true, fecha:'La potencia angloamericana, desde 1914'}],
+   nf:'Según el libro sobre Daniel, el cuerno sale del más occidental de los cuatro, el reino de Casandro (Macedonia y Grecia), que conquistó Roma, y llega hasta Gran Bretaña, pero no da un año para su comienzo. La barra empieza en 1914, cuando surgió la potencia angloamericana según las publicaciones actuales.',
+   antes:{c:'La potencia angloamericana',
+     tr:[{de:1763, fut:true, fecha:'La potencia angloamericana, desde 1763'}],
+     t:'En 1763, el Imperio británico ya había derrotado a España y a Francia, y después llegó a dominar los mares: según el libro, demostró ser la séptima potencia mundial y, con Estados Unidos, formó la potencia angloamericana, que es el cuerno pequeño. El ejército y las estrellas que hace caer son los cristianos ungidos que quedan en la Tierra, «el pueblo formado por los santos» (Da 8:24).',
+     f:'Prestemos atención a las profecías de Daniel, cap. 10, párr. 16-20', u:'1101999029'}},
+  {id:'da8-5', g:'vision', tr:[{arm:true, fecha:'El cuerno será destrozado en Armagedón'}]},
+  {id:'da8-santuario', g:'vision', s:'Se le quita el sacrificio constante',
+   b:'«se le quitó el sacrificio constante al Príncipe y se derribó su santuario bien establecido» … «el cuerno siguió echando por tierra la verdad»', r:'Da 8:11, 12',
+   s99:{c:'La persecución en la Segunda Guerra Mundial',
+     tr:[{de:1939, a:1945, fecha:'Durante la Segunda Guerra Mundial (1939-1945)'}],
+     t:'El santuario, o lugar santo, son los cristianos ungidos que quedan en la Tierra, y el sacrificio constante es su «sacrificio de alabanza» (Heb 13:15), la predicación. Durante la Segunda Guerra Mundial, la persecución empezó en los países con regímenes nazis y fascistas y se extendió después a los dominios británicos y a Estados Unidos: el cuerno pequeño, la potencia angloamericana, restringió mucho la predicación. Por ejemplo, en 1938 había 39 sucursales, y en 1943, solo 21.',
+     f:'Prestemos atención a las profecías de Daniel, cap. 10, párr. 21, 22 y 27', u:'1101999029'}},
+  {id:'da8-dias', g:'tiempo', s:'Las 2.300 tardes y mañanas',
+   b:'«¿Cuánto durará la visión sobre el sacrificio constante y la ofensa que causa devastación y el pisoteo del lugar santo y del ejército?» … «Hasta que pasen 2.300 tardes y mañanas; entonces el lugar santo de veras recobrará su debida condición»', r:'Da 8:13, 14',
+   bx:{t:'«Lo que se dijo en la visión acerca de las tardes y las mañanas es cierto»', r:'Da 8:26'},
+   s99:{c:'De junio de 1938 a octubre de 1944',
+     tr:[{de:1938, a:1944, fecha:'Del 1 o el 15 de junio de 1938 al 8 o el 22 de octubre de 1944'}],
+     t:'Es un periodo profético de 2.300 días, que, con años de 360 días, son seis años, cuatro meses y veinte días. Según el libro, empezó el 1 o el 15 de junio de 1938, cuando La Atalaya en inglés publicó las dos partes del artículo «Organización», y terminó el 8 o el 22 de octubre de 1944: el artículo «Organizados para la obra final» (The Watchtower, 15 de octubre de 1944) mostró que el lugar santo, los cristianos ungidos, había recobrado su debida condición teocrática. El libro da las mismas fechas en el capítulo 17.',
+     f:'Prestemos atención a las profecías de Daniel, cap. 10, párr. 24-29, y cap. 17', u:'1101999029'}},
 ];
 
 /* ===================== LOS DOS REYES (Daniel 11:1–12:1) =====================

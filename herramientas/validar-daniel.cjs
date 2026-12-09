@@ -6,8 +6,9 @@
 // potencias de datos.js, los símbolos de apocalipsis.js y los temas de nueva-luz.js.
 // En «La estatua» (DN_ESTATUA) comprueba que estén todas las partes de Daniel 2, en orden, con sus
 // fechas (las mismas que las potencias de datos.js), y la explicación de 1999 con su fuente.
-// En «Las bestias» (DN_DA7 y DN_BESTIAS) comprueba el texto de Daniel 7, que las citas (también las
-// de Daniel 7 del cuadro) estén literalmente en él, que estén todos los símbolos de Daniel 7 y las fechas.
+// En «Las bestias» (DN_DA7 y DN_BESTIAS) y «El carnero y el macho» (DN_DA8 y DN_CARNERO) comprueba el
+// texto de Daniel 7 y 8, que las citas (también las del cuadro) estén literalmente en él, que estén todos
+// los símbolos del capítulo y las fechas.
 // En «Los dos reyes» (DN_DA11, DN_REYES y DN_REYES_HUECOS) comprueba que los pasajes cubran Daniel
 // 11:1–12:1 en orden, que cada cita corta esté literalmente en el texto de la TNM, y las fechas.
 // En «Conexiones» (DN_HILOS) comprueba los grupos y las columnas, que lo bíblico no lleve
@@ -18,7 +19,7 @@ const fs = require('fs');
 const path = require('path');
 
 const leer = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_ESTATUA, DN_DA7, DN_BESTIAS, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO} = new Function(leer('daniel.js') + '\nreturn {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_ESTATUA, DN_DA7, DN_BESTIAS, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO: typeof DN_JUEGO === "undefined" ? [] : DN_JUEGO};')();
+const {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_ESTATUA, DN_DA7, DN_BESTIAS, DN_DA8, DN_CARNERO, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO} = new Function(leer('daniel.js') + '\nreturn {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_ESTATUA, DN_DA7, DN_BESTIAS, DN_DA8, DN_CARNERO, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO: typeof DN_JUEGO === "undefined" ? [] : DN_JUEGO};')();
 const {PEOPLE} = new Function(leer('datos.js') + '\nreturn {PEOPLE};')();
 const AP = new Function(leer('apocalipsis.js') + '\nreturn {LIBROS, SIMBOLOS, AP_CAPS, CONEXIONES};')();
 const {REFERENCIAS_TNM} = new Function(leer('referencias-tnm.js') + '\nreturn {REFERENCIAS_TNM};')();
@@ -430,52 +431,67 @@ function antes99(a, q){
   }
 }
 
-const CELDA_DE7 = new Set(DN_CELDAS.filter(x => x.c === 'da7').map(x => `${x.c}-${x.o}`));
-// ---------- «Las bestias» (DN_DA7 y DN_BESTIAS): Daniel 7 en el orden del texto ----------
-{
-  const V7 = Object.keys(DN_DA7);
-  if (V7.length !== VERS.Da[6] || V7.some((v, k) => v !== `7:${k + 1}`)) error(`DN_DA7: tiene que tener los ${VERS.Da[6]} versículos de Daniel 7, en orden`);
-  for (const [v, t] of Object.entries(DN_DA7)) if (/[<>*+]|&\w+;|^\d/.test(t)) error(`DN_DA7 ${v}: el texto tiene restos de HTML, notas o números`);
-  // El texto de una referencia de Daniel 7 («Da 7:9, 10», «Da 7:13, 14»)
+// ---------- «Las bestias» (Daniel 7) y «El carnero y el macho» (Daniel 8): una visión en el orden del texto ----------
+// nombre, el texto del capítulo (DN_DA7…), su número, las filas (DN_BESTIAS…), la columna del cuadro y los grupos (g)
+function validarVision(nombre, TEXTO, cap, filas, col, grupos){
+  const Vs = Object.keys(TEXTO);
+  if (Vs.length !== VERS.Da[cap - 1] || Vs.some((v, k) => v !== `${cap}:${k + 1}`)) error(`${nombre}: el texto tiene que tener los ${VERS.Da[cap - 1]} versículos de Daniel ${cap}, en orden`);
+  for (const [v, t] of Object.entries(TEXTO)) if (/[<>*+]|&\w+;|^\d/.test(t)) error(`${nombre} ${v}: el texto tiene restos de HTML, notas o números`);
+  // El texto de una referencia del capítulo («Da 7:9, 10»)
   const textoDe = r => {
-    const m = String(r).match(/^Da 7:(.+)$/);
+    const m = String(r).match(new RegExp(`^Da ${cap}:(.+)$`));
     if (!m) return null;
-    return m[1].split(',').flatMap(p => { const [a, b] = p.trim().split(/[-–]/).map(Number); return Array.from({length:(b || a) - a + 1}, (_, k) => DN_DA7[`7:${a + k}`] || ''); }).join(' ');
+    return m[1].split(',').flatMap(p => { const [a, b] = p.trim().split(/[-–]/).map(Number); return Array.from({length:(b || a) - a + 1}, (_, k) => TEXTO[`${cap}:${a + k}`] || ''); }).join(' ');
   };
-  const citaDa7 = (b, r, q) => { const t = textoDe(r); if (t == null) error(`${q}: la referencia «${r}» no es de Daniel 7`); else literal(b, t, q); };
-  // Las citas de Daniel 7 del cuadro también tienen que estar en el texto
-  for (const x of DN_CELDAS.filter(x => x.c === 'da7')){
-    citaDa7(x.b, x.r, `símbolo da7-${x.o} (b)`);
-    if (x.bx) citaDa7(x.bx.t, x.bx.r, `símbolo da7-${x.o} (bx)`);
+  const cita = (b, r, q) => { const t = textoDe(r); if (t == null) error(`${q}: la referencia «${r}» no es de Daniel ${cap}`); else literal(b, t, q); };
+  // Las citas del cuadro también tienen que estar en el texto
+  const delCuadro = DN_CELDAS.filter(x => x.c === col).sort((a, b) => a.o - b.o);
+  for (const x of delCuadro){
+    cita(x.b, x.r, `símbolo ${col}-${x.o} (b)`);
+    if (x.bx) cita(x.bx.t, x.bx.r, `símbolo ${col}-${x.o} (bx)`);
   }
-  const da7 = DN_CELDAS.filter(x => x.c === 'da7').sort((a, b) => a.o - b.o).map(x => `${x.c}-${x.o}`);
-  const enCuadro = DN_BESTIAS.filter(e => CELDA_DE7.has(e.id)).map(e => e.id);
-  if (enCuadro.join() !== da7.join()) error(`DN_BESTIAS: tiene que tener los símbolos de Daniel 7 de DN_CELDAS, en orden (${da7.join(', ')}); tiene ${enCuadro.join(', ')}`);
+  const ids = new Set(delCuadro.map(x => `${x.c}-${x.o}`));
+  const enCuadro = filas.filter(e => ids.has(e.id)).map(e => e.id);
+  if (enCuadro.join() !== [...ids].join()) error(`${nombre}: tiene que tener los símbolos de ${col} de DN_CELDAS, en orden (${[...ids].join(', ')}); tiene ${enCuadro.join(', ')}`);
   const vistos = new Set();
-  let grupo = 'mar';
-  for (const e of DN_BESTIAS){
-    const q = `DN_BESTIAS ${e.id}`;
+  let g0 = 0;
+  for (const e of filas){
+    const q = `${nombre} ${e.id}`;
     if (vistos.has(e.id)) error(`${q}: el id está repetido`);
     vistos.add(e.id);
-    if (!['mar', 'juicio'].includes(e.g)) error(`${q}: g tiene que ser 'mar' o 'juicio'`);
-    else if (e.g === 'mar' && grupo === 'juicio') error(`${q}: las filas del mar van antes que las del juicio`);
-    else grupo = e.g;
-    const propio = !CELDA_DE7.has(e.id);
-    if (propio){
-      if (!/^da7-[a-z]+$/.test(e.id)) error(`${q}: un id propio es como 'da7-mar'`);
+    const kg = grupos.indexOf(e.g);
+    if (kg < 0) error(`${q}: g tiene que ser ${grupos.map(g => `'${g}'`).join(' o ')}`);
+    else if (kg < g0) error(`${q}: los grupos van en orden (${grupos.join(', ')})`);
+    else g0 = kg;
+    if (!ids.has(e.id)){
+      if (!new RegExp(`^${col}-[a-z0-9]+$`).test(e.id) || /^\d+$/.test(e.id.split('-')[1])) error(`${q}: un id propio es como '${col}-mar'`);
       if (!e.s) error(`${q}: falta el nombre (s)`);
       biblico(e.s, q + ' (s)', false);
       biblico(e.b, q + ' (b)');
       referencias(e.r, q);
-      citaDa7(e.b, e.r, q + ' (b)');
-      if (e.bx){ biblico(e.bx.t, q + ' (bx)'); referencias(e.bx.r, q + ' (bx)'); citaDa7(e.bx.t, e.bx.r, q + ' (bx)'); }
-      interpretacion(e.i, q, true);
-    } else for (const c of ['s', 'b', 'r', 'bx', 'i']) if (e[c]) error(`${q}: ${c} ya está en DN_CELDAS; aquí no se repite`);
+      cita(e.b, e.r, q + ' (b)');
+      if (e.bx){ biblico(e.bx.t, q + ' (bx)'); referencias(e.bx.r, q + ' (bx)'); cita(e.bx.t, e.bx.r, q + ' (bx)'); }
+      if (e.i) interpretacion(e.i, q, true);
+      else if (!e.s99) error(`${q}: falta la interpretación (i) o lo que solo explica el libro de 1999 (s99)`);
+      if (e.m && !['oro', 'plata', 'cobre', 'hierro', 'barro', 'piedra'].includes(e.m)) error(`${q}: m = «${e.m}» no es un material`);
+    } else for (const c of ['s', 'b', 'r', 'bx', 'i', 'm']) if (e[c]) error(`${q}: ${c} ya está en DN_CELDAS; aquí no se repite`);
     if (e.tr){ tramos(e.tr, q); comoDatos(e.id, e.tr, q); }
     if (e.antes) antes99(e.antes, q);
-    for (const c of Object.keys(e)) if (!['id', 'g', 's', 'b', 'r', 'bx', 'i', 'tr', 'nf', 'antes'].includes(c)) aviso(`${q}: el campo «${c}» no se usa`);
+    if (e.s99){
+      const a = e.s99;
+      if (!a.c) error(`${q} (s99): falta qué representa (c)`);
+      else if (a.c.length > 50) aviso(`${q} (s99): el resumen «${a.c}» tiene ${a.c.length} letras (mejor 50 o menos)`);
+      if (!a.t) error(`${q} (s99): falta la explicación (t)`);
+      if (!a.f || !a.u) error(`${q} (s99): falta la fuente (f y u)`);
+      else if (!/1999|Prestemos atención/.test(a.f)) aviso(`${q} (s99): la fuente no parece el libro de 1999: ${a.f}`);
+      if (a.tr) tramos(a.tr, q + ' (s99)');
+      if (e.i || e.tr) error(`${q}: con s99 no van i ni tr (todo va en s99)`);
+    }
+    for (const c of Object.keys(e)) if (!['id', 'g', 's', 'b', 'r', 'bx', 'i', 'tr', 'nf', 'antes', 's99', 'm'].includes(c)) aviso(`${q}: el campo «${c}» no se usa`);
   }
 }
+validarVision('DN_BESTIAS', DN_DA7, 7, DN_BESTIAS, 'da7', ['mar', 'juicio']);
+validarVision('DN_CARNERO', DN_DA8, 8, DN_CARNERO, 'da8', ['vision', 'tiempo']);
 
 // ---------- El juego «Los símbolos de Daniel» (juegos.html) ----------
 // Las frases de «¿Qué dice la Biblia?» (DN_JUEGO) no llevan interpretación, y la respuesta (a) es un
@@ -506,5 +522,5 @@ DN_JUEGO.forEach((j, k) => {
 
 for (const a of avisos) console.log('Aviso: ' + a);
 for (const e of errores) console.log('ERROR: ' + e);
-console.log(`\n${DN_COLUMNAS.length} columnas, ${DN_FILAS.length} filas, ${DN_CELDAS.length} símbolos, ${DN_ESTATUA.length} partes de la estatua, ${DN_BESTIAS.length} filas de Daniel 7, ${DN_REYES.length} pasajes de Daniel 11, ${DN_REYES_HUECOS.length} periodos sin rey, ${DN_HILOS.length} conexiones y ${DN_JUEGO.length} frases del juego. ${errores.length} errores, ${avisos.length} avisos.`);
+console.log(`\n${DN_COLUMNAS.length} columnas, ${DN_FILAS.length} filas, ${DN_CELDAS.length} símbolos, ${DN_ESTATUA.length} partes de la estatua, ${DN_BESTIAS.length} filas de Daniel 7, ${DN_CARNERO.length} de Daniel 8, ${DN_REYES.length} pasajes de Daniel 11, ${DN_REYES_HUECOS.length} periodos sin rey, ${DN_HILOS.length} conexiones y ${DN_JUEGO.length} frases del juego. ${errores.length} errores, ${avisos.length} avisos.`);
 process.exit(errores.length ? 1 : 0);

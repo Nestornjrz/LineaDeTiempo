@@ -240,6 +240,13 @@ se marca como tal y no se mezcla con lo bíblico:
     de 1999 del cuerno pequeño (`antes`, desde 1763). `DN_DA7` es el texto de Daniel 7 de la TNM
     2019: la ficha muestra los versículos completos y el validador comprueba que las citas de Daniel 7
     (también las del cuadro) estén literalmente en él.
+    La pestaña «El carnero y el macho» es Daniel 8 igual que «Las bestias» (el mismo código): la visión
+    (Da 8:3-12) y cuánto durará (Da 8:13, 14), con los símbolos de Daniel 8 de `DN_CELDAS` y filas
+    propias en `DN_CARNERO` (el texto, en `DN_DA8`). `m` es el color de la barra de una fila propia. Lo
+    que solo explica el libro de 1999 y no explican las publicaciones más recientes (el santuario
+    derribado y las 2.300 tardes y mañanas) va en `s99`, con su fecha: se ve en las dos vistas, marcado
+    con 📕. En las fichas de la estatua y de las dos visiones hay enlaces a los símbolos que, según las
+    publicaciones, representan lo mismo en las otras dos (`enlacesMismos`).
     La pestaña «Los dos reyes» es Daniel 11:1–12:1 pasaje por pasaje (`DN_REYES`, con el texto de la
     TNM en `DN_DA11`). Sin «Mostrar lo que no está en la Biblia», solo se ve el texto, con «rey del
     norte» y «rey del sur» resaltados. Con esa opción, cada pasaje lleva quién es cada rey y cuándo
