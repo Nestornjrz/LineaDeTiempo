@@ -51,13 +51,13 @@
      ap      opcional: id del símbolo en apocalipsis.js (enlace a «Apocalipsis en gráficos»).
      nl      opcional: id del tema de nueva-luz.js, si no es el de la columna.
 
-   «LA ESTATUA» (DN_ESTATUA), «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS), «CONEXIONES» (DN_HILO_GRUPOS, DN_HILO_COLS y
+   «LA ESTATUA» (DN_ESTATUA), «LAS BESTIAS» (DN_DA7 y DN_BESTIAS), «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS), «CONEXIONES» (DN_HILO_GRUPOS, DN_HILO_COLS y
    DN_HILOS) y el juego de juegos.html (DN_JUEGO) se explican más abajo, sobre sus datos.
 
    Después de cambiar este archivo, ejecuta: node herramientas/validar-daniel.cjs */
 
 const DN_LIBROS = {
-  'Da':[27, 'Daniel'], 'Mt':[40, 'Mateo'], 'Ap':[66, 'Apocalipsis'],
+  'Sl':[19, 'Salmos'], 'Is':[23, 'Isaías'], 'Da':[27, 'Daniel'], 'Mt':[40, 'Mateo'], 'Ap':[66, 'Apocalipsis'],
 };
 
 const DN_COLUMNAS = [
@@ -428,6 +428,103 @@ const DN_ESTATUA = [
      tr:[{de:1914, siempre:true, fecha:'Desde 1914; golpeará la estatua en Armagedón'}],
      t:'Como ahora, la piedra era el Reino mesiánico de Dios: en octubre de 1914, al terminar «los tiempos señalados de las naciones», se cortó de la «montaña» de la soberanía universal de Jehová. Pero, como los dedos eran todos los gobiernos del tiempo del fin, al golpear los pies la piedra haría pedazos «a todos los reinos que esta representa»: a todos los gobiernos humanos.',
      f:'Prestemos atención a las profecías de Daniel, cap. 4, párr. 33-35', u:'1101999023'}},
+];
+
+/* ===================== LAS CUATRO BESTIAS (Daniel 7) =====================
+   La pestaña «Las bestias» de daniel.html: la visión de Daniel 7 en el orden del texto, con un
+   dibujo por fila. Primero lo que sale del mar (Da 7:2-8) y después el juicio (Da 7:9-14, 18-27).
+   Sin «Mostrar lo que no está en la Biblia», el texto y lo que explica el propio ángel; con esa
+   opción, qué es cada cosa según las publicaciones y, si la tiene, una barra en la línea de años
+   (la misma de «La estatua»). Se puede ver la explicación actual o la del libro de 1999, que
+   fechaba el cuerno pequeño (la potencia angloamericana) desde 1763.
+
+   DN_DA7      el texto de Daniel 7 en la TNM (2019), versículo por versículo ('7:1'…'7:28'),
+               copiado de wol.jw.org sin las notas ni las referencias. Bíblico.
+
+   DN_BESTIAS  las filas, en el orden del texto:
+     id      el símbolo de DN_CELDAS ('da7-1'…) o, si no está en el cuadro, un id propio ('da7-mar'…).
+     g       'mar' (lo que sale del mar) o 'juicio'.
+     s, b, r, bx, i   solo en las filas que no están en DN_CELDAS, como en DN_CELDAS: el nombre, la
+             cita literal (tiene que estar en DN_DA7), lo que explica el ángel y la interpretación.
+     tr      opcional: los tramos de años, como en DN_ESTATUA; {arm:true} es una marca en Armagedón.
+     nf      opcional: una nota sobre las fechas.
+     antes   opcional: la explicación del libro de 1999, si era distinta (como en DN_ESTATUA). */
+
+const DN_DA7 = {
+  '7:1':'En el primer año del rey Belsasar de Babilonia, Daniel tuvo un sueño y visiones en su cabeza mientras estaba acostado en la cama. Luego puso por escrito el sueño; dejó un registro completo del asunto.',
+  '7:2':'Daniel declaró: “En las visiones que tuve durante la noche, vi que los cuatro vientos de los cielos estaban agitando el inmenso mar.',
+  '7:3':'Y cuatro bestias enormes salieron del mar. Cada una era diferente de las otras.',
+  '7:4':'”La primera era como un león y tenía alas de águila. Me quedé mirando hasta que le arrancaron las alas; la alzaron de la tierra, hicieron que se levantara sobre dos patas como un hombre y le dieron un corazón de hombre.',
+  '7:5':'”Y vi una segunda bestia, que era como un oso. Estaba levantada sobre uno de sus lados y tenía tres costillas en la boca, entre los dientes. Y se le dijo: ‘Vamos, come mucha carne’.',
+  '7:6':'”Después de esto seguí mirando y vi otra bestia. Era como un leopardo, pero en la espalda tenía cuatro alas como las de un ave. Esta bestia tenía cuatro cabezas y recibió autoridad para gobernar.',
+  '7:7':'”Después seguí mirando y en las visiones de la noche vi una cuarta bestia. Era espantosa, terrorífica y extremadamente fuerte, y tenía grandes dientes de hierro. Devoraba y trituraba, y lo que quedaba lo aplastaba con sus patas. Era diferente de todas las bestias anteriores y tenía 10 cuernos.',
+  '7:8':'Mientras observaba los cuernos, vi que entre ellos salía otro cuerno, uno pequeño, y delante de él se arrancaron 3 de los primeros cuernos. Y vi que este cuerno tenía ojos como los de un ser humano y una boca que hablaba con arrogancia.',
+  '7:9':'”Seguí mirando hasta que se colocaron tronos y el Anciano de Días se sentó. Su ropa era blanca como la nieve, y su cabello era como la lana limpia. Su trono eran llamas de fuego, y las ruedas eran un fuego ardiente.',
+  '7:10':'Un río de fuego fluía y salía de delante de él. Había mil millares que le servían y diez mil veces diez mil que estaban de pie ante él. El Tribunal tomó asiento y se abrieron libros.',
+  '7:11':'”Entonces me quedé mirando debido a las palabras que el cuerno decía con arrogancia. Miré hasta que mataron a la bestia y destruyeron su cuerpo, y la echaron en el fuego.',
+  '7:12':'Pero a las demás bestias les quitaron su dominio y les alargaron la vida durante un tiempo y una época.',
+  '7:13':'”Seguí mirando y en las visiones de la noche vi venir con las nubes de los cielos a alguien parecido a un hijo del hombre, y le dieron acceso al Anciano de Días y lo llevaron ante su presencia.',
+  '7:14':'Y recibió dominio, honra y un reino para que gente de todo pueblo, nación e idioma le sirviera. Su dominio es un dominio eterno, que nunca acabará, y su reino no será destruido.',
+  '7:15':'”En cuanto a mí, Daniel, yo me sentía muy angustiado porque las visiones de mi cabeza me asustaron.',
+  '7:16':'Me acerqué a uno de los que estaban allí de pie para preguntarle el verdadero significado de todo esto. Así que él me respondió y me reveló la interpretación de todo aquello:',
+  '7:17':'”‘Estas cuatro bestias enormes son cuatro reyes que surgirán de la tierra.',
+  '7:18':'Pero los santos del Supremo recibirán el reino y poseerán el reino para siempre, sí, para siempre jamás’.',
+  '7:19':'”Entonces quise saber más acerca de la cuarta bestia, la que era diferente de todas las demás, pues era extremadamente espantosa, tenía dientes de hierro y garras de cobre, devoraba y trituraba, y aplastaba con sus patas lo que quedaba.',
+  '7:20':'También quise saber más acerca de los 10 cuernos de su cabeza y del otro cuerno que salió y delante del cual cayeron 3, el cuerno que tenía ojos y una boca que hablaba con arrogancia y que parecía más grande que los otros.',
+  '7:21':'”Seguí mirando mientras aquel cuerno les hacía la guerra a los santos y los iba venciendo,',
+  '7:22':'hasta que vino el Anciano de Días y dictó sentencia a favor de los santos del Supremo, y llegó el tiempo fijado para que los santos tomaran posesión del reino.',
+  '7:23':'”Esto es lo que él dijo: ‘La cuarta bestia es un cuarto reino que aparecerá en la tierra. Será diferente de todos los demás reinos; devorará toda la tierra, la aplastará y la triturará.',
+  '7:24':'Los 10 cuernos son 10 reyes que saldrán de ese reino. Y después de ellos saldrá otro rey, que será diferente de los primeros y humillará a 3 reyes.',
+  '7:25':'Hablará en contra del Altísimo y continuamente acosará a los santos del Supremo. Tratará de cambiar los tiempos y la ley, y ellos serán entregados en sus manos por un tiempo, tiempos y la mitad de un tiempo.',
+  '7:26':'Pero el Tribunal se sentó y le quitaron su dominio para acabar con él y destruirlo completamente.',
+  '7:27':'”’Y el reino, el dominio y la grandeza de los reinos que hay bajo todos los cielos fueron dados al pueblo que forman los santos del Supremo. Su reino es un reino eterno y todos los gobiernos les servirán y los obedecerán’.',
+  '7:28':'”Aquí termina el relato. En cuanto a mí, Daniel, mis pensamientos me inquietaron muchísimo, de modo que me puse pálido, pero guardé el asunto en mi corazón”.',
+};
+
+const DN_BESTIAS = [
+  // Lo que sale del mar (Da 7:2-8)
+  {id:'da7-mar', g:'mar', s:'El inmenso mar agitado por los cuatro vientos',
+   b:'«los cuatro vientos de los cielos estaban agitando el inmenso mar» … «cuatro bestias enormes salieron del mar»', r:'Da 7:2, 3',
+   bx:{t:'«Estas cuatro bestias enormes son cuatro reyes que surgirán de la tierra»', r:'Da 7:17'},
+   i:{c:'La humanidad alejada de Dios',
+      t:'El mar agitado representa a los pueblos, las multitudes, las naciones y las lenguas (Ap 17:15): la gente alejada de Dios, que es como el mar agitado que no se puede calmar (Is 57:20). De ella salen los gobiernos, igual que la bestia salvaje de Apocalipsis sube del mar (Ap 13:1, 2). El libro sobre Daniel no explica los cuatro vientos.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 9, párr. 5', u:'1101999028'}},
+  {id:'da7-1', g:'mar', tr:[{de:-607, a:-539}]},
+  {id:'da7-2', g:'mar', tr:[{de:-539, a:-331}]},
+  {id:'da7-3', g:'mar', tr:[{de:-331, a:-30}]},
+  {id:'da7-4', g:'mar', tr:[{de:-30, a:1914, aprox:'fin', fecha:'Desde 30 a.e.c.'}],
+   nf:'Las publicaciones no dan una fecha de fin para Roma: la séptima potencia mundial salió de ella (el cuerno pequeño sale de la cuarta bestia) y se formó en la Primera Guerra Mundial. Por eso la barra se difumina hasta 1914, como en la línea de tiempo.'},
+  {id:'da7-5', g:'mar', tr:[{de:401, a:1914, aprox:true, fecha:'Desde el siglo V'}],
+   nf:'La Atalaya dice que el Imperio romano empezó a fragmentarse «a partir del siglo V», pero no da fechas para estos gobiernos: la barra se difumina por los dos lados.'},
+  {id:'da7-6', g:'mar',
+   tr:[{n:'Gran Bretaña', de:1600, a:1914, aprox:'ini', fecha:'Gran Bretaña, desde el siglo XVII'},
+       {n:'La potencia angloamericana', de:1914, fut:true, fecha:'la potencia angloamericana, desde 1914'}],
+   nf:'La Atalaya no da un año para el comienzo del cuerno: dice que Gran Bretaña «hasta el siglo XVII» había sido una potencia relativamente insignificante y que después fue sacando de su posición a España, a los Países Bajos y a Francia. La barra de Gran Bretaña empieza difuminada en 1600.',
+   antes:{c:'La potencia angloamericana',
+     tr:[{n:'La potencia angloamericana', de:1763, fut:true, fecha:'La potencia angloamericana, desde 1763'}],
+     t:'Los 3 cuernos humillados eran España, los Países Bajos y Francia. En el siglo XVI, Inglaterra era una potencia secundaria; en 1588 venció a la Armada Invencible de Felipe II; en el siglo XVII se impuso a la flota holandesa, la mayor de su tiempo, y el Tratado de París de 1763 reconoció a Gran Bretaña como la potencia europea predominante fuera de Europa. La victoria sobre Napoleón en 1815 confirmó su supremacía. El cuadro de la pág. 139 pone a la potencia mundial angloamericana «desde 1763», y el libro dice que ella es el cuerno que tiene ojos.',
+     f:'Prestemos atención a las profecías de Daniel, cap. 9, párr. 21, 22 y 25, y cuadro de la pág. 139', u:'1101999028'}},
+
+  // El juicio (Da 7:9-14, 18-27)
+  {id:'da7-juicio', g:'juicio', s:'El Anciano de Días se sienta a juzgar',
+   b:'«se colocaron tronos y el Anciano de Días se sentó» … «Su trono eran llamas de fuego» … «El Tribunal tomó asiento y se abrieron libros»', r:'Da 7:9, 10',
+   bx:{t:'«vino el Anciano de Días y dictó sentencia a favor de los santos del Supremo»', r:'Da 7:22'},
+   i:{c:'Jehová juzga a los gobiernos',
+      t:'El Anciano de Días es Jehová Dios, que siempre ha existido (Sl 90:2). Se sienta como Juez del Tribunal celestial para juzgar a las bestias. Los libros que se abren muestran que él conoce toda la historia humana, como si estuviera escrita en un libro. El libro sobre Daniel no dice cuándo ocurre esta escena, ni explica el río de fuego ni los millares que le sirven.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 9, párr. 3 y 33', u:'1101999028'}},
+  {id:'da7-fuego', g:'juicio', s:'La bestia echada al fuego', tr:[{arm:true, fecha:'En la guerra del gran día de Dios (Armagedón)'}],
+   b:'«mataron a la bestia y destruyeron su cuerpo, y la echaron en el fuego»', r:'Da 7:11',
+   bx:{t:'«el Tribunal se sentó y le quitaron su dominio para acabar con él y destruirlo completamente»', r:'Da 7:26'},
+   i:{c:'El fin del cuerno y de los gobiernos humanos',
+      t:'A la bestia la matan por las palabras arrogantes del cuerno pequeño (Da 7:11), y el Tribunal le quita al cuerno su dominio (Da 7:26): el cuerno «correrá la misma suerte que el Imperio romano». En «la guerra del gran día de Dios el Todopoderoso», en Armagedón (Ap 16:14, 16), desaparecerán todos los gobiernos humanos.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 9, párr. 34 y 35', u:'1101999028'}},
+  {id:'da7-demas', g:'juicio', s:'Las demás bestias',
+   b:'«a las demás bestias les quitaron su dominio y les alargaron la vida durante un tiempo y una época»', r:'Da 7:12',
+   i:{c:'Las potencias anteriores duran un tiempo más',
+      t:'Las potencias anteriores perdieron su dominio, pero siguieron existiendo como territorios con sus pueblos, como Persia (hoy Irán) y Grecia. Según el libro sobre Daniel, lo que queda de esas potencias forma parte de las Naciones Unidas, y esos reinos también desaparecerán cuando sea destruida la última potencia mundial.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 9, párr. 35', u:'1101999028'}},
+  {id:'da7-7', g:'juicio', tr:[{de:1914, siempre:true}]},
+  {id:'da7-8', g:'juicio'},
 ];
 
 /* ===================== LOS DOS REYES (Daniel 11:1–12:1) =====================

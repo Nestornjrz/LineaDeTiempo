@@ -5,7 +5,7 @@
 <script src="analitica.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel en gráficos · Personajes de la Biblia</title>
-<meta name="description" content="Las profecías de Daniel en un cuadro: la estatua del sueño de Nabucodonosor, las cuatro bestias, el carnero y el macho de las cabras, el rey del norte y el rey del sur, y las bestias de Apocalipsis. La estatua de Daniel 2 dibujada, parte por parte, con los años de cada potencia. Y Daniel 11, pasaje por pasaje, con los dos reyes en una línea de años, y las palabras de Daniel que se repiten en Mateo y en Apocalipsis. Lo que dice la Biblia, separado de su interpretación.">
+<meta name="description" content="Las profecías de Daniel en un cuadro: la estatua del sueño de Nabucodonosor, las cuatro bestias, el carnero y el macho de las cabras, el rey del norte y el rey del sur, y las bestias de Apocalipsis. La estatua de Daniel 2 y las cuatro bestias de Daniel 7 dibujadas, parte por parte, con los años de cada potencia. Y Daniel 11, pasaje por pasaje, con los dos reyes en una línea de años, y las palabras de Daniel que se repiten en Mateo y en Apocalipsis. Lo que dice la Biblia, separado de su interpretación.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
@@ -329,6 +329,73 @@ ul.otros small{display:block; color:var(--int); font-size:12.5px}
   .est-piedra{height:80px}
 }
 
+/* ---------- Las bestias (Daniel 7): una fila por cosa que se ve, con su dibujo ---------- */
+.bestias{--fig:132px}
+.bestias .est-cab{padding-left:calc(var(--fig) + var(--txt) + 31px)}
+.bestias .grupo{margin:12px 4px 4px}
+.fila-b{display:grid; grid-template-columns:var(--fig) var(--txt) minmax(0, 1fr); column-gap:10px; align-items:center; width:100%;
+  margin:4px 0; padding:6px 10px; font:inherit; text-align:left; cursor:pointer; color:var(--text);
+  background:var(--bg); border:1px solid transparent; border-radius:8px}
+.fila-b.sin-int{grid-template-columns:var(--fig) minmax(0, 1fr)}
+.fila-b:hover{border-color:var(--accent)}
+.fila-b.sel{border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent)}
+.fila-b.otra{background:color-mix(in srgb, var(--int) 9%, var(--bg))}
+.fila-b .nom{display:block; font-size:14px; font-weight:700; line-height:1.25}
+.fila-b .r{margin-left:6px; font-size:12px; font-weight:600; color:var(--bib); white-space:nowrap}
+.fila-b .giro{margin-left:6px; font-size:12px}
+.fila-b .tx, .fila-b .bx{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:2px; font-size:12.5px; line-height:1.35}
+.fila-b .tx{color:var(--muted)}
+.fila-b .tx b, .fila-b .bx b{color:var(--bib)}
+.fila-b .pot{display:block; margin-top:1px; font-size:13.5px; font-weight:700; color:var(--int); line-height:1.25}
+.fila-b .fecha{display:block; font-size:12px; color:var(--muted)}
+.fila-b .arm{position:absolute; top:6px; width:11px; height:11px; transform:translateX(-50%) rotate(45deg); background:#e0662a; border-radius:2px}
+/* Los dibujos */
+.dib{width:100%; height:auto; max-height:88px; overflow:visible; --bestia:color-mix(in srgb, var(--text) 78%, var(--surface))}
+.dib .cu{fill:var(--bestia)}
+.dib .ala{fill:color-mix(in srgb, var(--bestia) 70%, var(--surface))}
+.dib .ala2{fill:color-mix(in srgb, var(--bestia) 55%, var(--surface))}
+.dib .melena{fill:color-mix(in srgb, var(--bestia) 70%, #9a6a24)}
+.dib .cola{fill:none; stroke:var(--bestia); stroke-width:3.2; stroke-linecap:round}
+.dib .cola.fina{stroke-width:2.4}
+.dib .cuello{fill:none; stroke:var(--bestia); stroke-width:5.5; stroke-linecap:round}
+.dib .ojo{fill:var(--surface)}
+.dib .mancha{fill:var(--surface); opacity:.75}
+.dib .hueso{fill:none; stroke:#eadfc6; stroke-width:2.6; stroke-linecap:round}
+.dib .hueso-b{fill:none; stroke:rgba(0,0,0,.55); stroke-width:4.2; stroke-linecap:round}
+.dib .diente{fill:#aab3be; stroke:var(--m-hierro); stroke-width:.7; stroke-linejoin:round}
+.dib .garra{fill:var(--m-cobre)}
+.dib .arrancado{fill:none; stroke:var(--bestia); stroke-width:1.4; stroke-dasharray:3 2; opacity:.7}
+.dib .nuevo{fill:color-mix(in srgb, var(--bestia) 85%, var(--int))}
+.dib .blanco{fill:#fff} .dib .ojo2{fill:#222}
+.dib .boca{fill:none; stroke:#fff; stroke-width:1.6; stroke-linecap:round}
+.dib .mar{fill:color-mix(in srgb, #2f6f9a 70%, var(--surface))}
+.dib .ola{fill:none; stroke:color-mix(in srgb, #9cc8e6 70%, var(--surface)); stroke-width:2; stroke-linecap:round}
+.dib .viento{fill:none; stroke:var(--muted); stroke-width:2; stroke-linecap:round}
+.dib .punta{fill:var(--muted)}
+.dib .trono{fill:color-mix(in srgb, var(--bestia) 60%, var(--surface))}
+.dib .trono2{fill:color-mix(in srgb, var(--bestia) 35%, var(--surface))}
+.dib .llama{fill:#ee7a2c}
+.dib .llama2{fill:#f7b54a}
+.dib .nariz{fill:#2a2420}
+.dib .rueda{fill:none; stroke:#ee7a2c; stroke-width:3}
+.dib .rio{fill:#e55a24}
+.dib .libro{fill:#f4ecd8; stroke:#8a7d62; stroke-width:1.2; stroke-linejoin:round}
+.dib .tenue{opacity:.55}
+.dib .tenue-l{stroke:var(--line); stroke-width:1.5}
+.dib .nube{fill:color-mix(in srgb, #c7d2de 85%, var(--surface))}
+.dib .corona{fill:var(--m-oro); stroke:color-mix(in srgb, var(--m-oro) 60%, #000); stroke-width:1; stroke-linejoin:round}
+.dib .rayo{fill:none; stroke:var(--m-oro); stroke-width:2; stroke-linecap:round}
+@media (max-width: 759px){
+  .bestias{--fig:82px}
+  .bestias .est-cab{padding-left:calc(var(--fig) + 21px)}
+  .fila-b{grid-template-columns:var(--fig) minmax(0, 1fr); padding:5px 8px}
+  .fila-b .dib{grid-row:1 / span 2}
+  .fila-b .gantt{grid-column:2; height:20px; margin-top:3px}
+  .fila-b .r{display:none}
+  .fila-b .nom{font-size:13.5px}
+  .fila-b .arm{top:4px}
+}
+
 /* ---------- Conexiones: una fila por hilo, una columna por capítulo ---------- */
 .hilos{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:0 6px 6px}
 .cab-h, .hilo{display:grid; grid-template-columns:var(--hcols); column-gap:4px; align-items:center}
@@ -393,6 +460,7 @@ footer a{color:inherit; text-underline-offset:2px}
   <nav class="tabs" id="tabs" role="tablist" aria-label="Vistas">
     <button role="tab" id="tab-cuadro" aria-selected="true" aria-controls="cuadro">Cuadro</button>
     <button role="tab" id="tab-estatua" aria-selected="false" aria-controls="cuadro">La estatua</button>
+    <button role="tab" id="tab-bestias" aria-selected="false" aria-controls="cuadro">Las bestias</button>
     <button role="tab" id="tab-reyes" aria-selected="false" aria-controls="cuadro">Los dos reyes</button>
     <button role="tab" id="tab-conexiones" aria-selected="false" aria-controls="cuadro">Conexiones</button>
   </nav>
@@ -423,8 +491,8 @@ footer a{color:inherit; text-underline-offset:2px}
 <script src="daniel.js"></script>
 <script>
 /* ===================== DANIEL EN GRÁFICOS =====================
-   Cuatro pestañas: el cuadro de correspondencias, «La estatua» (Daniel 2), «Los dos reyes»
-   (Daniel 11:1–12:1) y «Conexiones» (las tres últimas, más abajo).
+   Cinco pestañas: el cuadro de correspondencias, «La estatua» (Daniel 2), «Las bestias» (Daniel 7),
+   «Los dos reyes» (Daniel 11:1–12:1) y «Conexiones» (las cuatro últimas, más abajo).
    El cuadro de correspondencias, con los datos de daniel.js:
    - Sin «Mostrar lo que no está en la Biblia»: cada profecía en su columna, con sus símbolos en el
      orden del texto, lo que dice el texto y lo que explica la propia Biblia. Las columnas no se
@@ -447,10 +515,12 @@ const deCol = c => DN_CELDAS.filter(x => x.c === c).sort((a, b) => a.o - b.o);
 const deFila = f => DN_CELDAS.filter(x => x.f === f).sort((a, b) => DN_COLUMNAS.indexOf(COL[a.c]) - DN_COLUMNAS.indexOf(COL[b.c]) || a.o - b.o);
 const GRUPOS = [['pot', 'Las siete potencias mundiales'], ['fin', 'Otros gobiernos humanos'], ['reino', 'Dios y su Reino']];
 
-// Lo elegido: {t:'s'|'f'|'c', id} en el cuadro; {t:'e', id} en «La estatua» (un símbolo de Daniel 2); {t:'r'|'h', id} en «Los dos reyes» (un pasaje o un periodo
+// Lo elegido: {t:'s'|'f'|'c', id} en el cuadro; {t:'e', id} en «La estatua» (un símbolo de Daniel 2); {t:'b', id} en
+// «Las bestias» (una fila de DN_BESTIAS); {t:'r'|'h', id} en «Los dos reyes» (un pasaje o un periodo
 // sin rey); {t:'x', id} en «Conexiones» (un hilo)
 let sel = {t:'c', id:DN_COLUMNAS[0].id};
-// La pestaña ('cuadro', 'estatua', 'reyes' o 'conexiones') y, en «La estatua» y «Los dos reyes», la explicación que se ve:
+const PESTANAS = ['cuadro', 'estatua', 'bestias', 'reyes', 'conexiones'];
+// La pestaña (una de PESTANAS) y, en «La estatua», «Las bestias» y «Los dos reyes», la explicación que se ve:
 // 'ahora' o 'antes' (el libro de 1999)
 let pestana = 'cuadro', VISTA = 'ahora';
 const REY = Object.fromEntries(DN_REYES.map(x => [x.id, x]));
@@ -501,9 +571,13 @@ function pintarModo(){
   const m = $('modo');
   m.classList.toggle('con', VER_INT);
   $('noBib').setAttribute('aria-pressed', VER_INT);
-  for (const p of ['cuadro', 'estatua', 'reyes', 'conexiones']) $('tab-' + p).setAttribute('aria-selected', pestana === p);
-  $('cuadro').setAttribute('aria-label', {cuadro:'Cuadro de las profecías', estatua:'La estatua de Daniel 2', reyes:'Los dos reyes', conexiones:'Conexiones entre las profecías'}[pestana]);
+  for (const p of PESTANAS) $('tab-' + p).setAttribute('aria-selected', pestana === p);
+  // En el celular las pestañas se desplazan de lado: que se vea la elegida
+  const tab = $('tab-' + pestana), tabs = $('tabs');
+  if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = tab.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2;
+  $('cuadro').setAttribute('aria-label', {cuadro:'Cuadro de las profecías', estatua:'La estatua de Daniel 2', bestias:'Las cuatro bestias de Daniel 7', reyes:'Los dos reyes', conexiones:'Conexiones entre las profecías'}[pestana]);
   if (pestana === 'estatua') return pintarModoEstatua();
+  if (pestana === 'bestias') return pintarModoBestias();
   if (pestana === 'reyes') return pintarModoReyes();
   if (pestana === 'conexiones') return pintarModoHilos();
   poner(m,
@@ -642,6 +716,8 @@ function fichaSimbolo(x){
     el('div', {className:'ir'},
       x.c === 'da2' ? el('a', {href:'#e=' + x.id, textContent:'Ver esta parte en el dibujo de la estatua («La estatua») →',
         onclick:e => { e.preventDefault(); irPestana('estatua', {t:'e', id:x.id}); }}) : null,
+      x.c === 'da7' ? el('a', {href:'#b=' + x.id, textContent:'Ver este símbolo con su dibujo («Las bestias») →',
+        onclick:e => { e.preventDefault(); irPestana('bestias', {t:'b', id:x.id}); }}) : null,
       x.ap ? el('a', {href:'apocalipsis.html#s=' + x.ap, textContent:'Ver este símbolo en «Apocalipsis en gráficos» →'}) : null,
       VER_INT && f.p ? el('a', {href:'linea.html#p=' + f.p, textContent:`Ver ${f.n.toLowerCase().startsWith('potencia') ? 'la ' + f.n.toLowerCase() : f.n} en la línea de tiempo →`}) : null,
       VER_INT && nl ? el('a', {href:'nueva-luz.html#t=' + nl, textContent:'Cómo se ha ido ajustando su explicación («Nueva luz») →'}) : null),
@@ -666,6 +742,8 @@ function fichaColumna(c){
         onclick:e => { e.preventDefault(); irPestana('reyes'); }}) : null,
       c.id === 'da2' ? el('a', {href:'#estatua', textContent:'Ver la estatua parte por parte («La estatua») →',
         onclick:e => { e.preventDefault(); irPestana('estatua'); }}) : null,
+      c.id === 'da7' ? el('a', {href:'#bestias', textContent:'Ver la visión en el orden del texto («Las bestias») →',
+        onclick:e => { e.preventDefault(); irPestana('bestias'); }}) : null,
       VER_INT && c.nl ? el('a', {href:'nueva-luz.html#t=' + c.nl, textContent:'Cómo se ha ido ajustando su explicación («Nueva luz») →'}) : null),
     navegar(DN_COLUMNAS, i, k => k.n, k => elegir({t:'c', id:k.id}))];
 }
@@ -691,7 +769,7 @@ function pintarFicha(){
   const f = $('ficha');
   const x = sel.t === 's' ? CELDA[sel.id] : null;
   poner(f, cerrar(),
-    sel.t === 'e' ? fichaParte(CELDA[sel.id]) : sel.t === 'r' ? fichaPasaje(REY[sel.id]) : sel.t === 'h' ? fichaHueco(HUECO[sel.id]) : sel.t === 'x' ? fichaHilo(HILO[sel.id]) :
+    sel.t === 'e' ? fichaParte(CELDA[sel.id]) : sel.t === 'b' ? fichaBestia(BESTIA[sel.id]) : sel.t === 'r' ? fichaPasaje(REY[sel.id]) : sel.t === 'h' ? fichaHueco(HUECO[sel.id]) : sel.t === 'x' ? fichaHilo(HILO[sel.id]) :
     sel.t === 's' ? fichaSimbolo(x) : sel.t === 'f' ? fichaFila(FIL[sel.id]) : fichaColumna(COL[sel.id]));
   f.scrollTop = 0;
 }
@@ -922,13 +1000,13 @@ function fichaHueco(h){
 }
 function irPestana(p, s){
   pestana = p;
-  sel = s || (p === 'estatua' ? {t:'e', id:DN_ESTATUA[0].id} : p === 'reyes' ? {t:'r', id:DN_REYES[0].id} : p === 'conexiones' ? {t:'x', id:hilosVisibles()[0].id} : {t:'c', id:DN_COLUMNAS[0].id});
+  sel = s || (p === 'estatua' ? {t:'e', id:DN_ESTATUA[0].id} : p === 'bestias' ? {t:'b', id:DN_BESTIAS[0].id} : p === 'reyes' ? {t:'r', id:DN_REYES[0].id} : p === 'conexiones' ? {t:'x', id:hilosVisibles()[0].id} : {t:'c', id:DN_COLUMNAS[0].id});
   pintarModo();
   elegir(sel, !!s);
   if (!s){ history.replaceState(null, '', p === 'cuadro' ? location.pathname + location.search : '#' + p); scrollTo(0, 0); }
   else if (p !== 'cuadro'){ const fila = $('f-' + s.id); if (fila) fila.scrollIntoView({block:'center'}); }
 }
-for (const p of ['cuadro', 'estatua', 'reyes', 'conexiones']) $('tab-' + p).addEventListener('click', () => pestana !== p && irPestana(p));
+for (const p of PESTANAS) $('tab-' + p).addEventListener('click', () => pestana !== p && irPestana(p));
 
 /* ===================== LA ESTATUA (Daniel 2) =====================
    El dibujo de la estatua y, al lado, una fila por parte, del mismo alto que la parte en el dibujo
@@ -1086,7 +1164,7 @@ function cajaParte(x, e, cual){
   return caja('int', antes ? '🔄 Antes: el libro de Daniel (1999)' : e.antes ? '💡 Ahora: según las publicaciones' : '💡 Según las publicaciones',
     el('ul', {className:'quienes'},
       el('li', {}, el('b', {textContent:'Qué representa: '}), antes ? e.antes.c : potencia(x)),
-      el('li', {}, el('b', {textContent:'Cuándo: '}), fechaE(p.tr))),
+      p.tr ? el('li', {}, el('b', {textContent:'Cuándo: '}), fechaE(p.tr)) : null),
     p.ded ? el('p', {className:'ded'}, el('b', {textContent:'Deducción: '}), enlazar(p.ded)) : null,
     p.nf ? el('p', {className:'fuente', textContent:p.nf}) : null,
     el('p', {}, enlazar(d.t)),
@@ -1095,6 +1173,7 @@ function cajaParte(x, e, cual){
 }
 function fichaParte(x){
   const e = ESTATUA[x.id], f = FIL[x.f], lista = deCol('da2'), i = lista.indexOf(x);
+  const bestia = VER_INT && deCol('da7').find(y => y.f === x.f);   // la bestia de la misma fila
   const cajas = VISTA === 'antes' && e.antes ? ['antes', 'ahora'] : e.antes ? ['ahora', 'antes'] : ['ahora'];
   return [
     el('p', {className:'sup'}, el('button', {type:'button', textContent:'Daniel 2', onclick:() => irPestana('cuadro', {t:'c', id:'da2'})}),
@@ -1109,8 +1188,174 @@ function fichaParte(x){
       el('a', {href:'#s=' + x.id, textContent:'Ver este símbolo en el cuadro de las profecías →',
         onclick:ev => { ev.preventDefault(); irPestana('cuadro', {t:'s', id:x.id}); }}),
       VER_INT && f.p ? el('a', {href:'linea.html#p=' + f.p, textContent:`Ver ${f.n.toLowerCase().startsWith('potencia') ? 'la ' + f.n.toLowerCase() : f.n} en la línea de tiempo →`}) : null,
-      VER_INT ? el('a', {href:'nueva-luz.html#t=' + COL.da2.nl, textContent:'Cómo se ha ido ajustando su explicación («Nueva luz») →'}) : null),
+      VER_INT ? el('a', {href:'nueva-luz.html#t=' + COL.da2.nl, textContent:'Cómo se ha ido ajustando su explicación («Nueva luz») →'}) : null,
+      bestia ? el('a', {href:'#b=' + bestia.c + '-' + bestia.o, textContent:`Ver ${bestia.s.charAt(0).toLowerCase() + bestia.s.slice(1)} («Las bestias»), que según las publicaciones representa lo mismo →`,
+        onclick:ev => { ev.preventDefault(); irPestana('bestias', {t:'b', id:bestia.c + '-' + bestia.o}); }}) : null),
     navegar(lista, i, y => y.s, y => elegir({t:'e', id:y.id}))];
+}
+
+/* ===================== LAS BESTIAS (Daniel 7) =====================
+   La visión de Daniel 7 en el orden del texto: primero lo que sale del mar y después el juicio. Cada
+   fila lleva un dibujo (una silueta; no se dibuja a Jehová: en el juicio solo va el trono). Sin la
+   interpretación, lo que dice el texto y lo que explica el ángel; con ella, qué representa según las
+   publicaciones y, si tiene fechas, una barra en la línea de años de «La estatua» (VISTA: ahora o
+   antes, como en «La estatua» y «Los dos reyes»). Los datos son los de Daniel 7 de DN_CELDAS y
+   DN_BESTIAS, con el texto de DN_DA7. */
+const BESTIA = Object.fromEntries(DN_BESTIAS.map(e => [e.id, e]));
+const datoB = e => CELDA[e.id] || e;                // lo bíblico y la interpretación: de DN_CELDAS o de la propia fila
+const MAT_FILA = {babilonia:'oro', medopersia:'plata', grecia:'cobre', roma:'hierro', angloamericana:'barro', reino:'piedra'};
+
+/* ---------- Los dibujos (viewBox 0 0 120 80; miran a la izquierda) ---------- */
+const P = (d, clase = 'cu') => `<path class="${clase}" d="${d}"/>`;
+// Una cabeza de felino mirando a la izquierda, con el centro en (x, y)
+const cabezaFel = (x, y) => P(`M${x - 11},${y + 1} C${x - 11},${y - 5} ${x - 2},${y - 8} ${x + 5},${y - 6} L${x + 4},${y - 11} L${x + 8},${y - 6} C${x + 10},${y - 4} ${x + 10},${y + 3} ${x + 6},${y + 6} C${x + 1},${y + 8} ${x - 6},${y + 7} ${x - 11},${y + 4} Z`)
+  + `<circle class="ojo" cx="${x - 3}" cy="${y - 2}" r="1.3"/>`;
+// Los cuernos sobre una cabeza vista de cerca (un arco): la altura del arco en x
+const ARCO = x => 84 - 28 * Math.sqrt(Math.max(0, 1 - ((x - 60) / 58) ** 2));
+const cuerno = (x, h = 22, ancho = 4.5) => { const y = ARCO(x) + 2;
+  return `M${x - ancho},${y} C${x - ancho},${y - h * .45} ${x - 1},${y - h * .8} ${x + 2},${y - h} C${x + 3},${y - h * .65} ${x + ancho},${y - h * .35} ${x + ancho},${y} Z`; };
+const HUECOS = [3, 4, 5];                            // los 3 cuernos que se arrancan (Da 7:8)
+const XC = k => 13 + k * 10.4;
+// Una melena de puntas: estrella de n puntas con radios r1 (afuera) y r2 (adentro)
+const estrella = (cx, cy, r1, r2, n) => 'M' + Array.from({length:n * 2}, (_, k) => { const r = k % 2 ? r2 : r1, a = Math.PI * k / n;
+  return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' L') + ' Z';
+const FUEGO = 'M0,80 C4,70 8,74 10,64 C14,72 18,68 20,58 C24,68 28,70 32,62 C34,70 38,72 42,60 C46,70 50,72 54,64 C58,72 62,70 66,58 C70,68 74,72 78,62 C82,70 86,72 90,62 C94,70 98,70 102,60 C106,68 110,72 112,64 C116,72 118,74 120,70 L120,80 Z';
+const DIBUJO7 = {
+  'da7-mar':() => `
+    <path class="mar" d="M0,46 Q10,40 20,46 T40,46 T60,46 T80,46 T100,46 T120,46 V80 H0 Z"/>
+    <path class="ola" d="M0,57 Q10,51 20,57 T40,57 T60,57 T80,57 T100,57 T120,57 M0,68 Q10,62 20,68 T40,68 T60,68 T80,68 T100,68 T120,68"/>
+    ${[14, 44, 76, 106].map((x, k) => `<path class="viento" d="M${x},4 c${k % 2 ? -9 : 9},6 ${k % 2 ? 7 : -7},14 ${k % 2 ? -2 : 2},28"/>
+      <path class="punta" d="M${x + (k % 2 ? -2 : 2) - 4},${32} l4,6 l4,-6 Z"/>`).join('')}`,
+  'da7-1':() => `
+    ${P('M54,32 C52,20 60,8 80,3 C78,8 80,10 86,9 C82,14 84,17 90,17 C85,22 86,25 92,26 C84,30 70,32 54,32 Z', 'cu ala')}
+    ${P('M32,40 C32,31 46,28 62,30 C78,28 94,31 97,40 C99,49 94,55 86,55 L42,55 C35,55 32,49 32,40 Z M37,52 L46,52 L45,74 L37,74 Z M50,52 L58,52 L58,74 L50,74 Z M78,52 L86,52 L86,74 L78,74 Z M89,50 L96,48 L96,74 L88,74 Z M103,14 C108,13 111,18 108,22 C105,24 101,21 103,14 Z')}
+    <path class="cola" d="M96,40 C108,38 110,28 106,21"/>
+    ${P(estrella(29, 36, 18, 13, 16), 'cu melena')}
+    ${P('M18,28 a3.2,3.2 0 1,1 0.1,0 Z M30,27 a3.2,3.2 0 1,1 0.1,0 Z M24,27 C31,27 35,32 34,38 C33,45 28,48 22,47 L12,46 C7,45 6,41 9,39 L14,35 C15,30 19,27 24,27 Z')}
+    <circle class="ojo" cx="21" cy="34" r="1.5"/><path class="nariz" d="M7,39 l4,-1 l-1,3 Z"/>`,
+  'da7-2':() => `<g transform="rotate(-9 70 74) translate(6 0)">
+    ${P('M30,46 C28,30 48,22 68,24 C90,24 104,34 104,48 C104,58 96,64 86,64 L42,64 C34,64 30,56 30,46 Z M38,60 h12 v15 h-12 Z M56,60 h11 v15 h-11 Z M76,60 h11 v15 h-11 Z M91,58 h11 v17 h-11 Z')}
+    ${P('M34,38 C30,28 16,28 10,34 L2,40 C2,46 8,50 16,50 C24,52 32,50 36,46 Z M22,31 C19,24 27,21 29,27 Z')}
+    <path class="hueso-b" d="M7,45 c-6,1 -9,5 -8,11 M10,47 c-4,3 -5,8 -3,13 M14,48 c-2,4 -1,9 2,13"/>
+    <path class="hueso" d="M7,45 c-6,1 -9,5 -8,11 M10,47 c-4,3 -5,8 -3,13 M14,48 c-2,4 -1,9 2,13"/>
+    <circle class="ojo" cx="14" cy="37" r="1.6"/></g>`,
+  'da7-3':() => `
+    ${[56, 64, 72, 80].map((x, k) => P(`M${x},35 C${x - 5},25 ${x - 3},14 ${x + 4},7 C${x + 5},15 ${x + 9},24 ${x + 12},34 Z`, 'cu ala' + (k % 2 ? ' ala2' : ''))).join('')}
+    ${P('M44,44 C44,36 58,33 72,34 C88,33 100,37 102,44 C103,51 97,54 90,54 L52,54 C47,54 44,50 44,44 Z M50,51 h5 v23 h-5 Z M60,51 h5 v23 h-5 Z M86,51 h5 v23 h-5 Z M95,49 h5 v25 h-5 Z')}
+    <path class="cola fina" d="M102,44 C114,46 118,58 110,66"/>
+    <path class="cuello" d="M48,42 L24,15 M47,43 L19,31 M47,45 L20,48 M49,47 L30,63"/>
+    ${cabezaFel(22, 15)}${cabezaFel(16, 31)}${cabezaFel(18, 48)}${cabezaFel(28, 63)}
+    ${[[60, 40], [68, 45], [76, 39], [84, 46], [92, 41], [72, 50]].map(([x, y]) => `<circle class="mancha" cx="${x}" cy="${y}" r="1.9"/>`).join('')}`,
+  'da7-4':() => `
+    ${P('M40,42 C38,26 60,18 82,22 C102,24 116,34 116,48 C116,58 106,64 96,64 L50,64 C44,64 40,56 40,42 Z M48,60 h12 l1,12 h-14 Z M64,60 h12 v12 h-13 Z M88,60 h12 v12 h-12 Z M102,58 h12 v14 h-12 Z')}
+    ${[47, 63, 88, 102].map(x => `<path class="garra" d="M${x},72 l2,5 l2,-5 l2,5 l2,-5 l2,5 l2,-5 Z"/>`).join('')}
+    ${Array.from({length:10}, (_, k) => P(`M${9 + k * 3.4},${27 - Math.sin(k / 9 * Math.PI) * 4} l1.5,-11 l1.6,11 Z`)).join('')}
+    ${P('M44,32 C36,22 16,22 8,30 L1,40 L4,44 L36,46 C42,44 46,38 44,32 Z M3,50 L36,50 C38,54 34,59 27,59 L8,57 Z')}
+    <path class="diente" d="M5,44 ${Array.from({length:8}, (_, k) => `L${7 + k * 3.6},50 L${9 + k * 3.6},44`).join(' ')} Z M5,50 ${Array.from({length:8}, (_, k) => `L${7 + k * 3.6},45 L${9 + k * 3.6},50`).join(' ')} Z"/>
+    <circle class="ojo" cx="22" cy="33" r="1.8"/>`,
+  'da7-5':() => `${P('M2,84 A58,28 0 0,1 118,84 Z')}
+    ${Array.from({length:10}, (_, k) => P(cuerno(XC(k)))).join('')}`,
+  'da7-6':() => `${P('M2,84 A58,28 0 0,1 118,84 Z')}
+    ${Array.from({length:10}, (_, k) => HUECOS.includes(k) ? '' : P(cuerno(XC(k)))).join('')}
+    ${HUECOS.map((k, j) => `<path class="arrancado" transform="translate(${-6 + j * 5} ${-30 - j * 6}) rotate(${-35 + j * 25} ${XC(k)} ${ARCO(XC(k))})" d="${cuerno(XC(k))}"/>`).join('')}
+    ${P(cuerno(60, 40, 7), 'cu nuevo')}
+    <circle class="blanco" cx="58" cy="${ARCO(60) - 24}" r="2.6"/><circle class="ojo2" cx="57.4" cy="${ARCO(60) - 24}" r="1.2"/>
+    <circle class="blanco" cx="62.5" cy="${ARCO(60) - 20}" r="2.6"/><circle class="ojo2" cx="61.9" cy="${ARCO(60) - 20}" r="1.2"/>
+    <path class="boca" d="M56,${ARCO(60) - 12} q3,3 7,0"/>`,
+  'da7-juicio':() => `
+    <path class="trono2" d="M6,24 h5 v14 h14 v7 h-19 Z M114,24 h-5 v14 h-14 v7 h19 Z"/>
+    <path class="llama" d="M44,40 V10 C44,4 47,6 48,0 C50,5 53,4 54,-2 C57,4 60,2 61,-3 C63,3 67,2 68,-2 C70,4 73,4 74,0 C75,4 76,6 76,10 V40 H82 V48 H38 V40 Z M40,48 h6 v5 h-6 Z M74,48 h6 v5 h-6 Z"/>
+    <path class="llama2" d="M50,12 C52,8 54,10 55,6 C57,10 59,9 60,5 C62,9 64,10 66,6 C67,10 69,9 70,12 V36 H50 Z"/>
+    <circle class="rueda" cx="49" cy="57" r="6.5"/><circle class="rueda" cx="71" cy="57" r="6.5"/>
+    <path class="rio" d="M58,62 C60,70 46,72 30,74 C18,76 8,76 0,78 L0,80 L36,80 C50,78 66,74 64,62 Z"/>
+    <path class="libro" d="M88,66 l11,-4 l11,4 v11 l-11,-4 l-11,4 Z M99,62 v11"/>`,
+  'da7-fuego':() => `<g transform="translate(18 6) rotate(16 60 40) scale(.72)">${DIBUJO7['da7-4']()}</g>
+    <path class="llama" d="${FUEGO}"/>`,
+  'da7-demas':() => ['da7-1', 'da7-2', 'da7-3'].map((id, k) => `<g class="tenue" transform="translate(${k * 40} 22) scale(.36)">${DIBUJO7[id]()}</g>`).join('')
+    + `<path class="tenue-l" d="M4,66 H116"/>`,
+  'da7-7':() => `
+    <path class="nube" d="M8,66 C2,66 2,54 12,54 C12,44 26,42 30,50 C34,38 52,38 56,48 C62,40 78,42 78,52 C86,46 100,48 98,58 C110,56 114,68 104,70 L14,70 C10,70 8,68 8,66 Z"/>
+    <path class="rayo" d="M60,6 V0 M40,12 L35,6 M80,12 L85,6 M30,24 L24,22 M90,24 L96,22"/>
+    <path class="corona" d="M38,38 L41,16 L50,27 L60,12 L70,27 L79,16 L82,38 Z"/>`,
+  'da7-8':() => `
+    <path class="corona" d="M42,26 L44,8 L51,17 L60,5 L69,17 L76,8 L78,26 Z"/>
+    ${[[18, 58], [32, 52], [46, 56], [60, 50], [74, 56], [88, 52], [102, 58]].map(([x, y]) =>
+      `<circle class="cu" cx="${x}" cy="${y - 8}" r="5"/><path class="cu" d="M${x - 8},${y + 20} C${x - 8},${y + 2} ${x + 8},${y + 2} ${x + 8},${y + 20} Z"/>`).join('')}`,
+};
+const dibujo7 = id => svgDe(`<svg class="dib" viewBox="0 0 120 80" aria-hidden="true">${DIBUJO7[id]()}</svg>`);
+
+/* ---------- La vista ---------- */
+function pintarModoBestias(){
+  poner($('modo'),
+    el('span', {className:'ic', textContent:VER_INT ? '💡' : '📖'}),
+    el('div', {}, VER_INT
+      ? [el('p', {}, el('b', {textContent:'Ves también la interpretación de las publicaciones, que no está en la Biblia.'})),
+         el('p', {}, 'Qué representa cada cosa según las publicaciones de los testigos de Jehová y, si lo dicen, cuándo. Puedes ver la explicación actual (La Atalaya del 15 de junio de 2012) o la del libro «Prestemos atención a las profecías de Daniel» (1999), que fechaba el cuerno pequeño desde 1763. ',
+           el('button', {type:'button', textContent:'Ver solo lo que dice la Biblia', onclick:() => ponerInt(false)}))]
+      : [el('p', {}, el('b', {textContent:'Ves solo lo que dice la Biblia: el sueño de Daniel 7 (Daniel 7:2-27), en el orden del texto.'})),
+         el('p', {}, 'Un ángel le explica a Daniel que las cuatro bestias son cuatro reyes, que los 10 cuernos son 10 reyes y que los santos del Supremo recibirán el reino, pero no dice qué reinos son. Eso, y cuándo, es interpretación de las publicaciones.'),
+         el('button', {type:'button', className:'activar', textContent:'Mostrar qué reino es cada bestia', onclick:() => ponerInt(true)})]));
+  $('ayuda').textContent = VER_INT
+    ? 'Toca una fila para ver el texto completo y la explicación de las publicaciones. La marcada con 🔄 se explicaba de otra manera en 1999. La línea de años es la misma que la de «La estatua»: los siglos del medio ocupan poco.'
+    : 'Toca una fila para ver el texto completo y lo que explica la propia Biblia.';
+  poner($('leyenda'),
+    el('span', {}, el('span', {className:'muestra bib'}), 'Lo que dice la Biblia'),
+    VER_INT ? [
+      el('span', {}, el('span', {className:'muestra int'}), 'Según las publicaciones (no está en la Biblia)'),
+      el('span', {}, el('span', {className:'difuso'}), 'Fecha aproximada'),
+      el('span', {}, el('span', {className:'golpe-l'}), 'Armagedón (sin fecha)')] : null);
+}
+function filaBestia(e){
+  const x = datoB(e), p = parteDe(e), otra = VISTA === 'antes' && e.antes, m = MAT_FILA[x.f];
+  return el('button', {type:'button', id:'f-' + e.id,
+      className:'fila-b' + (VER_INT ? '' : ' sin-int') + (VER_INT && otra ? ' otra' : '') + (sel.t === 'b' && sel.id === e.id ? ' sel' : ''),
+      onclick:() => elegir({t:'b', id:e.id})},
+    dibujo7(e.id),
+    el('span', {className:'txt'},
+      el('span', {className:'nom'}, x.s, el('span', {className:'r', textContent:x.r}),
+        VER_INT && e.antes ? el('span', {className:'giro', textContent:'🔄', title:'El libro de 1999 lo explicaba de otra manera'}) : null),
+      VER_INT
+        ? [el('span', {className:'pot', textContent:otra ? e.antes.c : potencia(x)}),
+           p.tr ? el('span', {className:'fecha', textContent:fechaE(p.tr)}) : null]
+        : [el('span', {className:'tx'}, el('b', {textContent:'El texto: '}), x.b),
+           x.bx ? el('span', {className:'bx'}, el('b', {textContent:'La Biblia lo explica: '}), x.bx.t) : null]),
+    VER_INT ? el('div', {className:'gantt'}, fondoGanttE(), (p.tr || []).map((t, j) => t.arm
+        ? el('span', {className:'arm', style:`left:${pct(GOLPE)}`, title:`${potencia(x)}: ${t.fecha}`})
+        : barraE(t, m || 'piedra', `${t.n || potencia(x)}: ${t.fecha || fechaTxt(t)}`, p.tr.length > 1 ? (j ? ' t2b' : ' t2a') : ''))) : null);
+}
+function pintarBestias(){
+  const grupo = (g, titulo) => [el('h2', {className:'grupo', textContent:titulo}), DN_BESTIAS.filter(e => e.g === g).map(filaBestia)];
+  return [VER_INT ? pintarVista('Ahora (2012)', 'La explicación actual, sobre todo de La Atalaya del 15 de junio de 2012.') : null,
+    el('div', {className:'estatua bestias'},
+      VER_INT ? el('div', {className:'est-cab'}, ejeE()) : null,
+      grupo('mar', 'Lo que sale del mar (Daniel 7:2-8)'),
+      grupo('juicio', 'El juicio (Daniel 7:9-14, 18-27)'))];
+}
+
+/* ---------- La ficha ---------- */
+// Los versículos completos de una referencia de Daniel 7 («Da 7:9, 10»)
+const versos7 = r => versosCita(r).flatMap(v => { const k = v.replace(/^Da /, ''); return [el('sup', {textContent:k.split(':')[1]}), DN_DA7[k], ' ']; });
+function fichaBestia(e){
+  const x = datoB(e), lista = DN_BESTIAS, i = lista.indexOf(e), f = FIL[x.f];
+  const cajas = VISTA === 'antes' && e.antes ? ['antes', 'ahora'] : e.antes ? ['ahora', 'antes'] : ['ahora'];
+  const parte = VER_INT && x.f && DN_CELDAS.find(y => y.c === 'da2' && y.f === x.f);   // la parte de la estatua de la misma fila
+  return [
+    el('p', {className:'sup'}, el('button', {type:'button', textContent:'Daniel 7', onclick:() => irPestana('cuadro', {t:'c', id:'da7'})}),
+      e.g === 'juicio' ? ' · El juicio' : ' · Lo que sale del mar'),
+    el('h2', {textContent:x.s}),
+    caja('bib', '📖 Lo que dice el texto', el('p', {className:'texto'}, versos7(x.r)),
+      el('p', {className:'fuente'}, 'Léelo en la Traducción del Nuevo Mundo: ', refs(x.r, true))),
+    x.bx ? caja('bib', '📖 Lo que explica la Biblia', cita(x.bx.t, x.bx.r)) : null,
+    VER_INT ? cajas.map(c => cajaParte(x, e, c)) : null,
+    ecos(CELDA[e.id] ? hilosDeSimbolo(x) : hilosDeVersos(versosCita(x.r))),
+    el('div', {className:'ir'},
+      CELDA[e.id] ? el('a', {href:'#s=' + e.id, textContent:'Ver este símbolo en el cuadro de las profecías →',
+        onclick:ev => { ev.preventDefault(); irPestana('cuadro', {t:'s', id:e.id}); }}) : null,
+      parte ? el('a', {href:'#e=' + parte.c + '-' + parte.o, textContent:`Ver ${parte.s.toLowerCase()} («La estatua»), que según las publicaciones representa lo mismo →`,
+        onclick:ev => { ev.preventDefault(); irPestana('estatua', {t:'e', id:parte.c + '-' + parte.o}); }}) : null,
+      VER_INT && f && f.p ? el('a', {href:'linea.html#p=' + f.p, textContent:`Ver ${f.n.toLowerCase().startsWith('potencia') ? 'la ' + f.n.toLowerCase() : f.n} en la línea de tiempo →`}) : null,
+      VER_INT && e.antes ? el('a', {href:'nueva-luz.html#t=imagen-daniel', textContent:'Cómo se ha ido ajustando su explicación («Nueva luz») →'}) : null),
+    navegar(lista, i, y => datoB(y).s, y => elegir({t:'b', id:y.id}))];
 }
 
 /* ===================== CONEXIONES (los hilos) =====================
@@ -1244,13 +1489,13 @@ addEventListener('keydown', e => { if (e.key === 'Escape') cerrarFicha(); });
 
 function elegir(s, abrir = true){
   sel = s;
-  history.replaceState(null, '', '#' + s.t + '=' + s.id + ('rhe'.includes(s.t) && VISTA === 'antes' ? '&v=antes' : ''));
+  history.replaceState(null, '', '#' + s.t + '=' + s.id + ('rheb'.includes(s.t) && VISTA === 'antes' ? '&v=antes' : ''));
   pintarCuadroYMarcas();
   pintarFicha();
   if (abrir) abrirFicha();
 }
 function pintarCuadroYMarcas(){
-  poner($('cuadro'), pestana === 'estatua' ? pintarEstatua() : pestana === 'reyes' ? pintarReyes() : pestana === 'conexiones' ? pintarHilos() : VER_INT ? pintarCuadro() : pintarColumnas());
+  poner($('cuadro'), pestana === 'estatua' ? pintarEstatua() : pestana === 'bestias' ? pintarBestias() : pestana === 'reyes' ? pintarReyes() : pestana === 'conexiones' ? pintarHilos() : VER_INT ? pintarCuadro() : pintarColumnas());
   ajustarEje();
 }
 
@@ -1272,6 +1517,8 @@ addEventListener('resize', ajustarEje);
   if (h.get('v') === 'antes') VISTA = 'antes';
   if (h.has('estatua')) pestana = 'estatua', sel = {t:'e', id:DN_ESTATUA[0].id};
   else if (h.get('e') && ESTATUA[h.get('e')]) { pestana = 'estatua'; sel = {t:'e', id:h.get('e')}; abrir = true; }
+  else if (h.has('bestias')) pestana = 'bestias', sel = {t:'b', id:DN_BESTIAS[0].id};
+  else if (h.get('b') && BESTIA[h.get('b')]) { pestana = 'bestias'; sel = {t:'b', id:h.get('b')}; abrir = true; }
   else if (h.has('reyes')) pestana = 'reyes', sel = {t:'r', id:DN_REYES[0].id};
   else if (h.get('r') && REY[h.get('r')]) { pestana = 'reyes'; sel = {t:'r', id:h.get('r')}; abrir = true; }
   else if (h.get('h') && HUECO[h.get('h')] && VER_INT) { pestana = 'reyes'; sel = {t:'h', id:h.get('h')}; abrir = true; }

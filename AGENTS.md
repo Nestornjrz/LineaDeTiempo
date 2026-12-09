@@ -232,6 +232,14 @@ se marca como tal y no se mezcla con lo bíblico:
     están en `DN_ESTATUA`, y se elige «Ahora (2012) / Antes (1999)», como en «Los dos reyes». Las
     fechas son las del cuadro de la pág. 56 de ese libro y las del apéndice B9 de la TNM, y deben
     coincidir con las potencias de `datos.js`.
+    La pestaña «Las bestias» es Daniel 7 en el orden del texto, con una silueta en SVG por fila
+    (no se dibuja a Jehová: en el juicio solo va el trono): lo que sale del mar (Da 7:2-8) y el
+    juicio (Da 7:9-14, 18-27). Las filas son los símbolos de Daniel 7 de `DN_CELDAS` y otras propias
+    (el mar, el Anciano de Días, la bestia echada al fuego y las demás bestias), en `DN_BESTIAS`, con
+    sus fechas (`tr`, como en `DN_ESTATUA`; `{arm:true}` es una marca en Armagedón) y la explicación
+    de 1999 del cuerno pequeño (`antes`, desde 1763). `DN_DA7` es el texto de Daniel 7 de la TNM
+    2019: la ficha muestra los versículos completos y el validador comprueba que las citas de Daniel 7
+    (también las del cuadro) estén literalmente en él.
     La pestaña «Los dos reyes» es Daniel 11:1–12:1 pasaje por pasaje (`DN_REYES`, con el texto de la
     TNM en `DN_DA11`). Sin «Mostrar lo que no está en la Biblia», solo se ve el texto, con «rey del
     norte» y «rey del sur» resaltados. Con esa opción, cada pasaje lleva quién es cada rey y cuándo
