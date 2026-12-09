@@ -19,7 +19,7 @@ const fs = require('fs');
 const path = require('path');
 
 const leer = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_ESTATUA, DN_DA7, DN_BESTIAS, DN_DA8, DN_CARNERO, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO} = new Function(leer('daniel.js') + '\nreturn {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_ESTATUA, DN_DA7, DN_BESTIAS, DN_DA8, DN_CARNERO, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO: typeof DN_JUEGO === "undefined" ? [] : DN_JUEGO};')();
+const {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_ESTATUA, DN_DA7, DN_BESTIAS, DN_DA8, DN_CARNERO, DN_DA9, DN_SEMANAS, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO} = new Function(leer('daniel.js') + '\nreturn {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_ESTATUA, DN_DA7, DN_BESTIAS, DN_DA8, DN_CARNERO, DN_DA9, DN_SEMANAS, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO: typeof DN_JUEGO === "undefined" ? [] : DN_JUEGO};')();
 const {PEOPLE} = new Function(leer('datos.js') + '\nreturn {PEOPLE};')();
 const AP = new Function(leer('apocalipsis.js') + '\nreturn {LIBROS, SIMBOLOS, AP_CAPS, CONEXIONES};')();
 const {REFERENCIAS_TNM} = new Function(leer('referencias-tnm.js') + '\nreturn {REFERENCIAS_TNM};')();
@@ -391,7 +391,9 @@ function tramos(tr, q){
     if (t.arm){ if (!t.fecha) error(`${qt}: la marca de Armagedón necesita su fecha (texto)`); return; }
     if (typeof t.de !== 'number') error(`${qt}: falta el año de inicio (de)`);
     if (t.a == null && !t.fut && !t.siempre) error(`${qt}: falta el año del final (a), fut o siempre`);
-    if (t.a != null && t.a <= t.de) error(`${qt}: el final (${t.a}) no es posterior al inicio (${t.de})`);
+    // Un solo año (a = de) es un momento: necesita su fecha en texto («Otoño de 29 e.c.»)
+    if (t.a != null && t.a < t.de) error(`${qt}: el final (${t.a}) es anterior al inicio (${t.de})`);
+    if (t.a === t.de && !t.fecha) error(`${qt}: un solo año (a = de) necesita su fecha en texto (fecha)`);
     if (t.aprox && ![true, 'ini', 'fin'].includes(t.aprox)) error(`${qt}: aprox tiene que ser true, 'ini' o 'fin'`);
     if (tr.length > 1 && !t.n) error(`${qt}: si hay varios tramos, cada uno lleva su nombre (n)`);
     for (const c of Object.keys(t)) if (!['de', 'a', 'fut', 'siempre', 'aprox', 'fecha', 'n'].includes(c)) aviso(`${qt}: el campo «${c}» no se usa`);
@@ -473,7 +475,7 @@ function validarVision(nombre, TEXTO, cap, filas, col, grupos){
       if (e.bx){ biblico(e.bx.t, q + ' (bx)'); referencias(e.bx.r, q + ' (bx)'); cita(e.bx.t, e.bx.r, q + ' (bx)'); }
       if (e.i) interpretacion(e.i, q, true);
       else if (!e.s99) error(`${q}: falta la interpretación (i) o lo que solo explica el libro de 1999 (s99)`);
-      if (e.m && !['oro', 'plata', 'cobre', 'hierro', 'barro', 'piedra'].includes(e.m)) error(`${q}: m = «${e.m}» no es un material`);
+      if (e.m && !['oro', 'plata', 'cobre', 'hierro', 'barro', 'piedra', 's7', 's62', 's1', 's70', 'otro'].includes(e.m)) error(`${q}: m = «${e.m}» no es un material`);
     } else for (const c of ['s', 'b', 'r', 'bx', 'i', 'm']) if (e[c]) error(`${q}: ${c} ya está en DN_CELDAS; aquí no se repite`);
     if (e.tr){ tramos(e.tr, q); comoDatos(e.id, e.tr, q); }
     if (e.antes) antes99(e.antes, q);
@@ -492,6 +494,20 @@ function validarVision(nombre, TEXTO, cap, filas, col, grupos){
 }
 validarVision('DN_BESTIAS', DN_DA7, 7, DN_BESTIAS, 'da7', ['mar', 'juicio']);
 validarVision('DN_CARNERO', DN_DA8, 8, DN_CARNERO, 'da8', ['vision', 'tiempo']);
+validarVision('DN_SEMANAS', DN_DA9, 9, DN_SEMANAS, 'da9', ['oracion', 'semanas']);
+// Las fechas de Daniel 9, como las de la línea de tiempo (datos.js)
+{
+  const P70 = PEOPLE.find(p => p.id === '70-semanas'), A70 = PEOPLE.find(p => p.id === '70-anos-desolacion');
+  const F = Object.fromEntries(DN_SEMANAS.map(e => [e.id, e.tr && e.tr[0]]));
+  const igual = (id, de, a, q) => { const t = F[id]; if (!t || t.de !== de || t.a !== a) error(`DN_SEMANAS ${id}: tiene que ir de ${de} a ${a}, como ${q} en datos.js`); };
+  if (!P70 || !A70) error("datos.js: faltan '70-semanas' o '70-anos-desolacion'");
+  else {
+    igual('da9-anos', A70.s, A70.e, "'70-anos-desolacion'");
+    igual('da9-sem70', P70.s, P70.e, "'70-semanas'");
+    P70.seg.forEach((g, k) => igual(['da9-sem7', 'da9-sem62', 'da9-pacto'][k], g.s, g.e, `'70-semanas' (${g.n})`));
+    for (const id of ['da9-eliminado', 'da9-sacrificio']) igual(id, P70.mark[0].y, P70.mark[0].y, "la marca de '70-semanas'");
+  }
+}
 
 // ---------- El juego «Los símbolos de Daniel» (juegos.html) ----------
 // Las frases de «¿Qué dice la Biblia?» (DN_JUEGO) no llevan interpretación, y la respuesta (a) es un
@@ -522,5 +538,5 @@ DN_JUEGO.forEach((j, k) => {
 
 for (const a of avisos) console.log('Aviso: ' + a);
 for (const e of errores) console.log('ERROR: ' + e);
-console.log(`\n${DN_COLUMNAS.length} columnas, ${DN_FILAS.length} filas, ${DN_CELDAS.length} símbolos, ${DN_ESTATUA.length} partes de la estatua, ${DN_BESTIAS.length} filas de Daniel 7, ${DN_CARNERO.length} de Daniel 8, ${DN_REYES.length} pasajes de Daniel 11, ${DN_REYES_HUECOS.length} periodos sin rey, ${DN_HILOS.length} conexiones y ${DN_JUEGO.length} frases del juego. ${errores.length} errores, ${avisos.length} avisos.`);
+console.log(`\n${DN_COLUMNAS.length} columnas, ${DN_FILAS.length} filas, ${DN_CELDAS.length} símbolos, ${DN_ESTATUA.length} partes de la estatua, ${DN_BESTIAS.length} filas de Daniel 7, ${DN_CARNERO.length} de Daniel 8, ${DN_SEMANAS.length} de Daniel 9, ${DN_REYES.length} pasajes de Daniel 11, ${DN_REYES_HUECOS.length} periodos sin rey, ${DN_HILOS.length} conexiones y ${DN_JUEGO.length} frases del juego. ${errores.length} errores, ${avisos.length} avisos.`);
 process.exit(errores.length ? 1 : 0);

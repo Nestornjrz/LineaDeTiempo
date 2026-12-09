@@ -5,7 +5,7 @@
 <script src="analitica.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel en gráficos · Personajes de la Biblia</title>
-<meta name="description" content="Las profecías de Daniel en un cuadro: la estatua del sueño de Nabucodonosor, las cuatro bestias, el carnero y el macho de las cabras, el rey del norte y el rey del sur, y las bestias de Apocalipsis. La estatua de Daniel 2, las cuatro bestias de Daniel 7 y el carnero y el macho de las cabras de Daniel 8 dibujados, parte por parte, con los años de cada potencia. Y Daniel 11, pasaje por pasaje, con los dos reyes en una línea de años, y las palabras de Daniel que se repiten en Mateo y en Apocalipsis. Lo que dice la Biblia, separado de su interpretación.">
+<meta name="description" content="Las profecías de Daniel en un cuadro: la estatua del sueño de Nabucodonosor, las cuatro bestias, el carnero y el macho de las cabras, el rey del norte y el rey del sur, y las bestias de Apocalipsis. La estatua de Daniel 2, las cuatro bestias de Daniel 7 y el carnero y el macho de las cabras de Daniel 8 dibujados, parte por parte, con los años de cada potencia. Las 70 semanas de Daniel 9, semana por semana. Y Daniel 11, pasaje por pasaje, con los dos reyes en una línea de años, y las palabras de Daniel que se repiten en Mateo y en Apocalipsis. Lo que dice la Biblia, separado de su interpretación.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
@@ -400,6 +400,49 @@ ul.otros small{display:block; color:var(--int); font-size:12.5px}
 .dib .sol2{fill:#f2c14e} .dib .sol2-r{fill:none; stroke:#f2c14e; stroke-width:2; stroke-linecap:round}
 .dib .num{font:700 22px system-ui, sans-serif; fill:var(--text)}
 .dib .num-p{font:600 9px system-ui, sans-serif; fill:var(--muted)}
+.dib .rollo{fill:#c9a66b; stroke:#8a6d3b; stroke-width:1}
+.dib .num-o{font:700 22px system-ui, sans-serif; fill:#3a3226}
+.dib .num-op{font:600 10px system-ui, sans-serif; fill:#5a4e3a}
+.dib .ceniza{fill:var(--muted)}
+.dib .luz{fill:color-mix(in srgb, #f2c14e 30%, transparent)}
+.dib .gota{fill:#e0b84a}
+.dib .cortina{fill:color-mix(in srgb, #7b4f9e 70%, var(--surface)); stroke:color-mix(in srgb, #7b4f9e 45%, #000); stroke-width:1}
+.dib .linea-t{fill:none; stroke:#8a7d62; stroke-width:2; stroke-linecap:round}
+.dib .sello{fill:#c0392b}
+.dib .cinta{fill:#c0392b}
+.dib .foso{fill:color-mix(in srgb, #2f6f9a 55%, var(--surface))}
+.dib .tronco{fill:#8a5a32}
+.dib .hoja{fill:#4f8a3c}
+.dib .humo{fill:none; stroke:var(--muted); stroke-width:2; stroke-linecap:round; stroke-dasharray:3 3; opacity:.7}
+.dib .ala-osc{fill:color-mix(in srgb, var(--bestia) 85%, #000)}
+.dib .w7, .semanas-c .sq.s7{fill:var(--s7); background:var(--s7)}
+.dib .w62, .semanas-c .sq.s62{fill:var(--s62); background:var(--s62)}
+.dib .w1, .semanas-c .sq.s1{fill:var(--s1); background:var(--s1)}
+/* Las 70 semanas: los colores de las 7, las 62 y la última semana, en los cuadros y en las barras */
+:root{--s7:#2e9e8f; --s62:#4a78c2; --s1:#b0569e}
+.barra.m-s7{background:var(--s7)} .barra.m-s62{background:var(--s62)} .barra.m-s1{background:var(--s1)}
+.barra.m-s70{background:repeating-linear-gradient(90deg, var(--s62) 0 5px, color-mix(in srgb, var(--s62) 55%, var(--surface)) 5px 7px)}
+.barra.m-otro{background:var(--muted)}
+.estatua .barra.punto{width:11px; min-width:11px; height:11px; top:6px; border-radius:50%; transform:translateX(-50%); box-shadow:0 0 0 2px var(--surface)}
+.estatua .barra.punto.aprox-p{opacity:.55; outline:1.5px dashed var(--muted); outline-offset:1px}
+.leyenda .punto-l{display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--muted)}
+.semanas-c{margin:0 0 14px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--surface)}
+.semanas-c h3{margin:0 0 8px; font-size:15px}
+.semanas-c h3 .r{margin-left:6px; font-size:12px; font-weight:600; color:var(--bib)}
+.semanas-c .cuadros{display:grid; grid-template-columns:repeat(70, minmax(0, 1fr)); gap:2px}
+.semanas-c .cuadros .sq{aspect-ratio:1 / 2.2; border-radius:2px; cursor:pointer}
+.semanas-c .cuadros .sq:hover{outline:2px solid var(--accent); outline-offset:1px}
+.semanas-c .sq.mitad{background:linear-gradient(90deg, var(--s1) 0 46%, var(--surface) 46% 54%, var(--s1) 54%)}
+.semanas-c .ley{display:flex; flex-wrap:wrap; gap:6px 10px; margin-top:10px}
+.semanas-c .ley button{display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border:1px solid var(--line); border-radius:999px;
+  background:var(--bg); color:var(--text); font:inherit; font-size:13px; cursor:pointer}
+.semanas-c .ley button:hover, .semanas-c .ley button.sel{border-color:var(--accent)}
+.semanas-c .ley .sq{display:inline-block; width:12px; height:12px; border-radius:2px}
+.semanas-c .nota{margin:8px 0 0; font-size:12.5px; color:var(--muted)}
+@media (max-width:760px){
+  .semanas-c .cuadros{grid-template-columns:repeat(10, minmax(0, 1fr)); max-width:340px}
+  .semanas-c .cuadros .sq{aspect-ratio:1}
+}
 /* Lo que solo explica el libro de 1999 (📕) */
 .barra.s99{opacity:.6; outline:1.5px dashed var(--int); outline-offset:1px}
 .leyenda .s99-l{display:inline-block; width:18px; height:8px; margin-right:4px; vertical-align:middle; border-radius:2px; background:var(--m-piedra); opacity:.6; outline:1.5px dashed var(--int); outline-offset:1px}
@@ -480,6 +523,7 @@ footer a{color:inherit; text-underline-offset:2px}
     <button role="tab" id="tab-estatua" aria-selected="false" aria-controls="cuadro">La estatua</button>
     <button role="tab" id="tab-bestias" aria-selected="false" aria-controls="cuadro">Las bestias</button>
     <button role="tab" id="tab-carnero" aria-selected="false" aria-controls="cuadro">El carnero y el macho</button>
+    <button role="tab" id="tab-semanas" aria-selected="false" aria-controls="cuadro">Las 70 semanas</button>
     <button role="tab" id="tab-reyes" aria-selected="false" aria-controls="cuadro">Los dos reyes</button>
     <button role="tab" id="tab-conexiones" aria-selected="false" aria-controls="cuadro">Conexiones</button>
   </nav>
@@ -510,9 +554,9 @@ footer a{color:inherit; text-underline-offset:2px}
 <script src="daniel.js"></script>
 <script>
 /* ===================== DANIEL EN GRÁFICOS =====================
-   Seis pestañas: el cuadro de correspondencias, «La estatua» (Daniel 2), «Las bestias» (Daniel 7),
-   «El carnero y el macho» (Daniel 8), «Los dos reyes» (Daniel 11:1–12:1) y «Conexiones» (las cinco
-   últimas, más abajo).
+   Siete pestañas: el cuadro de correspondencias, «La estatua» (Daniel 2), «Las bestias» (Daniel 7),
+   «El carnero y el macho» (Daniel 8), «Las 70 semanas» (Daniel 9), «Los dos reyes» (Daniel 11:1–12:1)
+   y «Conexiones» (las seis últimas, más abajo).
    El cuadro de correspondencias, con los datos de daniel.js:
    - Sin «Mostrar lo que no está en la Biblia»: cada profecía en su columna, con sus símbolos en el
      orden del texto, lo que dice el texto y lo que explica la propia Biblia. Las columnas no se
@@ -536,10 +580,11 @@ const deFila = f => DN_CELDAS.filter(x => x.f === f).sort((a, b) => DN_COLUMNAS.
 const GRUPOS = [['pot', 'Las siete potencias mundiales'], ['fin', 'Otros gobiernos humanos'], ['reino', 'Dios y su Reino']];
 
 // Lo elegido: {t:'s'|'f'|'c', id} en el cuadro; {t:'e', id} en «La estatua» (un símbolo de Daniel 2); {t:'b', id} en
-// «Las bestias» (una fila de DN_BESTIAS); {t:'k', id} en «El carnero y el macho» (una fila de DN_CARNERO); {t:'r'|'h', id} en «Los dos reyes» (un pasaje o un periodo
+// «Las bestias» (una fila de DN_BESTIAS); {t:'k', id} en «El carnero y el macho» (una fila de DN_CARNERO);
+// {t:'w', id} en «Las 70 semanas» (una fila de DN_SEMANAS); {t:'r'|'h', id} en «Los dos reyes» (un pasaje o un periodo
 // sin rey); {t:'x', id} en «Conexiones» (un hilo)
 let sel = {t:'c', id:DN_COLUMNAS[0].id};
-const PESTANAS = ['cuadro', 'estatua', 'bestias', 'carnero', 'reyes', 'conexiones'];
+const PESTANAS = ['cuadro', 'estatua', 'bestias', 'carnero', 'semanas', 'reyes', 'conexiones'];
 // La pestaña (una de PESTANAS) y, en «La estatua», las visiones y «Los dos reyes», la explicación que se ve:
 // 'ahora' o 'antes' (el libro de 1999)
 let pestana = 'cuadro', VISTA = 'ahora';
@@ -595,7 +640,7 @@ function pintarModo(){
   // En el celular las pestañas se desplazan de lado: que se vea la elegida
   const tab = $('tab-' + pestana), tabs = $('tabs');
   if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = tab.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2;
-  $('cuadro').setAttribute('aria-label', {cuadro:'Cuadro de las profecías', estatua:'La estatua de Daniel 2', bestias:'Las cuatro bestias de Daniel 7', carnero:'El carnero y el macho de las cabras de Daniel 8', reyes:'Los dos reyes', conexiones:'Conexiones entre las profecías'}[pestana]);
+  $('cuadro').setAttribute('aria-label', {cuadro:'Cuadro de las profecías', estatua:'La estatua de Daniel 2', bestias:'Las cuatro bestias de Daniel 7', carnero:'El carnero y el macho de las cabras de Daniel 8', semanas:'Las 70 semanas de Daniel 9', reyes:'Los dos reyes', conexiones:'Conexiones entre las profecías'}[pestana]);
   if (pestana === 'estatua') return pintarModoEstatua();
   if (VIS_DE[pestana]) return pintarModoVision(VIS_DE[pestana]);
   if (pestana === 'reyes') return pintarModoReyes();
@@ -789,7 +834,7 @@ function pintarFicha(){
   const f = $('ficha');
   const x = sel.t === 's' ? CELDA[sel.id] : null;
   poner(f, cerrar(),
-    sel.t === 'e' ? fichaParte(CELDA[sel.id]) : 'bk'.includes(sel.t) ? fichaVision(FILA_V[sel.id]) : sel.t === 'r' ? fichaPasaje(REY[sel.id]) : sel.t === 'h' ? fichaHueco(HUECO[sel.id]) : sel.t === 'x' ? fichaHilo(HILO[sel.id]) :
+    sel.t === 'e' ? fichaParte(CELDA[sel.id]) : 'bkw'.includes(sel.t) ? fichaVision(FILA_V[sel.id]) : sel.t === 'r' ? fichaPasaje(REY[sel.id]) : sel.t === 'h' ? fichaHueco(HUECO[sel.id]) : sel.t === 'x' ? fichaHilo(HILO[sel.id]) :
     sel.t === 's' ? fichaSimbolo(x) : sel.t === 'f' ? fichaFila(FIL[sel.id]) : fichaColumna(COL[sel.id]));
   f.scrollTop = 0;
 }
@@ -1073,6 +1118,30 @@ function barraE(t, m, titulo, carril){
   const aprox = !t.aprox ? '' : t.aprox === 'fin' ? ' aprox fin' : t.aprox === 'ini' ? ' aprox ini' : ' aprox';
   return el('span', {className:`barra m-${m}${carril}${aprox}`, style:`left:${pct(x0)}; width:${pct(Math.max(x1 - x0, .6))}`, title:titulo});
 }
+/* ---------- La línea de años de las 70 semanas (Daniel 9) ----------
+   Tramos [desde, hasta, ancho en %]: los años entre el regreso del exilio (537) y la orden de
+   Artajerjes (455) van comprimidos, y los del siglo I (del bautismo de Jesús a la destrucción de
+   Jerusalén), ampliados. Un tramo de un solo año (a = de) es un punto. */
+const EJE_S = [[-615, -530, 20], [-530, -462, 5], [-462, -395, 16], [-395, 20, 19], [20, 75, 40]];
+function xposS(y){
+  let x = 0;
+  for (const [a, b, w] of EJE_S){ if (y <= b) return x + Math.max(0, y - a) / (b - a) * w; x += w; }
+  return 100;
+}
+const MARCAS_S = [[-607, '607 a.e.c.', 'izq', 1], [-537, '537 a.e.c.', '', 3], [-455, '455 a.e.c.', '', 1], [-406, '406 a.e.c.', '', 3],
+  [29, '29 e.c.', '', 1], [36, '36', 'menor', 4], [70, '70 e.c.', '', 2]];
+const corteS = () => el('span', {className:'corte', style:`left:${pct(xposS(-530))}; width:${pct(xposS(-462) - xposS(-530))}`, title:'Años comprimidos'});
+const fondoGanttS = () => [MARCAS_S.map(([y]) => el('span', {className:'linea', style:`left:${pct(xposS(y))}`})), corteS()];
+const ejeS = () => el('div', {className:'eje', ariaHidden:'true'}, corteS(),
+  MARCAS_S.map(([y, t, c, prio]) => el('span', {className:c, style:`left:${pct(xposS(y))}`, textContent:t, prio})));
+function barraS(t, m, titulo, carril){
+  const x0 = xposS(t.de);
+  if (t.a === t.de) return el('span', {className:`barra punto m-${m}${carril}` + (t.aprox ? ' aprox-p' : ''), style:`left:${pct(x0)}`, title:titulo});
+  const x1 = xposS(t.a), aprox = !t.aprox ? '' : t.aprox === 'fin' ? ' aprox fin' : t.aprox === 'ini' ? ' aprox ini' : ' aprox';
+  return el('span', {className:`barra m-${m}${carril}${aprox}`, style:`left:${pct(x0)}; width:${pct(Math.max(x1 - x0, .6))}`, title:titulo});
+}
+// Las líneas de años de las visiones: la de la estatua ('e') y la de las 70 semanas ('s')
+const EJE_VIS = {e:{fondo:fondoGanttE, eje:ejeE, barra:barraE, golpe:() => GOLPE}, s:{fondo:fondoGanttS, eje:ejeS, barra:barraS, golpe:() => 100}};
 function ganttE(x, p){
   return el('div', {className:'gantt'}, fondoGanttE(),
     p.tr.map((t, j) => barraE(t, x.m, `${t.n || (p.c || potencia(x))}: ${t.fecha || fechaTxt(t)}`, p.tr.length > 1 ? (j ? ' t2b' : ' t2a') : '')));
@@ -1212,14 +1281,16 @@ function fichaParte(x){
     navegar(lista, i, y => y.s, y => elegir({t:'e', id:y.id}))];
 }
 
-/* ===================== LAS VISIONES: «LAS BESTIAS» (Daniel 7) Y «EL CARNERO Y EL MACHO» (Daniel 8) =====================
+/* ===================== LAS VISIONES: «LAS BESTIAS» (Daniel 7), «EL CARNERO Y EL MACHO» (Daniel 8) Y «LAS 70 SEMANAS» (Daniel 9) =====================
    Cada visión en el orden del texto, con una fila por cosa que se ve y su dibujo (una silueta; no se
    dibuja a Jehová: en el juicio de Daniel 7 solo va el trono). Sin la interpretación, lo que dice el
    texto y lo que explica el ángel; con ella, qué representa según las publicaciones y, si tiene
    fechas, una barra en la línea de años de «La estatua» (VISTA: ahora o antes, como en «La estatua» y
    «Los dos reyes»). Lo que solo explica el libro de 1999 (s99) se ve en las dos vistas, marcado con 📕.
-   Los datos son los símbolos de la columna de DN_CELDAS y las filas propias (DN_BESTIAS y
-   DN_CARNERO), con el texto del capítulo (DN_DA7 y DN_DA8). */
+   Los datos son los símbolos de la columna de DN_CELDAS y las filas propias (DN_BESTIAS, DN_CARNERO y
+   DN_SEMANAS), con el texto del capítulo (DN_DA7, DN_DA8 y DN_DA9). Las 70 semanas tienen su propia
+   línea de años (EJE_S), sin «Ahora / Antes» (no se ha ajustado su explicación), y arriba, las 70
+   semanas en cuadros (contadorSemanas). */
 const datoB = e => CELDA[e.id] || e;                // lo bíblico y la interpretación: de DN_CELDAS o de la propia fila
 const MAT_FILA = {babilonia:'oro', medopersia:'plata', grecia:'cobre', roma:'hierro', angloamericana:'barro', reino:'piedra'};
 
@@ -1371,24 +1442,81 @@ const DIBUJO8 = {
     <text class="num-p" x="22" y="74" text-anchor="middle">tarde</text><text class="num-p" x="98" y="74" text-anchor="middle">mañana</text>`,
 };
 
+// Daniel 9. Una persona de rodillas, mirando a la izquierda, con las manos levantadas
+const rodillas = `${P('M44,31 C50,29 56,33 57,40 L60,55 L76,57 C80,58 80,66 76,66 L48,66 C43,66 41,62 43,58 L45,46 C41,42 40,36 44,31 Z')}
+    ${P('M46,37 L31,24 L28,14 L32,13 L35,22 L50,33 Z')}<circle class="cu" cx="53" cy="23" r="6.5"/>`;
+// Un rollo abierto, con el texto en el centro
+const rollo = (t, t2 = '') => `<path class="libro" d="M22,16 h76 v48 h-76 Z"/>
+    <rect class="rollo" x="12" y="12" width="12" height="56" rx="6"/><rect class="rollo" x="96" y="12" width="12" height="56" rx="6"/>
+    <text class="num-o" x="60" y="${t2 ? 42 : 48}" text-anchor="middle">${t}</text>${t2 ? `<text class="num-op" x="60" y="56" text-anchor="middle">${t2}</text>` : ''}`;
+// Un cuerno de aceite que derrama gotas (Mesías quiere decir «ungido»)
+const aceite = (x, y) => `<path class="cuer" transform="rotate(-35 ${x} ${y})" d="M${x - 16},${y - 4} C${x - 6},${y - 8} ${x + 6},${y - 10} ${x + 14},${y - 18} L${x + 18},${y - 12} C${x + 10},${y - 2} ${x - 4},${y + 4} ${x - 16},${y + 4} Z"/>
+    ${[[0, 0], [3, 9], [-2, 17]].map(([dx, dy]) => `<path class="gota" d="M${x - 15 + dx},${y + 8 + dy} q-3,5 0,6 q3,-1 0,-6 Z"/>`).join('')}`;
+const DIBUJO9 = {
+  'da9-anos':() => rollo('70', 'años'),
+  'da9-oracion':() => `<path class="tenue-l" d="M0,67 H120"/>${rodillas}
+    ${[[47, 12], [54, 10], [60, 13]].map(([x, y]) => `<circle class="ceniza" cx="${x}" cy="${y}" r="1.3"/>`).join('')}`,
+  'da9-gabriel':() => `<path class="tenue-l" d="M0,67 H120"/>
+    <path class="sol" d="M92,67 A14,14 0 0,1 120,67 Z"/>
+    <path class="luz" d="M86,0 L104,0 L62,62 L50,62 Z"/>
+    <g transform="translate(-12 0)">${rodillas}</g>`,
+  'da9-sem70':() => Array.from({length:70}, (_, k) => `<rect class="${k < 7 ? 'w7' : k < 69 ? 'w62' : 'w1'}" x="${12 + (k % 10) * 9.8}" y="${6 + Math.floor(k / 10) * 9.8}" width="8" height="8" rx="1.2"/>`).join(''),
+  'da9-santo':() => `<path class="templo2" d="M30,20 h60 v52 h-8 v-44 h-44 v44 h-8 Z"/>
+    <path class="cortina" d="M38,28 h44 v44 h-44 Z M49,28 v44 M60,28 v44 M71,28 v44"/>
+    ${aceite(52, 10)}`,
+  'da9-orden':() => `<path class="corona" d="M44,22 L47,4 L54,13 L60,2 L66,13 L73,4 L76,22 Z"/>
+    <path class="libro" d="M20,34 h80 v30 h-80 Z"/><rect class="rollo" x="12" y="30" width="12" height="38" rx="6"/><rect class="rollo" x="96" y="30" width="12" height="38" rx="6"/>
+    <path class="linea-t" d="M30,42 h60 M30,49 h60 M30,56 h40"/><circle class="sello" cx="84" cy="58" r="6"/>`,
+  'da9-sem7':() => `<path class="foso" d="M0,70 H120 V80 H0 Z"/>
+    <path class="templo" d="M6,66 V30 h8 v-6 h8 v6 h10 v-6 h8 v6 h10 v-6 h8 v6 h6 V66 Z"/>
+    <path class="templo" d="M72,66 V46 h10 v-6 h8 v6 h6 V52 h8 V66 Z"/>
+    ${[[78, 30], [92, 34], [104, 40]].map(([x, y]) => `<rect class="templo2" x="${x}" y="${y}" width="10" height="6"/>`).join('')}
+    <path class="linea-t" d="M6,40 H64 M6,52 H64 M72,56 H104"/>`,
+  'da9-sem62':() => `<path class="corona" d="M48,74 L51,56 L57,64 L64,52 L71,64 L77,56 L80,74 Z"/>${aceite(70, 22)}`,
+  'da9-eliminado':() => `<path class="tenue-l" d="M0,72 H120"/>
+    <path class="tronco" d="M20,72 V50 l4,-4 l3,3 l3,-5 l3,4 l3,-3 V72 Z"/>
+    <path class="tronco" transform="rotate(-8 80 64)" d="M44,58 H108 v9 H44 Z"/>
+    <path class="hoja" d="M102,46 C112,38 122,46 118,56 C124,64 112,72 104,66 C96,70 90,62 96,56 C92,48 98,44 102,46 Z"/>`,
+  'da9-destruccion':() => `<path class="templo" d="M14,60 V34 h10 v-6 h8 v6 h12 V20 h8 l6,-8 l6,8 h8 v14 h12 v-6 h8 v6 h10 V60 Z"/>
+    <path class="llama" d="M18,36 C20,26 24,30 26,20 C28,30 32,24 34,16 C36,26 40,22 42,14 C44,24 50,18 52,8 C54,20 60,14 62,4 C64,18 70,16 72,10 C74,20 80,18 84,12 C86,22 90,26 94,20 C96,28 100,30 102,24 V36 Z"/>
+    <path class="mar" d="M0,62 Q10,56 20,62 T40,62 T60,62 T80,62 T100,62 T120,62 V80 H0 Z"/>
+    <path class="ola" d="M0,72 Q10,66 20,72 T40,72 T60,72 T80,72 T100,72 T120,72"/>`,
+  'da9-pacto':() => `<path class="libro" d="M28,8 h64 v34 h-64 Z"/><path class="linea-t" d="M36,16 h48 M36,23 h48 M36,30 h30"/>
+    <path class="cinta" d="M74,36 l-4,14 l6,-4 l4,6 l2,-16 Z"/><circle class="sello" cx="78" cy="36" r="6"/>
+    ${Array.from({length:7}, (_, k) => `<rect class="w1" x="${16 + k * 13}" y="58" width="10" height="10" rx="1.5"/>`).join('')}`,
+  'da9-sacrificio':() => `<path class="templo" d="M34,40 h52 v32 h-52 Z M30,34 h8 v8 h-8 Z M82,34 h8 v8 h-8 Z"/>
+    <path class="templo2" d="M30,72 h60 v4 h-60 Z M38,48 h44 M38,58 h44"/>
+    <path class="humo" d="M52,30 c-6,-6 6,-10 0,-16 M66,30 c-6,-6 6,-10 0,-16"/>`,
+  'da9-repugnantes':() => `<path class="templo" d="M30,74 V52 h60 V74 Z M26,52 L60,38 L94,52 Z"/>
+    ${P('M14,40 C10,24 26,8 56,2 C52,8 54,12 62,12 C56,18 58,22 66,22 C60,28 62,32 70,32 C56,38 32,42 14,40 Z', 'cu ala-osc')}`,
+};
+
 /* ---------- Cada visión ---------- */
 const VISIONES = {
-  b:{t:'b', p:'bestias', col:'da7', cap:'Daniel 7', filas:DN_BESTIAS, texto:DN_DA7, dib:DIBUJO7, nl:'imagen-daniel',
+  b:{t:'b', p:'bestias', col:'da7', eje:'e', vista:true, cap:'Daniel 7', filas:DN_BESTIAS, texto:DN_DA7, dib:DIBUJO7, nl:'imagen-daniel',
     grupos:[['mar', 'Lo que sale del mar (Daniel 7:2-8)', 'Lo que sale del mar'], ['juicio', 'El juicio (Daniel 7:9-14, 18-27)', 'El juicio']],
     bib:'Ves solo lo que dice la Biblia: el sueño de Daniel 7 (Daniel 7:2-27), en el orden del texto.',
     bibP:'Un ángel le explica a Daniel que las cuatro bestias son cuatro reyes, que los 10 cuernos son 10 reyes y que los santos del Supremo recibirán el reino, pero no dice qué reinos son. Eso, y cuándo, es interpretación de las publicaciones.',
     boton:'Mostrar qué reino es cada bestia',
     intP:'Qué representa cada cosa según las publicaciones de los testigos de Jehová y, si lo dicen, cuándo. Puedes ver la explicación actual (La Atalaya del 15 de junio de 2012) o la del libro «Prestemos atención a las profecías de Daniel» (1999), que fechaba el cuerno pequeño desde 1763. ',
-    ayuda:'Toca una fila para ver el texto completo y la explicación de las publicaciones. La marcada con 🔄 se explicaba de otra manera en 1999.'},
-  k:{t:'k', p:'carnero', col:'da8', cap:'Daniel 8', filas:DN_CARNERO, texto:DN_DA8, dib:DIBUJO8, nl:'imagen-daniel',
+    ayuda:'Toca una fila para ver el texto completo y la explicación de las publicaciones. La marcada con 🔄 se explicaba de otra manera en 1999. La línea de años es la misma que la de «La estatua»: los siglos del medio ocupan poco.'},
+  k:{t:'k', p:'carnero', col:'da8', eje:'e', vista:true, cap:'Daniel 8', filas:DN_CARNERO, texto:DN_DA8, dib:DIBUJO8, nl:'imagen-daniel',
     grupos:[['vision', 'La visión (Daniel 8:3-12)', 'La visión'], ['tiempo', 'Cuánto durará (Daniel 8:13, 14)', 'Cuánto durará']],
     bib:'Ves solo lo que dice la Biblia: la visión de Daniel 8 (Daniel 8:3-14), en el orden del texto.',
     bibP:'El ángel Gabriel le explica a Daniel que el carnero son los reyes de Media y Persia, que el macho de las cabras es el rey de Grecia y su gran cuerno, el primer rey, y que «la visión es para el tiempo del fin» (Da 8:17). Quién es el cuerno pequeño, y cuándo, es interpretación de las publicaciones.',
     boton:'Mostrar qué es cada cosa',
     intP:'Qué representa cada cosa según las publicaciones de los testigos de Jehová y, si lo dicen, cuándo. Puedes ver la explicación actual (La Atalaya del 15 de junio de 2012) o la del libro «Prestemos atención a las profecías de Daniel» (1999), que fechaba el cuerno pequeño desde 1763. Lo marcado con 📕 solo lo explica ese libro: las publicaciones más recientes no hablan de ello. ',
-    ayuda:'Toca una fila para ver el texto completo y la explicación de las publicaciones. La marcada con 🔄 se explicaba de otra manera en 1999, y las marcadas con 📕 solo las explica ese libro.'},
+    ayuda:'Toca una fila para ver el texto completo y la explicación de las publicaciones. La marcada con 🔄 se explicaba de otra manera en 1999, y las marcadas con 📕 solo las explica ese libro. La línea de años es la misma que la de «La estatua»: los siglos del medio ocupan poco.'},
+  w:{t:'w', p:'semanas', col:'da9', cap:'Daniel 9', filas:DN_SEMANAS, texto:DN_DA9, dib:DIBUJO9, eje:'s', contador:() => contadorSemanas(),
+    grupos:[['oracion', 'La oración de Daniel (Daniel 9:1-23)', 'La oración de Daniel'], ['semanas', 'Las 70 semanas (Daniel 9:24-27)', 'Las 70 semanas']],
+    linea:e => VER_INT && (e.id === 'da9-anos' ? ['70-anos-desolacion', 'los 70 años de desolación'] : e.g === 'semanas' ? ['70-semanas', 'las 70 semanas'] : null),
+    bib:'Ves solo lo que dice la Biblia: Daniel 9, la oración de Daniel y las 70 semanas, en el orden del texto.',
+    bibP:'Gabriel le dice a Daniel cuántas semanas tienen que pasar desde la orden de reconstruir Jerusalén hasta que aparezca el Mesías, pero no dice cuándo se dará esa orden ni cuánto dura cada semana. Eso, y cómo se cumplió, es interpretación de las publicaciones.',
+    boton:'Mostrar las fechas',
+    intP:'Las fechas y lo que representa cada cosa según las publicaciones de los testigos de Jehová: el libro «Prestemos atención a las profecías de Daniel» (1999, cap. 11) y Perspicacia para comprender las Escrituras («Setenta semanas»). No se ha ajustado esta explicación. ',
+    ayuda:'Toca una fila, o un grupo de cuadros, para ver el texto completo y la explicación de las publicaciones. La línea de años está comprimida: los años entre el regreso del exilio y la orden de Artajerjes ocupan poco, y los del siglo I, mucho.'},
 };
-const VIS_DE = {bestias:VISIONES.b, carnero:VISIONES.k};
+const VIS_DE = {bestias:VISIONES.b, carnero:VISIONES.k, semanas:VISIONES.w};
 const FILA_V = Object.fromEntries(Object.values(VISIONES).flatMap(v => v.filas.map(e => [e.id, e])));
 const visionDe = e => Object.values(VISIONES).find(v => v.filas.includes(e));
 const dibujo = (v, id) => svgDe(`<svg class="dib" viewBox="0 0 120 80" aria-hidden="true">${v.dib[id]()}</svg>`);
@@ -1415,7 +1543,7 @@ function pintarModoVision(v){
          el('p', {}, v.bibP),
          el('button', {type:'button', className:'activar', textContent:v.boton, onclick:() => ponerInt(true)})]));
   $('ayuda').textContent = VER_INT
-    ? v.ayuda + ' La línea de años es la misma que la de «La estatua»: los siglos del medio ocupan poco.'
+    ? v.ayuda
     : 'Toca una fila para ver el texto completo y lo que explica la propia Biblia.';
   const s99 = v.filas.some(e => e.s99);
   poner($('leyenda'),
@@ -1424,10 +1552,10 @@ function pintarModoVision(v){
       el('span', {}, el('span', {className:'muestra int'}), 'Según las publicaciones (no está en la Biblia)'),
       s99 ? el('span', {}, el('span', {className:'s99-l'}), '📕 Solo lo explica el libro de 1999') : null,
       el('span', {}, el('span', {className:'difuso'}), 'Fecha aproximada'),
-      el('span', {}, el('span', {className:'golpe-l'}), 'Armagedón (sin fecha)')] : null);
+      v.eje === 'e' ? el('span', {}, el('span', {className:'golpe-l'}), 'Armagedón (sin fecha)') : el('span', {}, el('span', {className:'punto-l'}), 'Un momento (una fecha)')] : null);
 }
 function filaVision(e, v){
-  const x = datoB(e), p = parteDe(e), otra = VISTA === 'antes' && e.antes, m = e.m || MAT_FILA[x.f] || 'piedra';
+  const x = datoB(e), p = parteDe(e), otra = VISTA === 'antes' && e.antes, m = e.m || MAT_FILA[x.f] || 'piedra', ej = EJE_VIS[v.eje];
   const solo = e.s99, tr = solo ? solo.tr : p.tr;    // solo: lo que solo explica el libro de 1999
   const que = solo ? solo.c : otra ? e.antes.c : potencia(x);
   return el('button', {type:'button', id:'f-' + e.id,
@@ -1443,15 +1571,33 @@ function filaVision(e, v){
            tr ? el('span', {className:'fecha', textContent:fechaE(tr)}) : null]
         : [el('span', {className:'tx'}, el('b', {textContent:'El texto: '}), x.b),
            x.bx ? el('span', {className:'bx'}, el('b', {textContent:'La Biblia lo explica: '}), x.bx.t) : null]),
-    VER_INT ? el('div', {className:'gantt'}, fondoGanttE(), (tr || []).map((t, j) => t.arm
-        ? el('span', {className:'arm', style:`left:${pct(GOLPE)}`, title:`${que}: ${t.fecha}`})
-        : barraE(t, m, `${t.n || que}: ${t.fecha || fechaTxt(t)}`, (tr.length > 1 ? (j ? ' t2b' : ' t2a') : '') + (solo ? ' s99' : '')))) : null);
+    VER_INT ? el('div', {className:'gantt'}, ej.fondo(), (tr || []).map((t, j) => t.arm
+        ? el('span', {className:'arm', style:`left:${pct(ej.golpe())}`, title:`${que}: ${t.fecha}`})
+        : ej.barra(t, m, `${t.n || que}: ${t.fecha || fechaTxt(t)}`, (tr.length > 1 ? (j ? ' t2b' : ' t2a') : '') + (solo ? ' s99' : '')))) : null);
 }
 function pintarVision(v){
-  return [VER_INT ? pintarVista('Ahora (2012)', 'La explicación actual, sobre todo de La Atalaya del 15 de junio de 2012.') : null,
+  return [VER_INT && v.vista ? pintarVista('Ahora (2012)', 'La explicación actual, sobre todo de La Atalaya del 15 de junio de 2012.') : null,
+    v.contador ? v.contador() : null,
     el('div', {className:'estatua bestias'},
-      VER_INT ? el('div', {className:'est-cab'}, ejeE()) : null,
+      VER_INT ? el('div', {className:'est-cab'}, EJE_VIS[v.eje].eje()) : null,
       v.grupos.map(([g, titulo]) => [el('h2', {className:'grupo', textContent:titulo}), v.filas.filter(e => e.g === g).map(e => filaVision(e, v))]))];
+}
+
+// Las 70 semanas en cuadros: 7, 62 y la que falta. Que cada semana sea de 7 años, y las fechas, es interpretación
+function contadorSemanas(){
+  const G = [['s7', 7, 'da9-sem7', '7 semanas', ' · 49 años · 455–406 a.e.c.'],
+             ['s62', 62, 'da9-sem62', '62 semanas', ' · 434 años · 406 a.e.c.–29 e.c.'],
+             ['s1', 1, VER_INT ? 'da9-pacto' : 'da9-sem70', VER_INT ? '1 semana' : '1 semana: la que falta para 70', ' · 7 años · 29–36 e.c.']];
+  const ir = id => () => elegir({t:'w', id});
+  return el('div', {className:'semanas-c'},
+    el('h3', {}, '70 semanas ', el('span', {className:'r', textContent:'Da 9:24, 25'})),
+    el('div', {className:'cuadros', role:'img', ariaLabel:'70 cuadros: 7 semanas, 62 semanas y 1 semana'},
+      G.flatMap(([c, n, id, t]) => Array.from({length:n}, () => el('span', {className:'sq ' + c + (c === 's1' && VER_INT ? ' mitad' : ''), title:t, onclick:ir(id)})))),
+    el('div', {className:'ley'}, G.map(([c, n, id, t, años]) => el('button', {type:'button', className:(sel.id === id ? 'sel' : ''), onclick:ir(id)},
+      el('span', {className:'sq ' + c}), t + (VER_INT ? años : '')))),
+    el('p', {className:'nota', textContent:VER_INT
+      ? 'Según las publicaciones, son semanas de años: cada cuadro son 7 años, y las 70 semanas, 490 años (de 455 a.e.c. a 36 e.c.). La raya de la última semana es su mitad: en el año 33, cuando murió Jesús.'
+      : 'Cada cuadro es una semana. El texto dice que son 70 y que hasta que aparezca el Mesías pasan 7 y 62.'}));
 }
 
 /* ---------- La ficha ---------- */
@@ -1469,7 +1615,7 @@ function fichaVision(e){
   const v = visionDe(e), x = datoB(e), lista = v.filas, i = lista.indexOf(e), f = FIL[x.f];
   const cajas = VISTA === 'antes' && e.antes ? ['antes', 'ahora'] : e.antes ? ['ahora', 'antes'] : ['ahora'];
   return [
-    el('p', {className:'sup'}, el('button', {type:'button', textContent:v.cap, onclick:() => irPestana('cuadro', {t:'c', id:v.col})}),
+    el('p', {className:'sup'}, COL[v.col] ? el('button', {type:'button', textContent:v.cap, onclick:() => irPestana('cuadro', {t:'c', id:v.col})}) : v.cap,
       ' · ' + v.grupos.find(g => g[0] === e.g)[2]),
     el('h2', {textContent:x.s}),
     caja('bib', '📖 Lo que dice el texto', el('p', {className:'texto'}, versosV(v, x.r)),
@@ -1483,6 +1629,7 @@ function fichaVision(e){
         onclick:ev => { ev.preventDefault(); irPestana('cuadro', {t:'s', id:e.id}); }}) : null,
       enlacesMismos(x),
       VER_INT && f && f.p ? el('a', {href:'linea.html#p=' + f.p, textContent:`Ver ${f.n.toLowerCase().startsWith('potencia') ? 'la ' + f.n.toLowerCase() : f.n} en la línea de tiempo →`}) : null,
+      v.linea && v.linea(e) ? el('a', {href:'linea.html#p=' + v.linea(e)[0], textContent:`Ver ${v.linea(e)[1]} en la línea de tiempo →`}) : null,
       VER_INT && e.antes ? el('a', {href:'nueva-luz.html#t=' + v.nl, textContent:'Cómo se ha ido ajustando su explicación («Nueva luz») →'}) : null),
     navegar(lista, i, y => datoB(y).s, y => elegir({t:v.t, id:y.id}))];
 }
@@ -1647,8 +1794,8 @@ addEventListener('resize', ajustarEje);
   if (h.has('estatua')) pestana = 'estatua', sel = {t:'e', id:DN_ESTATUA[0].id};
   else if (h.get('e') && ESTATUA[h.get('e')]) { pestana = 'estatua'; sel = {t:'e', id:h.get('e')}; abrir = true; }
   else if (VIS_DE[[...h.keys()][0]]) { pestana = [...h.keys()][0]; sel = {t:VIS_DE[pestana].t, id:VIS_DE[pestana].filas[0].id}; }
-  else if (['b', 'k'].some(t => VISIONES[t].filas.includes(FILA_V[h.get(t)]))) {
-    const t = ['b', 'k'].find(t => VISIONES[t].filas.includes(FILA_V[h.get(t)]));
+  else if (['b', 'k', 'w'].some(t => VISIONES[t].filas.includes(FILA_V[h.get(t)]))) {
+    const t = ['b', 'k', 'w'].find(t => VISIONES[t].filas.includes(FILA_V[h.get(t)]));
     pestana = VISIONES[t].p; sel = {t, id:h.get(t)}; abrir = true; }
   else if (h.has('reyes')) pestana = 'reyes', sel = {t:'r', id:DN_REYES[0].id};
   else if (h.get('r') && REY[h.get('r')]) { pestana = 'reyes'; sel = {t:'r', id:h.get('r')}; abrir = true; }

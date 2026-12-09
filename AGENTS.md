@@ -247,6 +247,12 @@ se marca como tal y no se mezcla con lo bíblico:
     derribado y las 2.300 tardes y mañanas) va en `s99`, con su fecha: se ve en las dos vistas, marcado
     con 📕. En las fichas de la estatua y de las dos visiones hay enlaces a los símbolos que, según las
     publicaciones, representan lo mismo en las otras dos (`enlacesMismos`).
+    La pestaña «Las 70 semanas» es Daniel 9 con el mismo código: la oración de Daniel (Da 9:1-23) y las
+    70 semanas (Da 9:24-27), con filas propias en `DN_SEMANAS` (el texto, en `DN_DA9`; Daniel 9 no está
+    en el cuadro). Arriba van las 70 semanas en cuadros (7, 62 y 1), y la línea de años es otra
+    (`EJE_S`, de 607 a.e.c. a 70 e.c.); no tiene «Ahora / Antes». Un tramo de un solo año (`a` = `de`)
+    es un punto. Las fechas (libro de 1999, cap. 11, y *Perspicacia*, «Setenta semanas») tienen que
+    coincidir con '70-semanas' y '70-anos-desolacion' de `datos.js` (el validador lo comprueba).
     La pestaña «Los dos reyes» es Daniel 11:1–12:1 pasaje por pasaje (`DN_REYES`, con el texto de la
     TNM en `DN_DA11`). Sin «Mostrar lo que no está en la Biblia», solo se ve el texto, con «rey del
     norte» y «rey del sur» resaltados. Con esa opción, cada pasaje lleva quién es cada rey y cuándo

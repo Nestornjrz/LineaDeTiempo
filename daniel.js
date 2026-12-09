@@ -52,13 +52,14 @@
      nl      opcional: id del tema de nueva-luz.js, si no es el de la columna.
 
    «LA ESTATUA» (DN_ESTATUA), «LAS BESTIAS» (DN_DA7 y DN_BESTIAS), «EL CARNERO Y EL MACHO» (DN_DA8
-   y DN_CARNERO), «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS), «CONEXIONES» (DN_HILO_GRUPOS, DN_HILO_COLS y
+   y DN_CARNERO), «LAS 70 SEMANAS» (DN_DA9 y DN_SEMANAS), «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS), «CONEXIONES» (DN_HILO_GRUPOS, DN_HILO_COLS y
    DN_HILOS) y el juego de juegos.html (DN_JUEGO) se explican más abajo, sobre sus datos.
 
    Después de cambiar este archivo, ejecuta: node herramientas/validar-daniel.cjs */
 
 const DN_LIBROS = {
-  'Sl':[19, 'Salmos'], 'Is':[23, 'Isaías'], 'Da':[27, 'Daniel'], 'Mt':[40, 'Mateo'], 'Heb':[58, 'Hebreos'], 'Ap':[66, 'Apocalipsis'],
+  '2Cr':[14, '2 Crónicas'], 'Ne':[16, 'Nehemías'], 'Sl':[19, 'Salmos'], 'Is':[23, 'Isaías'], 'Da':[27, 'Daniel'], 'Mt':[40, 'Mateo'],
+  'Lu':[42, 'Lucas'], 'Jn':[43, 'Juan'], 'Heb':[58, 'Hebreos'], 'Ap':[66, 'Apocalipsis'],
 };
 
 const DN_COLUMNAS = [
@@ -604,6 +605,131 @@ const DN_CARNERO = [
      tr:[{de:1938, a:1944, fecha:'Del 1 o el 15 de junio de 1938 al 8 o el 22 de octubre de 1944'}],
      t:'Es un periodo profético de 2.300 días, que, con años de 360 días, son seis años, cuatro meses y veinte días. Según el libro, empezó el 1 o el 15 de junio de 1938, cuando La Atalaya en inglés publicó las dos partes del artículo «Organización», y terminó el 8 o el 22 de octubre de 1944: el artículo «Organizados para la obra final» (The Watchtower, 15 de octubre de 1944) mostró que el lugar santo, los cristianos ungidos, había recobrado su debida condición teocrática. El libro da las mismas fechas en el capítulo 17.',
      f:'Prestemos atención a las profecías de Daniel, cap. 10, párr. 24-29, y cap. 17', u:'1101999029'}},
+];
+
+/* ===================== LAS 70 SEMANAS (Daniel 9) =====================
+   La pestaña «Las 70 semanas» de daniel.html, como «Las bestias»: Daniel 9 en el orden del texto (la
+   oración de Daniel y las 70 semanas), con un dibujo por fila y, arriba, las 70 semanas en cuadros.
+   Daniel 9 no está en el cuadro de las profecías (no habla de gobiernos): todas las filas son propias.
+   Las fechas son las del libro «Prestemos atención a las profecías de Daniel» (cap. 11) y de
+   Perspicacia («Setenta semanas»), y tienen que coincidir con '70-semanas' y '70-anos-desolacion' de
+   datos.js.
+
+   DN_DA9      el texto de Daniel 9 en la TNM (2019), como DN_DA7.
+   DN_SEMANAS  las filas, como DN_BESTIAS (g: 'oracion' o 'semanas'), y además:
+     m       opcional: el color de la barra: 's7', 's62' o 's1' (las 7, las 62 y la última semana,
+             como los cuadros de arriba), 's70' (las 70), 'otro', o un material ('hierro': Roma). */
+
+const DN_DA9 = {
+  '9:1':'En el primer año de Darío hijo de Asuero —un descendiente de los medos al que habían hecho rey sobre el reino de los caldeos—,',
+  '9:2':'en el primer año de su reinado, yo, Daniel, deduje por los libros el número de años que, según las palabras de Jehová al profeta Jeremías, duraría la desolación de Jerusalén: serían 70 años.',
+  '9:3':'Así que recurrí a Jehová, el Dios verdadero, y le supliqué en oración junto con ayuno, tela de saco y cenizas.',
+  '9:4':'Le oré a Jehová mi Dios e hice una confesión. Dije: “Oh, Jehová, el Dios verdadero, grande e imponente, el que cumple su pacto y les muestra amor leal a los que lo aman y obedecen sus mandamientos,',
+  '9:5':'hemos pecado, hemos hecho lo que está mal, hemos actuado con maldad y nos hemos rebelado; nos hemos desviado de tus mandamientos y de tus decisiones judiciales.',
+  '9:6':'No les hemos hecho caso a tus siervos los profetas, que hablaron en tu nombre con nuestros reyes, nuestros príncipes, nuestros antepasados y todo el pueblo.',
+  '9:7':'Oh, Jehová, la justicia es tuya, pero, como hoy se puede ver, la vergüenza es nuestra, de los hombres de Judá, de los habitantes de Jerusalén y de todo Israel, de los que están cerca y de los que están lejos, en todas las tierras adonde los dispersaste por haberte sido infieles.',
+  '9:8':'”Oh, Jehová, la vergüenza es nuestra, de nuestros reyes, de nuestros príncipes y de nuestros antepasados, porque hemos pecado contra ti.',
+  '9:9':'La misericordia y el perdón son de Jehová nuestro Dios, pues nosotros nos hemos rebelado contra él.',
+  '9:10':'No hemos obedecido la voz de Jehová nuestro Dios; no hemos seguido las leyes que él nos dio por medio de sus siervos los profetas.',
+  '9:11':'Todo Israel ha pasado por alto tu Ley y se ha desviado desobedeciendo tu voz, de modo que derramaste sobre nosotros la maldición y el juramento que se mencionan en la Ley de Moisés, el siervo del Dios verdadero, porque hemos pecado contra ti.',
+  '9:12':'Él cumplió las palabras que había dicho contra nosotros y contra los gobernantes que nos gobernaron al traer gran calamidad sobre nosotros. Nunca ha ocurrido nada igual bajo los cielos como lo que ocurrió en Jerusalén.',
+  '9:13':'Toda esta calamidad nos ha caído encima, tal como está escrito en la Ley de Moisés. Pero nosotros no hemos suplicado el favor de Jehová nuestro Dios alejándonos de nuestros errores y demostrando que entendemos tu verdad.',
+  '9:14':'”Así que Jehová se mantuvo atento y nos envió esta calamidad, porque Jehová nuestro Dios es justo en todo lo que ha hecho; pero nosotros no hemos obedecido su voz.',
+  '9:15':'”Pues bien, oh, Jehová nuestro Dios, el que sacó a su pueblo de la tierra de Egipto con mano poderosa y se hizo un nombre que dura hasta hoy, hemos pecado y hemos actuado con maldad.',
+  '9:16':'Por favor, Jehová, de acuerdo con todos tus actos justos, aleja tu furia e ira de tu ciudad, de Jerusalén, tu santa montaña; porque, debido a nuestros pecados y los errores de nuestros antepasados, Jerusalén y tu pueblo son objeto de burla por parte de todos los que nos rodean.',
+  '9:17':'Y ahora, oh, Dios nuestro, escucha la oración de tu siervo y sus súplicas. Por causa de ti mismo, oh, Jehová, haz que tu rostro brille sobre tu santuario, que está desolado.',
+  '9:18':'¡Oh, Dios mío, inclina tu oído y escucha! Abre tus ojos y mira nuestra desolación y la ciudad que lleva tu nombre; porque no te suplicamos debido a nuestros actos justos, sino debido a tu gran misericordia.',
+  '9:19':'Oh, Jehová, escucha. Oh, Jehová, perdona. ¡Oh, Jehová, presta atención y actúa! No tardes, oh, Dios mío, por causa de ti mismo, porque tu ciudad y tu pueblo llevan tu nombre”.',
+  '9:20':'Mientras yo todavía estaba hablando, orando, confesando mi pecado y el pecado de mi pueblo Israel y suplicándole a Jehová mi Dios por la santa montaña de mi Dios,',
+  '9:21':'mientras todavía estaba orando, Gabriel, el hombre al que yo había visto antes en la visión, vino adonde yo estaba más o menos a la hora de la ofrenda de la tarde, cuando me encontraba muy agotado.',
+  '9:22':'Y él me ayudó a entender al decir: “Oh, Daniel, he venido a ayudarte a comprender y entender.',
+  '9:23':'Cuando empezaste a suplicar, se emitió un mensaje y he venido a informártelo, porque tú eres muy valioso. De modo que analiza el asunto y entiende la visión.',
+  '9:24':'”Sobre tu pueblo y sobre tu ciudad santa se han fijado 70 semanas para poner fin a la ofensa, para acabar con el pecado, para hacer expiación por el error, para traer justicia eterna, para confirmar la visión y la profecía, y para ungir el Santo de los Santos.',
+  '9:25':'Debes saber y comprender que, desde el momento en que se emita la orden de restaurar y reconstruir Jerusalén hasta que aparezca el Mesías, el Líder, tienen que pasar 7 semanas y también 62 semanas. Será restaurada y reconstruida, con una plaza y con un foso, pero en tiempos de angustia.',
+  '9:26':'”Y después de las 62 semanas el Mesías será eliminado, sin nada para él. ”El pueblo de un líder que viene destruirá la ciudad y el lugar santo. Y será eliminado por una inundación. Y habrá guerra hasta el fin; lo que se decidió es devastación.',
+  '9:27':'”Él mantendrá el pacto en vigor para muchos durante una semana y hará que terminen el sacrificio y la ofrenda a la mitad de la semana. ”Y sobre el ala de cosas repugnantes estará el que causa devastación, y lo que se decidió también será derramado sobre el que está devastado, hasta el exterminio”.',
+};
+
+const DN_SEMANAS = [
+  // La oración de Daniel (Da 9:1-23)
+  {id:'da9-anos', g:'oracion', m:'otro', s:'Los 70 años de la desolación de Jerusalén',
+   b:'«deduje por los libros el número de años que, según las palabras de Jehová al profeta Jeremías, duraría la desolación de Jerusalén: serían 70 años»', r:'Da 9:2',
+   tr:[{de:-607, a:-537}],
+   i:{c:'De 607 a 537 a.e.c.',
+      t:'Los 70 años de desolación empezaron en 607 a.e.c., cuando Babilonia destruyó Jerusalén y el país quedó desolado, y terminaron en 537 a.e.c., cuando los judíos volvieron a su tierra gracias al decreto de Ciro (2Cr 36:21-23). Daniel oró en el primer año de Darío el medo, después de la caída de Babilonia (539 a.e.c.), cuando entendió que esos 70 años estaban por terminar.',
+      f:'Toda Escritura es inspirada de Dios y provechosa, «Libro bíblico número 14: 2 Crónicas», párr. 33 y 35; Prestemos atención a las profecías de Daniel, cap. 11, párr. 2-4', u:'1101990075'}},
+  {id:'da9-oracion', g:'oracion', m:'otro', s:'Daniel ora y confiesa el pecado del pueblo',
+   b:'«le supliqué en oración junto con ayuno, tela de saco y cenizas» … «Oh, Jehová, escucha. Oh, Jehová, perdona»', r:'Da 9:3-19',
+   tr:[{de:-539, a:-539, aprox:true, fecha:'Poco después de 539 a.e.c.'}],
+   i:{c:'Después de la caída de Babilonia',
+      t:'Daniel oró en el primer año de Darío el medo, cuando Babilonia ya había caído (539 a.e.c.) y Ciro reinaba en Persia; el libro no da el año exacto. Con ayuno, tela de saco y cenizas, reconoció los pecados de su pueblo, apeló a la misericordia y a la justicia de Jehová, y le pidió que actuara por su nombre y por su santuario desolado.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 11, párr. 2-9', u:'1101999030'}},
+  {id:'da9-gabriel', g:'oracion', s:'Gabriel llega a la hora de la ofrenda de la tarde',
+   b:'«Gabriel, el hombre al que yo había visto antes en la visión, vino adonde yo estaba más o menos a la hora de la ofrenda de la tarde»', r:'Da 9:20-23',
+   i:{c:'Jehová escuchó su oración',
+      t:'Gabriel llegó mientras Daniel todavía estaba orando: era el mismo ángel que le había explicado la visión del carnero y el macho de las cabras (Da 8:15-17). En Babilonia no había altar ni se ofrecían sacrificios, pero era propio que un judío fiel orara a las horas en que la Ley mandaba presentar las ofrendas. Que Jehová enviara a Gabriel mostró que había escuchado su oración con agrado.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 11, párr. 10-12', u:'1101999030'}},
+  // Las 70 semanas (Da 9:24-27)
+  {id:'da9-sem70', g:'semanas', m:'s70', s:'70 semanas',
+   b:'«se han fijado 70 semanas para poner fin a la ofensa, para acabar con el pecado, para hacer expiación por el error, para traer justicia eterna, para confirmar la visión y la profecía»', r:'Da 9:24',
+   tr:[{de:-455, a:36, fecha:'De 455 a.e.c. a 36 e.c.'}],
+   i:{c:'490 años: de 455 a.e.c. a 36 e.c.',
+      t:'Si fueran semanas de siete días, serían solo 490 días, poco más de un año y cuatro meses. Son semanas de años, como traducen algunas versiones: 70 semanas son 490 años, de 455 a.e.c. a 36 e.c. Lo que dice el versículo se cumplió con la muerte del Mesías, su resurrección y la presentación del valor de su sacrificio en el cielo. Y, al cumplirse lo que se había profetizado de él, quedó confirmado que la visión y la profecía venían de Dios.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 11, párr. 14, 15, 25 y 28; Perspicacia para comprender las Escrituras, «Setenta semanas»', u:'1101999030'}},
+  {id:'da9-santo', g:'semanas', m:'otro', s:'Ungir el Santo de los Santos',
+   b:'«para ungir el Santo de los Santos»', r:'Da 9:24',
+   tr:[{de:29, a:29, fecha:'Otoño de 29 e.c.'}],
+   i:{c:'El santuario celestial (29 e.c.)',
+      t:'No es el Santísimo del templo de Jerusalén, sino el santuario celestial, donde Jesús presentó el valor de su sacrificio. Fue ungido cuando Jesús se bautizó, en el otoño del año 29.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 11, párr. 27; Perspicacia para comprender las Escrituras, «Setenta semanas»', u:'1101999030'}},
+  {id:'da9-orden', g:'semanas', m:'s7', s:'La orden de restaurar y reconstruir Jerusalén',
+   b:'«desde el momento en que se emita la orden de restaurar y reconstruir Jerusalén»', r:'Da 9:25',
+   tr:[{de:-455, a:-455, fecha:'Nisán de 455 a.e.c.'}],
+   i:{c:'Artajerjes autoriza a Nehemías (455 a.e.c.)',
+      t:'El decreto de Ciro (537 a.e.c.) era para reconstruir el templo, y la carta que Artajerjes le dio a Esdras en su séptimo año no autorizaba reconstruir la ciudad. La orden fue la que el rey persa Artajerjes le dio a Nehemías en el mes de nisán de su año 20, en 455 a.e.c., para reconstruir Jerusalén y sus murallas (Ne 2:1-8). Ese mismo año, Nehemías llegó a Jerusalén y empezó la obra.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 11, párr. 16-20; Perspicacia para comprender las Escrituras, «Setenta semanas»', u:'1101999030'}},
+  {id:'da9-sem7', g:'semanas', m:'s7', s:'7 semanas: reconstruida en tiempos de angustia',
+   b:'«tienen que pasar 7 semanas» … «Será restaurada y reconstruida, con una plaza y con un foso, pero en tiempos de angustia»', r:'Da 9:25',
+   tr:[{de:-455, a:-406}],
+   i:{c:'49 años: de 455 a 406 a.e.c.',
+      t:'Las primeras 7 semanas son 49 años. En ese tiempo se reconstruyó Jerusalén: para 406 a.e.c., la obra estaba prácticamente terminada. Fueron tiempos de angustia, porque había problemas entre los propios judíos, y los samaritanos y otros pueblos se oponían a la obra.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 11, párr. 21; Perspicacia para comprender las Escrituras, «Setenta semanas»', u:'1101999030'}},
+  {id:'da9-sem62', g:'semanas', m:'s62', s:'62 semanas: hasta que aparezca el Mesías',
+   b:'«hasta que aparezca el Mesías, el Líder, tienen que pasar 7 semanas y también 62 semanas»', r:'Da 9:25',
+   tr:[{de:-406, a:29}],
+   i:{c:'Jesús es ungido en el otoño de 29 e.c.',
+      t:'Las 62 semanas son 434 años más: en total, 69 semanas, o 483 años desde 455 a.e.c., que llegan hasta el año 29. En el otoño de ese año, Jesús se bautizó y Dios lo ungió con espíritu santo, que bajó sobre él como una paloma (Lu 3:21, 22; Jn 1:32-34): así llegó a ser el Mesías, el Ungido, justo cuando terminaban las 69 semanas.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 11, párr. 21 y 22; Perspicacia para comprender las Escrituras, «Setenta semanas»', u:'1101999030'}},
+  {id:'da9-eliminado', g:'semanas', m:'s1', s:'El Mesías será eliminado',
+   b:'«después de las 62 semanas el Mesías será eliminado, sin nada para él»', r:'Da 9:26',
+   tr:[{de:33, a:33, fecha:'Primavera de 33 e.c.'}],
+   i:{c:'Jesús muere en el año 33',
+      t:'A la mitad de la última semana, unos tres años y medio después de su bautismo, el Mesías fue «cortado»: Jesús murió en la Pascua del año 33, en la primavera (Perspicacia da como posible fecha el 1 de abril). El libro sobre Daniel y Perspicacia no explican qué significa «sin nada para él».',
+      f:'Prestemos atención a las profecías de Daniel, cap. 11, párr. 23 y 24; Perspicacia para comprender las Escrituras, «Setenta semanas»', u:'1101999030'}},
+  {id:'da9-destruccion', g:'semanas', m:'hierro', s:'El pueblo de un líder destruirá la ciudad',
+   b:'«El pueblo de un líder que viene destruirá la ciudad y el lugar santo. Y será eliminado por una inundación. Y habrá guerra hasta el fin»', r:'Da 9:26',
+   tr:[{de:66, a:70, fecha:'De 66 a 70 e.c.'}],
+   i:{c:'Roma destruye Jerusalén (70 e.c.)',
+      t:'Como la nación judía rechazó al Mesías, quedó condenada a la desolación. En 66 e.c., las legiones romanas de Cestio Galo rodearon Jerusalén, y en 70 e.c. los ejércitos romanos, al mando de Tito, llegaron como una inundación y destruyeron la ciudad y el templo.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 11, párr. 29 y 30; Perspicacia para comprender las Escrituras, «Setenta semanas»', u:'1101999030'}},
+  {id:'da9-pacto', g:'semanas', m:'s1', s:'El pacto en vigor durante una semana',
+   b:'«Él mantendrá el pacto en vigor para muchos durante una semana»', r:'Da 9:27',
+   tr:[{de:29, a:36, fecha:'Del otoño de 29 al otoño de 36 e.c.'}],
+   i:{c:'La última semana: de 29 a 36 e.c.',
+      t:'Es la última de las 70 semanas. El pacto de la Ley terminó con la muerte de Cristo, en el 33, pero el pacto que Jehová hizo con Abrahán siguió en vigor para los judíos hasta el final de esa semana: hasta el año 36, cuando Pedro le predicó a Cornelio, el primer gentil (no judío) que se hizo cristiano. Según Perspicacia, fue alrededor del otoño de ese año.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 11, párr. 26; Perspicacia para comprender las Escrituras, «Setenta semanas»', u:'1101999030'}},
+  {id:'da9-sacrificio', g:'semanas', m:'s1', s:'Terminan el sacrificio y la ofrenda',
+   b:'«hará que terminen el sacrificio y la ofrenda a la mitad de la semana»', r:'Da 9:27',
+   tr:[{de:33, a:33, fecha:'Primavera de 33 e.c.'}],
+   i:{c:'El sacrificio de Jesús (33 e.c.)',
+      t:'A la mitad de la última semana, en el año 33, Jesús dio su vida y presentó su valor en el cielo: los sacrificios de animales que mandaba la Ley de Moisés ya no eran necesarios. Los judíos siguieron ofreciéndolos en el templo hasta el año 70, pero Dios ya no los aceptaba.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 11, párr. 24; Perspicacia para comprender las Escrituras, «Setenta semanas»', u:'1101999030'}},
+  {id:'da9-repugnantes', g:'semanas', m:'hierro', s:'El ala de cosas repugnantes',
+   b:'«sobre el ala de cosas repugnantes estará el que causa devastación»', r:'Da 9:27',
+   tr:[{de:66, a:70, fecha:'De 66 a 70 e.c.'}],
+   i:{c:'Los ejércitos romanos (66-70 e.c.)',
+      t:'En 66 e.c., los ejércitos romanos rodearon Jerusalén y entraron en ella con sus estandartes, que eran objetos de idolatría: esa era la cosa repugnante. En 70 e.c., los romanos, al mando de Tito, devastaron la ciudad.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 11, párr. 30; Perspicacia para comprender las Escrituras, «Setenta semanas»', u:'1101999030'}},
 ];
 
 /* ===================== LOS DOS REYES (Daniel 11:1–12:1) =====================
