@@ -217,9 +217,20 @@ function identidad(x, quien, esAntes){
   if (x.ded && !x[x.ded.q]) error(`${quien}: la deducción (ded) es de ${x.ded.q}, que no tiene nombre`);
   if (x.t || !esAntes) interpretacion({t:x.t, f:x.f, u:x.u, cambio:x.cambio}, quien, false);
   else if (x.f || x.u) error(`${quien}: tiene fuente pero no texto (t)`);
-  const permitidos = new Set(['norte', 'sur', 'otro', 'de', 'a', 'fut', 'aprox', 'fecha', 'ded', 't', 'f', 'u', 'cambio']);
+  const permitidos = new Set(['norte', 'sur', 'otro', 'de', 'a', 'fut', 'aprox', 'fecha', 'ded', 't', 'f', 'u', 'cambio', 'ln']);
   for (const campo of Object.keys(x)) if (!permitidos.has(campo)) aviso(`${quien}: el campo «${campo}» no se usa`);
-  if (esAntes && (x.ded || x.cambio)) error(`${quien}: lo de 1999 (antes) no lleva ded ni cambio`);
+  if (esAntes && (x.ded || x.cambio || x.ln)) error(`${quien}: lo de 1999 (antes) no lleva ded, cambio ni ln`);
+  // ln: el nombre corto de cada rey en la línea de tiempo (linea.html): un texto o {n, de, a}
+  if (x.ln) for (const [k, v] of Object.entries(x.ln)){
+    if (!['norte', 'sur'].includes(k)) error(`${quien}: ln solo puede tener norte y sur`);
+    else if (!x[k]) error(`${quien}: ln.${k} es el nombre corto de un rey que no tiene nombre`);
+    const n = typeof v === 'string' ? v : v && v.n;
+    if (typeof n !== 'string' || !n.trim()) error(`${quien}: ln.${k} tiene que ser un nombre o {n, de, a}`);
+    if (v && typeof v === 'object'){
+      for (const c of ['de', 'a']) if (c in v && !ANO(v[c])) error(`${quien}: ln.${k}.${c} = ${v[c]} no es un año válido`);
+      if (Object.keys(v).some(c => !['n', 'de', 'a'].includes(c))) error(`${quien}: ln.${k} solo puede tener n, de y a`);
+    }
+  }
 }
 const REYES = new Map();
 let fin = -1;

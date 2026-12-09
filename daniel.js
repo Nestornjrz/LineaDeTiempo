@@ -412,7 +412,11 @@ const DN_CELDAS = [
              ded         opcional: {q:'norte'|'sur', t}: esa identificación es una deducción, y por qué.
              t, f, u     lo que pasó, la publicación y el documento de wol.
              cambio      opcional: lo que se decía antes y desde cuándo se explica como ahora.
-     antes   opcional, si el libro de 1999 lo explicaba de otra manera: los mismos campos (norte, sur,
+             ln          opcional: {norte, sur}, el nombre corto del rey en la capa «Reyes del norte
+                         y del sur» de linea.html, si no basta con norte o sur. Los pasajes seguidos
+                         con el mismo nombre se juntan en una sola barra. Puede ser {n, de, a} para
+                         cambiar también los años de ese rey en la línea de tiempo.
+     antes  opcional, si el libro de 1999 lo explicaba de otra manera: los mismos campos (norte, sur,
              otro, de, a, fut, aprox, fecha, t, f, u). Esas filas llevan 🔄.
      s99     opcional: una explicación que solo da el libro de 1999 (las publicaciones más recientes no
              la dan): {t, f, u}. Se ve en las dos vistas, con la etiqueta «Solo lo explica el libro de 1999».
@@ -501,7 +505,7 @@ const DN_REYES = [
 
   {id:'da11-5', r:'Da 11:5', vs:['11:5', '11:5'],
    b:'«el rey del sur, es decir, uno de sus príncipes, se volverá fuerte. Pero otro se impondrá»',
-   i:{norte:'Seleuco I Nicátor (Siria)', sur:'Tolomeo I (Egipto)', de:-305, a:-281,
+   i:{ln:{norte:'Seleuco I Nicátor', sur:'Tolomeo I'}, norte:'Seleuco I Nicátor (Siria)', sur:'Tolomeo I (Egipto)', de:-305, a:-281,
       t:'De los cuatro reinos, solo dos siguieron teniendo un papel destacado. Tolomeo I, que se proclamó rey en 305 a.e.c., fue el primer rey del sur; Seleuco I Nicátor, rey de Siria, prevaleció sobre él y gobernó con gran poder. Fue asesinado en 281 a.e.c. Los títulos «rey del norte» y «rey del sur» se daban a los gobernantes que estaban al norte y al sur del pueblo de Daniel. Al principio del conflicto, Judá estaba bajo el rey del sur, y lo estuvo hasta 198 a.e.c.',
       f:'Prestemos atención a las profecías de Daniel, cap. 13, párr. 12-17', u:'1101999032'}},
 
@@ -525,7 +529,7 @@ const DN_REYES = [
 
   {id:'da11-13', r:'Da 11:13-19', vs:['11:13', '11:19'],
    b:'«el rey del norte regresará y reunirá a una multitud más grande que la primera»',
-   i:{norte:'Antíoco III (Antíoco el Grande)', sur:'Tolomeo V', de:-201, a:-187, aprox:true,
+   i:{ln:{norte:'Antíoco III'}, norte:'Antíoco III (Antíoco el Grande)', sur:'Tolomeo V', de:-201, a:-187, aprox:true,
       t:'Unos dieciséis años después de Rafia, Antíoco III volvió con un ejército mayor. En 198 a.e.c. tomó Sidón, y Judá («la Tierra Hermosa») pasó del rey del sur al del norte. Presionado por Roma, casó a su hija Cleopatra I con Tolomeo V (193 a.e.c.), pero ella se puso de parte de su esposo. Roma, «un comandante», lo venció (Magnesia, 190 a.e.c.); murió en 187 a.e.c. Le sucedieron Seleuco IV y Antíoco IV; a Tolomeo V, Tolomeo VI. (La fecha de inicio es aproximada: se deduce de «dieciséis años o más» después de Rafia, en 217 a.e.c.)',
       f:'Prestemos atención a las profecías de Daniel, cap. 13, párr. 27-36 y cuadro «Los reyes de Daniel 11:5-19»', u:'1101999032'}},
 
@@ -543,7 +547,7 @@ const DN_REYES = [
 
   {id:'da11-25', r:'Da 11:25, 26', vs:['11:25', '11:26'],
    b:'«el rey del sur se preparará para la guerra con un ejército inmensamente grande y poderoso»',
-   i:{norte:'El Imperio alemán', sur:'Gran Bretaña; en la Primera Guerra Mundial, su alianza con Estados Unidos', de:1871, a:1918,
+   i:{ln:{sur:{n:'Gran Bretaña', a:1914}}, norte:'El Imperio alemán', sur:'Gran Bretaña; en la Primera Guerra Mundial, su alianza con Estados Unidos', de:1871, a:1918,
       t:'En 1871, un año después de que Charles Russell y sus compañeros formaran su grupo de estudio de la Biblia, reapareció el rey del norte: el Imperio alemán, que desafió la supremacía de Gran Bretaña. Para 1870, Gran Bretaña tenía el ejército más poderoso y era el mayor imperio del mundo. En la Primera Guerra Mundial, Gran Bretaña y Estados Unidos formaron una poderosa alianza militar, que reunió «un ejército inmensamente grande y poderoso». Funcionarios de alto rango del imperio («los que comen sus manjares») ayudaron a derrocar la monarquía, y el ejército alemán fue arrasado.',
       f:'La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del fin», párr. 7-10 y nota b', u:'2020400',
       cambio:'El libro de Daniel (1999) aplicaba estos versículos al emperador romano Aureliano (rey del norte) y a la reina Zenobia de Palmira (rey del sur), en el siglo III. Desde La Atalaya de mayo de 2020 (nota b) «ya no parece apropiado» decirlo: entre el siglo II y finales del XIX no hubo rey del norte ni rey del sur.'},
@@ -559,13 +563,13 @@ const DN_REYES = [
 
   {id:'da11-29', r:'Da 11:29, 30a', vs:['11:29', '11:30'],
    b:'«las naves de Kitim irán contra él, y él será humillado»',
-   i:{norte:'El Imperio alemán', sur:'Gran Bretaña y, después, su alianza con Estados Unidos', de:1914, a:1918,
+   i:{ln:{sur:'La alianza de Gran Bretaña y Estados Unidos'}, norte:'El Imperio alemán', sur:'Gran Bretaña y, después, su alianza con Estados Unidos', de:1914, a:1918,
       t:'Alemania decidió luchar contra el rey del sur, pero fue derrotada. Según el libro de Daniel, «las naves de Kitim» fueron sobre todo las de Gran Bretaña, reforzadas después por Estados Unidos, que le declaró la guerra a Alemania en 1917; Alemania admitió su derrota en noviembre de 1918. En esa guerra, tanto el gobierno alemán como el británico persiguieron a los siervos de Dios que se negaron a combatir.',
       f:'La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del fin», párr. 11 y 12; Prestemos atención a las profecías de Daniel, cap. 15, párr. 10-15', u:'2020400'}},
 
   {id:'da11-30b', r:'Da 11:30b, 31a', vs:['11:30', '11:31'],
    b:'«profanarán el santuario, la fortaleza, y quitarán el sacrificio constante»',
-   i:{norte:'Alemania; desde 1933, la Alemania nazi', sur:'La alianza de Gran Bretaña y Estados Unidos', de:1918, a:1945,
+   i:{ln:{norte:'Alemania'}, norte:'Alemania; desde 1933, la Alemania nazi', sur:'La alianza de Gran Bretaña y Estados Unidos', de:1918, a:1945,
       t:'Después de la derrota de 1918 vinieron en Alemania años de inestabilidad y la Gran Depresión, y Hitler fue nombrado canciller en enero de 1933. En la década de 1930 y sobre todo en la Segunda Guerra Mundial, el rey del norte atacó al pueblo de Dios: prohibió la obra y la predicación (eso es quitar «el sacrificio constante»), mató a cientos de siervos de Jehová y envió a miles a campos de concentración. Según el libro de Daniel, los «brazos» son las fuerzas militares con las que el rey del norte combatió al rey del sur. Alemania se rindió el 7 de mayo de 1945.',
       f:'La Atalaya, mayo de 2020, «“El rey del norte” en el tiempo del fin», párr. 13; Prestemos atención a las profecías de Daniel, cap. 15, párr. 16-22', u:'2020400'}},
 
@@ -614,7 +618,7 @@ const DN_REYES = [
 
   {id:'da11-44', r:'Da 11:44, 45', vs:['11:44', '11:45'],
    b:'«lo inquietarán informes desde el este y desde el norte, y saldrá furioso a aniquilar y destruir a muchos»',
-   i:{norte:'Rusia y sus aliados, con las naciones de Gog de Magog', sur:'La alianza de Gran Bretaña y Estados Unidos', de:null, a:null, fut:true,
+   i:{ln:{norte:'Rusia y sus aliados'}, norte:'Rusia y sus aliados, con las naciones de Gog de Magog', sur:'La alianza de Gran Bretaña y Estados Unidos', de:null, a:null, fut:true,
       t:'Futuro. Es posible que describa el ataque final contra el pueblo de Dios: después del estallido de la gran tribulación, los reyes de la tierra formarán una coalición, «Gog de la tierra de Magog». Antes, los siervos de Jehová proclamarán un severo mensaje de condena, como una tormenta de granizo (Ap 16:21): «Es posible que este mensaje severo y el ataque final de los enemigos de Dios sean los mismos acontecimientos que menciona Daniel 11:44, 45». Los «muchos» que el rey del norte quiere destruir parecen ser los siervos de Jehová. El ataque desatará Armagedón: el rey del norte «llegará a su fin», igual que las otras naciones de Gog de Magog. El rey del sur tampoco desaparece a manos del rey del norte: seguirá existiendo hasta Armagedón.',
       f:'La Atalaya, mayo de 2020, «¿Quién es “el rey del norte” hoy en día?», párr. 10 y 13-16', u:'2020401',
       cambio:'El libro de Daniel (1999) decía que el rey del norte de estos versículos estaba «todavía por surgir», que los informes «desde el naciente» podrían ser el acto de Jehová de poner en el corazón de los gobernantes destruir a Babilonia la Grande, y que Gog era Satanás. Desde La Atalaya del 15 de mayo de 2015, Gog es una coalición de naciones, y desde la de mayo de 2020 el rey del norte de estos versículos es el de hoy.'},

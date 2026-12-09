@@ -56,7 +56,11 @@ se marca como tal y no se mezcla con lo bíblico:
     (línea de tiempo, árbol genealógico, Apocalipsis en gráficos, Daniel en gráficos, Nueva luz y juegos).
   - `linea.html`: la línea de tiempo (código de dibujo, filtros y fichas). Tiene un
     modo «Linaje» (`verLinaje`): una persona y sus antepasados con fechas, unidos por
-    conectores (`linea.html#linaje=<id>&l=<pa|ma|pl|su>`).
+    conectores (`linea.html#linaje=<id>&l=<pa|ma|pl|su>`). La capa «Reyes del norte y del sur»
+    sale de `DN_REYES` (`daniel.js`, la explicación actual): una barra por rey (categorías `norte` y
+    `sur`, en dos grupos de carriles), con los años de sus pasajes; los pasajes seguidos con el mismo
+    nombre (o el mismo nombre corto, `ln`) se juntan. Es interpretación: son extrabíblicos y solo se
+    ven con «Fuente: Extrabíblicos» (el botón de la capa la activa).
   - `arbol.html`: el árbol genealógico, centrado en una persona: su línea de
     antepasados, sus hermanos, sus cónyuges y sus hijos (horizontal en la PC,
     vertical en el celular). Las dos páginas se enlazan con `#p=<id>`
@@ -226,7 +230,8 @@ se marca como tal y no se mezcla con lo bíblico:
     (`i`), con una barra en una línea de años comprimida, y entre los pasajes van los periodos sin rey
     (`DN_REYES_HUECOS`). Se puede ver la explicación actual (*La Atalaya* de mayo de 2020) o la del
     libro de 1999 (`antes`, filas con 🔄); lo que solo explica ese libro va en `s99`, y una
-    identificación que se deduce y no lo dicen las publicaciones lleva `ded`.
+    identificación que se deduce y no lo dicen las publicaciones lleva `ded`. `ln` es el nombre corto
+    de cada rey en la capa «Reyes del norte y del sur» de `linea.html`.
     La pestaña «Conexiones» (`DN_HILOS`) junta en «hilos» los textos de Daniel que usan las mismas
     palabras o imágenes que otros de Daniel, de Mateo o de Apocalipsis: una fila por hilo y una
     columna por capítulo (`DN_HILO_COLS`). Cada texto (`c`) lleva una cita literal de la TNM 2019;

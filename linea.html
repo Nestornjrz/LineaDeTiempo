@@ -138,6 +138,7 @@ h1{font-size:18px; margin:0; font-weight:700; letter-spacing:.2px}
 .legend button.capa i.guerra{background-color:var(--c-guerra)}
 .legend button.capa i.pueblo{background-color:var(--c-pueblo)}
 .legend button.capa i.potencia{background-color:var(--c-potencia)}
+.legend button.capa i.reyes{background:linear-gradient(180deg, var(--c-norte) 50%, var(--c-sur) 50%)}
 /* Fila de fuente: muestras de barra bíblica (llena) y extrabíblica (borde punteado) */
 .legend i.biblico{background:var(--muted)}
 .legend i.extra{background:color-mix(in srgb, var(--col, var(--muted)) 28%, transparent); border:1.5px dashed var(--col, var(--muted))}
@@ -165,7 +166,7 @@ body.v .mil-lbl{writing-mode:vertical-rl}
 .legend .subs{display:none; flex-wrap:wrap; gap:4px 14px; padding:1px 12px; border-radius:12px; background:var(--grid)}
 .legend .subs.shown{display:inline-flex}
 header.no-personas .mode.view{display:none}
-.person.guerra .lbl, .person.pueblo .lbl, .person.potencia .lbl{color:var(--text)}
+.person.guerra .lbl, .person.pueblo .lbl, .person.potencia .lbl, .person.norte .lbl, .person.sur .lbl{color:var(--text)}
 /* Botón de capa: casilla que se marca o desmarca, independiente de las categorías */
 .legend button.capa{border:1px dashed var(--line); color:var(--text)}
 .legend button.capa:not(.on){opacity:.6}
@@ -411,6 +412,13 @@ body.v .person.crono .bar::after{
 }
 #card .segs{margin:8px 0; display:grid; gap:5px; font-size:14px}
 #card .segs:empty{display:none}
+/* Reyes del norte y del sur: los pasajes de Daniel 11 */
+#card .dn-pas{margin-top:10px}
+#card .dn-pas p{margin:4px 0 0}
+#card .dn-quien{display:block; color:var(--muted)}
+#card .dn-nota{font-size:.92em; color:var(--muted)}
+#card .dn-fuente{font-size:.88em}
+#card .dn-fuente a{color:var(--accent)}
 /* Pueblos: de quién descienden y quiénes formaron parte; en las personas, a qué pueblo pertenecían */
 #card .miembros{margin:8px 0; font-size:14px}
 #card .miembros:empty{display:none}
@@ -479,7 +487,7 @@ body.v .person.crono .bar::after{
 <!-- Ayuda: oculta de entrada; se despliega con el enlace -->
 <details class="note">
   <summary><span aria-hidden="true">ⓘ </span>Cómo leer la línea de tiempo</summary>
-  <p>Fechas según la cronología bíblica de las publicaciones de los testigos de Jehová (por ejemplo, la creación de Adán en 4026 a.e.c. y el Diluvio en 2370 a.e.c.). Las barras rayadas indican fechas aproximadas. Las profecías cronológicas se muestran arriba, como barras divididas en sus tramos; las guerras llevan el símbolo ⚔. Las potencias mundiales de la profecía bíblica (Egipto, Asiria, Babilonia, Medopersia, Grecia, Roma y la angloamericana) van debajo de las profecías, con sus fechas según las publicaciones y sus gobernantes que nombra la Biblia; Grecia y la angloamericana son extrabíblicas, porque la Biblia anuncia su dominio pero no lo narra. Los pueblos (como los cananeos o los hititas) van debajo de las guerras: cada barra va desde la primera vez que el pueblo aparece en el relato bíblico hasta la última vez que aparece como pueblo de ese tiempo, y su ficha dice de quién descendían y qué personas de la Biblia formaban parte de él. Personas, profecías, potencias, guerras y pueblos son capas que se muestran u ocultan por separado desde «Filtros»; allí también se pueden ocultar las franjas de fondo de los milenios del calendario. Las barras con borde punteado y relleno claro son extrabíblicas: personas y guerras que la Biblia no narra, aunque algunas cumplan profecías bíblicas (por ejemplo, los presidentes de la Watch Tower, la guerra judía contra Roma y las guerras mundiales). De entrada solo se muestra lo bíblico; la fila «Fuente» de «Filtros» muestra u oculta por separado lo bíblico y lo extrabíblico. En la vista «Grupos», cada barra representa una categoría y va desde su primer personaje hasta el último. Algunas categorías se juntan en un grupo principal (Época patriarcal, Reyes, Profetas y Tiempo de Jesús y los apóstoles), que lleva una flecha y una franja de color por subgrupo: al tocarlo se separa en sus subgrupos, y al tocarlo otra vez se vuelven a juntar. En «Filtros», la flecha junto a cada grupo principal muestra sus subgrupos para elegirlos por separado. Los acontecimientos con línea de puntos y etiqueta en cursiva tienen una fecha aproximada que la Biblia no precisa. En los reyes de Judá y de Israel, la barra muestra los años de reinado. En todos los reyes, el icono (✓ bueno, ◐ tibio, ✗ malo; más símbolos, mayor grado) resume lo que la Biblia dice de su conducta. Cuando no se conoce el nacimiento o la muerte, la barra muestra el período en que el personaje aparece en el registro bíblico. Con «Ver su linaje», en la ficha de una persona, la línea de tiempo muestra solo a esa persona y a sus antepasados con fechas, uno debajo de otro y unidos por líneas desde el año en que nace cada hijo; los antepasados sin fechas no tienen barra y se cuentan en la etiqueta del siguiente («+11 generaciones»), con una línea discontinua, que también indica un padre legal o adoptivo. Es la misma línea de antepasados del árbol genealógico; cuando hay más de una (por ejemplo, Jesús: por José o por María), arriba se elige cuál ver.</p>
+  <p>Fechas según la cronología bíblica de las publicaciones de los testigos de Jehová (por ejemplo, la creación de Adán en 4026 a.e.c. y el Diluvio en 2370 a.e.c.). Las barras rayadas indican fechas aproximadas. Las profecías cronológicas se muestran arriba, como barras divididas en sus tramos; las guerras llevan el símbolo ⚔. Las potencias mundiales de la profecía bíblica (Egipto, Asiria, Babilonia, Medopersia, Grecia, Roma y la angloamericana) van debajo de las profecías, con sus fechas según las publicaciones y sus gobernantes que nombra la Biblia; Grecia y la angloamericana son extrabíblicas, porque la Biblia anuncia su dominio pero no lo narra. Debajo de las potencias van el rey del norte (▲) y el rey del sur (▼) de Daniel 11, según la explicación actual de las publicaciones (la de «Daniel en gráficos»): cada barra va desde el primer año hasta el último de los pasajes que le aplican; los pasajes seguidos con el mismo rey van en una sola barra, y los periodos en los que, según las publicaciones, no hubo rey quedan vacíos. Como la Biblia no dice quiénes son, es interpretación y solo se ven con «Fuente: Extrabíblicos». Los pueblos (como los cananeos o los hititas) van debajo de las guerras: cada barra va desde la primera vez que el pueblo aparece en el relato bíblico hasta la última vez que aparece como pueblo de ese tiempo, y su ficha dice de quién descendían y qué personas de la Biblia formaban parte de él. Personas, profecías, potencias, reyes del norte y del sur, guerras y pueblos son capas que se muestran u ocultan por separado desde «Filtros»; allí también se pueden ocultar las franjas de fondo de los milenios del calendario. Las barras con borde punteado y relleno claro son extrabíblicas: personas y guerras que la Biblia no narra, aunque algunas cumplan profecías bíblicas (por ejemplo, los presidentes de la Watch Tower, la guerra judía contra Roma y las guerras mundiales). De entrada solo se muestra lo bíblico; la fila «Fuente» de «Filtros» muestra u oculta por separado lo bíblico y lo extrabíblico. En la vista «Grupos», cada barra representa una categoría y va desde su primer personaje hasta el último. Algunas categorías se juntan en un grupo principal (Época patriarcal, Reyes, Profetas y Tiempo de Jesús y los apóstoles), que lleva una flecha y una franja de color por subgrupo: al tocarlo se separa en sus subgrupos, y al tocarlo otra vez se vuelven a juntar. En «Filtros», la flecha junto a cada grupo principal muestra sus subgrupos para elegirlos por separado. Los acontecimientos con línea de puntos y etiqueta en cursiva tienen una fecha aproximada que la Biblia no precisa. En los reyes de Judá y de Israel, la barra muestra los años de reinado. En todos los reyes, el icono (✓ bueno, ◐ tibio, ✗ malo; más símbolos, mayor grado) resume lo que la Biblia dice de su conducta. Cuando no se conoce el nacimiento o la muerte, la barra muestra el período en que el personaje aparece en el registro bíblico. Con «Ver su linaje», en la ficha de una persona, la línea de tiempo muestra solo a esa persona y a sus antepasados con fechas, uno debajo de otro y unidos por líneas desde el año en que nace cada hijo; los antepasados sin fechas no tienen barra y se cuentan en la etiqueta del siguiente («+11 generaciones»), con una línea discontinua, que también indica un padre legal o adoptivo. Es la misma línea de antepasados del árbol genealógico; cuando hay más de una (por ejemplo, Jesús: por José o por María), arriba se elige cuál ver.</p>
 </details>
 
 <div id="card" role="dialog" aria-live="polite">
@@ -501,6 +509,7 @@ body.v .person.crono .bar::after{
 </div>
 
 <script src="datos.js"></script>
+<script src="daniel.js"></script>
 <script>
 const valTxt = v => v > 0 ? '✓'.repeat(v) : v < 0 ? '✗'.repeat(-v) : '◐';
 const valCls = v => v > 0 ? 'good' : v < 0 ? 'bad' : 'tibio';
@@ -529,11 +538,53 @@ const fmtY = y => y < 0 ? `${-y} a.e.c.` : `${y} e.c.`;
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
+/* ===================== REYES DEL NORTE Y DEL SUR =====================
+   Capa con los reyes de Daniel 11 según la explicación actual de las publicaciones (DN_REYES de
+   daniel.js, campo i). Cada barra es un rey, con los años de sus pasajes; los pasajes seguidos con
+   el mismo rey (o con el mismo nombre corto, ln) van en una sola barra. Los periodos sin rey quedan
+   vacíos. Es interpretación: la Biblia no dice quiénes son, así que son extrabíblicos (x). */
+const HOY = Math.min(new Date().getFullYear(), 2030);
+CATS.norte = {n:'Rey del norte (Daniel 11)', v:'--c-norte', capa:true, x:true};
+CATS.sur = {n:'Rey del sur (Daniel 11)', v:'--c-sur', capa:true, x:true};
+const LADO = {norte:'Rey del norte', sur:'Rey del sur'};
+const enlaceWol = u => /^\d+$/.test(u) ? `https://wol.jw.org/es/wol/d/r4/lp-s/${u}` : u;
+(function reyesNorteSur(){
+  if (typeof DN_REYES === 'undefined') return;
+  for (const lado of ['norte', 'sur']){
+    const barras = [];
+    let b = null;
+    for (const r of DN_REYES){
+      const i = r.i;
+      if (!i[lado]){ b = null; continue; }
+      const v = i.ln && i.ln[lado];
+      const ln = typeof v === 'string' ? {n:v} : v || {};   // nombre corto y, si cambian, los años
+      const nom = ln.n || i[lado];
+      if (!b || b.n !== nom) barras.push(b = {n:nom, pas:[]});
+      b.pas.push({r, de: 'de' in ln ? ln.de : i.de, a: 'a' in ln ? ln.a : i.a});
+    }
+    for (const {n, pas} of barras){
+      const con = pas.filter(x => !x.r.i.fut);   // el futuro (Da 11:44, 45) no tiene años
+      if (!con.length) continue;
+      const s = Math.min(...con.map(x => x.de));
+      const hoy = con[con.length - 1].a === null;
+      const e = hoy ? HOY : Math.max(...con.map(x => x.a).filter(a => a !== null));
+      const aS = con.some(x => x.de === s && x.r.i.aprox);
+      const aE = !hoy && con.some(x => x.a === e && x.r.i.aprox);
+      const refs = pas.map(x => x.r.r.replace(/^Da /, '')).join('; ');
+      PEOPLE.push({id:`dn-${lado}-${pas[0].r.id}`, n, c:lado, k:'dn', x:true, s, e, a:(aS ? 's' : '') + (aE ? 'e' : ''),
+        hoy, dn:pas.map(x => x.r), r:'Daniel ' + refs,
+        d:`${LADO[lado]} en Daniel ${refs}, según la explicación de las publicaciones de los testigos de Jehová.`,
+        dt:`${aS || aE ? 'Unos ' : ''}${T(e) - T(s)} años${hoy ? ', hasta hoy' : ''}`,
+        al:[LADO[lado], ...pas.map(x => x.r.i[lado])].join(' ')});
+    }
+  }
+})();
+
 PEOPLE.forEach((p,i) => {
   p.ix = i;
   p.approx = p.a || '';
   p.key = norm(p.n + ' ' + (p.al||''));
-  if (JUICIO[p.n]) [p.val, p.why] = JUICIO[p.n];
+  if (JUICIO[p.n] && !p.dn) [p.val, p.why] = JUICIO[p.n];
 });
 
 const canvas = document.getElementById('canvas');
@@ -554,11 +605,13 @@ const catFilter = new Set();   // categorías visibles (vacío = todas)
 const picked = new Set();      // ids de los personajes buscados
 let soloMode = false;          // true = mostrar solo los buscados; false = atenuar a los demás
 try { soloMode = localStorage.getItem('modoBusqueda') === 'solo'; } catch (e) {}
-// Capas independientes: personas (con sus grupos y categorías), profecías cronológicas, potencias mundiales, guerras y pueblos
-const LAYERS = {personas:'Personas', crono:'Profecías', potencia:'Potencias', guerra:'Guerras', pueblo:'Pueblos'};
-const isCapa = p => !!CATS[p.c].capa;            // profecías, potencias, guerras o pueblos
-const layerOf = p => isCapa(p) ? p.c : 'personas';
-const layers = {personas:true, crono:true, potencia:true, guerra:true, pueblo:true};
+// Capas independientes: personas (con sus grupos y categorías), profecías cronológicas, potencias
+// mundiales, reyes del norte y del sur, guerras y pueblos
+const LAYERS = {personas:'Personas', crono:'Profecías', potencia:'Potencias', reyes:'Reyes del norte y del sur', guerra:'Guerras', pueblo:'Pueblos'};
+const isCapa = p => !!CATS[p.c].capa;            // profecías, potencias, reyes del norte y del sur, guerras o pueblos
+const CAPA_DE = {norte:'reyes', sur:'reyes'};    // categorías que comparten una capa
+const layerOf = p => isCapa(p) ? CAPA_DE[p.c] || p.c : 'personas';
+const layers = {personas:true, crono:true, potencia:true, reyes:true, guerra:true, pueblo:true};
 try {
   Object.assign(layers, JSON.parse(localStorage.getItem('capas') || '{}'));
   if (localStorage.getItem('profecias') === '0') layers.crono = false;   // preferencia anterior
@@ -575,7 +628,7 @@ const FUENTES_INI = {biblico:true, extra:false};
 const fuentes = {...FUENTES_INI};
 try { Object.assign(fuentes, JSON.parse(localStorage.getItem('fuentes') || '{}')); } catch (e) {}
 const srcOk = p => p.c === 'crono' || fuentes[fuenteOf(p)];
-const catOk = p => srcOk(p) && (isCapa(p) ? layers[p.c] : layers.personas && (!catFilter.size || catFilter.has(p.c)));
+const catOk = p => srcOk(p) && (isCapa(p) ? layers[layerOf(p)] : layers.personas && (!catFilter.size || catFilter.has(p.c)));
 // Modo «Linaje»: solo una persona y sus antepasados con fechas (ver verLinaje). null = desactivado
 let lin = null;
 const visible = p => lin ? lin.ids.has(p.id) : isCapa(p) ? catOk(p)
@@ -706,16 +759,19 @@ function render(){
 
   // --- Asignar carriles (sin que se encimen barras ni nombres) ---
   const byDate = (a,b) => a.s - b.s || a.e - b.e;
-  // Cada capa en sus propios carriles: profecías arriba, después potencias, guerras, pueblos y debajo personas o grupos
-  // En el modo «Linaje» no hay profecías, potencias, guerras ni pueblos, y las personas van en el orden de su línea
+  // Cada capa en sus propios carriles: profecías arriba, después potencias, reyes del norte, reyes del
+  // sur, guerras, pueblos y debajo personas o grupos
+  // En el modo «Linaje» no hay capas, y las personas van en el orden de su línea
   const crono = lin ? [] : PEOPLE.filter(p => p.c === 'crono' && visible(p)).sort(byDate);
   const potencias = lin ? [] : PEOPLE.filter(p => p.c === 'potencia' && visible(p)).sort(byDate);
+  const norte = lin ? [] : PEOPLE.filter(p => p.c === 'norte' && visible(p)).sort(byDate);
+  const sur = lin ? [] : PEOPLE.filter(p => p.c === 'sur' && visible(p)).sort(byDate);
   const wars = lin ? [] : PEOPLE.filter(p => p.c === 'guerra' && visible(p)).sort(byDate);
   const pueblos = lin ? [] : PEOPLE.filter(p => p.c === 'pueblo' && visible(p)).sort(byDate);
   const rest = lin ? lin.filas.map(f => f.p) : !layers.personas ? [] :
     (groupView ? groupItems() : PEOPLE.filter(p => !isCapa(p) && visible(p))).sort(byDate);
   // Lo que se dibuja: cada elemento y, tras un grupo principal abierto, sus subgrupos
-  const items = [...crono, ...potencias, ...wars, ...pueblos, ...rest].flatMap(p => p.kids ? [p, ...p.kids] : [p]);
+  const items = [...crono, ...potencias, ...norte, ...sur, ...wars, ...pueblos, ...rest].flatMap(p => p.kids ? [p, ...p.kids] : [p]);
   const laneEnd = [];
   const GAP = 10;
   const measure = p => {
@@ -752,6 +808,8 @@ function render(){
   };
   pack(crono, 0);
   pack(potencias, laneEnd.length);
+  pack(norte, laneEnd.length);
+  pack(sur, laneEnd.length);
   pack(wars, laneEnd.length);
   pack(pueblos, laneEnd.length);
   if (lin) rest.forEach((p, i) => { measure(p); p.lane = i; laneEnd[i] = p.occ; });   // una fila por generación
@@ -976,7 +1034,7 @@ const barLabel = p => {
     const gap = lin.huecos.get(p.id);
     return nombreBreve(p) + (gap ? ` (+${gap} ${gap === 1 ? 'generación' : 'generaciones'})` : '');
   }
-  return (p.c === 'guerra' ? '⚔ ' : '') + (short ? p.lb : p.label || p.n);
+  return ({guerra:'⚔ ', norte:'▲ ', sur:'▼ '}[p.c] || '') + (short ? p.lb : p.label || p.n);
 };
 // Nombre sin la aclaración entre paréntesis: «Jehoram (Judá)» → «Jehoram»
 const nombreBreve = p => p.lb || p.n.replace(/\s*\(.*\)$/, '');
@@ -991,7 +1049,7 @@ function personEl(p){
   const lbl = b.querySelector('.lbl');
   lbl.textContent = barLabel(p);
   if (p.val !== undefined) lbl.append(valBadge(p.val));
-  if (['guerra', 'pueblo', 'potencia'].includes(p.c)) b.classList.add(p.c);
+  if (['guerra', 'pueblo', 'potencia', 'norte', 'sur'].includes(p.c)) b.classList.add(p.c);
   if (p.k === 'crono'){
     b.classList.add('crono');
     b.style.setProperty('--delay', `${-(p.ix % 4) * 1.3}s`);   // desfase: no destellan todas a la vez
@@ -1079,7 +1137,7 @@ function supEl(S){
 function dateRange(p){
   const s = (p.approx.includes('s') ? 'c. ' : '') + fmtY(p.s);
   if (p.s === p.e) return s;
-  const e = (p.approx.includes('e') ? 'c. ' : '') + fmtY(p.e);
+  const e = p.hoy ? 'hoy' : (p.approx.includes('e') ? 'c. ' : '') + fmtY(p.e);
   return `${s} – ${e}`;
 }
 
@@ -1122,6 +1180,7 @@ function fillMiembros(p){
     return Object.assign(el('span'), {textContent:txt});
   };
   const nombreDe = id => (PEOPLE.find(x => x.id === id) || fam(id)).n || id;
+  if (p.dn) return fillDaniel(box, p);
   if (p.c === 'pueblo' || p.c === 'potencia'){
     if (p.an){
       titulo('Descienden de');
@@ -1149,6 +1208,28 @@ function fillMiembros(p){
     pus.forEach((pu, i) => box.append(...(i ? [', '] : []), enlace(pu.id, pu.n)));
   }
 }
+// Ficha de un rey del norte o del sur: cada pasaje de Daniel 11 con los dos reyes, lo que dicen las
+// publicaciones, si se explicaba de otra manera (cambio) o se deduce (ded), su fuente y un enlace a
+// «Los dos reyes» de «Daniel en gráficos»
+function fillDaniel(box, p){
+  const txt = (tag, t, cls) => Object.assign(el(tag, cls), {textContent:t});
+  for (const r of p.dn){
+    const i = r.i;
+    const sec = el('div', 'dn-pas');
+    const tit = txt('b', r.r.replace(/^Da /, 'Daniel ') + (i.fut ? ' · futuro' : ''));
+    sec.append(tit);
+    const quien = ['norte', 'sur'].filter(l => i[l]).map(l => `${LADO[l]}: ${i[l]}`).join(' · ');
+    sec.append(txt('small', quien, 'dn-quien'));
+    sec.append(txt('p', i.t));
+    if (i.ded && i.ded.q === p.c) sec.append(txt('p', 'Deducción: ' + i.ded.t, 'dn-nota'));
+    if (i.cambio) sec.append(txt('p', '🔄 ' + i.cambio, 'dn-nota'));
+    const f = el('p', 'dn-fuente');
+    f.append('Fuente: ', Object.assign(txt('a', i.f), {href:enlaceWol(String(i.u)), target:'_blank', rel:'noopener'}),
+             ' · ', Object.assign(txt('a', 'Ver en «Daniel en gráficos»'), {href:'daniel.html#r=' + r.id}));
+    sec.append(f);
+    box.append(sec);
+  }
+}
 const card = document.getElementById('card');
 function select(id, scroll){
   selected = id;
@@ -1165,7 +1246,7 @@ function select(id, scroll){
   card.querySelector('.cat').textContent = catLabel(p.c);
   const name = card.querySelector('.name');
   name.textContent = p.n;
-  name.href = card.querySelector('.more').href = jwUrl(p);
+  name.href = card.querySelector('.more').href = p.dn ? enlaceWol(String(p.dn[0].i.u)) : jwUrl(p);
   name.title = `Leer sobre ${p.n} en jw.org`;
   card.querySelector('.dates').textContent = dateRange(p);
   card.querySelector('.dur').textContent = duration(p);
@@ -1183,7 +1264,8 @@ function select(id, scroll){
   // Lo extrabíblico lleva su fuente en la línea "Extrabíblico"; sus textos son los relacionados
   // (por ejemplo, la profecía que cumple), no un relato bíblico del hecho
   const extra = isExtra(p);
-  setOrigen(extra, p.src ? 'Fuente: ' + p.src : 'La Biblia no narra este hecho; se conoce por la historia');
+  setOrigen(extra, p.dn ? 'Es la explicación de las publicaciones: la Biblia no dice quiénes son el rey del norte y el rey del sur'
+                  : p.src ? 'Fuente: ' + p.src : 'La Biblia no narra este hecho; se conoce por la historia');
   card.querySelector('.refs').textContent =
     p.r ? (extra ? 'Textos relacionados: ' : 'Textos: ') + p.r : p.src && !extra ? 'Fuente: ' + p.src : '';
   const tree = card.querySelector('.tree');
@@ -1370,7 +1452,7 @@ function updateSearch(){
         const li = document.createElement('li');
         li.setAttribute('role','option');
         li.innerHTML = '<span></span><small></small>';
-        li.firstChild.textContent = (picked.has(p.ix) ? '✓ ' : '') + p.n;
+        li.firstChild.textContent = (picked.has(p.ix) ? '✓ ' : '') + p.n + (p.dn ? ` (${LADO[p.c].toLowerCase()})` : '');
         li.lastChild.textContent = dateRange(p);
         li.addEventListener('mousedown', e => { e.preventDefault(); choose(i); });
         sugg.append(li);
@@ -1525,9 +1607,14 @@ for (const k in LAYERS){
              crono:'Mostrar u ocultar las profecías cronológicas',
              guerra:'Mostrar u ocultar las guerras',
              potencia:'Mostrar u ocultar las potencias mundiales (Egipto, Asiria, Babilonia, Medopersia, Grecia, Roma y la angloamericana)',
+             reyes:'Mostrar u ocultar el rey del norte (▲) y el rey del sur (▼) de Daniel 11, según la explicación de las publicaciones. Es interpretación: se ven con «Fuente: Extrabíblicos»',
              pueblo:'Mostrar u ocultar los pueblos'}[k];
   b.innerHTML = `<span class="check" aria-hidden="true"></span><i class="${k}"></i>${k === 'guerra' ? '⚔ ' : ''}${LAYERS[k]}`;
-  b.addEventListener('click', () => setLayer(k, !layers[k]));
+  b.addEventListener('click', () => {
+    // Los reyes del norte y del sur son todos extrabíblicos: al mostrarlos se muestra esa fuente
+    if (k === 'reyes' && !capaVisible(k)){ if (!fuentes.extra) setFuente('extra', true); setLayer(k, true); }
+    else setLayer(k, !layers[k]);
+  });
   layerBtns[k] = b;
   layersRow.append(b);
 }
@@ -1557,12 +1644,14 @@ for (const k in FUENTES){
   fuenteRow.append(b);
 }
 layersRow.after(fuenteRow);
+// La capa de los reyes del norte y del sur solo se ve con «Fuente: Extrabíblicos»
+const capaVisible = k => layers[k] && (k !== 'reyes' || fuentes.extra);
 function applyLayerUI(){
   milBtn.classList.toggle('on', showMil);
   milBtn.setAttribute('aria-pressed', showMil);
   for (const k in LAYERS){
-    layerBtns[k].classList.toggle('on', layers[k]);
-    layerBtns[k].setAttribute('aria-pressed', layers[k]);
+    layerBtns[k].classList.toggle('on', capaVisible(k));
+    layerBtns[k].setAttribute('aria-pressed', capaVisible(k));
   }
   for (const k in FUENTES){
     fuenteBtns[k].classList.toggle('on', fuentes[k]);
