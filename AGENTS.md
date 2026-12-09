@@ -58,7 +58,7 @@ se marca como tal y no se mezcla con lo bíblico:
     modo «Linaje» (`verLinaje`): una persona y sus antepasados con fechas, unidos por
     conectores (`linea.html#linaje=<id>&l=<pa|ma|pl|su>`). La capa «Reyes del norte y del sur»
     sale de `DN_REYES` (`daniel.js`, la explicación actual): una barra por rey (categorías `norte` y
-    `sur`, en dos grupos de carriles), con los años de sus pasajes; los pasajes seguidos con el mismo
+    `sur`, una fila cada una: si el nombre no cabe antes de la barra siguiente, se acorta), con los años de sus pasajes; los pasajes seguidos con el mismo
     nombre (o el mismo nombre corto, `ln`) se juntan. Es interpretación: son extrabíblicos y solo se
     ven con «Fuente: Extrabíblicos» (el botón de la capa la activa).
   - `arbol.html`: el árbol genealógico, centrado en una persona: su línea de

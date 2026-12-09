@@ -270,6 +270,7 @@ body.v .evline{border-top-width:1px; height:0}
    No se usan rayas porque ya indican fecha aproximada. */
 .person.extra .bar{background-color:color-mix(in srgb, var(--col) 28%, transparent); border:1.5px dashed var(--col)}
 .person .lbl{position:absolute; font-size:13px; font-weight:600; white-space:nowrap; line-height:1}
+.person .lbl.cut{overflow:hidden; text-overflow:ellipsis}
 body.h .person .lbl{top:0; left:0}
 body.h .person .bar{left:0; top:17px; height:10px}
 body.v .person .lbl{left:14px; top:0; writing-mode:vertical-rl}
@@ -487,7 +488,7 @@ body.v .person.crono .bar::after{
 <!-- Ayuda: oculta de entrada; se despliega con el enlace -->
 <details class="note">
   <summary><span aria-hidden="true">ⓘ </span>Cómo leer la línea de tiempo</summary>
-  <p>Fechas según la cronología bíblica de las publicaciones de los testigos de Jehová (por ejemplo, la creación de Adán en 4026 a.e.c. y el Diluvio en 2370 a.e.c.). Las barras rayadas indican fechas aproximadas. Las profecías cronológicas se muestran arriba, como barras divididas en sus tramos; las guerras llevan el símbolo ⚔. Las potencias mundiales de la profecía bíblica (Egipto, Asiria, Babilonia, Medopersia, Grecia, Roma y la angloamericana) van debajo de las profecías, con sus fechas según las publicaciones y sus gobernantes que nombra la Biblia; Grecia y la angloamericana son extrabíblicas, porque la Biblia anuncia su dominio pero no lo narra. Debajo de las potencias van el rey del norte (▲) y el rey del sur (▼) de Daniel 11, según la explicación actual de las publicaciones (la de «Daniel en gráficos»): cada barra va desde el primer año hasta el último de los pasajes que le aplican; los pasajes seguidos con el mismo rey van en una sola barra, y los periodos en los que, según las publicaciones, no hubo rey quedan vacíos. Como la Biblia no dice quiénes son, es interpretación y solo se ven con «Fuente: Extrabíblicos». Los pueblos (como los cananeos o los hititas) van debajo de las guerras: cada barra va desde la primera vez que el pueblo aparece en el relato bíblico hasta la última vez que aparece como pueblo de ese tiempo, y su ficha dice de quién descendían y qué personas de la Biblia formaban parte de él. Personas, profecías, potencias, reyes del norte y del sur, guerras y pueblos son capas que se muestran u ocultan por separado desde «Filtros»; allí también se pueden ocultar las franjas de fondo de los milenios del calendario. Las barras con borde punteado y relleno claro son extrabíblicas: personas y guerras que la Biblia no narra, aunque algunas cumplan profecías bíblicas (por ejemplo, los presidentes de la Watch Tower, la guerra judía contra Roma y las guerras mundiales). De entrada solo se muestra lo bíblico; la fila «Fuente» de «Filtros» muestra u oculta por separado lo bíblico y lo extrabíblico. En la vista «Grupos», cada barra representa una categoría y va desde su primer personaje hasta el último. Algunas categorías se juntan en un grupo principal (Época patriarcal, Reyes, Profetas y Tiempo de Jesús y los apóstoles), que lleva una flecha y una franja de color por subgrupo: al tocarlo se separa en sus subgrupos, y al tocarlo otra vez se vuelven a juntar. En «Filtros», la flecha junto a cada grupo principal muestra sus subgrupos para elegirlos por separado. Los acontecimientos con línea de puntos y etiqueta en cursiva tienen una fecha aproximada que la Biblia no precisa. En los reyes de Judá y de Israel, la barra muestra los años de reinado. En todos los reyes, el icono (✓ bueno, ◐ tibio, ✗ malo; más símbolos, mayor grado) resume lo que la Biblia dice de su conducta. Cuando no se conoce el nacimiento o la muerte, la barra muestra el período en que el personaje aparece en el registro bíblico. Con «Ver su linaje», en la ficha de una persona, la línea de tiempo muestra solo a esa persona y a sus antepasados con fechas, uno debajo de otro y unidos por líneas desde el año en que nace cada hijo; los antepasados sin fechas no tienen barra y se cuentan en la etiqueta del siguiente («+11 generaciones»), con una línea discontinua, que también indica un padre legal o adoptivo. Es la misma línea de antepasados del árbol genealógico; cuando hay más de una (por ejemplo, Jesús: por José o por María), arriba se elige cuál ver.</p>
+  <p>Fechas según la cronología bíblica de las publicaciones de los testigos de Jehová (por ejemplo, la creación de Adán en 4026 a.e.c. y el Diluvio en 2370 a.e.c.). Las barras rayadas indican fechas aproximadas. Las profecías cronológicas se muestran arriba, como barras divididas en sus tramos; las guerras llevan el símbolo ⚔. Las potencias mundiales de la profecía bíblica (Egipto, Asiria, Babilonia, Medopersia, Grecia, Roma y la angloamericana) van debajo de las profecías, con sus fechas según las publicaciones y sus gobernantes que nombra la Biblia; Grecia y la angloamericana son extrabíblicas, porque la Biblia anuncia su dominio pero no lo narra. Debajo de las potencias van el rey del norte (▲) y el rey del sur (▼) de Daniel 11, según la explicación actual de las publicaciones (la de «Daniel en gráficos»): cada barra va desde el primer año hasta el último de los pasajes que le aplican; los pasajes seguidos con el mismo rey van en una sola barra, y los periodos en los que, según las publicaciones, no hubo rey quedan vacíos. Cada lado va en una sola fila: cuando los reyes están muy juntos en el tiempo (los griegos, con poco zoom), su nombre se acorta o queda solo ▲ o ▼; al acercar se ve entero, y siempre está en su ficha. Como la Biblia no dice quiénes son, es interpretación y solo se ven con «Fuente: Extrabíblicos». Los pueblos (como los cananeos o los hititas) van debajo de las guerras: cada barra va desde la primera vez que el pueblo aparece en el relato bíblico hasta la última vez que aparece como pueblo de ese tiempo, y su ficha dice de quién descendían y qué personas de la Biblia formaban parte de él. Personas, profecías, potencias, reyes del norte y del sur, guerras y pueblos son capas que se muestran u ocultan por separado desde «Filtros»; allí también se pueden ocultar las franjas de fondo de los milenios del calendario. Las barras con borde punteado y relleno claro son extrabíblicas: personas y guerras que la Biblia no narra, aunque algunas cumplan profecías bíblicas (por ejemplo, los presidentes de la Watch Tower, la guerra judía contra Roma y las guerras mundiales). De entrada solo se muestra lo bíblico; la fila «Fuente» de «Filtros» muestra u oculta por separado lo bíblico y lo extrabíblico. En la vista «Grupos», cada barra representa una categoría y va desde su primer personaje hasta el último. Algunas categorías se juntan en un grupo principal (Época patriarcal, Reyes, Profetas y Tiempo de Jesús y los apóstoles), que lleva una flecha y una franja de color por subgrupo: al tocarlo se separa en sus subgrupos, y al tocarlo otra vez se vuelven a juntar. En «Filtros», la flecha junto a cada grupo principal muestra sus subgrupos para elegirlos por separado. Los acontecimientos con línea de puntos y etiqueta en cursiva tienen una fecha aproximada que la Biblia no precisa. En los reyes de Judá y de Israel, la barra muestra los años de reinado. En todos los reyes, el icono (✓ bueno, ◐ tibio, ✗ malo; más símbolos, mayor grado) resume lo que la Biblia dice de su conducta. Cuando no se conoce el nacimiento o la muerte, la barra muestra el período en que el personaje aparece en el registro bíblico. Con «Ver su linaje», en la ficha de una persona, la línea de tiempo muestra solo a esa persona y a sus antepasados con fechas, uno debajo de otro y unidos por líneas desde el año en que nace cada hijo; los antepasados sin fechas no tienen barra y se cuentan en la etiqueta del siguiente («+11 generaciones»), con una línea discontinua, que también indica un padre legal o adoptivo. Es la misma línea de antepasados del árbol genealógico; cuando hay más de una (por ejemplo, Jesús: por José o por María), arriba se elige cuál ver.</p>
 </details>
 
 <div id="card" role="dialog" aria-live="polite">
@@ -807,10 +808,24 @@ function render(){
       });
     }
   };
+  // Los reyes del norte y los del sur, cada lado en una sola fila: sus barras no se enciman, pero sus
+  // nombres no caben cuando están muy juntas en el tiempo (los reyes griegos con poco zoom). El nombre
+  // se corta (p.cut: el espacio hasta la barra siguiente) y el completo queda en la ficha y en el título.
+  const fila = (list, L) => {
+    if (!list.length) return;
+    list.forEach(measure);
+    list.forEach((p, k) => {
+      const room = k + 1 < list.length ? list[k + 1].px - p.px - 6 : Infinity;
+      p.cut = p.lw > room ? Math.max(room, 0) : null;
+      if (p.cut !== null) p.occ = p.px + Math.max(p.len, p.cut);
+      p.lane = L;
+    });
+    laneEnd[L] = list[list.length - 1].occ;
+  };
   pack(crono, 0);
   pack(potencias, laneEnd.length);
-  pack(norte, laneEnd.length);
-  pack(sur, laneEnd.length);
+  fila(norte, laneEnd.length);
+  fila(sur, laneEnd.length);
   pack(wars, laneEnd.length);
   pack(pueblos, laneEnd.length);
   if (lin) rest.forEach((p, i) => { measure(p); p.lane = i; laneEnd[i] = p.occ; });   // una fila por generación
@@ -882,7 +897,8 @@ function render(){
     // Personajes
     for (const p of items){
       const b = p.sup ? supEl(p) : p.people ? groupEl(p) : personEl(p);
-      Object.assign(b.style, {left:p.px+'px', top:(top0 + p.lane*ROW)+'px', width:Math.max(p.len,p.lw)+'px', height:'30px'});
+      Object.assign(b.style, {left:p.px+'px', top:(top0 + p.lane*ROW)+'px', width:Math.max(p.len, p.cut ?? p.lw)+'px', height:'30px'});
+      recortar(b, p, 'maxWidth');
       b.querySelector('.bar').style.width = p.len + 'px';
       canvas.append(b);
     }
@@ -921,7 +937,8 @@ function render(){
 
     for (const p of items){
       const b = p.sup ? supEl(p) : p.people ? groupEl(p) : personEl(p);
-      Object.assign(b.style, {top:p.px+'px', left:(left0 + p.lane*COL)+'px', height:Math.max(p.len,p.lw)+'px', width:'28px'});
+      Object.assign(b.style, {top:p.px+'px', left:(left0 + p.lane*COL)+'px', height:Math.max(p.len, p.cut ?? p.lw)+'px', width:'28px'});
+      recortar(b, p, 'maxHeight');
       b.querySelector('.bar').style.height = p.len + 'px';
       canvas.append(b);
     }
@@ -936,7 +953,7 @@ function render(){
       prevBottom = top + 20;
       const l = evLabel(ev, {top:top+'px'});
       canvas.append(l);
-      const occ = items.filter(p => p.px < top + 20 && p.px + Math.max(p.len, p.lw) > top)
+      const occ = items.filter(p => p.px < top + 20 && p.px + Math.max(p.len, p.cut ?? p.lw) > top)
                        .map(p => [left0 + p.lane*COL - 4, left0 + p.lane*COL + 28 + 4])
                        .sort((a, b) => a[0] - b[0]);
       // Ancho completo y ancho corto (solo la fecha)
@@ -952,6 +969,16 @@ function render(){
     });
   }
   applyFilter();
+}
+
+// Nombre cortado de un rey del norte o del sur que no cabe en su fila (p.cut, ver fila en render): con
+// «…», solo el símbolo (▲ o ▼) o nada, según el espacio
+function recortar(b, p, prop){
+  if (p.cut == null) return;
+  const lbl = b.querySelector('.lbl');
+  if (p.cut < 12) lbl.hidden = true;
+  else if (p.cut < 34) lbl.textContent = barLabel(p).slice(0, 1);
+  else { lbl.classList.add('cut'); lbl.style[prop] = p.cut + 'px'; }
 }
 
 // Conectores del modo «Linaje», en una capa SVG detrás de las barras. ruta(P, C) da el trazo de
