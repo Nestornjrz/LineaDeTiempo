@@ -51,7 +51,7 @@
      ap      opcional: id del símbolo en apocalipsis.js (enlace a «Apocalipsis en gráficos»).
      nl      opcional: id del tema de nueva-luz.js, si no es el de la columna.
 
-   «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS), «CONEXIONES» (DN_HILO_GRUPOS, DN_HILO_COLS y
+   «LA ESTATUA» (DN_ESTATUA), «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS), «CONEXIONES» (DN_HILO_GRUPOS, DN_HILO_COLS y
    DN_HILOS) y el juego de juegos.html (DN_JUEGO) se explican más abajo, sobre sus datos.
 
    Después de cambiar este archivo, ejecuta: node herramientas/validar-daniel.cjs */
@@ -386,6 +386,48 @@ const DN_CELDAS = [
    i:{c:'Jesucristo, el Rey del Reino de Dios',
       t:'El Cordero es Jesucristo. Los 10 cuernos se oponen a él porque quieren conservar su soberanía en vez de aceptar el Reino de Dios. Como no pueden alcanzarlo en el cielo, atacan a sus hermanos ungidos que siguen en la Tierra; pero el Cordero los vencerá, y con él vencerán «los que son llamados, escogidos y fieles», los ungidos, al mantenerse íntegros. Es lo mismo que anuncia Daniel 2:44: el Reino de Dios hará añicos a esos reinos.',
       f:'Apocalipsis... ¡se acerca su magnífica culminación!, cap. 35, párr. 13 y 14', u:'1101988035'}},
+];
+
+/* ===================== LA ESTATUA (Daniel 2) =====================
+   La pestaña «La estatua» de daniel.html: el dibujo de la estatua del sueño de Nabucodonosor, parte
+   por parte, con los símbolos de Daniel 2 de DN_CELDAS (lo que dice el texto, b; lo que explica la
+   propia Biblia, bx, y la explicación de las publicaciones, i). Aquí solo van las fechas, que son
+   interpretación, y la explicación del libro «Prestemos atención a las profecías de Daniel» (1999)
+   donde era distinta. Las fechas son las del cuadro de la pág. 56 de ese libro y las del apéndice B9
+   de la TNM («Las potencias mundiales predichas por Daniel»), las mismas que las potencias de datos.js.
+
+   DN_ESTATUA  las partes, en el orden del texto (de la cabeza a los pies, y la piedra):
+     id      el símbolo de DN_CELDAS ('da2-1'…).
+     tr      los tramos de años de la explicación actual: [{de, a, fut, siempre, aprox, fecha, n}]
+             de, a, aprox y fecha como en DN_REYES; fut: hasta Armagedón (sin fecha); siempre: no
+             termina; n: el nombre del tramo, si hay más de uno.
+     nf      opcional: una nota sobre las fechas.
+     antes   opcional: la explicación del libro de 1999, si era distinta: c (qué representaba), tr
+             (sus tramos), ded (si la fecha se deduce: por qué), t, f, u y nf. */
+
+const DN_ESTATUA = [
+  {id:'da2-1', tr:[{de:-607, a:-539}]},
+  {id:'da2-2', tr:[{de:-539, a:-331}]},
+  {id:'da2-3', tr:[{de:-331, a:-30}]},
+  {id:'da2-4', tr:[{de:-30, a:1914, aprox:'fin', fecha:'Desde 30 a.e.c.'}],
+   nf:'Las publicaciones no dan una fecha de fin para Roma: la séptima potencia mundial salió de ella (el hierro de las piernas llega hasta los pies) y se formó en la Primera Guerra Mundial. Por eso la barra se difumina hasta 1914, como en la línea de tiempo.',
+   antes:{c:'Roma y la potencia angloamericana',
+     tr:[{n:'Roma', de:-30, a:1914, aprox:'fin', fecha:'Roma, desde 30 a.e.c.'},
+         {n:'La potencia angloamericana', de:1763, fut:true, fecha:'la potencia angloamericana, desde 1763'}],
+     nf:'El libro no da una fecha de fin para Roma.',
+     t:'Las piernas de hierro representaban «tanto al Imperio romano como a la potencia mundial binaria angloamericana». Gran Bretaña había sido una provincia del Imperio romano, y para el año 1763 ya era el Imperio británico; en 1776, trece colonias americanas se independizaron y formaron los Estados Unidos. Con el tiempo, la alianza angloamericana llegó a ser la séptima potencia mundial de las profecías bíblicas. El cuadro del libro la pone «desde 1763».',
+     f:'Prestemos atención a las profecías de Daniel, cap. 4, párr. 24, y cuadro de la pág. 56', u:'1101999023'}},
+  {id:'da2-5', tr:[{de:1914, fut:true}],
+   antes:{c:'Todos los gobiernos del tiempo del fin',
+     tr:[{de:1914, fut:true, fecha:'En el tiempo del fin'}],
+     ded:'El libro no da un año para los pies: dice que son los gobiernos del «tiempo del fin». La barra empieza en 1914, cuando empezó el tiempo del fin según las publicaciones.',
+     t:'Los pies y los dedos de hierro mezclado con barro representaban «la manifestación final de la gobernación humana», la que existiría en «el tiempo del fin». Los diez dedos eran todas las potencias y gobiernos que existen a la vez, porque en la Biblia el diez a veces significa lo completo en sentido terrenal. Algunos gobiernos son autoritarios, como el hierro; el barro, «la prole de la humanidad» (Da 2:43), es la gente común, que reclama voz y voto. «Cuando le llegue el fin a la imagen, el mundo estará verdaderamente fragmentado en sentido político.»',
+     f:'Prestemos atención a las profecías de Daniel, cap. 4, párr. 26-28, y cuadro de la pág. 56', u:'1101999023'}},
+  {id:'da2-6', tr:[{de:1914, siempre:true, fecha:'Desde 1914; golpeará la estatua en Armagedón'}],
+   antes:{c:'El Reino de Dios, que acabará con todos los gobiernos',
+     tr:[{de:1914, siempre:true, fecha:'Desde 1914; golpeará la estatua en Armagedón'}],
+     t:'Como ahora, la piedra era el Reino mesiánico de Dios: en octubre de 1914, al terminar «los tiempos señalados de las naciones», se cortó de la «montaña» de la soberanía universal de Jehová. Pero, como los dedos eran todos los gobiernos del tiempo del fin, al golpear los pies la piedra haría pedazos «a todos los reinos que esta representa»: a todos los gobiernos humanos.',
+     f:'Prestemos atención a las profecías de Daniel, cap. 4, párr. 33-35', u:'1101999023'}},
 ];
 
 /* ===================== LOS DOS REYES (Daniel 11:1–12:1) =====================

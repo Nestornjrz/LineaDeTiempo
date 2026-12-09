@@ -210,7 +210,7 @@ se marca como tal y no se mezcla con lo bíblico:
     `cambio` de `apocalipsis.js`, los dos deben decir lo mismo. El borrador con lo que falta confirmar
     está en `notas/nueva-luz-tarjetas.md`. Después de cambiar `nueva-luz.js`, ejecuta
     `node herramientas/validar-nueva-luz.cjs`.
-  - `daniel.html` y `daniel.js`: «Daniel en gráficos». Por ahora tiene el cuadro de
+  - `daniel.html` y `daniel.js`: «Daniel en gráficos». La pestaña «Cuadro» es el cuadro de
     correspondencias: una columna por profecía (`DN_COLUMNAS`: Daniel 2, 7, 8 y 11, y Apocalipsis
     13 y 17) y una fila por gobierno (`DN_FILAS`: las siete potencias mundiales, los reyes del norte
     del tiempo del fin, la ONU y el Reino de Dios). Cada símbolo (`DN_CELDAS`) lleva su nombre con
@@ -224,6 +224,14 @@ se marca como tal y no se mezcla con lo bíblico:
     la de mayo de 2020 para el rey del norte) y el vocabulario de la TNM actual («estatua», «bestia
     salvaje», «macho de las cabras»). Lo que diga de un símbolo de Apocalipsis (`ap`) debe coincidir
     con `apocalipsis.js`, y lo de las potencias, con `datos.js`.
+    La pestaña «La estatua» dibuja la estatua de Daniel 2 (un SVG) con una fila por parte al lado, del
+    mismo alto que la parte (la piedra va debajo): sin «Mostrar lo que no está en la Biblia», lo que
+    dice el texto (`b`) y lo que explica la Biblia (`bx`) de los símbolos de Daniel 2 de `DN_CELDAS`;
+    con esa opción, la potencia y una barra en una línea de años (607 a.e.c. a Armagedón, sin fecha).
+    Las fechas y la explicación del libro de 1999 donde era distinta (piernas, pies y piedra; `antes`)
+    están en `DN_ESTATUA`, y se elige «Ahora (2012) / Antes (1999)», como en «Los dos reyes». Las
+    fechas son las del cuadro de la pág. 56 de ese libro y las del apéndice B9 de la TNM, y deben
+    coincidir con las potencias de `datos.js`.
     La pestaña «Los dos reyes» es Daniel 11:1–12:1 pasaje por pasaje (`DN_REYES`, con el texto de la
     TNM en `DN_DA11`). Sin «Mostrar lo que no está en la Biblia», solo se ve el texto, con «rey del
     norte» y «rey del sur» resaltados. Con esa opción, cada pasaje lleva quién es cada rey y cuándo
