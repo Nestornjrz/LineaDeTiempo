@@ -254,7 +254,8 @@ se marca como tal y no se mezcla con lo bíblico:
     que solo explica el libro de 1999 y no explican las publicaciones más recientes (el santuario
     derribado y las 2.300 tardes y mañanas) va en `s99`, con su fecha: se ve en las dos vistas, marcado
     con 📕. En las fichas de la estatua y de las dos visiones hay enlaces a los símbolos que, según las
-    publicaciones, representan lo mismo en las otras dos (`enlacesMismos`).
+    publicaciones, representan lo mismo en las otras dos (`enlacesMismos`), y con MENÉ y PARSÍN de
+    Daniel 5, que hablan de Babilonia y de Medopersia (`PARED_F`).
     La pestaña «El gran árbol» es Daniel 4 con el mismo código: el sueño (Da 4:10-17) y cómo se cumplió
     en Nabucodonosor (Da 4:28-37), con filas propias en `DN_ARBOL` (el texto, en `DN_DA4`; lo que
     explica Daniel, Da 4:19-27, va en `bx`) y, arriba, los siete tiempos en cuadros. Con «Mostrar lo
