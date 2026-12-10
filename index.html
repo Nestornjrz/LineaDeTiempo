@@ -106,7 +106,7 @@ footer a{color:inherit; text-underline-offset:2px}
 <body>
 <main>
   <div class="top">
-    <img src="icons/icon.svg" alt="">
+    <img src="icons/icon.svg" alt="" id="logo">
     <h1>Personajes de la Biblia</h1>
     <p>Elige cómo quieres explorarlos.</p>
     <div class="acciones">
@@ -114,11 +114,11 @@ footer a{color:inherit; text-underline-offset:2px}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
         Instalar la aplicación
       </button>
-      <a id="whatsapp" class="btn wa" target="_blank" rel="noopener" title="Enviar el enlace de la aplicación por WhatsApp">
+      <a id="whatsapp" class="btn wa" hidden target="_blank" rel="noopener" title="Enviar el enlace de la aplicación por WhatsApp">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
         Compartir por WhatsApp
       </a>
-      <button id="share" class="btn" title="Compartir el enlace de la aplicación">
+      <button id="share" class="btn" hidden title="Compartir el enlace de la aplicación">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
         <span>Compartir</span>
       </button>
@@ -321,6 +321,33 @@ shareBtn.addEventListener('click', async () => {
   } catch {
     prompt('Copia este enlace:', URL_APP);
   }
+});
+
+/* Los botones de compartir están ocultos. Se muestran (y se vuelven a ocultar) tocando 5 veces seguidas el
+   icono de arriba o escribiendo «compartir» con el teclado. La elección se recuerda en este dispositivo
+   (localStorage «verCompartir»). */
+const botonesCompartir = [document.getElementById('whatsapp'), shareBtn];
+const mostrarCompartir = ver => botonesCompartir.forEach(b => { b.hidden = !ver; });
+mostrarCompartir(localStorage.getItem('verCompartir') === '1');
+function alternarCompartir(){
+  const ver = botonesCompartir[0].hidden;
+  mostrarCompartir(ver);
+  try { localStorage.setItem('verCompartir', ver ? '1' : '0'); } catch {}
+  avisar(ver ? 'Botones de compartir visibles.' : 'Botones de compartir ocultos.');
+}
+let toques = 0, ultimoToque = 0;
+document.getElementById('logo').addEventListener('click', () => {
+  const ahora = Date.now();
+  toques = ahora - ultimoToque < 600 ? toques + 1 : 1;
+  ultimoToque = ahora;
+  if (toques === 5){ toques = 0; alternarCompartir(); }
+});
+const CLAVE = 'compartir';
+let tecleado = '';
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.altKey || e.metaKey || e.key.length !== 1) return;
+  tecleado = (tecleado + e.key.toLowerCase()).slice(-CLAVE.length);
+  if (tecleado === CLAVE){ tecleado = ''; alternarCompartir(); }
 });
 </script>
 </body>

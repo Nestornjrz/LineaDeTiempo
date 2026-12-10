@@ -54,6 +54,9 @@ se marca como tal y no se mezcla con lo bíblico:
 - Es una PWA sin compilación (HTML, CSS y JavaScript sueltos):
   - `index.html`: portada, el menú de inicio con las secciones de la app
     (línea de tiempo, árbol genealógico, Apocalipsis en gráficos, Daniel en gráficos, Nueva luz y juegos).
+    Los botones de compartir (WhatsApp y «Compartir» / «Copiar el enlace») están ocultos: se muestran y
+    se vuelven a ocultar tocando 5 veces seguidas el icono de la portada o escribiendo «compartir» con el
+    teclado (se recuerda en `localStorage` «verCompartir»).
   - `linea.html`: la línea de tiempo (código de dibujo, filtros y fichas). Tiene un
     modo «Linaje» (`verLinaje`): una persona y sus antepasados con fechas, unidos por
     conectores (`linea.html#linaje=<id>&l=<pa|ma|pl|su>`). La capa «Reyes del norte y del sur»
