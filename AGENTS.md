@@ -323,6 +323,9 @@ se marca como tal y no se mezcla con lo bíblico:
     No se carga en `localhost` ni al abrir los archivos directamente.
     `medir(nombre, datos)` envía un evento: los juegos (`juegos.html` y `viaje.html`) envían
     `juego_inicio` y `juego_fin` con `juego`, `nivel` y, al terminar, `puntos`.
+- Todas las páginas llevan `<meta name="robots" content="noindex, nofollow">` para que no salgan en los
+  buscadores; si añades una página, ponla también. `robots.txt` dice lo mismo, pero en GitHub Pages no
+  está en la raíz del dominio y los buscadores no lo leen.
 - `sw.js` es el service worker; si cambias iconos o el manifiesto, o añades
   archivos a `ASSETS`, sube la versión de `CACHE`.
 - La interfaz, los comentarios y los mensajes de commit van en español.

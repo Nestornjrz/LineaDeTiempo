@@ -1,0 +1,7 @@
+# Que los buscadores no recorran la aplicación.
+# Ojo: en GitHub Pages este archivo queda en /LineaDeTiempo/robots.txt, y los buscadores solo leen el
+# robots.txt de la raíz del dominio (nestornjrz.github.io/robots.txt). Lo que de verdad evita que las
+# páginas salgan en los buscadores es la etiqueta <meta name="robots" content="noindex, nofollow"> que
+# llevan todas las páginas.
+User-agent: *
+Disallow: /
