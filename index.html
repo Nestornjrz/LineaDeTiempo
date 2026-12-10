@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-sin-recarga>
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <script src="analitica.js"></script>
+<script src="oculto.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personajes de la Biblia</title>
 <meta name="description" content="Personajes y acontecimientos bíblicos en una línea de tiempo y en un árbol genealógico, y juegos para aprender.">
@@ -107,7 +108,7 @@ footer a{color:inherit; text-underline-offset:2px}
 <body>
 <main>
   <div class="top">
-    <img src="icons/icon.svg" alt="" id="logo">
+    <img src="icons/icon.svg" alt="" data-ver-todo>
     <h1>Personajes de la Biblia</h1>
     <p>Elige cómo quieres explorarlos.</p>
     <div class="acciones">
@@ -115,11 +116,11 @@ footer a{color:inherit; text-underline-offset:2px}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
         Instalar la aplicación
       </button>
-      <a id="whatsapp" class="btn wa" hidden target="_blank" rel="noopener" title="Enviar el enlace de la aplicación por WhatsApp">
+      <a id="whatsapp" class="btn wa solo-privado" target="_blank" rel="noopener" title="Enviar el enlace de la aplicación por WhatsApp">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
         Compartir por WhatsApp
       </a>
-      <button id="share" class="btn" hidden title="Compartir el enlace de la aplicación">
+      <button id="share" class="btn solo-privado" title="Compartir el enlace de la aplicación">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
         <span>Compartir</span>
       </button>
@@ -168,7 +169,7 @@ footer a{color:inherit; text-underline-offset:2px}
       </div>
     </a>
 
-    <a class="option" href="apocalipsis.html">
+    <a class="option solo-privado" href="apocalipsis.html">
       <div class="pic" aria-hidden="true">
         <svg viewBox="0 0 240 104">
           <rect class="f-prof"   x="8"  y="8"  width="150" height="22" rx="5"/>
@@ -190,7 +191,7 @@ footer a{color:inherit; text-underline-offset:2px}
       </div>
     </a>
 
-    <a class="option" href="daniel.html">
+    <a class="option solo-privado" href="daniel.html">
       <div class="pic" aria-hidden="true">
         <svg viewBox="0 0 240 104">
           <circle class="dn-oro" cx="40" cy="14" r="9"/>
@@ -221,7 +222,7 @@ footer a{color:inherit; text-underline-offset:2px}
       </div>
     </a>
 
-    <a class="option" href="nueva-luz.html">
+    <a class="option solo-privado" href="nueva-luz.html">
       <div class="pic" aria-hidden="true">
         <svg viewBox="0 0 240 104">
           <line class="tk" x1="60" y1="6" x2="60" y2="98"/><line class="tk" x1="120" y1="6" x2="120" y2="98"/><line class="tk" x1="180" y1="6" x2="180" y2="98"/>
@@ -252,7 +253,7 @@ footer a{color:inherit; text-underline-offset:2px}
       </div>
       <div class="txt">
         <h2>Juegos</h2>
-        <p>¿Quién vino primero? ¿Qué parentesco tienen? ¿Quién soy? ¿De qué pueblo era? Una sopa de letras con pistas, una rueda de nombres para llenar un crucigrama, personajes contados con emojis, un viaje por la línea de tiempo saltando sobre las vidas de los personajes, una carrera con los reyes y juegos con Apocalipsis (también para aprender inglés: vocabulario y dictado) y con Daniel. Con niveles para todos.</p>
+        <p>¿Quién vino primero? ¿Qué parentesco tienen? ¿Quién soy? ¿De qué pueblo era? Una sopa de letras con pistas, una rueda de nombres para llenar un crucigrama, personajes contados con emojis, un viaje por la línea de tiempo saltando sobre las vidas de los personajes, una carrera con los reyes<span class="solo-privado"> y juegos con Apocalipsis (también para aprender inglés: vocabulario y dictado) y con Daniel</span>. Con niveles para todos.</p>
         <span class="go">Jugar →</span>
       </div>
     </a>
@@ -324,32 +325,9 @@ shareBtn.addEventListener('click', async () => {
   }
 });
 
-/* Los botones de compartir están ocultos. Se muestran (y se vuelven a ocultar) tocando 5 veces seguidas el
-   icono de arriba o escribiendo «compartir» con el teclado. La elección se recuerda en este dispositivo
-   (localStorage «verCompartir»). */
-const botonesCompartir = [document.getElementById('whatsapp'), shareBtn];
-const mostrarCompartir = ver => botonesCompartir.forEach(b => { b.hidden = !ver; });
-mostrarCompartir(localStorage.getItem('verCompartir') === '1');
-function alternarCompartir(){
-  const ver = botonesCompartir[0].hidden;
-  mostrarCompartir(ver);
-  try { localStorage.setItem('verCompartir', ver ? '1' : '0'); } catch {}
-  avisar(ver ? 'Botones de compartir visibles.' : 'Botones de compartir ocultos.');
-}
-let toques = 0, ultimoToque = 0;
-document.getElementById('logo').addEventListener('click', () => {
-  const ahora = Date.now();
-  toques = ahora - ultimoToque < 600 ? toques + 1 : 1;
-  ultimoToque = ahora;
-  if (toques === 5){ toques = 0; alternarCompartir(); }
-});
-const CLAVE = 'compartir';
-let tecleado = '';
-addEventListener('keydown', e => {
-  if (e.ctrlKey || e.altKey || e.metaKey || e.key.length !== 1) return;
-  tecleado = (tecleado + e.key.toLowerCase()).slice(-CLAVE.length);
-  if (tecleado === CLAVE){ tecleado = ''; alternarCompartir(); }
-});
+/* Los botones de compartir y las secciones ocultas se muestran con 5 toques en el icono o escribiendo
+   «compartir» (oculto.js); aquí solo se avisa del cambio */
+document.addEventListener('vertodo', e => avisar(e.detail ? 'Todo visible.' : 'Secciones ocultas.'));
 </script>
 </body>
 </html>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <script src="analitica.js"></script>
+<script src="oculto.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juegos · Personajes de la Biblia</title>
 <meta name="description" content="Juegos con los personajes de la Biblia y con Apocalipsis: ordénalos en el tiempo, une cada uno con su parentesco o con su pueblo, búscalos en una sopa de letras, forma sus nombres con una rueda de letras, adivínalos por sus emojis, descubre qué representan los símbolos de Daniel y Apocalipsis y practica inglés con el vocabulario y el dictado de Apocalipsis.">
@@ -380,7 +381,7 @@ a.juego-op{text-decoration:none}
 <main>
   <!-- Menú: nivel y juego -->
   <section id="menu">
-    <p class="intro">Las preguntas salen de los datos de la línea de tiempo, del árbol genealógico, de «Apocalipsis en gráficos» y de «Daniel en gráficos». Al responder verás la explicación, con los textos bíblicos.</p>
+    <p class="intro">Las preguntas salen de los datos de la línea de tiempo<span class="solo-publico"> y</span><span class="solo-privado">,</span> del árbol genealógico<span class="solo-privado">, de «Apocalipsis en gráficos» y de «Daniel en gráficos»</span>. Al responder verás la explicación, con los textos bíblicos.</p>
     <div class="niveles" id="niveles" role="group" aria-label="Nivel"></div>
     <p class="nivel-desc" id="nivelDesc"></p>
     <div class="juegos">
@@ -439,8 +440,8 @@ a.juego-op{text-decoration:none}
         <span class="rec">Corre y salta · 37 reyes</span>
       </a>
     </div>
-    <h2 class="grupo">Con Apocalipsis</h2>
-    <div class="juegos">
+    <h2 class="grupo solo-privado">Con Apocalipsis</h2>
+    <div class="juegos solo-privado">
       <button class="juego-op" data-juego="apOrden">
         <span class="ico" aria-hidden="true">📜</span>
         <h2>Ordena el Apocalipsis</h2>
@@ -466,10 +467,10 @@ a.juego-op{text-decoration:none}
         <span class="rec"></span>
       </button>
     </div>
-    <p class="voc-cap"><label for="vocabCap">Capítulo (vocabulario y dictado)</label> <select id="vocabCap"></select>
+    <p class="voc-cap solo-privado"><label for="vocabCap">Capítulo (vocabulario y dictado)</label> <select id="vocabCap"></select>
       <label for="dictadoIdi">Dictado en</label> <select id="dictadoIdi"></select></p>
-    <h2 class="grupo">Con Daniel</h2>
-    <div class="juegos">
+    <h2 class="grupo solo-privado">Con Daniel</h2>
+    <div class="juegos solo-privado">
       <button class="juego-op" data-juego="dnOrden">
         <span class="ico" aria-hidden="true">🐏</span>
         <h2>Ordena las profecías de Daniel</h2>
@@ -2839,7 +2840,7 @@ pintarMenu();
 // Desde la pestaña «Escuchar» de apocalipsis.html: juegos.html#vocab=3 o juegos.html#dictado=3
 (function desdeEscuchar(){
   const m = location.hash.match(/^#(vocab|dictado)=(\d+)$/);
-  if (!m || !VOCAB_AP[+m[2]] || (m[1] === 'dictado' && !DIC_AUDIO[+m[2]])) return;
+  if (!VER_TODO || !m || !VOCAB_AP[+m[2]] || (m[1] === 'dictado' && !DIC_AUDIO[+m[2]])) return;
   vocabCap = +m[2]; guardar('vocabCap', vocabCap); $('vocabCap').value = vocabCap;
   history.replaceState(null, '', location.pathname + location.search);
   empezar(m[1]);

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <script src="analitica.js"></script>
+<script src="oculto.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Línea de tiempo bíblica</title>
 <meta name="description" content="Personajes y acontecimientos bíblicos en una línea de tiempo interactiva.">
@@ -551,7 +552,7 @@ CATS.sur = {n:'Rey del sur (Daniel 11)', v:'--c-sur', capa:true, x:true};
 const LADO = {norte:'Rey del norte', sur:'Rey del sur'};
 const enlaceWol = u => /^\d+$/.test(u) ? `https://wol.jw.org/es/wol/d/r4/lp-s/${u}` : u;
 (function reyesNorteSur(){
-  if (typeof DN_REYES === 'undefined') return;
+  if (typeof DN_REYES === 'undefined' || !VER_TODO) return;
   for (const lado of ['norte', 'sur']){
     const barras = [];
     let b = null;
@@ -611,6 +612,7 @@ try { soloMode = localStorage.getItem('modoBusqueda') === 'solo'; } catch (e) {}
 // Capas independientes: personas (con sus grupos y categorías), profecías cronológicas, potencias
 // mundiales, reyes del norte y del sur, guerras y pueblos
 const LAYERS = {personas:'Personas', crono:'Profecías', potencia:'Potencias', reyes:'Reyes del norte y del sur', guerra:'Guerras', pueblo:'Pueblos'};
+if (!VER_TODO) delete LAYERS.reyes;   // la capa de los reyes sale de «Daniel en gráficos», que está oculta (oculto.js)
 const isCapa = p => !!CATS[p.c].capa;            // profecías, potencias, reyes del norte y del sur, guerras o pueblos
 const CAPA_DE = {norte:'reyes', sur:'reyes'};    // categorías que comparten una capa
 const layerOf = p => isCapa(p) ? CAPA_DE[p.c] || p.c : 'personas';

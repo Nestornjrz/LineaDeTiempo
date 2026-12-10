@@ -23,6 +23,15 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
+/* Lo oculto (oculto.js): sin html.ver-todo no se ve lo .solo-privado, y con ella no se ve lo .solo-publico.
+   Las secciones ocultas (html[data-oculta]) muestran solo el aviso */
+html:not(.ver-todo) .solo-privado, html.ver-todo .solo-publico{display:none !important}
+html[data-oculta]:not(.ver-todo) body > :not(.aviso-oculto){display:none !important}
+.aviso-oculto{max-width:420px; margin:18vh auto 0; padding:0 20px; text-align:center}
+.aviso-oculto img{width:72px; height:72px}
+.aviso-oculto h1{margin:14px 0 6px; font-size:22px}
+.aviso-oculto p{color:var(--muted)}
+.aviso-oculto a{color:var(--accent)}
 body{
   background:var(--bg); color:var(--text);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
