@@ -19,7 +19,7 @@ const fs = require('fs');
 const path = require('path');
 
 const leer = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_ESTATUA, DN_DA7, DN_BESTIAS, DN_DA8, DN_CARNERO, DN_DA9, DN_SEMANAS, DN_DA4, DN_ARBOL, DN_DA12, DN_FIN, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO} = new Function(leer('daniel.js') + '\nreturn {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_ESTATUA, DN_DA7, DN_BESTIAS, DN_DA8, DN_CARNERO, DN_DA9, DN_SEMANAS, DN_DA4, DN_ARBOL, DN_DA12, DN_FIN, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO: typeof DN_JUEGO === "undefined" ? [] : DN_JUEGO};')();
+const {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_ESTATUA, DN_DA7, DN_BESTIAS, DN_DA8, DN_CARNERO, DN_DA9, DN_SEMANAS, DN_DA4, DN_ARBOL, DN_DA5, DN_PARED, DN_DA12, DN_FIN, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO} = new Function(leer('daniel.js') + '\nreturn {DN_LIBROS, DN_COLUMNAS, DN_FILAS, DN_CELDAS, DN_ESTATUA, DN_DA7, DN_BESTIAS, DN_DA8, DN_CARNERO, DN_DA9, DN_SEMANAS, DN_DA4, DN_ARBOL, DN_DA5, DN_PARED, DN_DA12, DN_FIN, DN_DA11, DN_REYES, DN_REYES_HUECOS, DN_HILO_GRUPOS, DN_HILO_COLS, DN_HILOS, DN_JUEGO: typeof DN_JUEGO === "undefined" ? [] : DN_JUEGO};')();
 const {PEOPLE} = new Function(leer('datos.js') + '\nreturn {PEOPLE};')();
 const AP = new Function(leer('apocalipsis.js') + '\nreturn {LIBROS, SIMBOLOS, AP_CAPS, CONEXIONES};')();
 const {REFERENCIAS_TNM} = new Function(leer('referencias-tnm.js') + '\nreturn {REFERENCIAS_TNM};')();
@@ -496,6 +496,19 @@ function validarVision(nombre, TEXTO, cap, filas, col, grupos){
 validarVision('DN_BESTIAS', DN_DA7, 7, DN_BESTIAS, 'da7', ['mar', 'juicio']);
 validarVision('DN_CARNERO', DN_DA8, 8, DN_CARNERO, 'da8', ['vision', 'tiempo']);
 validarVision('DN_ARBOL', DN_DA4, 4, DN_ARBOL, 'da4', ['sueno', 'cumple']);
+validarVision('DN_PARED', DN_DA5, 5, DN_PARED, 'da5', ['banquete', 'daniel', 'noche']);
+// Las fechas de Daniel 5, como las de la línea de tiempo (datos.js)
+{
+  const como = (id, pid, q) => {
+    const e = DN_PARED.find(x => x.id === id), p = PEOPLE.find(x => x.id === pid), t = e && e.tr && e.tr[0];
+    if (!e || !p) return error(`DN_PARED: falta ${e ? pid + ' en datos.js' : id}`);
+    if (!t || t.de !== p.s || t.a !== p.e) error(`DN_PARED ${id}: ${q} tiene que ir de ${p.s} a ${p.e}, como ${pid} en datos.js`);
+  };
+  como('da5-nabucodonosor', 'nabucodonosor', 'el reinado de Nabucodonosor');
+  como('da5-mene', 'potencia-babilonia', 'Babilonia');
+  como('da5-peres', 'potencia-medopersia', 'Medopersia');
+  for (const id of ['da5-banquete', 'da5-muerte', 'da5-dario']) como(id, 'caida-babilonia', 'la caída de Babilonia');
+}
 validarVision('DN_SEMANAS', DN_DA9, 9, DN_SEMANAS, 'da9', ['oracion', 'semanas']);
 validarVision('DN_FIN', DN_DA12, 12, DN_FIN, 'da12', ['fin', 'dias']);
 // Las fechas de Daniel 9, como las de la línea de tiempo (datos.js)
@@ -543,5 +556,5 @@ DN_JUEGO.forEach((j, k) => {
 
 for (const a of avisos) console.log('Aviso: ' + a);
 for (const e of errores) console.log('ERROR: ' + e);
-console.log(`\n${DN_COLUMNAS.length} columnas, ${DN_FILAS.length} filas, ${DN_CELDAS.length} símbolos, ${DN_ESTATUA.length} partes de la estatua, ${DN_ARBOL.length} filas de Daniel 4, ${DN_BESTIAS.length} de Daniel 7, ${DN_CARNERO.length} de Daniel 8, ${DN_SEMANAS.length} de Daniel 9, ${DN_FIN.length} de Daniel 12, ${DN_REYES.length} pasajes de Daniel 11, ${DN_REYES_HUECOS.length} periodos sin rey, ${DN_HILOS.length} conexiones y ${DN_JUEGO.length} frases del juego. ${errores.length} errores, ${avisos.length} avisos.`);
+console.log(`\n${DN_COLUMNAS.length} columnas, ${DN_FILAS.length} filas, ${DN_CELDAS.length} símbolos, ${DN_ESTATUA.length} partes de la estatua, ${DN_ARBOL.length} filas de Daniel 4, ${DN_PARED.length} de Daniel 5, ${DN_BESTIAS.length} de Daniel 7, ${DN_CARNERO.length} de Daniel 8, ${DN_SEMANAS.length} de Daniel 9, ${DN_FIN.length} de Daniel 12, ${DN_REYES.length} pasajes de Daniel 11, ${DN_REYES_HUECOS.length} periodos sin rey, ${DN_HILOS.length} conexiones y ${DN_JUEGO.length} frases del juego. ${errores.length} errores, ${avisos.length} avisos.`);
 process.exit(errores.length ? 1 : 0);

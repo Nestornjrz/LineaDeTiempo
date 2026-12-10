@@ -232,6 +232,14 @@ se marca como tal y no se mezcla con lo bíblico:
     están en `DN_ESTATUA`, y se elige «Ahora (2012) / Antes (1999)», como en «Los dos reyes». Las
     fechas son las del cuadro de la pág. 56 de ese libro y las del apéndice B9 de la TNM, y deben
     coincidir con las potencias de `datos.js`.
+    La pestaña «La escritura en la pared» es Daniel 5 con el mismo código, aunque no es una visión: el
+    banquete de Belsasar (Da 5:1-9), Daniel lee la escritura (Da 5:10-28) y esa misma noche (Da 5:29-31),
+    con filas propias en `DN_PARED` (el texto, en `DN_DA5`; lo que explica Daniel de cada palabra, Da
+    5:26-28, va en `bx`) y, arriba, las cuatro palabras de la pared (con la opción, su significado literal
+    y los juegos de palabras). Tiene su propia línea de años (`EJE_N`, de 630 a.e.c. a Medopersia,
+    comprimida después de 530) y no tiene «Ahora / Antes». Fuentes: el libro de 1999 (cap. 7) y
+    *Perspicacia* («Belsasar», «Mené» y «Darío»). Las fechas tienen que coincidir con 'nabucodonosor',
+    'caida-babilonia', 'potencia-babilonia' y 'potencia-medopersia' de `datos.js` (el validador lo comprueba).
     La pestaña «Las bestias» es Daniel 7 en el orden del texto, con una silueta en SVG por fila
     (no se dibuja a Jehová: en el juicio solo va el trono): lo que sale del mar (Da 7:2-8) y el
     juicio (Da 7:9-14, 18-27). Las filas son los símbolos de Daniel 7 de `DN_CELDAS` y otras propias

@@ -51,14 +51,14 @@
      ap      opcional: id del símbolo en apocalipsis.js (enlace a «Apocalipsis en gráficos»).
      nl      opcional: id del tema de nueva-luz.js, si no es el de la columna.
 
-   «LA ESTATUA» (DN_ESTATUA), «EL GRAN ÁRBOL» (DN_DA4 y DN_ARBOL), «LAS BESTIAS» (DN_DA7 y DN_BESTIAS), «EL CARNERO Y EL MACHO» (DN_DA8
+   «LA ESTATUA» (DN_ESTATUA), «EL GRAN ÁRBOL» (DN_DA4 y DN_ARBOL), «LA ESCRITURA EN LA PARED» (DN_DA5 y DN_PARED), «LAS BESTIAS» (DN_DA7 y DN_BESTIAS), «EL CARNERO Y EL MACHO» (DN_DA8
    y DN_CARNERO), «LAS 70 SEMANAS» (DN_DA9 y DN_SEMANAS), «EL TIEMPO DEL FIN» (DN_DA12 y DN_FIN), «LOS DOS REYES» (DN_DA11, DN_REYES y DN_REYES_HUECOS), «CONEXIONES» (DN_HILO_GRUPOS, DN_HILO_COLS y
    DN_HILOS) y el juego de juegos.html (DN_JUEGO) se explican más abajo, sobre sus datos.
 
    Después de cambiar este archivo, ejecuta: node herramientas/validar-daniel.cjs */
 
 const DN_LIBROS = {
-  'Nú':[4, 'Números'], '2Cr':[14, '2 Crónicas'], 'Ne':[16, 'Nehemías'], 'Sl':[19, 'Salmos'], 'Is':[23, 'Isaías'], 'Eze':[26, 'Ezequiel'], 'Da':[27, 'Daniel'], 'Job':[18, 'Job'], 'Mt':[40, 'Mateo'],
+  'Nú':[4, 'Números'], '2Cr':[14, '2 Crónicas'], 'Ne':[16, 'Nehemías'], 'Sl':[19, 'Salmos'], 'Is':[23, 'Isaías'], 'Jer':[24, 'Jeremías'], 'Eze':[26, 'Ezequiel'], 'Da':[27, 'Daniel'], 'Job':[18, 'Job'], 'Mt':[40, 'Mateo'],
   'Lu':[42, 'Lucas'], 'Jn':[43, 'Juan'], 'Heb':[58, 'Hebreos'], 'Ap':[66, 'Apocalipsis'],
 };
 
@@ -540,6 +540,140 @@ const DN_ARBOL = [
    i:{c:'En el cumplimiento mayor, 1914',
       t:'Cuando pasaron los siete años, Nabucodonosor reconoció al Altísimo y recuperó su reino, aunque eso no lo convirtió en adorador de Jehová. Igual que el tocón quedó libre de su atadura, en el cumplimiento mayor Jehová soltó la atadura en 1914 y le dio el Reino a su Hijo.',
       f:'Prestemos atención a las profecías de Daniel, cap. 6, párr. 19-21 y 29', u:'1101999025'}},
+];
+
+/* ===================== LA ESCRITURA EN LA PARED (Daniel 5) =====================
+   La pestaña «La escritura en la pared» de daniel.html, como «Las bestias»: el banquete de Belsasar
+   (Da 5:1-9), Daniel lee la escritura (Da 5:10-28) y esa misma noche (Da 5:29-31), con un dibujo por
+   fila y, arriba, las cuatro palabras de la pared. Daniel 5 no es una visión ni está en el cuadro de
+   las profecías: todas las filas son propias. Lo que explica Daniel de cada palabra (Da 5:26-28) va
+   en bx. Quién era Belsasar, la fecha (539 a.e.c.) y cómo cayó Babilonia son interpretación, del libro
+   «Prestemos atención a las profecías de Daniel» (cap. 7) y de Perspicacia («Belsasar», «Mené» y
+   «Darío»); las fechas tienen que coincidir con las de datos.js (Nabucodonosor, la caída de Babilonia
+   y las potencias Babilonia y Medopersia).
+
+   DN_DA5   el texto de Daniel 5 en la TNM (2019), como DN_DA7.
+   DN_PARED las filas, como DN_ARBOL (g: 'banquete', 'daniel' o 'noche'). */
+
+const DN_DA5 = {
+  '5:1':'El rey Belsasar organizó un gran banquete para mil de sus nobles y estuvo bebiendo vino enfrente de ellos.',
+  '5:2':'Bajo los efectos del vino, Belsasar ordenó que le llevaran los recipientes de oro y plata que su padre Nabucodonosor había sacado del templo de Jerusalén. El rey quería beber de ellos junto con sus nobles, sus concubinas y sus esposas secundarias.',
+  '5:3':'Así que le llevaron los recipientes de oro que se habían sacado del templo de la casa de Dios en Jerusalén, y el rey, sus nobles, sus concubinas y sus esposas secundarias bebieron de ellos.',
+  '5:4':'Bebieron vino y alabaron a dioses de oro y plata, de cobre, hierro, madera y piedra.',
+  '5:5':'En ese momento aparecieron los dedos de la mano de un hombre y comenzaron a escribir sobre el enlucido de la pared del palacio del rey, enfrente del candelabro, y el rey veía la mano que estaba escribiendo.',
+  '5:6':'Entonces el rey se puso pálido y sus pensamientos lo aterrorizaron; sus caderas empezaron a temblar y sus rodillas a chocar una contra otra.',
+  '5:7':'El rey gritó que reunieran a los adivinos, los caldeos y los astrólogos. Les dijo a los sabios de Babilonia: “A cualquiera que lea esta escritura y me diga su interpretación, haré que lo vistan de púrpura, que le pongan un collar de oro en el cuello y que sea el tercer gobernante en el reino”.',
+  '5:8':'Entonces entraron todos los sabios del rey, pero ninguno fue capaz de leer la escritura ni de revelarle su interpretación al rey.',
+  '5:9':'De modo que el rey Belsasar se asustó muchísimo y su cara palideció, y sus nobles estaban desconcertados.',
+  '5:10':'Cuando la reina se enteró de las palabras del rey y sus nobles, entró en el salón de banquetes. La reina dijo: “¡Oh, rey, vive eternamente! No dejes que tus pensamientos te aterroricen ni que tu cara palidezca.',
+  '5:11':'En tu reino hay un hombre que tiene el espíritu de dioses santos. En los días de tu padre se vio que tenía iluminación y entendimiento y una sabiduría como la sabiduría de los dioses. Tu padre, el rey Nabucodonosor, lo nombró jefe de los sacerdotes-magos, los adivinos, los caldeos y los astrólogos; eso hizo tu padre, oh, rey.',
+  '5:12':'Daniel, a quien el rey llamó Beltsasar, tenía un espíritu extraordinario y tenía conocimiento y entendimiento para interpretar sueños, aclarar enigmas y resolver problemas complicados. Así pues, manda llamar a Daniel, y él te dirá la interpretación”.',
+  '5:13':'De modo que llevaron a Daniel ante el rey. El rey le preguntó a Daniel: “¿Eres tú Daniel, uno de los desterrados de Judá que mi padre el rey trajo de Judá?',
+  '5:14':'Me han dicho que tienes el espíritu de los dioses y que en ti hay iluminación, entendimiento y extraordinaria sabiduría.',
+  '5:15':'Ante mí han traído a los sabios y a los adivinos para que lean esta escritura y me revelen su interpretación, pero ninguno es capaz de darme la interpretación del mensaje.',
+  '5:16':'Sin embargo, he oído que tú puedes dar interpretaciones y resolver problemas complicados. Pues bien, si eres capaz de leer la escritura y revelarme su interpretación, haré que te vistan de púrpura, que te pongan un collar de oro en el cuello y que seas el tercer gobernante en el reino”.',
+  '5:17':'Entonces Daniel le respondió al rey: “Puedes quedarte con tus regalos y darles tus premios a otros. Aun así, le leeré la escritura al rey y le revelaré su interpretación.',
+  '5:18':'Oh, rey, el Dios Altísimo le dio a tu padre Nabucodonosor el reino, la grandeza, la honra y la majestad.',
+  '5:19':'Y, debido a la grandeza que le dio, gente de todo pueblo, nación e idioma temblaba de miedo ante él. Mataba o dejaba vivir a quien quería y engrandecía o humillaba a quien quería.',
+  '5:20':'Pero, cuando su corazón se volvió arrogante y su espíritu se endureció hasta el punto de actuar con insolencia, se le quitó el trono de su reino y su dignidad.',
+  '5:21':'Se le echó de entre la humanidad, se le cambió el corazón al de un animal y empezó a vivir con los asnos salvajes. Comió hierba como los toros y su cuerpo se mojó con el rocío del cielo, hasta que se dio cuenta de que el Dios Altísimo es Gobernante en el reino de la humanidad y que sobre él coloca a quien él quiere.',
+  '5:22':'”Pero tú, su hijo Belsasar, aunque sabías todo esto, no humillaste tu corazón.',
+  '5:23':'Al contrario, desafiaste al Señor de los cielos. Hiciste que te trajeran los recipientes de su casa y luego bebiste vino de ellos con tus nobles, tus concubinas y tus esposas secundarias. Y alabaste a dioses de plata y oro, de cobre, hierro, madera y piedra, dioses que no ven ni oyen ni saben nada. Pero no le diste gloria al Dios que tiene en sus manos tu aliento y todos tus caminos.',
+  '5:24':'Por eso él envió la mano que escribió estas palabras.',
+  '5:25':'Y esto es lo que se escribió: MENÉ, MENÉ, TEQUEL y PARSÍN.',
+  '5:26':'”Esta es la interpretación de las palabras: MENÉ: Dios ha numerado los días de tu reino y le ha puesto fin.',
+  '5:27':'”TEQUEL: has sido pesado en la balanza y se ha visto que no pesas lo suficiente.',
+  '5:28':'”PERÉS: tu reino ha sido dividido y entregado a los medos y los persas”.',
+  '5:29':'Entonces Belsasar dio la orden y vistieron a Daniel de púrpura, le pusieron un collar de oro en el cuello y anunciaron con un heraldo que él sería el tercer gobernante en el reino.',
+  '5:30':'Esa misma noche mataron a Belsasar, el rey caldeo.',
+  '5:31':'Y Darío el medo recibió el reino; tenía unos 62 años de edad.',
+};
+
+const DN_PARED = [
+  // El banquete de Belsasar (Da 5:1-9)
+  {id:'da5-banquete', g:'banquete', m:'oro', s:'Un gran banquete para mil nobles',
+   b:'«El rey Belsasar organizó un gran banquete para mil de sus nobles y estuvo bebiendo vino enfrente de ellos»', r:'Da 5:1',
+   tr:[{de:-539, a:-539, fecha:'Noche del 5 al 6 de octubre de 539 a.e.c.'}],
+   i:{c:'Belsasar, corregente de Babilonia',
+      t:'Belsasar era el hijo mayor de Nabonido, el rey de Babilonia, y gobernaba con él como corregente: por eso solo podía ofrecer el tercer puesto en el reino (Da 5:16). El banquete fue la noche del 5 al 6 de octubre de 539 a.e.c. Nabonido había sido derrotado por las fuerzas de Medopersia y se había refugiado en Borsippa, y el ejército de Ciro estaba acampado a las afueras de la ciudad. Aun así, Belsasar y sus nobles se sentían seguros detrás de las murallas de Babilonia.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 7, párr. 2-4 y 9; Perspicacia para comprender las Escrituras, «Belsasar»', u:'1101999026'}},
+  {id:'da5-recipientes', g:'banquete', s:'Los recipientes del templo de Jerusalén',
+   b:'«Belsasar ordenó que le llevaran los recipientes de oro y plata que su padre Nabucodonosor había sacado del templo de Jerusalén» … «Bebieron vino y alabaron a dioses de oro y plata, de cobre, hierro, madera y piedra»', r:'Da 5:2-4',
+   i:{c:'Un insulto a Jehová',
+      t:'Los recipientes del templo estaban destinados solo a la adoración pura (Is 52:11). Belsasar no los pidió porque faltaran copas: al beber de ellos mientras alababa a sus dioses, quería ensalzar a sus dioses falsos por encima de Jehová. Fue un acto deliberado de desprecio contra el Dios de los judíos.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 7, párr. 5 y 6; Perspicacia para comprender las Escrituras, «Belsasar»', u:'1101999026'}},
+  {id:'da5-mano', g:'banquete', s:'Los dedos de una mano escriben en la pared',
+   b:'«aparecieron los dedos de la mano de un hombre y comenzaron a escribir sobre el enlucido de la pared del palacio del rey, enfrente del candelabro»', r:'Da 5:5, 6',
+   bx:{t:'«Por eso él envió la mano que escribió estas palabras»', r:'Da 5:24'},
+   i:{c:'Un mensaje de Jehová',
+      t:'La mano apareció junto a una parte bien iluminada de la pared y escribió un mensaje enigmático en el enlucido. Los arqueólogos han descubierto que las paredes de los palacios de Babilonia eran de ladrillo con una capa de enlucido. Belsasar, que quería parecer grande ante sus nobles, temblaba tanto que le chocaban las rodillas.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 7, párr. 7 y 8, y nota b', u:'1101999026'}},
+  {id:'da5-sabios', g:'banquete', s:'Ningún sabio puede leer la escritura',
+   b:'«entraron todos los sabios del rey, pero ninguno fue capaz de leer la escritura ni de revelarle su interpretación al rey»', r:'Da 5:7-9',
+   i:{c:'La religión de Babilonia, un engaño',
+      t:'No se sabe por qué no pudieron leerla. Quizás no conocían las letras, o, como el arameo y el hebreo se escribían sin vocales, no supieron qué palabras eran ni qué querían decir. Su fracaso mostró que eran unos charlatanes y que el venerado sistema religioso de Babilonia era un engaño.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 7, párr. 10-12; Perspicacia para comprender las Escrituras, «Mené»', u:'1101999026'}},
+  // Daniel lee la escritura (Da 5:10-28)
+  {id:'da5-reina', g:'daniel', s:'La reina recomienda a Daniel',
+   b:'«En tu reino hay un hombre que tiene el espíritu de dioses santos» … «manda llamar a Daniel, y él te dirá la interpretación»', r:'Da 5:10-12',
+   i:{c:'Probablemente la reina madre',
+      t:'La reina era probablemente la reina madre, no la esposa de Belsasar; algunos estudiosos creen que era Nitocris, hija de Nabucodonosor. Recordaba a Daniel de los tiempos de Nabucodonosor. Al parecer, Belsasar no lo conocía: quizás Daniel había perdido su puesto en el gobierno cuando murió Nabucodonosor.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 7, párr. 13; Perspicacia para comprender las Escrituras, «Belsasar»', u:'1101999026'}},
+  {id:'da5-regalos', g:'daniel', s:'«Puedes quedarte con tus regalos»',
+   b:'«Puedes quedarte con tus regalos y darles tus premios a otros. Aun así, le leeré la escritura al rey y le revelaré su interpretación»', r:'Da 5:13-17',
+   i:{c:'Daniel, con más de 90 años',
+      t:'Daniel tenía seguramente más de 90 años y llevaba unas ocho décadas desterrado, pero seguía sirviendo fielmente a Jehová. No dejó que los halagos ni la oferta de riquezas y poder lo influyeran: le dio al rey el mensaje de Jehová con valor y sin suavizarlo.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 7, párr. 13-15', u:'1101999026'}},
+  {id:'da5-nabucodonosor', g:'daniel', m:'oro', s:'Lo que le pasó a Nabucodonosor',
+   b:'«cuando su corazón se volvió arrogante y su espíritu se endureció hasta el punto de actuar con insolencia, se le quitó el trono de su reino y su dignidad»', r:'Da 5:18-21',
+   tr:[{de:-624, a:-582, fecha:'Reinó de 624 a 582 a.e.c.'}],
+   i:{c:'Nabucodonosor, el «padre» de Belsasar',
+      t:'Daniel le recuerda a Belsasar lo que cuenta Daniel 4: Jehová humilló a Nabucodonosor cuando se volvió orgulloso. El texto llama a Nabucodonosor «padre» de Belsasar. Según las publicaciones, Belsasar era hijo de Nabonido y quizás nieto de Nabucodonosor por su madre; o Nabucodonosor era su «padre» en el sentido de que había reinado antes que él.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 7, párr. 2 y 15; Perspicacia para comprender las Escrituras, «Belsasar»', u:'1101999026'}},
+  {id:'da5-reproche', g:'daniel', s:'«No humillaste tu corazón»',
+   b:'«Pero tú, su hijo Belsasar, aunque sabías todo esto, no humillaste tu corazón» … «no le diste gloria al Dios que tiene en sus manos tu aliento y todos tus caminos»', r:'Da 5:22-24',
+   i:{c:'Belsasar no aprendió la lección',
+      t:'Belsasar sabía lo que le había pasado a Nabucodonosor, pero no aprendió la lección: fue más lejos que él y desafió a Jehová. Daniel le dijo sin miedo, delante de sus nobles, que sus dioses no ven ni oyen ni saben nada, y que es Jehová quien le da el aliento.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 7, párr. 15 y 16', u:'1101999026'}},
+  {id:'da5-mene', g:'daniel', m:'oro', s:'MENÉ, MENÉ',
+   b:'«MENÉ, MENÉ»', r:'Da 5:25',
+   bx:{t:'«MENÉ: Dios ha numerado los días de tu reino y le ha puesto fin»', r:'Da 5:26'},
+   tr:[{de:-607, a:-539, fecha:'De 607 a 539 a.e.c.'}],
+   i:{c:'Los días de Babilonia, contados',
+      t:'Literalmente, las cuatro palabras significan «una mina, una mina, un siclo y medios siclos»: unidades de peso, de mayor a menor valor. Pero, según las vocales que se le pongan, MENÉ también puede leerse «contado» o «numerado». Jehová había numerado los días de Babilonia como potencia mundial: de los 70 años que iba a durar el destierro de los judíos ya habían pasado 68 (Jer 29:10). Quizás MENÉ se escribió dos veces porque anunciaba el fin de los dos reyes, Nabonido y Belsasar.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 7, párr. 18 y 19; Perspicacia para comprender las Escrituras, «Mené»', u:'1101999026'}},
+  {id:'da5-tequel', g:'daniel', s:'TEQUEL',
+   b:'«TEQUEL»', r:'Da 5:25',
+   bx:{t:'«TEQUEL: has sido pesado en la balanza y se ha visto que no pesas lo suficiente»', r:'Da 5:27'},
+   i:{c:'Belsasar, pesado en la balanza',
+      t:'TEQUEL significa «siclo», pero sus letras también pueden leerse «pesado». Se escribió una sola vez, quizás porque iba dirigido sobre todo a Belsasar, que había faltado al respeto a Jehová. Para Jehová, las naciones son como una capa de polvo en los platillos de una balanza (Is 40:15).',
+      f:'Prestemos atención a las profecías de Daniel, cap. 7, párr. 20', u:'1101999026'}},
+  {id:'da5-peres', g:'daniel', m:'plata', s:'PARSÍN',
+   b:'«PARSÍN»', r:'Da 5:25',
+   bx:{t:'«PERÉS: tu reino ha sido dividido y entregado a los medos y los persas»', r:'Da 5:28'},
+   tr:[{de:-539, a:-331, fecha:'De 539 a 331 a.e.c.'}],
+   i:{c:'Medopersia',
+      t:'PARSÍN significa literalmente «medios siclos», pero sus letras también pueden leerse «divisiones» y «persas»: un triple juego de palabras. Daniel la leyó en singular, PERÉS, quizás porque hablaba con un solo rey. Babilonia pasó a manos de los medos y los persas, la potencia mundial que en la estatua de Daniel 2 es el pecho y los brazos de plata.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 7, párr. 21', u:'1101999026'}},
+  // Esa misma noche (Da 5:29-31)
+  {id:'da5-purpura', g:'noche', s:'Daniel, el tercer gobernante del reino',
+   b:'«vistieron a Daniel de púrpura, le pusieron un collar de oro en el cuello y anunciaron con un heraldo que él sería el tercer gobernante en el reino»', r:'Da 5:29',
+   i:{c:'Daniel acepta los honores',
+      t:'Esta vez Daniel no rechazó los honores, porque reflejaban la honra que se le debía a Jehová. Quizás Belsasar esperaba suavizar la sentencia honrando al profeta de Jehová, pero ya era demasiado tarde. Era un puesto muy alto: por encima solo estaban los dos reyes, Nabonido y Belsasar.',
+      f:'Prestemos atención a las profecías de Daniel, cap. 7, párr. 9 y 22', u:'1101999026'}},
+  {id:'da5-muerte', g:'noche', m:'oro', s:'Esa misma noche mataron a Belsasar',
+   b:'«Esa misma noche mataron a Belsasar, el rey caldeo»', r:'Da 5:30',
+   tr:[{de:-539, a:-539, fecha:'Octubre de 539 a.e.c.'}],
+   i:{c:'Babilonia cae ante Ciro (539 a.e.c.)',
+      t:'Mientras se celebraba el banquete, se cumplía lo que Isaías había profetizado casi 200 años antes: Jehová ungiría a Ciro para conquistar Babilonia, sus aguas «se secarían» y sus puertas quedarían abiertas (Is 44:27; 45:1-3). Los ejércitos de Ciro desviaron el Éufrates, avanzaron por el lecho del río y entraron por las puertas, que los guardias habían dejado abiertas. Babilonia cayó casi sin resistencia (Jer 51:30). El libro sobre Daniel añade que la antigua Babilonia es un símbolo de Babilonia la Grande, el imperio mundial de la religión falsa, que también «cayó» de repente, en 1919, cuando el pueblo de Jehová quedó libre de su cautiverio (Ap 17:5; 18:4).',
+      f:'Prestemos atención a las profecías de Daniel, cap. 7, párr. 23-26; Perspicacia para comprender las Escrituras, «Belsasar»; La Atalaya, marzo de 2016, «¿Cuánto tiempo tuvo Babilonia la Grande prisionero al pueblo de Dios?»', u:'1101999026',
+      cambio:'El libro sobre Daniel (1999) decía que el pueblo de Dios fue desterrado a Babilonia la Grande en 1918. La Atalaya de marzo de 2016 explica que ese cautiverio duró desde el siglo segundo hasta 1919, como en «Nueva luz».'}},
+  {id:'da5-dario', g:'noche', m:'plata', s:'Darío el medo recibe el reino',
+   b:'«Y Darío el medo recibió el reino; tenía unos 62 años de edad»', r:'Da 5:31',
+   tr:[{de:-539, a:-539, fecha:'En 539 a.e.c.'}],
+   i:{c:'Un rey medo, bajo Ciro',
+      t:'Darío el medo sucedió a Belsasar cuando las fuerzas de Ciro conquistaron Babilonia; más adelante se le llama «Darío hijo de Asuero», «un descendiente de los medos» (Da 9:1). La historia no lo menciona con ese nombre. Muchas obras lo identifican con Gubaru, el gobernador de Babilonia después de la conquista, que pudo gobernar como virrey de Ciro, pero Perspicacia dice que esas pruebas no son determinantes.',
+      f:'Perspicacia para comprender las Escrituras, «Darío», núm. 1', u:'1200001124'}},
 ];
 
 /* ===================== LAS CUATRO BESTIAS (Daniel 7) =====================
