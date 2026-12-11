@@ -395,7 +395,7 @@ body.v .person .seg:first-child{border-radius:5px 5px 0 0}
 .person .mark{position:absolute; background:var(--accent); border-radius:1px}
 body.h .person .mark{top:-4px; bottom:-4px; width:3px; left:calc(var(--a) * 1% - 1px)}
 body.v .person .mark{left:-4px; right:-4px; height:3px; top:calc(var(--a) * 1% - 1px)}
-/* Nombres de las marcas de las eras, en su franja debajo de ellas (ver nombresMarcas) */
+/* Nombres de las marcas de las eras y de las profecías, en su franja debajo de ellas (ver nombresMarcas) */
 .mk-lbl{position:absolute; margin:0; padding:0 0 0 4px; border:0; border-left:2px solid var(--accent); border-radius:0;
   background:none; color:var(--muted); font:11px system-ui, sans-serif; line-height:13px; text-align:left;
   white-space:nowrap; cursor:pointer; z-index:3; padding-right:3px; border-radius:0 3px 3px 0;
@@ -835,27 +835,32 @@ function render(){
     });
     laneEnd[L] = list[list.length - 1].occ;
   };
-  // Nombres de las marcas de las eras, debajo de su fila, sin que se encimen. Primero se coloca el mayor
+  // Nombres de las marcas de las eras y de las profecías (y del principio de cada tramo de una profecía),
+  // en una franja debajo de sus filas, sin que se encimen. Primero se coloca el mayor
   // número posible con el nombre corto (c), que también dice qué pasó: las principales (pr) y después
   // las demás. Luego, cada uno se cambia por el texto completo si cabe, en su renglón o en otro. Si una
   // marca no tiene lugar, solo queda la marca (su texto está en su título y en la ficha). En horizontal
   // van en hasta cuatro renglones (MK_R), y la franja solo ocupa los que se usan; en vertical, en una
   // columna al lado (MK_W), hasta en dos líneas.
   const MK_FONT = '11px system-ui, sans-serif', MK_W = 170, MK_R = 4, MK_H = 17;
-  const nombresMarcas = list => {
-    const ms = list.flatMap(p => (p.mark || []).map(m => ({p, m, x: pos(m.y)})))
+  const nombresMarcas = (list, ancho) => {
+    // En las profecías, cada nombre lleva delante el de su profecía, porque sus filas no van juntas
+    const de = (p, m) => p.c === 'crono' ? {...m, n: `${p.lb}: ${m.n}`, c: m.c && `${p.lb}: ${m.c}`} : m;
+    const ms = list.flatMap(p => [...(p.seg || []).map(sg => ({y: sg.s, n: sg.n, pr: 1})), ...(p.mark || [])]
+                                   .map(m => ({p, m: de(p, m), x: pos(m.y)})))
                    .sort((a, b) => !a.m.pr - !b.m.pr || a.m.y - b.m.y);
     const renglones = Array.from({length: horizontal ? MK_R : 1}, () => []);
     // Lo que ocupa un texto a lo largo del eje [a0, a1], o null si no cabe a lo ancho (vertical)
     const tramo = (it, wA, t) => {
       const w = wA + textW(t, MK_FONT);
       if (horizontal) return [it.x - 1, it.x - 1 + w];
-      const lineas = w <= MK_W ? 1 : w <= MK_W * 1.8 ? 2 : 0;
+      const lineas = w <= ancho ? 1 : w <= ancho * 1.8 ? 2 : 0;
       return lineas ? [it.x - 7, it.x - 7 + lineas * 13] : null;
     };
     const libre = (r, [a0, a1], yo) => renglones[r].every(o => o === yo || a1 + 6 <= o.a0 || a0 >= o.a1 + 6);
     for (const it of ms){
-      const anio = (it.m.a ? 'c. ' : '') + (it.m.y < 0 ? fmtY(it.m.y) : it.m.y);
+      // El año lleva «e.c.» si la barra empieza antes de Cristo, para que no se confunda
+      const anio = (it.m.a ? 'c. ' : '') + (it.m.y < 0 || it.p.s < 0 ? fmtY(it.m.y) : it.m.y);
       const wA = textW(anio, '700 ' + MK_FONT) + textW(' · ', MK_FONT) + 11;
       const t = it.m.c || it.m.n, tr = tramo(it, wA, t);
       const r = tr ? renglones.findIndex((_, i) => libre(i, tr)) : -1;
@@ -873,13 +878,22 @@ function render(){
     }
     const out = renglones.flat();
     const usados = out.length ? Math.max(...out.map(o => o.r)) + 1 : 0;
-    return {list: out, lanes: !usados ? 0 : horizontal ? Math.ceil(usados * MK_H / 36) : Math.ceil(MK_W / 28),
+    return {list: out, ancho, lanes: !usados ? 0 : horizontal ? Math.ceil(usados * MK_H / 36) : Math.ceil(ancho / 28),
             end: Math.max(0, ...out.map(o => o.a1))};
   };
+  // Cada franja de nombres va en sus propios carriles, debajo de la capa a la que pertenece. En vertical,
+  // los de las profecías y los de las eras comparten una columna, para no quitarle ancho a la pantalla.
+  const franjas = [];
+  const franja = (list, ancho) => {
+    const f = nombresMarcas(list, ancho);
+    f.lane = laneEnd.length;
+    for (let i = 0; i < f.lanes; i++) laneEnd.push(f.end);
+    if (f.list.length) franjas.push(f);
+  };
   pack(crono, 0);
+  if (horizontal) franja(crono, MK_W);
   fila(eras, laneEnd.length);
-  const mk = eras.length ? nombresMarcas(eras) : null;
-  if (mk){ mk.lane = laneEnd.length; for (let i = 0; i < mk.lanes; i++) laneEnd.push(mk.end); }
+  franja(horizontal ? eras : [...crono, ...eras], MK_W);
   pack(potencias, laneEnd.length);
   fila(norte, laneEnd.length);
   fila(sur, laneEnd.length);
@@ -959,7 +973,7 @@ function render(){
       b.querySelector('.bar').style.width = p.len + 'px';
       canvas.append(b);
     }
-    if (mk) for (const o of mk.list) canvas.append(mkLabel(o, {left:o.a0+'px', top:(top0 + mk.lane*ROW + o.r*MK_H)+'px'}));
+    for (const f of franjas) for (const o of f.list) canvas.append(mkLabel(o, {left:o.a0+'px', top:(top0 + f.lane*ROW + o.r*MK_H)+'px'}));
     // Linaje: de la barra de cada antepasado baja una línea hasta el comienzo de la barra de su hijo
     if (lin) conectores(extent, height, (P, C) => {
       const yP = top0 + P.lane*ROW + 22, yC = top0 + C.lane*ROW + 22, x = C.px - 4;
@@ -1000,7 +1014,7 @@ function render(){
       b.querySelector('.bar').style.height = p.len + 'px';
       canvas.append(b);
     }
-    if (mk) for (const o of mk.list) canvas.append(mkLabel(o, {top:o.a0+'px', left:(left0 + mk.lane*COL + 2)+'px', maxWidth:MK_W+'px'}));
+    for (const f of franjas) for (const o of f.list) canvas.append(mkLabel(o, {top:o.a0+'px', left:(left0 + f.lane*COL + 2)+'px', maxWidth:f.ancho+'px'}));
 
     // Etiquetas de los acontecimientos: se colocan en un hueco libre entre las barras de la parte
     // visible (ver colocarEventos). Para eso se guarda lo que ocupa cada franja: barras y nombres.
@@ -1014,9 +1028,9 @@ function render(){
       canvas.append(l);
       const occ = [...items.filter(p => p.px < top + 20 && p.px + Math.max(p.len, p.cut ?? p.lw) > top)
                            .map(p => [left0 + p.lane*COL - 4, left0 + p.lane*COL + 28 + 4]),
-                   // y los nombres de las marcas de las eras
-                   ...(mk ? mk.list.filter(o => o.a0 < top + 20 && o.a1 > top)
-                                  .map(() => [left0 + mk.lane*COL - 4, left0 + mk.lane*COL + MK_W + 6]) : [])]
+                   // y los nombres de las marcas de las eras y de las profecías
+                   ...franjas.flatMap(f => f.list.filter(o => o.a0 < top + 20 && o.a1 > top)
+                                           .map(() => [left0 + f.lane*COL - 4, left0 + f.lane*COL + f.ancho + 6]))]
                   .sort((a, b) => a[0] - b[0]);
       // Ancho completo y ancho corto (solo la fecha)
       evVert.labels.push({l, occ, w: l.offsetWidth, wc: l.querySelector('b').offsetWidth + 16});
@@ -1033,7 +1047,7 @@ function render(){
   applyFilter();
 }
 
-// Nombre de una marca de una era (ver nombresMarcas en render): al tocarlo se abre la ficha de la era
+// Nombre de una marca de una era o de una profecía (ver nombresMarcas en render): al tocarlo se abre su ficha
 function mkLabel(o, style){
   const d = el('button', 'mk-lbl', style);
   d.title = `${o.anio}: ${o.m.n}`;

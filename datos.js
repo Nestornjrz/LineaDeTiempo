@@ -16,6 +16,7 @@
       'reinado' = años de reinado (rn: duración tal como la indica la Biblia)
    dt: texto propio para la duración (se usa en lugar del texto automático)
    seg: tramos de una profecía [{n, s, e, d}]; mark: momentos destacados dentro de ella [{y, n}]
+        (c: nombre corto, para cuando n no cabe debajo de la barra; pr: principal; a: año aproximado)
    lb: nombre corto para la barra en la vista vertical (celular)
    src: fuente (publicación) cuando no hay textos bíblicos que citar
    q: término de búsqueda en jw.org cuando el nombre lleva aclaración, p. ej. "Ocozías (Judá)"
@@ -279,7 +280,7 @@ const PEOPLE = [
    seg:[{n:'7 semanas (49 años)', s:-455, e:-406, d:'Se reconstruye Jerusalén en tiempos difíciles'},
         {n:'62 semanas (434 años)', s:-406, e:29, d:'Al terminar las 69 semanas aparece el Mesías: Jesús es bautizado y ungido'},
         {n:'1 semana (7 años)', s:29, e:36, d:'El Mesías y sus discípulos predican a los judíos; en 36 e.c. Cornelio es el primer gentil que se hace cristiano'}],
-   mark:[{y:33, n:'A la mitad de la última semana, el Mesías es «cortado»: muere Jesús y su sacrificio pone fin al valor de los sacrificios de la Ley'}],
+   mark:[{y:33, pr:1, c:'El Mesías es «cortado»: muere Jesús', n:'A la mitad de la última semana, el Mesías es «cortado»: muere Jesús y su sacrificio pone fin al valor de los sacrificios de la Ley'}],
    d:'Daniel profetizó que pasarían 70 semanas de años desde la orden de reconstruir Jerusalén, dada a Nehemías en el año 20 de Artajerjes (455 a.e.c.), hasta el fin del favor especial de Jehová a los judíos.',
    r:'Daniel 9:24-27; Nehemías 2:1-8; Lucas 3:1, 2, 21-23; Hechos 10:30-48', al:'setenta semanas Daniel Mesias profecia'},
   {id:'siete-tiempos', n:'Los siete tiempos', lb:'7 tiempos', q:'siete tiempos', s:-607, e:1914, c:'crono', k:'crono', dt:'2.520 años: siete tiempos proféticos',
