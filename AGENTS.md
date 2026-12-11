@@ -107,6 +107,13 @@ se marca como tal y no se mezcla con lo bíblico:
     es extrabíblica («Fuente: Extrabíblicos»). Es la única parte de la app en la que, por decisión del
     usuario, los años pueden salir de fuentes generales (enciclopedias, museos, universidades), además de
     las publicaciones; cada etapa lo dice en `src`. Lo bíblico y la cronología siguen saliendo de jw.org.
+    La capa «Guerras, hambres, terremotos y epidemias» (categoría `senal`, una sola barra, `id:'senal'`,
+    de 1800 a hoy, en una fila debajo de los inventos; en el celular, junto a ellos, y la columna de los
+    nombres de las marcas se angosta para que quepa) lleva las de más muertos de `senal.js` (Mt 24:7; Lu
+    21:10, 11). Cada marca lleva delante qué es («Guerra:», «Hambre:», «Terremoto:» o «Epidemia:»), su
+    año es el del principio y su texto dice cuántos murieron; los números tienen que coincidir con los de
+    `senal.js`. Es extrabíblica («Fuente: Extrabíblicos»). `pag` pone en la ficha un enlace a otra página
+    de la app (aquí, `senal.html`).
   - `arbol.html`: el árbol genealógico, centrado en una persona: su línea de
     antepasados, sus hermanos, sus cónyuges y sus hijos (horizontal en la PC,
     vertical en el celular). Las dos páginas se enlazan con `#p=<id>`

@@ -47,6 +47,7 @@ const CATS = {
   potencia: {n:'Potencias mundiales', v:'--c-potencia', t:'Las siete potencias mundiales de la profecía bíblica, según las publicaciones (Daniel 2 y 7; Apocalipsis 13 y 17)', capa:true},
   pueblo: {n:'Pueblos', v:'--c-pueblo', t:'Pueblos del relato bíblico. Cada barra va desde la primera vez que el pueblo aparece en el relato hasta la última vez que aparece como pueblo de ese tiempo', capa:true},
   edad:   {n:'Edades', v:'--c-edad', t:'Las cuatro edades en las que los historiadores dividen la historia: Antigua, Media, Moderna y Contemporánea. La división es de los historiadores, no de la Biblia ni de las publicaciones; los años que las separan y sus acontecimientos sí están en las publicaciones', capa:true, x:true},
+  senal:  {n:'Guerras, hambres, terremotos y epidemias', v:'--c-senal', t:'Las guerras, las hambres, los terremotos y las epidemias con más muertos desde 1800 (Mateo 24:7; Lucas 21:10, 11). Los números salen de fuentes generales (historiadores y organismos internacionales), no de la Biblia ni de las publicaciones', capa:true, x:true},
   invento: {n:'Inventos', v:'--c-invento', t:'Las etapas de los inventos que cambiaron la vida de las personas, de las herramientas a la inteligencia artificial. Las etapas son una división de esta app a partir de la de los historiadores de la técnica; los años salen de las publicaciones y de fuentes generales, no de la Biblia', capa:true, x:true},
   era:    {n:'Eras', v:'--c-era', t:'Etapas de la historia desde la muerte de Jesús hasta hoy. Ni la Biblia ni las publicaciones dividen este tiempo en eras: es una división de esta app, hecha a partir de las publicaciones. La única división que dan las publicaciones es 1914, cuando terminan los siete tiempos y empieza el tiempo del fin', capa:true, x:true},
 };
@@ -585,6 +586,49 @@ const PEOPLE = [
          {y:2016, c:'IA: AlphaGo vence en go', n:'IA: AlphaGo vence al campeón de go Lee Sedol'},
          {y:2017, c:'IA: los transformadores', n:'IA: un artículo de Google presenta los transformadores, la base de los asistentes de IA actuales'},
          {y:2022, pr:1, c:'IA: ChatGPT', n:'IA: sale ChatGPT y la inteligencia artificial que escribe y conversa llega a todos'}]},
+  // Guerras, hambres, terremotos y epidemias desde 1800 (Mateo 24:7; Lucas 21:10, 11): una sola barra con
+  // los acontecimientos con más muertos de «La señal de los últimos días» (senal.js), que es de donde salen
+  // los números (fuentes generales, no la Biblia ni las publicaciones; por decisión del usuario). Cada marca
+  // lleva delante qué es («Guerra:», «Hambre:», «Terremoto:» o «Epidemia:») y su año es el del principio.
+  // pag: el enlace a la página de los gráficos.
+  {id:'senal', n:'Guerras, hambres, terremotos y epidemias', lb:'Guerras y desastres', s:1800, e:Math.min(new Date().getFullYear(), 2030), hoy:true, c:'senal', k:'senal', q:'señal de los últimos días',
+   pag:['senal.html', 'Ver los gráficos'],
+   src:'Our World in Data; Servicio Geológico de Estados Unidos (USGS); NOAA; OMS; estudios de historiadores. La fuente de cada número está en «La señal de los últimos días»',
+   dt:'Desde 1800 hasta hoy, como los gráficos de «La señal de los últimos días». El año de inicio lo eligió esta app, para comparar con el tiempo anterior a 1914',
+   d:'Jesús dijo que habría guerras, escasez de alimento, terremotos y epidemias (Mateo 24:7; Lucas 21:10, 11). Aquí están las de más muertos desde 1800, con los números de historiadores y de organismos internacionales: no los da la Biblia ni las publicaciones, y muchas veces son estimaciones que varían según la fuente. Según las publicaciones, estas cosas son parte de la señal de los últimos días, que empezó a cumplirse en 1914. La viruela, que en el siglo XX mató a unos 300 millones de personas, no tiene una fecha de inicio; se marca cuando termina. En «La señal de los últimos días» están todos los acontecimientos, sus fuentes y los muertos por década.',
+   r:'Mateo 24:3-8; Lucas 21:10, 11', al:'señal últimos días guerras hambres hambrunas terremotos epidemias pestes pandemias',
+   mark:[{y:1803, c:'Guerra: napoleónicas', n:'Guerra: las guerras napoleónicas (1803-1815), unos 5 millones de muertos'},
+         {y:1850, pr:1, c:'Guerra: Taiping (China)', n:'Guerra: la Rebelión Taiping, en China (1850-1864), unos 20 millones de muertos'},
+         {y:1855, c:'Epidemia: peste', n:'Epidemia: empieza en China la tercera pandemia de peste (1855-1959), unos 12 millones de muertos'},
+         {y:1868, c:'Terremoto: Ecuador', n:'Terremoto: Ibarra (Ecuador) y el sur de Colombia, magnitud 7,7, unos 70 000 muertos'},
+         {y:1876, pr:1, c:'Hambre: China e India', n:'Hambre: las hambrunas del norte de China (1876-1879) y de la India (1876-1878), más de 15 millones de muertos'},
+         {y:1889, c:'Epidemia: gripe rusa', n:'Epidemia: la gripe rusa (1889-1890), alrededor de 1 millón de muertos'},
+         {y:1896, c:'Hambre: India', n:'Hambre: la hambruna de la India (1896-1897), unos 5,5 millones de muertos'},
+         {y:1908, c:'Terremoto: Mesina (Italia)', n:'Terremoto: Mesina y Reggio (Italia), magnitud 7,1, unos 72 000 muertos'},
+         {y:1914, pr:1, c:'Guerra: 1.ª Guerra Mundial', n:'Guerra: la Primera Guerra Mundial (1914-1918), unos 21,5 millones de muertos'},
+         {y:1917, c:'Guerra: civil rusa', n:'Guerra: la guerra civil rusa (1917-1922), unos 10 millones de muertos'},
+         {y:1918, pr:1, c:'Epidemia: gripe española', n:'Epidemia: la gripe española (1918-1920), unos 50 millones de muertos'},
+         {y:1920, c:'Terremoto: Haiyuan (China)', n:'Terremoto: Haiyuan (China), magnitud 7,9, unos 200 000 muertos'},
+         {y:1921, c:'Hambre: Rusia', n:'Hambre: la hambruna rusa (1921-1922), unos 5 millones de muertos'},
+         {y:1923, c:'Terremoto: Tokio (Japón)', n:'Terremoto: Kanto, en Tokio y Yokohama (Japón), magnitud 8, unos 105 000 muertos'},
+         {y:1928, c:'Hambre: norte de China', n:'Hambre: la hambruna del norte de China (1928-1930), unos 10 millones de muertos'},
+         {y:1931, c:'Hambre: Unión Soviética', n:'Hambre: la hambruna de la Unión Soviética, sobre todo en Ucrania y Kazajistán (1931-1933), unos 6 millones de muertos'},
+         {y:1939, pr:1, c:'Guerra: 2.ª Guerra Mundial', n:'Guerra: la Segunda Guerra Mundial (1939-1945), unos 70 millones de muertos'},
+         {y:1943, c:'Hambre: Bengala (India)', n:'Hambre: la hambruna de Bengala (India), unos 3 millones de muertos'},
+         {y:1945, c:'Guerra: civil china', n:'Guerra: la guerra civil china (1945-1949), unos 5,6 millones de muertos'},
+         {y:1950, c:'Guerra: Corea', n:'Guerra: la guerra de Corea (1950-1953), unos 3 millones de muertos'},
+         {y:1955, c:'Guerra: Vietnam', n:'Guerra: la guerra de Vietnam (1955-1975), unos 3 millones de muertos'},
+         {y:1957, c:'Epidemia: gripe asiática', n:'Epidemia: la gripe asiática (1957-1958), alrededor de 1 millón de muertos'},
+         {y:1958, pr:1, c:'Hambre: China', n:'Hambre: la gran hambruna china (1958-1962), unos 36 millones de muertos'},
+         {y:1970, c:'Terremoto: Áncash (Perú)', n:'Terremoto: Áncash y Yungay (Perú), magnitud 7,9, unos 70 000 muertos'},
+         {y:1976, pr:1, c:'Terremoto: Tangshan (China)', n:'Terremoto: Tangshan (China), magnitud 7,5, unos 243 000 muertos'},
+         {y:1977, c:'Epidemia: fin de la viruela', n:'Epidemia: el último caso natural de viruela; en el siglo XX mató a unos 300 millones de personas'},
+         {y:1981, pr:1, c:'Epidemia: VIH/sida', n:'Epidemia: se descubre el sida; el VIH ha causado unos 44 millones de muertes hasta hoy'},
+         {y:1998, c:'Guerra: Congo', n:'Guerra: la segunda guerra del Congo (1998-2003), unos 5,4 millones de muertos'},
+         {y:2004, pr:1, c:'Terremoto: Sumatra (tsunami)', n:'Terremoto: Sumatra y el tsunami del océano Índico, magnitud 9,1, unos 228 000 muertos'},
+         {y:2010, pr:1, c:'Terremoto: Haití', n:'Terremoto: Puerto Príncipe (Haití), magnitud 7, 316 000 muertos según la cifra oficial (otras estimaciones dan menos de 100 000)'},
+         {y:2019, pr:1, c:'Epidemia: COVID-19', n:'Epidemia: la COVID-19, unos 7 millones de muertes registradas'},
+         {y:2023, c:'Terremoto: Turquía y Siria', n:'Terremoto: Kahramanmaraş (Turquía y Siria), magnitud 7,8, unos 59 000 muertos'}]},
   // --- Pueblos (capa) ---
   // La barra va desde la primera vez que el pueblo aparece en el relato hasta la última vez que
   // aparece como pueblo de ese tiempo (no en recuerdos). Casi nunca se conocen las fechas exactas.
