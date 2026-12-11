@@ -84,7 +84,9 @@ se marca como tal y no se mezcla con lo bíblico:
     nombre corto (`c`, que debe decir qué pasó sin tener que adivinarlo), sin que se encimen; primero
     las principales (`pr`). `a` en una marca es un año aproximado («c.»). Las profecías hacen lo
     mismo con sus marcas y con el principio de cada tramo (`seg`), con el nombre corto de la profecía
-    (`lb`) delante; en el celular, sus nombres y los de las eras comparten una columna. Son extrabíblicas y dependen de «Fuente: Extrabíblicos» (el botón de la capa la activa).
+    (`lb`) delante; en el celular, sus nombres y los de las eras comparten una columna. En la PC, al
+    bajar, los nombres de los acontecimientos (`EVENTS`) quedan fijos arriba, junto a su línea
+    (`fijarEventos`). Son extrabíblicas y dependen de «Fuente: Extrabíblicos» (el botón de la capa la activa).
   - `arbol.html`: el árbol genealógico, centrado en una persona: su línea de
     antepasados, sus hermanos, sus cónyuges y sus hijos (horizontal en la PC,
     vertical en el celular). Las dos páginas se enlazan con `#p=<id>`

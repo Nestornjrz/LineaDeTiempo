@@ -261,6 +261,11 @@ body.v .evline{border-top-width:1px; height:0}
 .evlabel.tapa:not(.abierta){z-index:1; opacity:.55}
 .evlabel.abierta{z-index:4; opacity:1}
 .legend .ev-aprox{font-style:italic}
+/* En horizontal, al bajar, los nombres de los acontecimientos quedan fijos arriba (ver fijarEventos) */
+.ev-fijas{position:sticky; top:0; height:0; z-index:6; display:none}
+.ev-fijas.on{display:block}
+.ev-fijas .fondo{position:absolute; left:0; right:0; top:0; pointer-events:none;
+  background:linear-gradient(var(--bg) 75%, transparent)}
 
 .person{
   position:absolute; padding:0; margin:0; border:0; background:none; cursor:pointer;
@@ -964,6 +969,34 @@ function render(){
       canvas.append(el('div','evline' + (ev.a ? ' aprox' : ''),{left:ev.p+'px', top:(ev.row*22+20)+'px', height:(height - ev.row*22 - 20)+'px'}));
       canvas.append(evLabel(ev, {left:ev.x+'px', top:(ev.row*22+3)+'px'}));
     }
+    // Copia de sus nombres que queda fija arriba al bajar, cuando ya no se ven los de arriba: en hasta
+    // tres renglones (solo los que se usan), cada uno junto a su línea. Primero se colocan todos los que quepan con solo la fecha;
+    // después, cada uno se cambia por el nombre completo si cabe, en su renglón o en otro (el nombre
+    // también está en su título). Va primero en el lienzo, porque «sticky» necesita ir en el flujo.
+    const fijas = el('div', 'ev-fijas');
+    const renglones = [[], [], []];
+    const libre = (r, a0, a1, yo) => renglones[r].every(o => o === yo || a1 + 6 <= o.a0 || a0 >= o.a1 + 6);
+    for (const ev of evs){
+      const a0 = ev.p - 6, a1 = a0 + textW(evDate(ev), '600 11px system-ui, sans-serif') + 18;
+      const r = renglones.findIndex((_, i) => libre(i, a0, a1));
+      if (r !== -1) renglones[r].push({ev, r, a0, a1, corta: true});
+    }
+    for (const o of renglones.flat().sort((a, b) => a.a0 - b.a0)){
+      const a0 = o.ev.x, a1 = a0 + o.ev.w;
+      const r = libre(o.r, a0, a1, o) ? o.r : renglones.findIndex((_, i) => libre(i, a0, a1));
+      if (r === -1) continue;
+      if (r !== o.r){ renglones[o.r].splice(renglones[o.r].indexOf(o), 1); renglones[r].push(o); }
+      Object.assign(o, {r, a0, a1, corta: false});
+    }
+    for (const o of renglones.flat()){
+      const l = evLabel(o.ev, {left:o.a0+'px', top:(o.r*22+4)+'px'});
+      if (o.corta) l.classList.add('corta');
+      fijas.append(l);
+    }
+    fijas.prepend(el('div', 'fondo', {height:(renglones.filter(f => f.length).length * 22 + 8)+'px'}));
+    canvas.prepend(fijas);
+    evFijas = {el: fijas, desde: EV_H};
+    fijarEventos();
 
     // Personajes
     for (const p of items){
@@ -982,6 +1015,7 @@ function render(){
       return `M${x0} ${yP}H${x}V${yC}H${C.px}`;
     });
   } else {
+    evFijas = null;
     const AX_W = 48;
     const COL = groupView ? 32 : 30;
     const left0 = AX_W + 10 + (bands.length ? 8 : 0);   // franja para el nombre del milenio
@@ -1101,6 +1135,12 @@ function evLabel(ev, style){
     colocarEventos();
   });
   return l;
+}
+
+// En horizontal: los nombres fijos de los acontecimientos se ven cuando los de arriba ya no se ven
+let evFijas = null;
+function fijarEventos(){
+  if (evFijas) evFijas.el.classList.toggle('on', scroller.scrollTop > evFijas.desde - 8);
 }
 
 // En vertical, cada etiqueta de acontecimiento va pegada a la derecha de la parte visible, en el
@@ -1641,7 +1681,7 @@ document.getElementById('zoomOut').addEventListener('click', () => setZoom(-1));
 
 // En vista ancha, la rueda del ratón desplaza la línea de tiempo hacia los lados.
 // En vertical, las etiquetas de los hitos siguen la parte visible al desplazarse de lado
-scroller.addEventListener('scroll', colocarEventos, {passive:true});
+scroller.addEventListener('scroll', () => { colocarEventos(); fijarEventos(); }, {passive:true});
 
 scroller.addEventListener('wheel', e => {
   if (!horizontal || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
