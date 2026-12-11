@@ -1,11 +1,11 @@
 /* Service worker: permite instalar la app y usarla sin conexión.
-   - Las páginas (index.html, linea.html, arbol.html, juegos.html, viaje.html, corre.html, apocalipsis.html, nueva-luz.html, daniel.html), los datos y el código
-     compartido (datos.js, parentesco.js, apocalipsis.js, referencias-tnm.js, audio-biblia.js, vocabulario.js, partes-biblia.js, emojis.js, nueva-luz.js, daniel.js, analitica.js, oculto.js) y los estilos (comun.css) se piden
+   - Las páginas (index.html, linea.html, arbol.html, juegos.html, viaje.html, corre.html, apocalipsis.html, nueva-luz.html, daniel.html, senal.html), los datos y el código
+     compartido (datos.js, parentesco.js, apocalipsis.js, referencias-tnm.js, audio-biblia.js, vocabulario.js, partes-biblia.js, emojis.js, nueva-luz.js, daniel.js, senal.js, analitica.js, oculto.js) y los estilos (comun.css) se piden
      primero a la red, para recibir siempre la última versión, y si no hay conexión se usa la
      copia guardada.
    - Los iconos y las imágenes se sirven desde la caché.
    Si cambias los iconos o el manifiesto, o añades archivos a ASSETS, sube el número de versión de CACHE. */
-const CACHE = 'linea-biblica-v17';
+const CACHE = 'linea-biblica-v18';
 const ASSETS = [
   './',
   './index.html',
@@ -17,6 +17,7 @@ const ASSETS = [
   './apocalipsis.html',
   './nueva-luz.html',
   './daniel.html',
+  './senal.html',
   './datos.js',
   './parentesco.js',
   './apocalipsis.js',
@@ -27,6 +28,7 @@ const ASSETS = [
   './partes-biblia.js',
   './nueva-luz.js',
   './daniel.js',
+  './senal.js',
   './oculto.js',
   './analitica.js',
   './comun.css',

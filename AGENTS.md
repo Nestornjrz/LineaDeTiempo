@@ -53,7 +53,8 @@ se marca como tal y no se mezcla con lo bíblico:
 
 - Es una PWA sin compilación (HTML, CSS y JavaScript sueltos):
   - `index.html`: portada, el menú de inicio con las secciones de la app
-    (línea de tiempo, árbol genealógico, Apocalipsis en gráficos, Daniel en gráficos, Nueva luz y juegos).
+    (línea de tiempo, árbol genealógico, Apocalipsis en gráficos, Daniel en gráficos, Nueva luz, la señal de
+    los últimos días y juegos).
   - `oculto.js` (lo cargan todas las páginas en el `<head>`, después de `analitica.js`): Apocalipsis en
     gráficos, Daniel en gráficos y «Nueva luz», sus juegos, la capa «Reyes del norte y del sur» de la línea
     y los botones de compartir no se ven. Se muestran (y se vuelven a ocultar) en cada dispositivo tocando
@@ -346,6 +347,22 @@ se marca como tal y no se mezcla con lo bíblico:
     potencias mundiales (o los símbolos que las representan) y los reyes del norte de `DN_REYES`.
     Después de cambiar
     `daniel.js`, ejecuta `node herramientas/validar-daniel.cjs`.
+  - `senal.html` y `senal.js`: «La señal de los últimos días», gráficos de las guerras, las hambres,
+    los terremotos y las epidemias desde 1800 (Mt 24:3-8, Lu 21:10, 11). Pestañas: «Todo junto» (los
+    cuatro rasgos, uno al lado del otro, cada uno con su escala) y una por rasgo (`senal.html#guerras`,
+    `#hambres`, `#terremotos`, `#epidemias`), con los muertos por década (los de cada acontecimiento se
+    reparten por igual entre sus años), en total o «por cada 100 000 habitantes» (`SENAL_POBLACION`), y la
+    lista de acontecimientos, por fecha o por muertos, con su fuente. Los terremotos llevan además un
+    gráfico de burbujas (año × magnitud, el área según los muertos) y los de magnitud 7 o más por década
+    (`SENAL_SISMOS`, del USGS: no aumentan). `SENAL_TEXTOS` tiene, para cada pestaña, los versículos (`b`,
+    TNM 2019, literales), la explicación de las publicaciones (`i`, con sus fuentes) y de dónde salen los
+    números (`datos`). `SENAL_GUERRAS`, `SENAL_HAMBRES` y `SENAL_EPIDEMIAS` (`s`, `e`) y
+    `SENAL_TERREMOTOS` (`y`, `mag`) llevan `n`, `lugar`, `m` (la cifra que se usa), `min` y `max`, la
+    fuente (`f`, `u`) y `nota`; si `m` es `null`, se usa `min` como «al menos». Por decisión del usuario,
+    los números salen de fuentes generales (Our World in Data, USGS, NOAA, OMS, estudios de historiadores),
+    no de jw.org. Los números no son de la Biblia ni de las publicaciones; la explicación de las
+    publicaciones (que la señal se cumple desde 1914) y la línea de 1914 de los gráficos solo se ven con
+    «Mostrar lo que no está en la Biblia».
   - `datos.js`: los datos que comparten las secciones (`CATS`, `GRUPOS`,
     `PEOPLE`, `JUICIO`, `EVENTS` y `JW`). Cada entrada de `PEOPLE` tiene un `id`
     estable (minúsculas, sin acentos ni artículos, p. ej. `abrahan`,

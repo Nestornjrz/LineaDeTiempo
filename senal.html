@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="analitica.js"></script>
+<script src="oculto.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La señal de los últimos días · Personajes de la Biblia</title>
+<meta name="description" content="Guerras, escaseces de alimento, terremotos y epidemias desde 1800, en gráficos: cuándo fueron y cuántas personas murieron.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16140f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Personajes">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* Lo bíblico en azul (borde lleno) y la interpretación de las publicaciones en naranja, como en las
+   demás secciones. Un color por rasgo de la señal (validado para daltonismo en los dos modos). */
+:root{ --bib:var(--c-profp); --int:var(--c-cristo);
+  --s-guerras:#9c3a1e; --s-hambres:#b07d12; --s-terremotos:#3f5fa8; --s-epidemias:#009a74; }
+@media (prefers-color-scheme: dark){
+  :root{ --s-guerras:#d9503f; --s-hambres:#b5951c; --s-terremotos:#6a88e0; --s-epidemias:#1ea983; }
+}
+
+/* ---------- Encabezado ---------- */
+header{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  padding:10px 16px; background:var(--bg); border-bottom:1px solid var(--line);
+}
+header h1{margin:0; font-size:20px; font-weight:700; margin-right:auto}
+.home{
+  display:grid; place-items:center; width:34px; height:34px; flex:none;
+  color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:9px;
+}
+.home:hover{border-color:var(--accent)}
+.home svg{width:18px; height:18px}
+.tabs{display:flex; gap:4px; padding:3px; background:var(--grid); border-radius:10px; flex-wrap:wrap}
+.tabs button{
+  font:inherit; font-size:14px; font-weight:600; padding:6px 12px; cursor:pointer; border:0; border-radius:8px;
+  color:var(--muted); background:none; display:flex; align-items:center; gap:6px;
+}
+.tabs button i{width:9px; height:9px; border-radius:50%}
+.tabs button[aria-selected="true"]{color:var(--text); background:var(--surface); box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.nobib{
+  font:inherit; font-size:14px; padding:6px 12px; cursor:pointer; border-radius:8px;
+  color:var(--text); background:var(--surface); border:1.5px solid var(--line);
+}
+.nobib::before{content:''; display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:-1px;
+  border:1.5px solid currentColor; border-radius:3px}
+.nobib[aria-pressed="true"]{border-color:var(--int); color:var(--int)}
+.nobib[aria-pressed="true"]::before{background:currentColor; box-shadow:inset 0 0 0 2px var(--surface)}
+[hidden]{display:none !important}
+
+main{max-width:1280px; margin:0 auto; padding:16px 16px 56px}
+h2.tit{font-size:18px; margin:26px 0 4px}
+.sub{margin:0 0 10px; font-size:13.5px; color:var(--muted); max-width:110ch}
+a{color:var(--accent)}
+
+/* ---------- Recuadros: lo que dice la Biblia, lo que dicen las publicaciones y los datos ---------- */
+.caja{padding:12px 14px; border-radius:10px; margin:0 0 12px; max-width:110ch}
+.caja h3{margin:0 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.04em}
+.caja p{margin:6px 0 0}
+.caja.bib{background:color-mix(in srgb, var(--bib) 8%, var(--surface)); border:1.5px solid color-mix(in srgb, var(--bib) 55%, transparent)}
+.caja.bib h3{color:var(--bib)}
+.caja.bib .v b{font-weight:600; color:var(--bib); margin-right:4px}
+.caja.int{background:color-mix(in srgb, var(--int) 7%, var(--surface)); border:1.5px dashed color-mix(in srgb, var(--int) 60%, transparent)}
+.caja.int h3{color:var(--int)}
+.caja.int .f{font-size:12.5px; color:var(--muted)}
+.caja.dat{background:var(--surface); border:1px solid var(--line); font-size:13.5px; color:var(--muted)}
+.caja.dat h3{color:var(--muted)}
+.cajas{display:grid; gap:0 14px}
+@media (min-width: 1000px){ .cajas.dos{grid-template-columns:1fr 1fr} .cajas .caja{max-width:none} }
+.activar{margin-top:8px; padding:6px 12px; font:inherit; font-size:13.5px; font-weight:600; cursor:pointer;
+  color:var(--surface); background:var(--int); border:0; border-radius:8px}
+
+/* ---------- Fila de opciones (afecta a todos los gráficos de la pestaña) ---------- */
+.opciones{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin:14px 0 4px; font-size:13.5px}
+.seg{display:inline-flex; padding:2px; background:var(--grid); border-radius:8px}
+.seg button{font:inherit; font-size:13px; padding:4px 10px; border:0; border-radius:6px; cursor:pointer; color:var(--muted); background:none}
+.seg button[aria-pressed="true"]{color:var(--text); background:var(--surface); box-shadow:0 1px 2px rgba(0,0,0,.15); font-weight:600}
+
+/* ---------- Gráficos ---------- */
+.graf{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px 8px; margin:8px 0 4px}
+.graf svg{display:block; width:100%; overflow:visible}
+.graf .nota{margin:4px 0 2px; font-size:12px; color:var(--muted)}
+svg text{font-family:inherit; fill:var(--muted); font-size:11px}
+svg .eje{stroke:var(--axis); stroke-width:1}
+svg .rej{stroke:var(--grid); stroke-width:1}
+svg .y1914{stroke:var(--int); stroke-width:1.5}
+svg text.t1914{fill:var(--int); font-weight:600}
+svg text.lbl{fill:var(--text)}
+svg .hit{fill:transparent; cursor:pointer; outline:none}
+svg .col{pointer-events:none}
+svg .hit:hover + .col, svg .hit:focus + .col{filter:brightness(1.15)}
+svg .burbuja{stroke:var(--surface); stroke-width:2}
+svg g.b:hover .burbuja, svg g.b:focus .burbuja{stroke:var(--text)}
+svg g.b{outline:none; cursor:pointer}
+.multi .fila-m{display:grid; grid-template-columns:150px 1fr; gap:8px; align-items:end}
+.multi .fila-m .nm{font-size:13px; padding-bottom:16px}
+.multi .fila-m .nm b{display:flex; align-items:center; gap:6px; color:var(--text)}
+.multi .fila-m .nm b i{width:10px; height:10px; border-radius:2px}
+.multi .fila-m .nm span{color:var(--muted); font-size:12px}
+@media (max-width: 640px){ .multi .fila-m{grid-template-columns:1fr} .multi .fila-m .nm{padding:6px 0 0} }
+
+/* ---------- Lista de acontecimientos (tiempo + muertos) ---------- */
+.lista{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:6px 14px 10px; margin:8px 0}
+.lista .cab, .lista summary{display:grid; grid-template-columns:minmax(200px, 1.1fr) 1.6fr 1fr; gap:12px; align-items:center}
+.lista .cab{font-size:11.5px; color:var(--muted); padding:6px 0 4px; border-bottom:1px solid var(--line); position:sticky; top:56px; background:var(--surface); z-index:2}
+.lista .cab .esc{position:relative; height:14px}
+.lista .cab .esc span{position:absolute; transform:translateX(-50%); white-space:nowrap}
+.lista .cab .esc span.ini{transform:none}
+.lista .cab .esc span.fin{transform:translateX(-100%)}
+.lista details{border-bottom:1px solid var(--grid)}
+.lista summary{list-style:none; cursor:pointer; padding:6px 0; border-radius:6px}
+.lista summary::-webkit-details-marker{display:none}
+.lista summary:hover{background:color-mix(in srgb, var(--text) 4%, transparent)}
+.lista .nom b{display:block; font-size:14px; line-height:1.25}
+.lista .nom span{font-size:12px; color:var(--muted)}
+.lista .pista{position:relative; height:14px; border-radius:3px;
+  background-image:repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px var(--cada50))}
+.lista .tramo{position:absolute; top:3px; height:8px; min-width:4px; border-radius:4px; background:var(--col)}
+.lista .p1914{position:absolute; top:-3px; bottom:-3px; width:1.5px; background:var(--int)}
+.lista .mu{position:relative; height:14px; display:flex; align-items:center}
+.lista .mu .rango{position:absolute; top:6px; height:2px; background:color-mix(in srgb, var(--col) 45%, transparent)}
+.lista .mu .barra{position:absolute; top:2px; height:10px; min-width:3px; border-radius:0 4px 4px 0; background:var(--col)}
+.lista .mu em{position:absolute; font-style:normal; font-size:12.5px; color:var(--text); white-space:nowrap; padding-left:6px}
+.lista .det{padding:2px 0 10px; font-size:13px; color:var(--muted); max-width:90ch}
+.lista .det p{margin:3px 0}
+@media (max-width: 760px){
+  .lista .cab{grid-template-columns:1fr; top:auto; position:static}
+  .lista .cab .nom, .lista .cab .mu-cab{display:none}
+  .lista summary{grid-template-columns:1fr; gap:4px}
+  .lista .mu{height:16px}
+}
+
+/* ---------- Ventanita al pasar el puntero ---------- */
+.tip{position:fixed; z-index:50; pointer-events:none; max-width:280px; padding:8px 10px; font-size:12.5px;
+  background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:8px; box-shadow:var(--shadow)}
+.tip b.v{display:block; font-size:15px}
+.tip .k{display:inline-block; width:12px; height:2px; margin-right:6px; vertical-align:middle}
+.tip ul{margin:4px 0 0; padding-left:16px; color:var(--muted)}
+
+/* ---------- Tabla de los números ---------- */
+details.tabla{margin:2px 0 8px; font-size:13px}
+details.tabla summary{cursor:pointer; color:var(--accent)}
+details.tabla table{border-collapse:collapse; margin-top:6px}
+details.tabla td, details.tabla th{padding:2px 10px; border-bottom:1px solid var(--grid); text-align:right; font-variant-numeric:tabular-nums}
+details.tabla th:first-child, details.tabla td:first-child{text-align:left}
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="index.html" title="Inicio" aria-label="Inicio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>
+  </a>
+  <h1>La señal de los últimos días</h1>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Rasgos de la señal"></nav>
+  <button id="noBib" class="nobib" type="button" aria-pressed="false"
+    title="Muestra también la explicación de las publicaciones de los testigos de Jehová, que no está en la Biblia">Mostrar lo que no está en la Biblia</button>
+</header>
+<main id="main"></main>
+<div class="tip" id="tip" hidden></div>
+
+<script src="senal.js"></script>
+<script>
+/* «La señal de los últimos días»: las guerras, las escaseces de alimento, los terremotos y las epidemias
+   desde 1800, en gráficos. Los datos están en senal.js. Lo que dice la Biblia se ve siempre; lo que
+   explican las publicaciones (y la línea de 1914), solo con «Mostrar lo que no está en la Biblia».
+   Las cifras son históricas (de fuentes generales), aproximadas, y no son de la Biblia. */
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.flat().filter(k => k != null && k !== false)); return e; };
+const SVGNS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs = {}, ...kids) => {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, v);
+  e.append(...kids.flat().filter(k => k != null && k !== false));
+  return e;
+};
+let VER_INT = (() => { try { return localStorage.getItem('noBiblico') === '1'; } catch (e) { return false; } })();
+let POR_HAB = (() => { try { return localStorage.getItem('senalPorHab') === '1'; } catch (e) { return false; } })();
+let ORDEN = 'fecha';
+const HOY = new Date().getFullYear();
+const DESDE = 1800, HASTA = Math.max(HOY, 2026);
+const DECADAS = []; for (let d = DESDE; d <= HOY; d += 10) DECADAS.push(d);
+
+// Sin cifra total (m: null): si hay una cifra parcial (min), se cuenta esa como mínimo («al menos»; cota);
+// si no hay ninguna, el acontecimiento sale en la lista, pero no suma muertos (sinCifra)
+const normalizar = l => l.map(e => e.m != null ? e : {...e, m:e.min || 0, cota:!!e.min, sinCifra:!e.min});
+const RASGOS = [
+  {k:'todo', n:'Todo junto'},
+  {k:'guerras', n:'Guerras', datos:normalizar(SENAL_GUERRAS)},
+  {k:'hambres', n:'Hambre', datos:normalizar(SENAL_HAMBRES)},
+  {k:'terremotos', n:'Terremotos', datos:normalizar(SENAL_TERREMOTOS)},
+  {k:'epidemias', n:'Epidemias', datos:normalizar(SENAL_EPIDEMIAS)},
+];
+const R = Object.fromEntries(RASGOS.map(r => [r.k, r]));
+const col = k => `var(--s-${k})`;
+let pestana = (location.hash.slice(1) in R) ? location.hash.slice(1) : 'todo';
+
+/* ---------- Números ---------- */
+const NF = new Intl.NumberFormat('es');
+const redondo = (n, d = 1) => NF.format(+n.toFixed(d));
+// 70 000 000 → «70 millones»; 850 000 → «850 000»; 1 200 → «1200»
+const muertos = n => n >= 1e6 ? `${redondo(n / 1e6, n < 1e7 ? 1 : 0)} ${n < 2e6 ? 'millón' : 'millones'}`.replace(/^1 millón$/, '1 millón')
+                   : NF.format(Math.round(n / (n >= 1e4 ? 1000 : 1)) * (n >= 1e4 ? 1000 : 1));
+// Para los ejes: 70 M, 500 mil
+const corto = n => n >= 1e6 ? `${redondo(n / 1e6, n < 1e7 && n % 1e6 ? 1 : 0)} M` : n >= 1000 ? `${redondo(n / 1000, 0)} mil` : redondo(n, n < 10 && n % 1 ? 1 : 0);
+const anios = e => e.y != null ? String(e.y) : `${e.s}–${e.e == null ? 'hoy' : e.e}`.replace(/^(\d+)–\1$/, '$1');
+const finDe = e => e.y != null ? e.y : e.e == null ? HOY : e.e;
+const iniDe = e => e.y != null ? e.y : e.s;
+
+/* ---------- Población mundial (para «por cada 100 000 habitantes») ---------- */
+const POB = Object.entries(SENAL_POBLACION.p).map(([a, p]) => [+a, p]).sort((a, b) => a[0] - b[0]);
+function poblacion(a){
+  if (a <= POB[0][0]) return POB[0][1];
+  for (let i = 1; i < POB.length; i++) if (a <= POB[i][0]){
+    const [a0, p0] = POB[i - 1], [a1, p1] = POB[i];
+    return p0 + (p1 - p0) * (a - a0) / (a1 - a0);
+  }
+  return POB[POB.length - 1][1];
+}
+
+/* ---------- Muertos por década: los de cada acontecimiento se reparten por igual entre sus años ---------- */
+function porDecada(lista){
+  const tot = new Map(DECADAS.map(d => [d, 0])), quien = new Map(DECADAS.map(d => [d, []]));
+  for (const e of lista){
+    const s = iniDe(e), f = Math.min(finDe(e), HOY), n = f - s + 1;
+    for (let a = Math.max(s, DESDE); a <= f; a++){
+      const d = a - a % 10;
+      if (!tot.has(d)) continue;
+      tot.set(d, tot.get(d) + e.m / n);
+      const q = quien.get(d), x = q.find(z => z.e === e);
+      x ? x.v += e.m / n : q.push({e, v:e.m / n});
+    }
+  }
+  return DECADAS.map(d => {
+    const fin = Math.min(d + 9, HOY), anos = fin - d + 1;
+    let pob = 0; for (let a = d; a <= fin; a++) pob += poblacion(a);
+    const v = tot.get(d);
+    return {d, etq:`${d}–${fin}`, v, ph: v / (pob / anos) * 1e5, incompleta: fin < d + 9,
+            quien: quien.get(d).sort((a, b) => b.v - a.v)};
+  });
+}
+
+/* ---------- Escalas ---------- */
+function ticks(max, n = 4){
+  if (max <= 0) return [0, 1];
+  const paso0 = max / n, p10 = 10 ** Math.floor(Math.log10(paso0));
+  const paso = [1, 2, 2.5, 5, 10].map(m => m * p10).find(p => p >= paso0);
+  const out = []; for (let v = 0; v <= max + paso * 1e-9; v += paso) out.push(+v.toPrecision(12));
+  if (out[out.length - 1] < max) out.push(+(out[out.length - 1] + paso).toPrecision(12));
+  return out;
+}
+const anchoDe = nodo => Math.max(280, nodo.clientWidth || 600);
+
+/* ---------- Ventanita ---------- */
+const tip = $('tip');
+function mostrarTip(ev, nodos){
+  tip.replaceChildren(...nodos);
+  tip.hidden = false;
+  let x, y;
+  if (ev.clientX != null && ev.type !== 'focus'){ x = ev.clientX + 14; y = ev.clientY + 14; }
+  else { const r = ev.target.getBoundingClientRect(); x = r.right + 8; y = r.top; }
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  if (x + w > innerWidth - 8) x = Math.max(8, x - w - 28);
+  if (y + h > innerHeight - 8) y = Math.max(8, innerHeight - h - 8);
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+const ocultarTip = () => { tip.hidden = true; };
+function conTip(nodo, contenido){
+  nodo.setAttribute('tabindex', '0');
+  nodo.addEventListener('pointermove', ev => mostrarTip(ev, contenido()));
+  nodo.addEventListener('focus', ev => mostrarTip(ev, contenido()));
+  nodo.addEventListener('pointerleave', ocultarTip);
+  nodo.addEventListener('blur', ocultarTip);
+}
+
+/* ---------- Gráfico de columnas por década ---------- */
+// datos: [{etq, v, ...}]; opciones: color, alto, fmt (valor → texto), detalle (dato → nodos extra), eje
+// (mostrar las décadas debajo), marca1914
+function columnas(cont, datos, {color, alto = 200, fmt = corto, detalle, eje = true, d0 = d => d.d} = {}){
+  const W = anchoDe(cont), izq = 46, der = 8, arr = 10, ab = eje ? 22 : 6, H = alto;
+  const max = Math.max(...datos.map(d => d.v), 0);
+  const tk = ticks(max), top = tk[tk.length - 1] || 1;
+  const pw = W - izq - der, ph = H - arr - ab, n = datos.length, slot = pw / n;
+  const bw = Math.min(24, Math.max(3, slot - 2));
+  const y = v => arr + ph - v / top * ph;
+  const svg = sv('svg', {width:W, height:H, viewBox:`0 0 ${W} ${H}`, role:'img'});
+  for (const t of tk){
+    svg.append(sv('line', {class:'rej', x1:izq, x2:W - der, y1:y(t), y2:y(t)}),
+               sv('text', {x:izq - 6, y:y(t) + 4, 'text-anchor':'end'}, fmt(t)));
+  }
+  svg.append(sv('line', {class:'eje', x1:izq, x2:W - der, y1:y(0), y2:y(0)}));
+  const cadaEtq = slot >= 38 ? 1 : slot >= 18 ? 2 : 5;
+  datos.forEach((d, i) => {
+    const cx = izq + slot * i + slot / 2, yv = y(d.v), h = y(0) - yv, x0 = cx - bw / 2;
+    const r = Math.min(4, h, bw / 2);
+    const g = sv('g');
+    const hit = sv('rect', {class:'hit', x:izq + slot * i, y:arr, width:slot, height:ph + 2});
+    const barra = h > 0.5 ? sv('path', {class:'col', fill:color, opacity:d.incompleta ? .55 : 1,
+      d:`M${x0},${y(0)} V${yv + r} Q${x0},${yv} ${x0 + r},${yv} H${x0 + bw - r} Q${x0 + bw},${yv} ${x0 + bw},${yv + r} V${y(0)} Z`}) : sv('g', {class:'col'});
+    g.append(hit, barra);
+    conTip(hit, () => [el('b', {className:'v', textContent:fmt(d.v, true)}),
+      el('span', {textContent:d.etq + (d.incompleta ? ' (década sin terminar)' : '')}),
+      detalle ? detalle(d) : null]);
+    hit.setAttribute('aria-label', `${d.etq}: ${fmt(d.v, true)}`);
+    svg.append(g);
+    if (eje && i % cadaEtq === 0) svg.append(sv('text', {x:cx, y:H - 6, 'text-anchor':'middle'}, String(d0(d))));
+  });
+  if (VER_INT){
+    const i = datos.findIndex(d => d0(d) === 1910);
+    if (i >= 0){
+      const x = izq + slot * i + slot * 0.4;   // 1914, dentro de la década de 1910
+      svg.append(sv('line', {class:'y1914', x1:x, x2:x, y1:arr - 4, y2:y(0)}),
+                 sv('text', {class:'t1914', x:x + 4, y:arr + 6}, '1914'));
+    }
+  }
+  return svg;
+}
+// La tabla con los mismos números (para leerlos sin pasar el puntero)
+function tablaDecadas(filas, cabeceras){
+  return el('details', {className:'tabla'}, el('summary', {textContent:'Ver los números'}),
+    el('table', {}, el('tr', {}, cabeceras.map(c => el('th', {textContent:c}))),
+      filas.map(f => el('tr', {}, f.map(c => el('td', {textContent:c}))))));
+}
+const fmtMuertos = (v, largo) => largo ? (v < 1 ? '0' : muertos(v)) + ' muertos' : corto(v);
+const fmtPH = (v, largo) => largo ? `${redondo(v, v < 10 ? 1 : 0)} muertos por cada 100 000 habitantes` : redondo(v, v < 10 && v % 1 ? 1 : 0);
+const detalleDec = d => d.quien.length ? el('ul', {}, d.quien.slice(0, 4).map(q => el('li', {textContent:`${q.e.n}: ${muertos(q.v)}`}))) : null;
+
+/* ---------- Lista de acontecimientos: cuándo y cuántos muertos ---------- */
+function lista(k, datos){
+  const cont = el('div', {className:'lista'});
+  const span = HASTA - DESDE, pct = a => (a - DESDE) / span * 100;
+  const maxM = Math.max(...datos.map(e => e.max || e.m));
+  cont.style.setProperty('--cada50', `${50 / span * 100}%`);
+  const orden = [...datos].sort(ORDEN === 'fecha' ? (a, b) => iniDe(a) - iniDe(b) || b.m - a.m : (a, b) => b.m - a.m);
+  const escAnios = el('div', {className:'esc'}, [1800, 1850, 1900, 1950, 2000].map(a =>
+    el('span', {className:a === 1800 ? 'ini' : '', style:`left:${pct(a)}%`, textContent:a})));
+  const tkM = ticks(maxM, 2);
+  const escM = el('div', {className:'esc mu-cab'}, tkM.map((t, i) =>
+    el('span', {className:i === 0 ? 'ini' : i === tkM.length - 1 ? 'fin' : '', style:`left:${t / tkM[tkM.length - 1] * 85}%`, textContent:corto(t)})));
+  cont.append(el('div', {className:'cab'}, el('div', {className:'nom', textContent:'Nombre y años'}), escAnios, escM));
+  const topM = tkM[tkM.length - 1];
+  for (const e of orden){
+    const s = Math.max(iniDe(e), DESDE), f = finDe(e);
+    const mu = el('div', {className:'mu'},
+      e.max && e.max > e.m && !e.cota ? el('span', {className:'rango', style:`left:${(e.min || e.m) / topM * 85}%; width:${(e.max - (e.min || e.m)) / topM * 85}%`}) : null,
+      el('span', {className:'barra', style:`width:${e.m / topM * 85}%`}),
+      el('em', {style:`left:${Math.max(e.max || 0, e.m) / topM * 85}%`, textContent:e.sinCifra ? 'sin cifra' : (e.cota ? 'al menos ' : '') + corto(e.m)}));
+    const pista = el('div', {className:'pista'},
+      el('span', {className:'tramo', style:`left:${pct(s)}%; width:${Math.max(pct(f + 1) - pct(s), 0)}%`}),
+      VER_INT ? el('span', {className:'p1914', style:`left:${pct(1914)}%`}) : null);
+    const sum = el('summary', {},
+      el('div', {className:'nom'}, el('b', {textContent:e.n}),
+        el('span', {textContent:[anios(e), e.mag != null ? `magnitud ${String(e.mag).replace('.', ',')}` : null, e.lugar].filter(Boolean).join(' · ')})),
+      pista, mu);
+    const rango = e.sinCifra ? 'No hay cifra de muertos.'
+      : e.cota ? `No hay un total: al menos ${muertos(e.m)} muertos (la cifra conocida más alta de un solo lugar).`
+      : e.min && e.max && (e.min !== e.m || e.max !== e.m)
+      ? `Entre ${muertos(e.min)} y ${muertos(e.max)} muertos, según las estimaciones; la cifra más citada es ${muertos(e.m)}.`
+      : `${muertos(e.m)} muertos.`;
+    const det = el('div', {className:'det'}, el('p', {textContent:rango}),
+      e.nota ? el('p', {textContent:e.nota}) : null,
+      el('p', {}, 'Fuente: ', e.u ? el('a', {href:e.u, target:'_blank', rel:'noopener', textContent:e.f}) : e.f));
+    cont.append(el('details', {style:`--col:${col(k)}`}, sum, det));
+  }
+  return cont;
+}
+
+/* ---------- Terremotos: magnitud y muertos ---------- */
+function burbujas(cont, todos){
+  const datos = todos.filter(e => e.mag != null);
+  const W = anchoDe(cont), H = Math.max(260, Math.min(380, W * 0.45)), izq = 40, der = 12, arr = 16, ab = 24;
+  const mags = datos.map(e => e.mag), m0 = Math.floor(Math.min(...mags) * 2) / 2 - 0.25, m1 = Math.ceil(Math.max(...mags) * 2) / 2;
+  const x = a => izq + (a - DESDE) / (HASTA - DESDE) * (W - izq - der);
+  const y = m => arr + (m1 - m) / (m1 - m0) * (H - arr - ab);
+  const maxM = Math.max(...datos.map(e => e.m)), RMAX = Math.min(30, W / 22);
+  const r = m => Math.max(4, Math.sqrt(m / maxM) * RMAX);
+  const svg = sv('svg', {width:W, height:H, viewBox:`0 0 ${W} ${H}`, role:'img', 'aria-label':'Terremotos desde 1800: año, magnitud y muertos'});
+  for (let m = Math.ceil(m0); m <= m1; m++)
+    svg.append(sv('line', {class:'rej', x1:izq, x2:W - der, y1:y(m), y2:y(m)}), sv('text', {x:izq - 6, y:y(m) + 4, 'text-anchor':'end'}, String(m)));
+  svg.append(sv('text', {x:izq - 6, y:arr - 4, 'text-anchor':'end'}, 'Magn.'));
+  for (const a of [1800, 1850, 1900, 1950, 2000]) svg.append(sv('text', {x:x(a), y:H - 6, 'text-anchor':'middle'}, String(a)));
+  svg.append(sv('line', {class:'eje', x1:izq, x2:W - der, y1:H - ab, y2:H - ab}));
+  if (VER_INT) svg.append(sv('line', {class:'y1914', x1:x(1914), x2:x(1914), y1:arr - 6, y2:H - ab}), sv('text', {class:'t1914', x:x(1914) + 4, y:arr + 4}, '1914'));
+  // Las grandes primero, para que las chicas queden encima y se puedan tocar
+  for (const e of [...datos].sort((a, b) => b.m - a.m)){
+    const g = sv('g', {class:'b'}, sv('circle', {class:'burbuja', cx:x(e.y), cy:y(e.mag), r:r(e.m), fill:col('terremotos'), 'fill-opacity':.6}),
+      sv('circle', {cx:x(e.y), cy:y(e.mag), r:Math.max(12, r(e.m)), fill:'transparent'}));
+    conTip(g, () => [el('b', {className:'v', textContent:e.sinCifra ? 'Sin cifra de muertos' : `${muertos(e.m)} muertos`}),
+      el('span', {textContent:`${e.n}, ${e.y} · magnitud ${String(e.mag).replace('.', ',')}`}), e.nota ? el('ul', {}, el('li', {textContent:e.nota})) : null]);
+    g.setAttribute('aria-label', `${e.n}, ${e.y}: magnitud ${e.mag}, ${e.sinCifra ? 'sin cifra de muertos' : muertos(e.m) + ' muertos'}`);
+    svg.append(g);
+  }
+  // Nombres solo de los más mortales y de los más fuertes, si caben sin encimarse
+  const ocupado = [];
+  const candidatos = [...[...datos].sort((a, b) => b.m - a.m).slice(0, 7), ...[...datos].sort((a, b) => b.mag - a.mag).slice(0, 3)];
+  for (const e of [...new Set(candidatos)]){
+    const t = `${e.n.replace(/ \(.*\)$/, '')} ${e.y}`, w = t.length * 6.2, rr = r(e.m);
+    let bx = x(e.y) + rr + 3; if (bx + w > W - der) bx = x(e.y) - rr - 3 - w;
+    const by = y(e.mag) + 4, caja = [bx, by - 10, bx + w, by + 2];
+    if (ocupado.some(o => caja[0] < o[2] && o[0] < caja[2] && caja[1] < o[3] && o[1] < caja[3])) continue;
+    ocupado.push(caja);
+    svg.append(sv('text', {class:'lbl', x:bx, y:by, 'pointer-events':'none'}, t));
+  }
+  return svg;
+}
+
+/* ---------- Recuadros de texto ---------- */
+function cajaBiblia(textos){
+  return el('div', {className:'caja bib'}, el('h3', {textContent:'Lo que dice la Biblia'}),
+    textos.map(v => el('p', {className:'v'}, el('b', {textContent:v.r}), v.t)),
+    el('p', {className:'f', style:'font-size:12px; color:var(--muted)', textContent:'Traducción del Nuevo Mundo (2019).'}));
+}
+function cajaInt(info){
+  if (!VER_INT) return el('div', {className:'caja int'}, el('h3', {textContent:'Lo que explican las publicaciones'}),
+    el('p', {textContent:'Las publicaciones de los testigos de Jehová explican cuándo se cumple esta profecía. Eso no lo dice la Biblia, así que está oculto.'}),
+    el('button', {type:'button', className:'activar', textContent:'Mostrar lo que no está en la Biblia', onclick:() => ponerInt(true)}));
+  return el('div', {className:'caja int'}, el('h3', {textContent:'Lo que explican las publicaciones (no está en la Biblia)'}),
+    info.map(p => el('p', {}, p.t, p.f ? el('span', {className:'f'}, ' (', p.u ? el('a', {href:p.u, target:'_blank', rel:'noopener', textContent:p.f}) : p.f, ')') : null)));
+}
+function cajaDatos(texto){
+  return el('div', {className:'caja dat'}, el('h3', {textContent:'De dónde salen las cifras'}), el('p', {textContent:texto}));
+}
+
+/* ---------- Opciones ---------- */
+function segmento(opciones, actual, cambiar){
+  return el('div', {className:'seg', role:'group'}, opciones.map(([v, t]) =>
+    el('button', {type:'button', textContent:t, ariaPressed:String(v === actual), onclick:() => cambiar(v)})));
+}
+function filaOpciones(conOrden){
+  return el('div', {className:'opciones'},
+    el('span', {textContent:'Muertos por década:'}),
+    segmento([[false, 'En total'], [true, 'Por cada 100 000 habitantes']], POR_HAB, v => {
+      POR_HAB = v; try { v ? localStorage.setItem('senalPorHab', '1') : localStorage.removeItem('senalPorHab'); } catch (e) {}
+      pintar();
+    }),
+    conOrden ? el('span', {textContent:'Lista:'}) : null,
+    conOrden ? segmento([['fecha', 'Por fecha'], ['muertos', 'Por muertos']], ORDEN, v => { ORDEN = v; pintar(); }) : null);
+}
+
+/* ---------- Pestañas ---------- */
+function pintarTabs(){
+  $('tabs').replaceChildren(...RASGOS.map(r => {
+    const b = el('button', {role:'tab', type:'button', ariaSelected:String(r.k === pestana)},
+      r.k !== 'todo' ? el('i', {style:`background:${col(r.k)}`}) : null, r.n);
+    b.addEventListener('click', () => { pestana = r.k; history.replaceState(null, '', '#' + r.k); pintar(); });
+    return b;
+  }));
+}
+function ponerInt(v){
+  VER_INT = v;
+  try { v ? localStorage.setItem('noBiblico', '1') : localStorage.removeItem('noBiblico'); } catch (e) {}
+  pintar();
+}
+$('noBib').addEventListener('click', () => ponerInt(!VER_INT));
+
+function graficoDecadas(k, datos, titulo){
+  const dec = porDecada(datos);
+  const g = el('div', {className:'graf'});
+  const serie = dec.map(d => ({...d, v:POR_HAB ? d.ph : d.v}));
+  // El gráfico se dibuja cuando ya está en la página (para saber su ancho)
+  requestAnimationFrame(() => g.prepend(columnas(g, serie, {color:col(k), fmt:POR_HAB ? fmtPH : fmtMuertos, detalle:detalleDec})));
+  g.append(el('p', {className:'nota', textContent:'Solo cuentan los acontecimientos de la lista de abajo. Los muertos de cada uno se reparten por igual entre sus años. ' +
+    (POR_HAB ? 'Por cada 100 000 habitantes del mundo de esa década. ' : '') + `La última década (${DECADAS[DECADAS.length - 1]}–${HOY}) no ha terminado.`}));
+  return [el('h2', {className:'tit', textContent:titulo}), g,
+    tablaDecadas(dec.map(d => [d.etq, muertos(d.v), redondo(d.ph, 1)]), ['Década', 'Muertos', 'Por cada 100 000 hab.'])];
+}
+
+function pintarRasgo(k){
+  const r = R[k], T = SENAL_TEXTOS[k], datos = r.datos;
+  const main = $('main');
+  const partes = [
+    el('div', {className:'cajas dos'}, cajaBiblia(T.b), cajaInt(T.i)),
+    cajaDatos(T.datos),
+    filaOpciones(true),
+    ...graficoDecadas(k, datos, `${r.n}: muertos por década desde 1800`),
+  ];
+  if (k === 'terremotos'){
+    const g = el('div', {className:'graf'});
+    requestAnimationFrame(() => g.prepend(burbujas(g, datos)));
+    g.append(el('p', {className:'nota', textContent:'Cada círculo es un terremoto: más arriba, más fuerte (magnitud); más grande, más muertos. Pasa el puntero (o toca) para ver los datos.'}));
+    partes.push(el('h2', {className:'tit', textContent:'Terremotos desde 1800: magnitud y muertos'}), g);
+    const S = SENAL_SISMOS;
+    const serie = Object.entries(S.m7).map(([d, v]) => ({d:+d, etq:`${d}–${Math.min(+d + 9, HOY)}`, v, m8:S.m8 ? S.m8[d] : null, incompleta:+d + 9 > HOY}));
+    const g2 = el('div', {className:'graf'});
+    requestAnimationFrame(() => g2.prepend(columnas(g2, serie, {color:col(k), alto:180, fmt:(v, l) => l ? `${NF.format(v)} terremotos de magnitud 7 o más` : NF.format(v),
+      detalle:d => d.m8 != null ? el('ul', {}, el('li', {textContent:`${d.m8} de magnitud 8 o más`})) : null})));
+    g2.append(el('p', {className:'nota'}, S.nota, ' Fuente: ', el('a', {href:S.u, target:'_blank', rel:'noopener', textContent:S.f}), '.'));
+    partes.push(el('h2', {className:'tit', textContent:'Terremotos de magnitud 7 o más, por década desde 1900'}),
+      el('p', {className:'sub', textContent:'Cuántos terremotos fuertes hubo, tengan o no muertos.'}), g2,
+      tablaDecadas(serie.map(d => [d.etq, NF.format(d.v), d.m8 != null ? NF.format(d.m8) : '']), ['Década', 'Magnitud 7 o más', 'Magnitud 8 o más']));
+  }
+  partes.push(el('h2', {className:'tit', textContent:`Lista: ${r.n.toLowerCase()} desde 1800`}),
+    el('p', {className:'sub', textContent:'A la izquierda, cuándo fue; a la derecha, los muertos (la raya fina va de la estimación más baja a la más alta). Toca una fila para ver la fuente.'}),
+    lista(k, datos));
+  main.replaceChildren(...partes);
+}
+
+function pintarTodo(){
+  const T = SENAL_TEXTOS.todo, main = $('main');
+  const multi = el('div', {className:'graf multi'});
+  const rasgos = RASGOS.filter(r => r.datos);
+  requestAnimationFrame(() => {
+    rasgos.forEach((r, i) => {
+      const dec = porDecada(r.datos).map(d => ({...d, v:POR_HAB ? d.ph : d.v}));
+      const max = Math.max(...dec.map(d => d.v));
+      const caja = el('div', {});
+      const fila = el('div', {className:'fila-m'},
+        el('div', {className:'nm'}, el('b', {}, el('i', {style:`background:${col(r.k)}`}), r.n),
+          el('span', {textContent:`la década con más: ${POR_HAB ? fmtPH(max) + ' por 100 000' : muertos(max)}`})), caja);
+      multi.append(fila);
+      caja.append(columnas(caja, dec, {color:col(r.k), alto:i === rasgos.length - 1 ? 104 : 82, eje:i === rasgos.length - 1,
+        fmt:POR_HAB ? fmtPH : fmtMuertos, detalle:detalleDec}));
+    });
+    multi.append(el('p', {className:'nota', textContent:'Cada rasgo tiene su propia escala (mira los números de la izquierda): las guerras tienen muchos más muertos que los terremotos. Solo cuentan los acontecimientos de las listas de cada pestaña.'}));
+  });
+  main.replaceChildren(
+    el('div', {className:'cajas dos'}, cajaBiblia(T.b), cajaInt(T.i)),
+    cajaDatos(T.datos),
+    filaOpciones(false),
+    el('h2', {className:'tit', textContent:'Muertos por década desde 1800, en los cuatro rasgos'}),
+    multi);
+}
+
+function pintar(){
+  ocultarTip();
+  $('noBib').setAttribute('aria-pressed', VER_INT);
+  pintarTabs();
+  pestana === 'todo' ? pintarTodo() : pintarRasgo(pestana);
+}
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h in R && h !== pestana){ pestana = h; pintar(); } });
+// Al cambiar el ancho se vuelven a dibujar los gráficos (en el celular, el alto cambia al desplazarse)
+let rz, anchoAntes = innerWidth;
+addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (innerWidth !== anchoAntes){ anchoAntes = innerWidth; pintar(); } }, 200); });
+pintar();
+</script>
+</body>
+</html>
