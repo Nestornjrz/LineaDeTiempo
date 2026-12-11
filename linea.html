@@ -140,6 +140,7 @@ h1{font-size:18px; margin:0; font-weight:700; letter-spacing:.2px}
 .legend button.capa i.guerra{background-color:var(--c-guerra)}
 .legend button.capa i.pueblo{background-color:var(--c-pueblo)}
 .legend button.capa i.potencia{background-color:var(--c-potencia)}
+.legend button.capa i.era{background-color:var(--c-era)}
 .legend button.capa i.reyes{background:linear-gradient(180deg, var(--c-norte) 50%, var(--c-sur) 50%)}
 /* Fila de fuente: muestras de barra bíblica (llena) y extrabíblica (borde punteado) */
 .legend i.biblico{background:var(--muted)}
@@ -168,7 +169,7 @@ body.v .mil-lbl{writing-mode:vertical-rl}
 .legend .subs{display:none; flex-wrap:wrap; gap:4px 14px; padding:1px 12px; border-radius:12px; background:var(--grid)}
 .legend .subs.shown{display:inline-flex}
 header.no-personas .mode.view{display:none}
-.person.guerra .lbl, .person.pueblo .lbl, .person.potencia .lbl, .person.norte .lbl, .person.sur .lbl{color:var(--text)}
+.person.guerra .lbl, .person.pueblo .lbl, .person.potencia .lbl, .person.era .lbl, .person.norte .lbl, .person.sur .lbl{color:var(--text)}
 /* Botón de capa: casilla que se marca o desmarca, independiente de las categorías */
 .legend button.capa{border:1px dashed var(--line); color:var(--text)}
 .legend button.capa:not(.on){opacity:.6}
@@ -394,6 +395,14 @@ body.v .person .seg:first-child{border-radius:5px 5px 0 0}
 .person .mark{position:absolute; background:var(--accent); border-radius:1px}
 body.h .person .mark{top:-4px; bottom:-4px; width:3px; left:calc(var(--a) * 1% - 1px)}
 body.v .person .mark{left:-4px; right:-4px; height:3px; top:calc(var(--a) * 1% - 1px)}
+/* Nombres de las marcas de las eras, en su franja debajo de ellas (ver nombresMarcas) */
+.mk-lbl{position:absolute; margin:0; padding:0 0 0 4px; border:0; border-left:2px solid var(--accent); border-radius:0;
+  background:none; color:var(--muted); font:11px system-ui, sans-serif; line-height:13px; text-align:left;
+  white-space:nowrap; cursor:pointer; z-index:3; padding-right:3px; border-radius:0 3px 3px 0;
+  background:color-mix(in srgb, var(--bg) 85%, transparent)}   /* tapa las líneas de los acontecimientos */
+.mk-lbl b{color:var(--text); font-weight:700}
+.mk-lbl:hover{color:var(--text)}
+body.v .mk-lbl{white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
 /* Destello tenue que recorre las barras de las profecías (y su casilla en la leyenda):
    cruza en ~3 s y descansa ~2 s. En vertical baja de arriba abajo. */
 .person.crono .bar::after, .legend button.capa.on i.crono{
@@ -490,7 +499,7 @@ body.v .person.crono .bar::after{
 <!-- Ayuda: oculta de entrada; se despliega con el enlace -->
 <details class="note">
   <summary><span aria-hidden="true">ⓘ </span>Cómo leer la línea de tiempo</summary>
-  <p>Fechas según la cronología bíblica de las publicaciones de los testigos de Jehová (por ejemplo, la creación de Adán en 4026 a.e.c. y el Diluvio en 2370 a.e.c.). Las barras rayadas indican fechas aproximadas. Las profecías cronológicas se muestran arriba, como barras divididas en sus tramos; las guerras llevan el símbolo ⚔. Las potencias mundiales de la profecía bíblica (Egipto, Asiria, Babilonia, Medopersia, Grecia, Roma y la angloamericana) van debajo de las profecías, con sus fechas según las publicaciones y sus gobernantes que nombra la Biblia; Grecia y la angloamericana son extrabíblicas, porque la Biblia anuncia su dominio pero no lo narra. Debajo de las potencias van el rey del norte (▲) y el rey del sur (▼) de Daniel 11, según la explicación actual de las publicaciones (la de «Daniel en gráficos»): cada barra va desde el primer año hasta el último de los pasajes que le aplican; los pasajes seguidos con el mismo rey van en una sola barra, y los periodos en los que, según las publicaciones, no hubo rey quedan vacíos. Cada lado va en una sola fila: cuando los reyes están muy juntos en el tiempo (los griegos, con poco zoom), su nombre se acorta o queda solo ▲ o ▼; al acercar se ve entero, y siempre está en su ficha. Como la Biblia no dice quiénes son, es interpretación y solo se ven con «Fuente: Extrabíblicos». Los pueblos (como los cananeos o los hititas) van debajo de las guerras: cada barra va desde la primera vez que el pueblo aparece en el relato bíblico hasta la última vez que aparece como pueblo de ese tiempo, y su ficha dice de quién descendían y qué personas de la Biblia formaban parte de él. Personas, profecías, potencias, reyes del norte y del sur, guerras y pueblos son capas que se muestran u ocultan por separado desde «Filtros»; allí también se pueden ocultar las franjas de fondo de los milenios del calendario. Las barras con borde punteado y relleno claro son extrabíblicas: personas y guerras que la Biblia no narra, aunque algunas cumplan profecías bíblicas (por ejemplo, los presidentes de la Watch Tower, la guerra judía contra Roma y las guerras mundiales). De entrada solo se muestra lo bíblico; la fila «Fuente» de «Filtros» muestra u oculta por separado lo bíblico y lo extrabíblico. En la vista «Grupos», cada barra representa una categoría y va desde su primer personaje hasta el último. Algunas categorías se juntan en un grupo principal (Época patriarcal, Reyes, Profetas y Tiempo de Jesús y los apóstoles), que lleva una flecha y una franja de color por subgrupo: al tocarlo se separa en sus subgrupos, y al tocarlo otra vez se vuelven a juntar. En «Filtros», la flecha junto a cada grupo principal muestra sus subgrupos para elegirlos por separado. Los acontecimientos con línea de puntos y etiqueta en cursiva tienen una fecha aproximada que la Biblia no precisa. En los reyes de Judá y de Israel, la barra muestra los años de reinado. En todos los reyes, el icono (✓ bueno, ◐ tibio, ✗ malo; más símbolos, mayor grado) resume lo que la Biblia dice de su conducta. Cuando no se conoce el nacimiento o la muerte, la barra muestra el período en que el personaje aparece en el registro bíblico. Con «Ver su linaje», en la ficha de una persona, la línea de tiempo muestra solo a esa persona y a sus antepasados con fechas, uno debajo de otro y unidos por líneas desde el año en que nace cada hijo; los antepasados sin fechas no tienen barra y se cuentan en la etiqueta del siguiente («+11 generaciones»), con una línea discontinua, que también indica un padre legal o adoptivo. Es la misma línea de antepasados del árbol genealógico; cuando hay más de una (por ejemplo, Jesús: por José o por María), arriba se elige cuál ver.</p>
+  <p>Fechas según la cronología bíblica de las publicaciones de los testigos de Jehová (por ejemplo, la creación de Adán en 4026 a.e.c. y el Diluvio en 2370 a.e.c.). Las barras rayadas indican fechas aproximadas. Las profecías cronológicas se muestran arriba, como barras divididas en sus tramos; las guerras llevan el símbolo ⚔. Debajo de las profecías van las eras: una división de la historia desde la muerte de Jesús hasta hoy (el tiempo de los apóstoles, la apostasía, la cristiandad en el poder, la Reforma, los Estudiantes de la Biblia y el tiempo del fin), hecha en esta app a partir de las publicaciones, con sus acontecimientos principales marcados en la barra y en su ficha. Ni la Biblia ni las publicaciones dividen ese tiempo en eras (la única división que dan las publicaciones es 1914, cuando empieza el tiempo del fin), así que solo se ven con «Fuente: Extrabíblicos», y cada ficha dice de dónde salen el nombre y los límites de su era. Las potencias mundiales de la profecía bíblica (Egipto, Asiria, Babilonia, Medopersia, Grecia, Roma y la angloamericana) van debajo de las eras, con sus fechas según las publicaciones y sus gobernantes que nombra la Biblia; Grecia y la angloamericana son extrabíblicas, porque la Biblia anuncia su dominio pero no lo narra. Debajo de las potencias van el rey del norte (▲) y el rey del sur (▼) de Daniel 11, según la explicación actual de las publicaciones (la de «Daniel en gráficos»): cada barra va desde el primer año hasta el último de los pasajes que le aplican; los pasajes seguidos con el mismo rey van en una sola barra, y los periodos en los que, según las publicaciones, no hubo rey quedan vacíos. Cada lado va en una sola fila: cuando los reyes están muy juntos en el tiempo (los griegos, con poco zoom), su nombre se acorta o queda solo ▲ o ▼; al acercar se ve entero, y siempre está en su ficha. Como la Biblia no dice quiénes son, es interpretación y solo se ven con «Fuente: Extrabíblicos». Los pueblos (como los cananeos o los hititas) van debajo de las guerras: cada barra va desde la primera vez que el pueblo aparece en el relato bíblico hasta la última vez que aparece como pueblo de ese tiempo, y su ficha dice de quién descendían y qué personas de la Biblia formaban parte de él. Personas, profecías, eras, potencias, reyes del norte y del sur, guerras y pueblos son capas que se muestran u ocultan por separado desde «Filtros»; allí también se pueden ocultar las franjas de fondo de los milenios del calendario. Las barras con borde punteado y relleno claro son extrabíblicas: personas y guerras que la Biblia no narra, aunque algunas cumplan profecías bíblicas (por ejemplo, los presidentes de la Watch Tower, la guerra judía contra Roma y las guerras mundiales). De entrada solo se muestra lo bíblico; la fila «Fuente» de «Filtros» muestra u oculta por separado lo bíblico y lo extrabíblico. En la vista «Grupos», cada barra representa una categoría y va desde su primer personaje hasta el último. Algunas categorías se juntan en un grupo principal (Época patriarcal, Reyes, Profetas y Tiempo de Jesús y los apóstoles), que lleva una flecha y una franja de color por subgrupo: al tocarlo se separa en sus subgrupos, y al tocarlo otra vez se vuelven a juntar. En «Filtros», la flecha junto a cada grupo principal muestra sus subgrupos para elegirlos por separado. Los acontecimientos con línea de puntos y etiqueta en cursiva tienen una fecha aproximada que la Biblia no precisa. En los reyes de Judá y de Israel, la barra muestra los años de reinado. En todos los reyes, el icono (✓ bueno, ◐ tibio, ✗ malo; más símbolos, mayor grado) resume lo que la Biblia dice de su conducta. Cuando no se conoce el nacimiento o la muerte, la barra muestra el período en que el personaje aparece en el registro bíblico. Con «Ver su linaje», en la ficha de una persona, la línea de tiempo muestra solo a esa persona y a sus antepasados con fechas, uno debajo de otro y unidos por líneas desde el año en que nace cada hijo; los antepasados sin fechas no tienen barra y se cuentan en la etiqueta del siguiente («+11 generaciones»), con una línea discontinua, que también indica un padre legal o adoptivo. Es la misma línea de antepasados del árbol genealógico; cuando hay más de una (por ejemplo, Jesús: por José o por María), arriba se elige cuál ver.</p>
 </details>
 
 <div id="card" role="dialog" aria-live="polite">
@@ -609,14 +618,14 @@ const catFilter = new Set();   // categorías visibles (vacío = todas)
 const picked = new Set();      // ids de los personajes buscados
 let soloMode = false;          // true = mostrar solo los buscados; false = atenuar a los demás
 try { soloMode = localStorage.getItem('modoBusqueda') === 'solo'; } catch (e) {}
-// Capas independientes: personas (con sus grupos y categorías), profecías cronológicas, potencias
+// Capas independientes: personas (con sus grupos y categorías), profecías cronológicas, eras, potencias
 // mundiales, reyes del norte y del sur, guerras y pueblos
-const LAYERS = {personas:'Personas', crono:'Profecías', potencia:'Potencias', reyes:'Reyes del norte y del sur', guerra:'Guerras', pueblo:'Pueblos'};
+const LAYERS = {personas:'Personas', crono:'Profecías', era:'Eras', potencia:'Potencias', reyes:'Reyes del norte y del sur', guerra:'Guerras', pueblo:'Pueblos'};
 if (!VER_TODO) delete LAYERS.reyes;   // la capa de los reyes sale de «Daniel en gráficos», que está oculta (oculto.js)
-const isCapa = p => !!CATS[p.c].capa;            // profecías, potencias, reyes del norte y del sur, guerras o pueblos
+const isCapa = p => !!CATS[p.c].capa;            // profecías, eras, potencias, reyes del norte y del sur, guerras o pueblos
 const CAPA_DE = {norte:'reyes', sur:'reyes'};    // categorías que comparten una capa
 const layerOf = p => isCapa(p) ? CAPA_DE[p.c] || p.c : 'personas';
-const layers = {personas:true, crono:true, potencia:true, reyes:true, guerra:true, pueblo:true};
+const layers = {personas:true, crono:true, era:true, potencia:true, reyes:true, guerra:true, pueblo:true};
 try {
   Object.assign(layers, JSON.parse(localStorage.getItem('capas') || '{}'));
   if (localStorage.getItem('profecias') === '0') layers.crono = false;   // preferencia anterior
@@ -764,10 +773,11 @@ function render(){
 
   // --- Asignar carriles (sin que se encimen barras ni nombres) ---
   const byDate = (a,b) => a.s - b.s || a.e - b.e;
-  // Cada capa en sus propios carriles: profecías arriba, después potencias, reyes del norte, reyes del
-  // sur, guerras, pueblos y debajo personas o grupos
+  // Cada capa en sus propios carriles: profecías arriba, después eras, potencias, reyes del norte, reyes
+  // del sur, guerras, pueblos y debajo personas o grupos
   // En el modo «Linaje» no hay capas, y las personas van en el orden de su línea
   const crono = lin ? [] : PEOPLE.filter(p => p.c === 'crono' && visible(p)).sort(byDate);
+  const eras = lin ? [] : PEOPLE.filter(p => p.c === 'era' && visible(p)).sort(byDate);
   const potencias = lin ? [] : PEOPLE.filter(p => p.c === 'potencia' && visible(p)).sort(byDate);
   const norte = lin ? [] : PEOPLE.filter(p => p.c === 'norte' && visible(p)).sort(byDate);
   const sur = lin ? [] : PEOPLE.filter(p => p.c === 'sur' && visible(p)).sort(byDate);
@@ -776,7 +786,7 @@ function render(){
   const rest = lin ? lin.filas.map(f => f.p) : !layers.personas ? [] :
     (groupView ? groupItems() : PEOPLE.filter(p => !isCapa(p) && visible(p))).sort(byDate);
   // Lo que se dibuja: cada elemento y, tras un grupo principal abierto, sus subgrupos
-  const items = [...crono, ...potencias, ...norte, ...sur, ...wars, ...pueblos, ...rest].flatMap(p => p.kids ? [p, ...p.kids] : [p]);
+  const items = [...crono, ...eras, ...potencias, ...norte, ...sur, ...wars, ...pueblos, ...rest].flatMap(p => p.kids ? [p, ...p.kids] : [p]);
   const laneEnd = [];
   const GAP = 10;
   const measure = p => {
@@ -811,7 +821,7 @@ function render(){
       });
     }
   };
-  // Los reyes del norte y los del sur, cada lado en una sola fila: sus barras no se enciman, pero sus
+  // Las eras y los reyes del norte y los del sur, cada uno en una sola fila: sus barras no se enciman, pero sus
   // nombres no caben cuando están muy juntas en el tiempo (los reyes griegos con poco zoom). El nombre
   // se corta (p.cut: el espacio hasta la barra siguiente) y el completo queda en la ficha y en el título.
   const fila = (list, L) => {
@@ -825,7 +835,51 @@ function render(){
     });
     laneEnd[L] = list[list.length - 1].occ;
   };
+  // Nombres de las marcas de las eras, debajo de su fila, sin que se encimen. Primero se coloca el mayor
+  // número posible con el nombre corto (c), que también dice qué pasó: las principales (pr) y después
+  // las demás. Luego, cada uno se cambia por el texto completo si cabe, en su renglón o en otro. Si una
+  // marca no tiene lugar, solo queda la marca (su texto está en su título y en la ficha). En horizontal
+  // van en hasta cuatro renglones (MK_R), y la franja solo ocupa los que se usan; en vertical, en una
+  // columna al lado (MK_W), hasta en dos líneas.
+  const MK_FONT = '11px system-ui, sans-serif', MK_W = 170, MK_R = 4, MK_H = 17;
+  const nombresMarcas = list => {
+    const ms = list.flatMap(p => (p.mark || []).map(m => ({p, m, x: pos(m.y)})))
+                   .sort((a, b) => !a.m.pr - !b.m.pr || a.m.y - b.m.y);
+    const renglones = Array.from({length: horizontal ? MK_R : 1}, () => []);
+    // Lo que ocupa un texto a lo largo del eje [a0, a1], o null si no cabe a lo ancho (vertical)
+    const tramo = (it, wA, t) => {
+      const w = wA + textW(t, MK_FONT);
+      if (horizontal) return [it.x - 1, it.x - 1 + w];
+      const lineas = w <= MK_W ? 1 : w <= MK_W * 1.8 ? 2 : 0;
+      return lineas ? [it.x - 7, it.x - 7 + lineas * 13] : null;
+    };
+    const libre = (r, [a0, a1], yo) => renglones[r].every(o => o === yo || a1 + 6 <= o.a0 || a0 >= o.a1 + 6);
+    for (const it of ms){
+      const anio = (it.m.a ? 'c. ' : '') + (it.m.y < 0 ? fmtY(it.m.y) : it.m.y);
+      const wA = textW(anio, '700 ' + MK_FONT) + textW(' · ', MK_FONT) + 11;
+      const t = it.m.c || it.m.n, tr = tramo(it, wA, t);
+      const r = tr ? renglones.findIndex((_, i) => libre(i, tr)) : -1;
+      if (r !== -1) renglones[r].push({...it, anio, wA, t, r, a0: tr[0], a1: tr[1]});
+    }
+    for (const o of renglones.flat().sort((a, b) => a.x - b.x)){
+      if (o.t === o.m.n) continue;
+      const tr = tramo(o, o.wA, o.m.n);
+      if (!tr) continue;
+      // En su renglón o, si no cabe, en otro que tenga lugar
+      const r = libre(o.r, tr, o) ? o.r : renglones.findIndex((_, i) => libre(i, tr));
+      if (r === -1) continue;
+      if (r !== o.r){ renglones[o.r].splice(renglones[o.r].indexOf(o), 1); renglones[r].push(o); }
+      Object.assign(o, {t: o.m.n, r, a0: tr[0], a1: tr[1]});
+    }
+    const out = renglones.flat();
+    const usados = out.length ? Math.max(...out.map(o => o.r)) + 1 : 0;
+    return {list: out, lanes: !usados ? 0 : horizontal ? Math.ceil(usados * MK_H / 36) : Math.ceil(MK_W / 28),
+            end: Math.max(0, ...out.map(o => o.a1))};
+  };
   pack(crono, 0);
+  fila(eras, laneEnd.length);
+  const mk = eras.length ? nombresMarcas(eras) : null;
+  if (mk){ mk.lane = laneEnd.length; for (let i = 0; i < mk.lanes; i++) laneEnd.push(mk.end); }
   pack(potencias, laneEnd.length);
   fila(norte, laneEnd.length);
   fila(sur, laneEnd.length);
@@ -905,6 +959,7 @@ function render(){
       b.querySelector('.bar').style.width = p.len + 'px';
       canvas.append(b);
     }
+    if (mk) for (const o of mk.list) canvas.append(mkLabel(o, {left:o.a0+'px', top:(top0 + mk.lane*ROW + o.r*MK_H)+'px'}));
     // Linaje: de la barra de cada antepasado baja una línea hasta el comienzo de la barra de su hijo
     if (lin) conectores(extent, height, (P, C) => {
       const yP = top0 + P.lane*ROW + 22, yC = top0 + C.lane*ROW + 22, x = C.px - 4;
@@ -945,6 +1000,7 @@ function render(){
       b.querySelector('.bar').style.height = p.len + 'px';
       canvas.append(b);
     }
+    if (mk) for (const o of mk.list) canvas.append(mkLabel(o, {top:o.a0+'px', left:(left0 + mk.lane*COL + 2)+'px', maxWidth:MK_W+'px'}));
 
     // Etiquetas de los acontecimientos: se colocan en un hueco libre entre las barras de la parte
     // visible (ver colocarEventos). Para eso se guarda lo que ocupa cada franja: barras y nombres.
@@ -956,9 +1012,12 @@ function render(){
       prevBottom = top + 20;
       const l = evLabel(ev, {top:top+'px'});
       canvas.append(l);
-      const occ = items.filter(p => p.px < top + 20 && p.px + Math.max(p.len, p.cut ?? p.lw) > top)
-                       .map(p => [left0 + p.lane*COL - 4, left0 + p.lane*COL + 28 + 4])
-                       .sort((a, b) => a[0] - b[0]);
+      const occ = [...items.filter(p => p.px < top + 20 && p.px + Math.max(p.len, p.cut ?? p.lw) > top)
+                           .map(p => [left0 + p.lane*COL - 4, left0 + p.lane*COL + 28 + 4]),
+                   // y los nombres de las marcas de las eras
+                   ...(mk ? mk.list.filter(o => o.a0 < top + 20 && o.a1 > top)
+                                  .map(() => [left0 + mk.lane*COL - 4, left0 + mk.lane*COL + MK_W + 6]) : [])]
+                  .sort((a, b) => a[0] - b[0]);
       // Ancho completo y ancho corto (solo la fecha)
       evVert.labels.push({l, occ, w: l.offsetWidth, wc: l.querySelector('b').offsetWidth + 16});
     }
@@ -974,11 +1033,21 @@ function render(){
   applyFilter();
 }
 
-// Nombre cortado de un rey del norte o del sur que no cabe en su fila (p.cut, ver fila en render): con
-// «…», solo el símbolo (▲ o ▼) o nada, según el espacio
+// Nombre de una marca de una era (ver nombresMarcas en render): al tocarlo se abre la ficha de la era
+function mkLabel(o, style){
+  const d = el('button', 'mk-lbl', style);
+  d.title = `${o.anio}: ${o.m.n}`;
+  d.append(Object.assign(el('b'), {textContent:o.anio}), ' · ' + o.t);
+  d.addEventListener('click', () => select(o.p.ix, false));
+  return d;
+}
+
+// Nombre cortado de un rey del norte o del sur o de una era que no cabe en su fila (p.cut, ver fila en
+// render): el nombre corto (lb) si cabe; si no, con «…», solo el símbolo (▲ o ▼) o nada, según el espacio
 function recortar(b, p, prop){
   if (p.cut == null) return;
   const lbl = b.querySelector('.lbl');
+  if (p.lb && textW(p.lb) + 6 <= p.cut){ lbl.textContent = p.lb; return; }
   if (p.cut < 12) lbl.hidden = true;
   else if (p.cut < 34) lbl.textContent = barLabel(p).slice(0, 1);
   else { lbl.classList.add('cut'); lbl.style[prop] = p.cut + 'px'; }
@@ -1080,7 +1149,7 @@ function personEl(p){
   const lbl = b.querySelector('.lbl');
   lbl.textContent = barLabel(p);
   if (p.val !== undefined) lbl.append(valBadge(p.val));
-  if (['guerra', 'pueblo', 'potencia', 'norte', 'sur'].includes(p.c)) b.classList.add(p.c);
+  if (['guerra', 'pueblo', 'potencia', 'era', 'norte', 'sur'].includes(p.c)) b.classList.add(p.c);
   if (p.k === 'crono'){
     b.classList.add('crono');
     b.style.setProperty('--delay', `${-(p.ix % 4) * 1.3}s`);   // desfase: no destellan todas a la vez
@@ -1104,11 +1173,15 @@ function addSegments(b, p){
   (p.mark || []).forEach(m => {
     const k = el('span', 'mark');
     k.style.setProperty('--a', pct(m.y));
+    k.title = `${mkAnio(m)}: ${m.n}`;
     bar.append(k);
   });
   b.title += (p.seg || []).map(sg => `\n${sg.n}: ${fmtY(sg.s)} – ${fmtY(sg.e)}`).join('') +
-             (p.mark || []).map(m => `\n${fmtY(m.y)}: ${m.n}`).join('');
+             (p.mark || []).map(m => `\n${mkAnio(m)}: ${m.n}`).join('');
 }
+
+// Año de una marca, con «c.» si es aproximado
+const mkAnio = m => (m.a ? 'c. ' : '') + fmtY(m.y);
 
 // Lista de tramos y marcas en la ficha
 function fillSegs(p){
@@ -1117,7 +1190,7 @@ function fillSegs(p){
   if (!p) return;
   const rows = [
     ...(p.seg || []).map(sg => ({y:sg.s, mk:false, t:`${sg.n}: ${fmtY(sg.s)} – ${fmtY(sg.e)}`, d:sg.d})),
-    ...(p.mark || []).map(m => ({y:m.y, mk:true, t:fmtY(m.y), d:m.n})),
+    ...(p.mark || []).map(m => ({y:m.y, mk:true, t:mkAnio(m), d:m.n})),
   ].sort((a,b) => a.y - b.y || a.mk - b.mk);
   for (const r of rows){
     const row = el('div');
@@ -1636,14 +1709,15 @@ for (const k in LAYERS){
   const b = el('button', 'capa');
   b.title = {personas:'Mostrar u ocultar las personas y sus grupos (con sus filtros de categoría)',
              crono:'Mostrar u ocultar las profecías cronológicas',
+             era:'Mostrar u ocultar las eras desde la muerte de Jesús hasta hoy: una división de esta app, hecha a partir de las publicaciones. Se ven con «Fuente: Extrabíblicos»',
              guerra:'Mostrar u ocultar las guerras',
              potencia:'Mostrar u ocultar las potencias mundiales (Egipto, Asiria, Babilonia, Medopersia, Grecia, Roma y la angloamericana)',
              reyes:'Mostrar u ocultar el rey del norte (▲) y el rey del sur (▼) de Daniel 11, según la explicación de las publicaciones. Es interpretación: se ven con «Fuente: Extrabíblicos»',
              pueblo:'Mostrar u ocultar los pueblos'}[k];
   b.innerHTML = `<span class="check" aria-hidden="true"></span><i class="${k}"></i>${k === 'guerra' ? '⚔ ' : ''}${LAYERS[k]}`;
   b.addEventListener('click', () => {
-    // Los reyes del norte y del sur son todos extrabíblicos: al mostrarlos se muestra esa fuente
-    if (k === 'reyes' && !capaVisible(k)){ if (!fuentes.extra) setFuente('extra', true); setLayer(k, true); }
+    // Los reyes del norte y del sur y las eras son todos extrabíblicos: al mostrarlos se muestra esa fuente
+    if (CAPAS_EXTRA.has(k) && !capaVisible(k)){ if (!fuentes.extra) setFuente('extra', true); setLayer(k, true); }
     else setLayer(k, !layers[k]);
   });
   layerBtns[k] = b;
@@ -1675,8 +1749,9 @@ for (const k in FUENTES){
   fuenteRow.append(b);
 }
 layersRow.after(fuenteRow);
-// La capa de los reyes del norte y del sur solo se ve con «Fuente: Extrabíblicos»
-const capaVisible = k => layers[k] && (k !== 'reyes' || fuentes.extra);
+// Las capas de los reyes del norte y del sur y de las eras solo se ven con «Fuente: Extrabíblicos»
+const CAPAS_EXTRA = new Set(['reyes', 'era']);
+const capaVisible = k => layers[k] && (!CAPAS_EXTRA.has(k) || fuentes.extra);
 function applyLayerUI(){
   milBtn.classList.toggle('on', showMil);
   milBtn.setAttribute('aria-pressed', showMil);

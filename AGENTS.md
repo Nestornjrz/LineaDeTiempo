@@ -69,6 +69,20 @@ se marca como tal y no se mezcla con lo bíblico:
     `sur`, una fila cada una: si el nombre no cabe antes de la barra siguiente, se acorta), con los años de sus pasajes; los pasajes seguidos con el mismo
     nombre (o el mismo nombre corto, `ln`) se juntan. Es interpretación: son extrabíblicos y solo se
     ven con «Fuente: Extrabíblicos» (el botón de la capa la activa).
+    La capa «Eras» (categoría `era` de `datos.js`, en una sola fila debajo de las profecías) divide el
+    tiempo desde la muerte de Jesús hasta hoy en seis etapas seguidas, sin huecos: el tiempo de los
+    apóstoles (33–c. 100), se apaga la luz del evangelio (c. 100–476), la cristiandad en el poder
+    (476–1517), la Reforma y la Biblia para el pueblo (1517–c. 1870), se proclama la vuelta del Señor
+    (c. 1870–1914) y el tiempo del fin (1914–hoy). Ni la Biblia ni las publicaciones dividen ese
+    tiempo en eras (la única división que dan las publicaciones es 1914): es una división de la app,
+    hecha a partir de las publicaciones. Son de las publicaciones los límites y el nombre de «Se apaga
+    la luz del evangelio» (serie de ¡Despertad! de 1989 «El futuro de la religión en vista de su
+    pasado», 100-476), los de «Se proclama la vuelta del Señor» (libro «Proclamadores», 1870-1914) y
+    el tiempo del fin; lo demás lo eligió la app, y el `dt` de cada era dice de dónde salen los suyos.
+    Cada era lleva sus fuentes (`src`) y sus acontecimientos principales (`mark`), todos comprobados en
+    wol.jw.org. Debajo de la fila, cada marca lleva su año y su texto completo si cabe, o si no su
+    nombre corto (`c`, que debe decir qué pasó sin tener que adivinarlo), sin que se encimen; primero
+    las principales (`pr`). `a` en una marca es un año aproximado («c.»). Son extrabíblicas y dependen de «Fuente: Extrabíblicos» (el botón de la capa la activa).
   - `arbol.html`: el árbol genealógico, centrado en una persona: su línea de
     antepasados, sus hermanos, sus cónyuges y sus hijos (horizontal en la PC,
     vertical en el celular). Las dos páginas se enlazan con `#p=<id>`

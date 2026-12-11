@@ -45,6 +45,7 @@ const CATS = {
   guerra: {n:'Guerras', v:'--c-guerra', t:'Guerras y conquistas importantes del relato bíblico, y guerras posteriores (extrabíblicas) que cumplen profecías bíblicas según las publicaciones', capa:true},
   potencia: {n:'Potencias mundiales', v:'--c-potencia', t:'Las siete potencias mundiales de la profecía bíblica, según las publicaciones (Daniel 2 y 7; Apocalipsis 13 y 17)', capa:true},
   pueblo: {n:'Pueblos', v:'--c-pueblo', t:'Pueblos del relato bíblico. Cada barra va desde la primera vez que el pueblo aparece en el relato hasta la última vez que aparece como pueblo de ese tiempo', capa:true},
+  era:    {n:'Eras', v:'--c-era', t:'Etapas de la historia desde la muerte de Jesús hasta hoy. Ni la Biblia ni las publicaciones dividen este tiempo en eras: es una división de esta app, hecha a partir de las publicaciones. La única división que dan las publicaciones es 1914, cuando terminan los siete tiempos y empieza el tiempo del fin', capa:true, x:true},
 };
 
 /* ===================== GRUPOS PRINCIPALES =====================
@@ -396,6 +397,83 @@ const PEOPLE = [
    d:'Séptima potencia mundial, formada por el Reino Unido y Estados Unidos. Según las publicaciones, es la séptima cabeza de la bestia de Apocalipsis 13 y «el otro» que «todavía no ha llegado» de Apocalipsis 17:10, y también la bestia de dos cuernos de Apocalipsis 13:11, el cuerno pequeño de Daniel 7 y de Daniel 8 y, en el tiempo del fin, el rey del sur de Daniel 11. En la estatua de Daniel 2 son los pies de hierro y barro, que salen de las piernas de hierro (Roma). Según las publicaciones, es la última potencia mundial: será la que domine cuando el Reino de Dios destruya la estatua (Daniel 2:44).',
    r:'Daniel 2:41-44; 7:8; 8:9; 11:25, 40; Apocalipsis 13:1, 11-15; 17:10', al:'potencia mundial angloamericana Reino Unido Gran Bretaña Estados Unidos'},
 
+  // --- Eras (capa) ---
+  // Etapas desde la muerte de Jesús hasta hoy. Ni la Biblia ni las publicaciones dividen este tiempo en
+  // eras: es una división de esta app, hecha a partir de las publicaciones, así que todas son
+  // extrabíblicas (CATS.era.x). La única división que dan las publicaciones es 1914 (el tiempo del fin).
+  // Algunos límites y nombres son de la serie de ¡Despertad! de 1989 «El futuro de la religión en vista
+  // de su pasado» (100-476) o del libro «Proclamadores» (1870-1914); los demás los eligió la app. El dt
+  // de cada era dice de dónde salen los suyos. Van una detrás de otra, sin huecos ni superposiciones.
+  // mark: los acontecimientos principales de cada era, todos con su fuente en wol.jw.org. a: el año es
+  // aproximado («c.»); c: nombre corto, para cuando el texto completo no cabe debajo de la barra (debe
+  // decir qué pasó sin tener que adivinarlo); pr: principal (su nombre se coloca antes que los demás).
+  {id:'era-apostoles', n:'El tiempo de los apóstoles', lb:'Apóstoles', s:33, e:100, a:'e', c:'era', k:'era',
+   src:'¡Despertad! del 8 de junio de 1989 («La vía de la fe, la esperanza y el amor»); «Perspicacia para comprender las Escrituras» («Cornelio» y «Santiago»); «Eje cronológico» de las publicaciones',
+   dt:'Desde el Pentecostés del año 33 hasta la muerte de Juan, el último apóstol, hacia el año 100. La Biblia no dice cuándo murió Juan: la fecha es la de las publicaciones. El nombre y el inicio en el año 33 los eligió esta app; la serie de ¡Despertad! de 1989 empieza este periodo en el nacimiento de Jesús (2 a.e.c.)',
+   d:'La congregación cristiana nace en el Pentecostés del año 33, cuando el espíritu santo se derrama sobre los discípulos en Jerusalén. Los apóstoles la dirigen, y las buenas noticias se predican primero a los judíos, después a los samaritanos y, desde el año 36, a gente de todas las naciones. Pablo advirtió que, cuando él se fuera, surgirían hombres que torcerían la verdad para arrastrar discípulos tras de sí. Mientras vivieron los apóstoles, la apostasía no pudo crecer.',
+   r:'Hechos 2:1-4, 41; 8:14-17; 10:44-48; 15:6-29; 20:29, 30; Apocalipsis 1:9', al:'era apóstoles primer siglo congregación cristiana Pentecostés',
+   mark:[{y:33, pr:1, c:'Pentecostés: nace la congregación', n:'Pentecostés: el espíritu santo se derrama sobre los discípulos y nace la congregación cristiana'},
+         {y:36, c:'Cornelio, primer cristiano no judío', n:'Cornelio, el primer no judío incircunciso que se hace cristiano'},
+         {y:49, a:true, c:'Reunión de Jerusalén sobre la circuncisión', n:'Los apóstoles y los ancianos de Jerusalén deciden que los cristianos que no son judíos no tienen que circuncidarse'},
+         {y:64, c:'Nerón persigue a los cristianos', n:'Incendio de Roma: Nerón les echa la culpa a los cristianos y los persigue'},
+         {y:70, pr:1, c:'Roma destruye Jerusalén', n:'Los romanos destruyen Jerusalén y su templo'},
+         {y:96, a:true, c:'Juan escribe Apocalipsis', n:'Juan escribe Apocalipsis en la isla de Patmos'}]},
+  {id:'era-apostasia', n:'Se apaga la luz del evangelio', lb:'Se apaga la luz', s:100, e:476, a:'s', c:'era', k:'era',
+   src:'¡Despertad! del 22 de junio de 1989 («Se apaga la luz del evangelio»); La Atalaya del 1 de julio de 1993 («Cómo se convirtió la cristiandad en parte de este mundo»)',
+   dt:'Desde la muerte del último apóstol, hacia el año 100, hasta la caída del Imperio romano de Occidente (476). El nombre y los límites son los de la serie de ¡Despertad! de 1989 («Se apaga la luz del evangelio», 100-476 E.C.)',
+   d:'Después de la muerte de los apóstoles crece la apostasía que se había anunciado: Jesús dijo que un enemigo sembraría mala hierba entre el trigo, y Pablo, que surgirían hombres que torcerían la verdad. Según las publicaciones, aparece un clero por encima de la congregación, entran ideas de la filosofía griega y enseñanzas como la Trinidad, y la Iglesia se une al Estado. Termina cuando cae el Imperio romano de Occidente.',
+   r:'Mateo 13:24-30, 36-43; Hechos 20:29, 30; 2 Tesalonicenses 2:3-7; 1 Timoteo 6:20, 21', al:'era apostasía Constantino Nicea Teodosio',
+   mark:[{y:313, pr:1, c:'Constantino da libertad religiosa', n:'Constantino y Licinio dan libertad religiosa a los cristianos'},
+         {y:325, pr:1, c:'Concilio de Nicea', n:'Concilio de Nicea, convocado por Constantino'},
+         {y:380, c:'Teodosio impone la fe trinitaria', n:'Teodosio I impone la fe trinitaria en el imperio'},
+         {y:395, c:'Se divide el Imperio romano', n:'Muere Teodosio I y el imperio queda dividido en Oriente y Occidente'},
+         {y:410, c:'Los visigodos toman Roma', n:'Los visigodos toman Roma'},
+         {y:451, c:'Concilio de Calcedonia', n:'Concilio de Calcedonia'}]},
+  {id:'era-cristiandad', n:'La cristiandad en el poder', lb:'Cristiandad en el poder', s:476, e:1517, c:'era', k:'era',
+   src:'¡Despertad! de 1989: «De la oscuridad, algo “santo”» (8 de julio), «Se recurre a la espada» (8 de agosto) y «Una religión que necesitaba con urgencia una reforma» (22 de agosto); ¡Despertad! de 1997 («Las cruzadas: ‘trágica ilusión’»)',
+   dt:'Desde la caída del Imperio romano de Occidente (476) hasta el principio de la Reforma protestante (1517). El nombre y el final en 1517 los eligió esta app; la serie de ¡Despertad! de 1989 empieza un periodo en 476 («476 E.C. en adelante») sin ponerle fin',
+   d:'Cae el Imperio romano de Occidente y la Iglesia de Roma ocupa su lugar. Los papas coronan emperadores, la Iglesia y los reyes se disputan el poder, y la cristiandad se divide entre Oriente y Occidente. En nombre de Cristo se hacen guerras, como las Cruzadas, aunque Jesús dijo que sus discípulos no serían parte del mundo y que los que toman la espada morirían por la espada. Al final, la imprenta pone la Biblia al alcance de más personas.',
+   r:'Juan 17:14; 18:36; Mateo 26:52', al:'era cristiandad Edad Media papado Sacro Imperio Cruzadas',
+   mark:[{y:800, pr:1, c:'Carlomagno, coronado emperador', n:'El papa León III corona emperador a Carlomagno'},
+         {y:1054, pr:1, c:'Cisma de Oriente y Occidente', n:'Cisma entre la Iglesia de Oriente y la de Roma'},
+         {y:1096, pr:1, c:'Primera cruzada', n:'Empieza la primera cruzada'},
+         {y:1291, c:'Fin de las Cruzadas (cae Acre)', n:'Cae Acre, la última fortaleza de los cruzados'},
+         {y:1453, pr:1, c:'Caída de Constantinopla', n:'Los otomanos toman Constantinopla: termina el Imperio romano de Oriente'},
+         {y:1455, a:true, pr:1, c:'Biblia de Gutenberg', n:'Gutenberg termina la primera Biblia impresa'},
+         {y:1492, c:'Colón llega a América', n:'Colón llega a América; ese año se expulsa a los judíos de España'}]},
+  {id:'era-reforma', n:'La Reforma y la Biblia para el pueblo', lb:'Reforma y Biblia', s:1517, e:1870, a:'e', c:'era', k:'era',
+   src:'La Atalaya del 15 de septiembre de 2003 («Martín Lutero: el hombre y su legado»), de 1997 («Cómo nos llegó la Biblia. Segunda parte») y de 1996 («Casiodoro de Reina y su lucha por tener la Biblia en español»); ¡Despertad! de 1989 («La Revolución francesa: vislumbre de sucesos futuros»); ¡Despertad! de 2007 («La Armada Invencible: rumbo a la tragedia»)',
+   dt:'Desde las 95 tesis de Lutero (1517) hasta que Russell y un grupo empiezan a estudiar la Biblia, hacia 1870. El nombre y los límites los eligió esta app; la serie de ¡Despertad! de 1989 cuenta este tiempo en partes que se superponen («siglos IX a XVI», «1530 en adelante» y «siglos XVII al XIX»)',
+   d:'Lutero protesta contra la venta de indulgencias y empieza la Reforma protestante, que divide la cristiandad de Occidente en muchas iglesias. En este tiempo la Biblia se traduce a los idiomas del pueblo, a pesar de la persecución: Tyndale la traduce al inglés y Casiodoro de Reina al español, con el nombre de Dios. Inglaterra crece como potencia, y revoluciones como la francesa le quitan poder a la Iglesia.',
+   al:'era Reforma protestante Lutero Tyndale Reina Valera traducción',
+   mark:[{y:1517, pr:1, c:'Las 95 tesis de Lutero', n:'Lutero publica sus 95 tesis contra la venta de indulgencias'},
+         {y:1536, c:'Ejecutan a Tyndale', n:'Ejecutan a Tyndale, que había traducido la Biblia al inglés'},
+         {y:1569, pr:1, c:'Biblia de Casiodoro de Reina', n:'Sale la Biblia de Casiodoro de Reina, la primera completa en español traducida de los idiomas originales'},
+         {y:1588, c:'Derrota de la Armada española', n:'Los ingleses y las tormentas derrotan a la Armada española'},
+         {y:1602, c:'Revisión de Cipriano de Valera', n:'Cipriano de Valera publica su revisión de la Biblia de Reina'},
+         {y:1789, pr:1, c:'Revolución francesa', n:'Revolución francesa: el Estado se queda con los bienes de la Iglesia'}]},
+  {id:'era-estudiantes', n:'Se proclama la vuelta del Señor', lb:'Vuelta del Señor', s:1870, e:1914, a:'s', c:'era', k:'era',
+   src:'Libro «Los testigos de Jehová, proclamadores del Reino de Dios» («Se proclama la vuelta del Señor (1870-1914)»); ¡Despertad! del 22 de octubre de 1989 («¡Una restauración inminente!»)',
+   dt:'Desde que Russell y un grupo empiezan a estudiar la Biblia, hacia 1870, hasta 1914. El nombre y los límites son los del libro «Proclamadores» («Se proclama la vuelta del Señor (1870-1914)»)',
+   d:'Charles Taze Russell y un pequeño grupo de Pittsburgh y Allegheny (Estados Unidos) empiezan a estudiar la Biblia de forma sistemática. Desde 1879 publican la revista que hoy es La Atalaya y señalan 1914 como el año en que terminarían los tiempos señalados de las naciones. Son los Estudiantes de la Biblia.',
+   r:'Lucas 21:24', al:'era Estudiantes de la Biblia Russell Torre del Vigía',
+   mark:[{y:1879, pr:1, c:'Primer número de La Torre del Vigía', n:'Sale el primer número de «La Torre del Vigía y Heraldo de la Presencia de Cristo», la revista que hoy es La Atalaya'}]},
+  {id:'era-tiempo-fin', n:'El tiempo del fin', s:1914, e:Math.min(new Date().getFullYear(), 2030), hoy:true, c:'era', k:'era', q:'tiempo del fin',
+   src:'La Atalaya del 15 de julio de 2013 («¿Quién es “el esclavo fiel y discreto”?»), del 15 de enero de 2001 («Mantengámonos al paso de la organización de Jehová») y del 15 de noviembre de 2001 («Millones de personas estiman la Traducción del Nuevo Mundo»); La Atalaya de 1962 («La bestia de color escarlata»)',
+   dt:'Desde el fin de los siete tiempos (1914) hasta hoy. Es la única división de este tiempo que dan las publicaciones',
+   d:'Terminan los siete tiempos, los tiempos señalados de las naciones, y, según las publicaciones, Jesús empieza a reinar en el cielo. Empiezan los últimos días, con guerras, hambres y terremotos, y las buenas noticias del Reino se predican en toda la tierra. Según las publicaciones, todavía falta la gran tribulación, que empieza con la destrucción de Babilonia la Grande, Armagedón y el Reinado de Mil Años de Cristo; no tienen fecha.',
+   r:'Daniel 4:16, 17; Lucas 21:24; Mateo 24:3-14, 45-47; 2 Timoteo 3:1-5; Apocalipsis 17:8, 11', al:'era tiempo del fin últimos días 1914',
+   mark:[{y:1914, pr:1, c:'Primera Guerra Mundial; Jesús, Rey', n:'Empieza la Primera Guerra Mundial; según las publicaciones, Jesús empieza a reinar'},
+         {y:1919, c:'Jesús nombra al esclavo fiel', n:'Según las publicaciones, Jesús nombra al esclavo fiel y prudente'},
+         {y:1920, c:'Sociedad de Naciones', n:'Se forma la Sociedad de Naciones: según las publicaciones, la bestia salvaje de color escarlata'},
+         {y:1931, pr:1, c:'Nombre de testigos de Jehová', n:'Los Estudiantes de la Biblia adoptan el nombre de testigos de Jehová (Isaías 43:10-12)'},
+         {y:1945, pr:1, c:'Nace la ONU', n:'Nace la ONU: según las publicaciones, la bestia salvaje de color escarlata sale del abismo'},
+         {y:1950, c:'TNM: Escrituras Griegas, en inglés', n:'Sale la Traducción del Nuevo Mundo de las Escrituras Griegas, en inglés'},
+         {y:1961, c:'TNM completa, en inglés', n:'La Traducción del Nuevo Mundo completa, en inglés'},
+         {y:1967, c:'TNM completa, en español', n:'La Traducción del Nuevo Mundo completa, en español'},
+         {y:2013, c:'TNM revisada, en inglés', n:'Revisión de la Traducción del Nuevo Mundo en inglés'},
+         {y:2019, c:'TNM revisada, en español', n:'Revisión de la Traducción del Nuevo Mundo en español'}]},
+
   // --- Pueblos (capa) ---
   // La barra va desde la primera vez que el pueblo aparece en el relato hasta la última vez que
   // aparece como pueblo de ese tiempo (no en recuerdos). Casi nunca se conocen las fechas exactas.
@@ -705,6 +783,9 @@ const JW = {
   'Filisteos':'1200003469', 'Moabitas':'1200003097', 'Edomitas':'1200001258', 'Amalequitas':'1200000216',
   'Ammonitas':'1200000240', 'Ismaelitas':'1200002216', 'Madianitas':'1200003041',
   'Egipto':'1200001265', 'Asiria':'1200000447',
+  // Eras: el artículo principal de cada una
+  'El tiempo de los apóstoles':'101989410', 'Se apaga la luz del evangelio':'101989449', 'La cristiandad en el poder':'101989489',
+  'La Reforma y la Biblia para el pueblo':'101989647', 'Se proclama la vuelta del Señor':'1101993006',
   'Sidonios':'1200004113', 'Sirios':'1200004285', 'Horeos':'1200002078', 'Refaím':'1200003695', 'Sidón (hijo de Canaán)':'1200004113',
   'Adán':'1200000089', 'Set':'1200003911', 'Enós':'1200001372', 'Quenán':'1200002588',
   'Mahalalel':'1200002839', 'Jared':'1200002329', 'Enoc':'1200001371', 'Matusalén':'1200003022',
