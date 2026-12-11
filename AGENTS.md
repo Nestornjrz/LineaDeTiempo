@@ -97,6 +97,15 @@ se marca como tal y no se mezcla con lo bíblico:
     siguen), y su ficha explica que, para las publicaciones, Roma no termina en 476 (la sexta potencia
     dura hasta que se forma la angloamericana). Las marcas religiosas van en las eras y las políticas en
     las edades; no se repiten.
+    La capa «Inventos» (categoría `invento`, en una sola fila debajo de las edades; en el celular, junto
+    a las edades) son los inventos que cambiaron la vida de las personas, en cinco etapas seguidas:
+    herramientas y oficios (sin año de inicio, hasta c. 1760; su ficha cuenta lo que dice Génesis 4:20-22
+    y 11:3), Revolución industrial (c. 1760–c. 1870), electricidad y motores (c. 1870–1945), era atómica y
+    espacial (1945–1991) y era digital (1991–hoy). Las marcas de la inteligencia artificial llevan «IA:»
+    delante. Las etapas son una división de la app a partir de la de los historiadores de la técnica, y
+    es extrabíblica («Fuente: Extrabíblicos»). Es la única parte de la app en la que, por decisión del
+    usuario, los años pueden salir de fuentes generales (enciclopedias, museos, universidades), además de
+    las publicaciones; cada etapa lo dice en `src`. Lo bíblico y la cronología siguen saliendo de jw.org.
   - `arbol.html`: el árbol genealógico, centrado en una persona: su línea de
     antepasados, sus hermanos, sus cónyuges y sus hijos (horizontal en la PC,
     vertical en el celular). Las dos páginas se enlazan con `#p=<id>`
