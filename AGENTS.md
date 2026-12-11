@@ -87,6 +87,16 @@ se marca como tal y no se mezcla con lo bíblico:
     (`lb`) delante; en el celular, sus nombres y los de las eras comparten una columna. En la PC, al
     bajar, los nombres de los acontecimientos (`EVENTS`) quedan fijos arriba, junto a su línea
     (`fijarEventos`). Son extrabíblicas y dependen de «Fuente: Extrabíblicos» (el botón de la capa la activa).
+    La capa «Edades» (categoría `edad`, en una sola fila debajo de las potencias; en el celular, junto
+    a las eras, con los nombres de sus marcas en la misma columna) es la división política de los
+    historiadores: Antigua (hasta 476), Media (476–1492), Moderna (1492–1789) y Contemporánea
+    (1789–hoy), con sus acontecimientos políticos principales en `mark`. La división no es de la Biblia
+    ni de las publicaciones, pero los años y los acontecimientos están en las publicaciones (cada edad
+    lleva sus `src`), así que es extrabíblica y depende de «Fuente: Extrabíblicos». La Antigua no tiene
+    año de inicio (`sinInicio`: los historiadores la fechan con una cronología que las publicaciones no
+    siguen), y su ficha explica que, para las publicaciones, Roma no termina en 476 (la sexta potencia
+    dura hasta que se forma la angloamericana). Las marcas religiosas van en las eras y las políticas en
+    las edades; no se repiten.
   - `arbol.html`: el árbol genealógico, centrado en una persona: su línea de
     antepasados, sus hermanos, sus cónyuges y sus hijos (horizontal en la PC,
     vertical en el celular). Las dos páginas se enlazan con `#p=<id>`

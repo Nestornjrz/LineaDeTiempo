@@ -46,6 +46,7 @@ const CATS = {
   guerra: {n:'Guerras', v:'--c-guerra', t:'Guerras y conquistas importantes del relato bíblico, y guerras posteriores (extrabíblicas) que cumplen profecías bíblicas según las publicaciones', capa:true},
   potencia: {n:'Potencias mundiales', v:'--c-potencia', t:'Las siete potencias mundiales de la profecía bíblica, según las publicaciones (Daniel 2 y 7; Apocalipsis 13 y 17)', capa:true},
   pueblo: {n:'Pueblos', v:'--c-pueblo', t:'Pueblos del relato bíblico. Cada barra va desde la primera vez que el pueblo aparece en el relato hasta la última vez que aparece como pueblo de ese tiempo', capa:true},
+  edad:   {n:'Edades', v:'--c-edad', t:'Las cuatro edades en las que los historiadores dividen la historia: Antigua, Media, Moderna y Contemporánea. La división es de los historiadores, no de la Biblia ni de las publicaciones; los años que las separan y sus acontecimientos sí están en las publicaciones', capa:true, x:true},
   era:    {n:'Eras', v:'--c-era', t:'Etapas de la historia desde la muerte de Jesús hasta hoy. Ni la Biblia ni las publicaciones dividen este tiempo en eras: es una división de esta app, hecha a partir de las publicaciones. La única división que dan las publicaciones es 1914, cuando terminan los siete tiempos y empieza el tiempo del fin', capa:true, x:true},
 };
 
@@ -427,8 +428,6 @@ const PEOPLE = [
    mark:[{y:313, pr:1, c:'Constantino da libertad religiosa', n:'Constantino y Licinio dan libertad religiosa a los cristianos'},
          {y:325, pr:1, c:'Concilio de Nicea', n:'Concilio de Nicea, convocado por Constantino'},
          {y:380, c:'Teodosio impone la fe trinitaria', n:'Teodosio I impone la fe trinitaria en el imperio'},
-         {y:395, c:'Se divide el Imperio romano', n:'Muere Teodosio I y el imperio queda dividido en Oriente y Occidente'},
-         {y:410, c:'Los visigodos toman Roma', n:'Los visigodos toman Roma'},
          {y:451, c:'Concilio de Calcedonia', n:'Concilio de Calcedonia'}]},
   {id:'era-cristiandad', n:'La cristiandad en el poder', lb:'Cristiandad en el poder', s:476, e:1517, c:'era', k:'era',
    src:'¡Despertad! de 1989: «De la oscuridad, algo “santo”» (8 de julio), «Se recurre a la espada» (8 de agosto) y «Una religión que necesitaba con urgencia una reforma» (22 de agosto); ¡Despertad! de 1997 («Las cruzadas: ‘trágica ilusión’»)',
@@ -439,9 +438,7 @@ const PEOPLE = [
          {y:1054, pr:1, c:'Cisma de Oriente y Occidente', n:'Cisma entre la Iglesia de Oriente y la de Roma'},
          {y:1096, pr:1, c:'Primera cruzada', n:'Empieza la primera cruzada'},
          {y:1291, c:'Fin de las Cruzadas (cae Acre)', n:'Cae Acre, la última fortaleza de los cruzados'},
-         {y:1453, pr:1, c:'Caída de Constantinopla', n:'Los otomanos toman Constantinopla: termina el Imperio romano de Oriente'},
-         {y:1455, a:true, pr:1, c:'Biblia de Gutenberg', n:'Gutenberg termina la primera Biblia impresa'},
-         {y:1492, c:'Colón llega a América', n:'Colón llega a América; ese año se expulsa a los judíos de España'}]},
+         {y:1455, a:true, pr:1, c:'Biblia de Gutenberg', n:'Gutenberg termina la primera Biblia impresa'}]},
   {id:'era-reforma', n:'La Reforma y la Biblia para el pueblo', lb:'Reforma y Biblia', s:1517, e:1870, a:'e', c:'era', k:'era',
    src:'La Atalaya del 15 de septiembre de 2003 («Martín Lutero: el hombre y su legado»), de 1997 («Cómo nos llegó la Biblia. Segunda parte») y de 1996 («Casiodoro de Reina y su lucha por tener la Biblia en español»); ¡Despertad! de 1989 («La Revolución francesa: vislumbre de sucesos futuros»); ¡Despertad! de 2007 («La Armada Invencible: rumbo a la tragedia»)',
    dt:'Desde las 95 tesis de Lutero (1517) hasta que Russell y un grupo empiezan a estudiar la Biblia, hacia 1870. El nombre y los límites los eligió esta app; la serie de ¡Despertad! de 1989 cuenta este tiempo en partes que se superponen («siglos IX a XVI», «1530 en adelante» y «siglos XVII al XIX»)',
@@ -450,9 +447,7 @@ const PEOPLE = [
    mark:[{y:1517, pr:1, c:'Las 95 tesis de Lutero', n:'Lutero publica sus 95 tesis contra la venta de indulgencias'},
          {y:1536, c:'Ejecutan a Tyndale', n:'Ejecutan a Tyndale, que había traducido la Biblia al inglés'},
          {y:1569, pr:1, c:'Biblia de Casiodoro de Reina', n:'Sale la Biblia de Casiodoro de Reina, la primera completa en español traducida de los idiomas originales'},
-         {y:1588, c:'Derrota de la Armada española', n:'Los ingleses y las tormentas derrotan a la Armada española'},
-         {y:1602, c:'Revisión de Cipriano de Valera', n:'Cipriano de Valera publica su revisión de la Biblia de Reina'},
-         {y:1789, pr:1, c:'Revolución francesa', n:'Revolución francesa: el Estado se queda con los bienes de la Iglesia'}]},
+         {y:1602, c:'Revisión de Cipriano de Valera', n:'Cipriano de Valera publica su revisión de la Biblia de Reina'}]},
   {id:'era-estudiantes', n:'Se proclama la vuelta del Señor', lb:'Vuelta del Señor', s:1870, e:1914, a:'s', c:'era', k:'era',
    src:'Libro «Los testigos de Jehová, proclamadores del Reino de Dios» («Se proclama la vuelta del Señor (1870-1914)»); ¡Despertad! del 22 de octubre de 1989 («¡Una restauración inminente!»)',
    dt:'Desde que Russell y un grupo empiezan a estudiar la Biblia, hacia 1870, hasta 1914. El nombre y los límites son los del libro «Proclamadores» («Se proclama la vuelta del Señor (1870-1914)»)',
@@ -475,6 +470,52 @@ const PEOPLE = [
          {y:2013, c:'TNM revisada, en inglés', n:'Revisión de la Traducción del Nuevo Mundo en inglés'},
          {y:2019, c:'TNM revisada, en español', n:'Revisión de la Traducción del Nuevo Mundo en español'}]},
 
+  // --- Edades (capa) ---
+  // Las cuatro edades de la historia política: Antigua, Media, Moderna y Contemporánea. La división es de
+  // los historiadores, no de la Biblia ni de las publicaciones, así que todas son extrabíblicas (CATS.edad.x);
+  // los años que las separan y los acontecimientos (mark) sí están en las publicaciones, comprobados en
+  // wol.jw.org. La Antigua no tiene año de inicio: los historiadores la empiezan con la escritura, con una
+  // cronología que las publicaciones no siguen, y la barra empieza con la historia de la línea de tiempo
+  // (sinInicio: la ficha no da año de inicio).
+  // Van una detrás de otra, sin huecos. mark: como en las eras (c, n, pr y a).
+  {id:'edad-antigua', n:'Edad Antigua', lb:'Antigua', s:-4026, e:476, a:'s', sinInicio:true, c:'edad', k:'edad',
+   src:'La Atalaya del 1 de mayo de 1988 («La sexta potencia mundial: Roma»); libro «Prestemos atención a las profecías de Daniel»; ¡Despertad! del 22 de junio de 1989 («Se apaga la luz del evangelio»)',
+   dt:'Hasta la caída del Imperio romano de Occidente (476), cuando el rey Odoacro depone al emperador. Los historiadores la empiezan con la invención de la escritura y le ponen fechas con una cronología que las publicaciones no siguen; por eso la barra no tiene año de inicio y empieza con la historia de la línea de tiempo. El nombre y los límites son de los historiadores; el año 476 está en las publicaciones',
+   d:'El tiempo de los primeros grandes imperios: Egipto, Asiria, Babilonia, Medopersia, Grecia y Roma. Para los historiadores, la Edad Antigua termina cuando cae el Imperio romano de Occidente, en 476; el de Oriente sigue hasta 1453. Las publicaciones lo ven de otra manera: Roma, la sexta potencia mundial, no termina en 476, porque de ella sale la séptima, la angloamericana, que se forma en la Primera Guerra Mundial. Por eso, en la capa «Potencias», Roma llega hasta 1914.',
+   r:'Daniel 2:37-40', al:'edad Antigua antigüedad imperios Roma',
+   mark:[{y:-539, pr:1, c:'Ciro conquista Babilonia', n:'Ciro conquista Babilonia: empieza el dominio de Medopersia'},
+         {y:-331, pr:1, c:'Alejandro vence a los persas', n:'Alejandro Magno vence a Darío III en Gaugamela: empieza el dominio de Grecia'},
+         {y:-30, pr:1, c:'Cae Egipto: domina Roma', n:'Cae el reino de los Tolomeos en Egipto, el último de los reinos griegos: empieza el dominio de Roma'},
+         {y:395, c:'Se divide el Imperio romano', n:'Muere Teodosio I y el imperio queda dividido en Oriente y Occidente'},
+         {y:410, c:'Los visigodos toman Roma', n:'Los visigodos toman Roma'}]},
+  {id:'edad-media', n:'Edad Media', lb:'Media', s:476, e:1492, c:'edad', k:'edad',
+   src:'La Atalaya del 1 de mayo de 1988 («La sexta potencia mundial: Roma»); libro «Prestemos atención a las profecías de Daniel» («Los dos reyes cambian de identidad»); ¡Despertad! de 2001 («El olvidado esplendor del Imperio bizantino») y de 1991 («1492: No solo fue la fecha del Descubrimiento»)',
+   dt:'Desde la caída del Imperio romano de Occidente (476) hasta la llegada de Colón a América (1492). Es uno de los años con los que los historiadores terminan la Edad Media; otros la terminan en 1453, con la caída de Constantinopla. El nombre y los límites son de los historiadores; los años están en las publicaciones',
+   d:'Sin emperador en Occidente, Europa se divide en reinos, y los papas y los reyes se disputan el poder. En 800, el papa corona emperador a Carlomagno, y en 962, a Otón I, del Sacro Imperio Romano. En Oriente, el Imperio romano (el bizantino) sigue hasta que los otomanos toman Constantinopla, en 1453.',
+   al:'edad Media medieval Sacro Imperio Romano bizantino feudal',
+   mark:[{y:476, pr:1, c:'Cae el Imperio romano de Occidente', n:'El rey Odoacro depone al emperador: cae el Imperio romano de Occidente'},
+         {y:962, pr:1, c:'Otón I, emperador del Sacro Imperio', n:'El papa Juan XII corona a Otón I emperador del Sacro Imperio Romano'},
+         {y:1453, pr:1, c:'Caída de Constantinopla', n:'Los otomanos toman Constantinopla: termina el Imperio romano de Oriente'}]},
+  {id:'edad-moderna', n:'Edad Moderna', lb:'Moderna', s:1492, e:1789, c:'edad', k:'edad',
+   src:'¡Despertad! de 1991 («1492: No solo fue la fecha del Descubrimiento»), de 2007 («La Armada Invencible: rumbo a la tragedia»), de 1976 («200 años de independencia»), de 1988 («La era del vapor no ha desaparecido») y de 1989 («La Revolución francesa: vislumbre de sucesos futuros»); La Atalaya del 15 de mayo de 1988 («La última de las grandes potencias mundiales»)',
+   dt:'Desde la llegada de Colón a América (1492) hasta la Revolución francesa (1789). El nombre y los límites son de los historiadores; los años están en las publicaciones',
+   d:'Los países de Europa llegan a América y forman imperios al otro lado del mar. España domina al principio, pero en 1588 pierde su Armada, e Inglaterra crece hasta que, con el Tratado de París de 1763, Gran Bretaña queda como la potencia que predomina en Europa. Según las publicaciones, la potencia mundial angloamericana no se forma entonces, sino en la Primera Guerra Mundial. En el siglo XVIII empieza en Inglaterra la Revolución industrial, y en 1776 las colonias inglesas de Norteamérica se declaran independientes: nace Estados Unidos.',
+   al:'edad Moderna Colón imperios Gran Bretaña Estados Unidos Revolución industrial',
+   mark:[{y:1492, pr:1, c:'Colón llega a América', n:'Colón llega a América; ese año se expulsa a los judíos de España'},
+         {y:1588, c:'Derrota de la Armada española', n:'Los ingleses y las tormentas derrotan a la Armada española'},
+         {y:1763, pr:1, c:'Tratado de París: domina Gran Bretaña', n:'Tratado de París: Gran Bretaña queda como la potencia que predomina en Europa'},
+         {y:1776, pr:1, c:'Independencia de Estados Unidos', n:'Las trece colonias de Norteamérica se declaran independientes de Gran Bretaña'}]},
+  {id:'edad-contemporanea', n:'Edad Contemporánea', lb:'Contemporánea', s:1789, e:Math.min(new Date().getFullYear(), 2030), hoy:true, c:'edad', k:'edad',
+   src:'¡Despertad! de 1989 («La Revolución francesa: vislumbre de sucesos futuros») y de 1991 («Y el Muro se desmoronó»); La Atalaya del 1 de mayo de 1988 («La sexta potencia mundial: Roma»); libro «Prestemos atención a las profecías de Daniel» («Los dos reyes cambian de identidad» y «Los reyes contendientes se acercan a su fin»); Anuario de 2008 («Rusia»)',
+   dt:'Desde la Revolución francesa (1789) hasta hoy. El nombre y los límites son de los historiadores; los años están en las publicaciones',
+   d:'Las revoluciones les quitan poder a los reyes y a la Iglesia. En 1806 termina el Sacro Imperio Romano, y en 1871 se forma el Imperio alemán. En el siglo XX llegan las guerras mundiales, y en la Primera se forma, según las publicaciones, la séptima potencia mundial, la angloamericana. En Rusia, los bolcheviques toman el poder en 1917, y la Unión Soviética dura hasta 1991. Para las publicaciones, desde 1914 es el tiempo del fin (capa «Eras»).',
+   al:'edad Contemporánea revoluciones guerras mundiales Unión Soviética',
+   mark:[{y:1789, pr:1, c:'Revolución francesa', n:'Revolución francesa: el Estado se queda con los bienes de la Iglesia'},
+         {y:1806, c:'Fin del Sacro Imperio Romano', n:'Francisco II renuncia a ser emperador romano: termina el Sacro Imperio Romano'},
+         {y:1871, pr:1, c:'Nace el Imperio alemán', n:'Se forma el Imperio alemán, con Guillermo I como káiser'},
+         {y:1917, pr:1, c:'Revolución rusa', n:'Revolución rusa: los bolcheviques toman el poder'},
+         {y:1989, pr:1, c:'Cae el Muro de Berlín', n:'Cae el Muro de Berlín: termina la Guerra Fría'},
+         {y:1991, c:'Se disuelve la Unión Soviética', n:'Se disuelve la Unión Soviética'}]},
   // --- Pueblos (capa) ---
   // La barra va desde la primera vez que el pueblo aparece en el relato hasta la última vez que
   // aparece como pueblo de ese tiempo (no en recuerdos). Casi nunca se conocen las fechas exactas.
@@ -787,6 +828,8 @@ const JW = {
   // Eras: el artículo principal de cada una
   'El tiempo de los apóstoles':'101989410', 'Se apaga la luz del evangelio':'101989449', 'La cristiandad en el poder':'101989489',
   'La Reforma y la Biblia para el pueblo':'101989647', 'Se proclama la vuelta del Señor':'1101993006',
+  // Edades: un artículo con el acontecimiento con el que empieza o termina cada una
+  'Edad Antigua':'1988326', 'Edad Media':'1101999034', 'Edad Moderna':'101991328', 'Edad Contemporánea':'101989927',
   'Sidonios':'1200004113', 'Sirios':'1200004285', 'Horeos':'1200002078', 'Refaím':'1200003695', 'Sidón (hijo de Canaán)':'1200004113',
   'Adán':'1200000089', 'Set':'1200003911', 'Enós':'1200001372', 'Quenán':'1200002588',
   'Mahalalel':'1200002839', 'Jared':'1200002329', 'Enoc':'1200001371', 'Matusalén':'1200003022',
