@@ -7,7 +7,7 @@
    Se carga en el <head> de todas las páginas, antes de pintar:
    - html.ver-todo: todo se ve. Sin esa clase, no se ve lo marcado .solo-privado y sí lo marcado
      .solo-publico (comun.css). VER_TODO dice si está activado al cargar la página.
-   - Las páginas con <html data-oculta> (apocalipsis.html, daniel.html y nueva-luz.html) muestran solo un
+   - Las páginas con <html data-oculta> (apocalipsis.html, daniel.html, nueva-luz.html y senal.html) muestran solo un
      aviso con un enlace a la portada.
    - Al cambiar, la página se vuelve a cargar, salvo si tiene <html data-sin-recarga> (la portada, que solo
      cambia lo que se ve y avisa con el evento «vertodo»). */

@@ -56,7 +56,7 @@ se marca como tal y no se mezcla con lo bíblico:
     (línea de tiempo, árbol genealógico, Apocalipsis en gráficos, Daniel en gráficos, Nueva luz, la señal de
     los últimos días y juegos).
   - `oculto.js` (lo cargan todas las páginas en el `<head>`, después de `analitica.js`): Apocalipsis en
-    gráficos, Daniel en gráficos y «Nueva luz», sus juegos, la capa «Reyes del norte y del sur» de la línea
+    gráficos, Daniel en gráficos, «Nueva luz», «La señal de los últimos días», sus juegos, la capa «Reyes del norte y del sur» de la línea
     y los botones de compartir no se ven. Se muestran (y se vuelven a ocultar) en cada dispositivo tocando
     5 veces seguidas el icono de la portada o escribiendo «compartir» con el teclado (`localStorage`
     «verCompartir»). Lo oculto lleva la clase `solo-privado` (y lo que solo se ve cuando está oculto,
@@ -113,7 +113,8 @@ se marca como tal y no se mezcla con lo bíblico:
     21:10, 11). Cada marca lleva delante qué es («Guerra:», «Hambre:», «Terremoto:» o «Epidemia:»), su
     año es el del principio y su texto dice cuántos murieron; los números tienen que coincidir con los de
     `senal.js`. Es extrabíblica («Fuente: Extrabíblicos»). `pag` pone en la ficha un enlace a otra página
-    de la app (aquí, `senal.html`).
+    de la app (aquí, `senal.html`), que solo se ve con `VER_TODO`: la capa se ve siempre, pero la página
+    está oculta, así que sus textos no la nombran.
   - `arbol.html`: el árbol genealógico, centrado en una persona: su línea de
     antepasados, sus hermanos, sus cónyuges y sus hijos (horizontal en la PC,
     vertical en el celular). Las dos páginas se enlazan con `#p=<id>`
@@ -369,7 +370,8 @@ se marca como tal y no se mezcla con lo bíblico:
     los números salen de fuentes generales (Our World in Data, USGS, NOAA, OMS, estudios de historiadores),
     no de jw.org. Los números no son de la Biblia ni de las publicaciones; la explicación de las
     publicaciones (que la señal se cumple desde 1914) y la línea de 1914 de los gráficos solo se ven con
-    «Mostrar lo que no está en la Biblia».
+    «Mostrar lo que no está en la Biblia». Como copia versículos de la TNM y frases de las publicaciones,
+    está oculta (`data-oculta`, `oculto.js`).
   - `datos.js`: los datos que comparten las secciones (`CATS`, `GRUPOS`,
     `PEOPLE`, `JUICIO`, `EVENTS` y `JW`). Cada entrada de `PEOPLE` tiene un `id`
     estable (minúsculas, sin acentos ni artículos, p. ej. `abrahan`,

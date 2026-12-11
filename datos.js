@@ -590,12 +590,12 @@ const PEOPLE = [
   // los acontecimientos con más muertos de «La señal de los últimos días» (senal.js), que es de donde salen
   // los números (fuentes generales, no la Biblia ni las publicaciones; por decisión del usuario). Cada marca
   // lleva delante qué es («Guerra:», «Hambre:», «Terremoto:» o «Epidemia:») y su año es el del principio.
-  // pag: el enlace a la página de los gráficos.
+  // pag: el enlace a la página de los gráficos (solo se ve si las páginas ocultas están activadas: oculto.js).
   {id:'senal', n:'Guerras, hambres, terremotos y epidemias', lb:'Guerras y desastres', s:1800, e:Math.min(new Date().getFullYear(), 2030), hoy:true, c:'senal', k:'senal', q:'señal de los últimos días',
    pag:['senal.html', 'Ver los gráficos'],
-   src:'Our World in Data; Servicio Geológico de Estados Unidos (USGS); NOAA; OMS; estudios de historiadores. La fuente de cada número está en «La señal de los últimos días»',
-   dt:'Desde 1800 hasta hoy, como los gráficos de «La señal de los últimos días». El año de inicio lo eligió esta app, para comparar con el tiempo anterior a 1914',
-   d:'Jesús dijo que habría guerras, escasez de alimento, terremotos y epidemias (Mateo 24:7; Lucas 21:10, 11). Aquí están las de más muertos desde 1800, con los números de historiadores y de organismos internacionales: no los da la Biblia ni las publicaciones, y muchas veces son estimaciones que varían según la fuente. Según las publicaciones, estas cosas son parte de la señal de los últimos días, que empezó a cumplirse en 1914. La viruela, que en el siglo XX mató a unos 300 millones de personas, no tiene una fecha de inicio; se marca cuando termina. En «La señal de los últimos días» están todos los acontecimientos, sus fuentes y los muertos por década.',
+   src:'Our World in Data; Servicio Geológico de Estados Unidos (USGS); NOAA; OMS; estudios de historiadores',
+   dt:'Desde 1800 hasta hoy. El año de inicio lo eligió esta app, para comparar con el tiempo anterior a 1914',
+   d:'Jesús dijo que habría guerras, escasez de alimento, terremotos y epidemias (Mateo 24:7; Lucas 21:10, 11). Aquí están las de más muertos desde 1800, con los números de historiadores y de organismos internacionales: no los da la Biblia ni las publicaciones, y muchas veces son estimaciones que varían según la fuente. Según las publicaciones, estas cosas son parte de la señal de los últimos días, que empezó a cumplirse en 1914. La viruela, que en el siglo XX mató a unos 300 millones de personas, no tiene una fecha de inicio; se marca cuando termina.',
    r:'Mateo 24:3-8; Lucas 21:10, 11', al:'señal últimos días guerras hambres hambrunas terremotos epidemias pestes pandemias',
    mark:[{y:1803, c:'Guerra: napoleónicas', n:'Guerra: las guerras napoleónicas (1803-1815), unos 5 millones de muertos'},
          {y:1850, pr:1, c:'Guerra: Taiping (China)', n:'Guerra: la Rebelión Taiping, en China (1850-1864), unos 20 millones de muertos'},
