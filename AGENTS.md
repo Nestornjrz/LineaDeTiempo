@@ -200,7 +200,11 @@ se marca como tal y no se mezcla con lo bíblico:
     cumple (una línea por épocas, como «Cuándo») o como «Solo la traducción» (`#sinsimbolos=leer`): el
     libro de corrido, con el texto `l` de cada pasaje, que dice lo mismo que `t` pero sin paréntesis,
     referencias, comillas, fuentes ni nombres de símbolos (no añade nada que no esté en `t`); lo que no
-    se pudo traducir (`sinT`) va debajo de su párrafo, en una línea gris con «Sin traducir». Todo es interpretación: solo se ve con «Mostrar lo
+    se pudo traducir (`sinT`) va debajo de su párrafo, en una línea gris con «Sin traducir». Cada pasaje se
+    puede marcar como «Leído» (en las tarjetas, arriba a la derecha; en «Solo la traducción», en el margen
+    del párrafo); la marca es la misma en las tres vistas (`localStorage` «apSinLeidos», con los `id` de los
+    pasajes), se ve en la franja y en «Leídos: … de 213», y «Seguir leyendo» lleva al primer pasaje sin leer
+    en el orden de la vista. Todo es interpretación: solo se ve con «Mostrar lo
     que no está en la Biblia». Usa la explicación actual: si el libro se ajustó después, va en `cambio`,
     y debe coincidir con `SIMBOLOS`, `CUMPLIDO` y `FUTURO`. La pestaña «Quién aparece» es
     una cuadrícula de personajes por capítulos (`QUIEN`): cada fila lleva el nombre que da el texto y

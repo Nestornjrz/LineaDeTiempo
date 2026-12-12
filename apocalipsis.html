@@ -653,6 +653,25 @@ mark.voc.on{background:color-mix(in srgb, var(--bib) 22%, transparent); text-dec
   border-left:5px solid transparent; border-image:repeating-linear-gradient(135deg, var(--ss-sin) 0 3px, transparent 3px 6px) 5; border-radius:0 6px 6px 0}
 .ss-leer p.ss-nt b{color:var(--text); font-weight:700}
 @media (max-width: 559px){ .ss-leer{padding:12px 14px 4px; font-size:17px} }
+/* Marcas de «Leído» (localStorage «apSinLeidos»): las mismas en las tres vistas */
+.ss-leido{margin-left:auto; font:inherit; font-size:12px; font-weight:700; padding:1px 9px; border-radius:12px; cursor:pointer; white-space:nowrap;
+  border:1px solid var(--line); background:var(--surface); color:var(--muted)}
+.ss-leido:hover{border-color:var(--good); color:var(--text)}
+.ss-leido[aria-pressed="true"]{border-color:var(--good); background:color-mix(in srgb, var(--good) 16%, var(--surface)); color:var(--text)}
+.ss-card.leido > :not(.ss-top), .ss-card.leido .ss-top > :not(.ss-leido){opacity:.55}
+.ss-card.leido:hover > *, .ss-card.leido:hover .ss-top > *{opacity:1}
+.ss-leer p.ss-lp{position:relative; padding-right:34px}
+.ss-leer p.ss-nt.ss-lp{padding-right:40px}
+.ss-leer .ss-leido{position:absolute; top:1px; right:2px; width:26px; height:26px; padding:0; font-size:14px; line-height:24px; text-align:center; font-family:system-ui, sans-serif}
+.ss-leer p.leido{color:var(--muted)}
+.ss-prog{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin:0 0 10px; font-size:13.5px}
+.ss-prog .barra{flex:0 1 160px; height:8px; border-radius:4px; background:var(--grid); overflow:hidden}
+.ss-prog .barra i{display:block; height:100%; background:var(--good); transition:width .3s}
+.ss-prog button{font:inherit; font-size:13px; font-weight:600; padding:4px 11px; border-radius:7px; cursor:pointer; border:1px solid var(--line); background:var(--surface); color:var(--text)}
+.ss-prog button.sec{border:0; background:none; color:var(--muted); text-decoration:underline; text-underline-offset:2px; padding:4px 2px}
+.ss-leidos{display:flex; height:4px; margin-top:2px}
+.ss-leidos i{flex:1 1 0; min-width:0}
+.ss-leidos i.si{background:var(--good)}
 
 footer{max-width:1680px; margin:0 auto; padding:0 16px 28px; font-size:13px; color:var(--muted)}
 footer a{color:inherit; text-underline-offset:2px}
@@ -1306,6 +1325,49 @@ const VISTAS_SIN = ['libro', 'cron', 'leer'];
 let sinVista = (() => { try { const v = localStorage.getItem('apSinVista'); return VISTAS_SIN.includes(v) ? v : 'libro'; } catch (e) { return 'libro'; } })();
 const hashSin = v => v === 'libro' ? '#sinsimbolos' : '#sinsimbolos=' + v;
 let sinSoloFalta = false;
+/* Marcas de «Leído»: una por pasaje, las mismas en las tres vistas (localStorage «apSinLeidos», con los
+   id de los pasajes). Se actualizan sin volver a pintar, para no mover la página. */
+const sinLeidos = (() => { try { return new Set((JSON.parse(localStorage.getItem('apSinLeidos')) || []).filter(id => SIN_.some(p => p.id === id))); } catch (e) { return new Set(); } })();
+const guardarLeidos = () => { try { sinLeidos.size ? localStorage.setItem('apSinLeidos', JSON.stringify([...sinLeidos])) : localStorage.removeItem('apSinLeidos'); } catch (e) {} };
+function btnLeido(p, corto){
+  const b = el('button', {type:'button', className:'ss-leido', onclick:() => {
+    sinLeidos.has(p.id) ? sinLeidos.delete(p.id) : sinLeidos.add(p.id);
+    guardarLeidos(); marcarLeidos();
+  }});
+  b.dataset.leido = p.id;
+  if (corto) b.dataset.corto = '1';
+  return b;
+}
+const marcarPasaje = (e, id) => { e.dataset.pas = id; return e; };
+function marcarLeidos(){
+  const box = $('sinCuerpo');
+  box.querySelectorAll('.ss-leido').forEach(b => {
+    const si = sinLeidos.has(b.dataset.leido), ref = SIN_.find(p => p.id === b.dataset.leido).ref;
+    b.setAttribute('aria-pressed', si);
+    b.textContent = b.dataset.corto ? (si ? '✓' : '○') : (si ? '✓ Leído' : '○ Leído');
+    b.title = si ? `Leíste ${ref}. Toca para quitar la marca.` : `Marcar ${ref} como leído`;
+    b.setAttribute('aria-label', si ? `${ref}: leído` : `Marcar ${ref} como leído`);
+  });
+  box.querySelectorAll('[data-pas]').forEach(e => e.classList.toggle('leido', sinLeidos.has(e.dataset.pas)));
+  box.querySelectorAll('.ss-leidos i').forEach((m, i) => m.classList.toggle('si', sinLeidos.has(SIN_[i].id)));
+  const n = sinLeidos.size, prog = $('ssProg'), barra = $('ssBarra'), borrar = $('ssBorrar');
+  if (prog) prog.textContent = n === SIN_.length ? `¡Leíste los ${n} pasajes!` : `Leídos: ${n} de ${SIN_.length} pasajes`;
+  if (barra) barra.style.width = (n / SIN_.length * 100) + '%';
+  if (borrar) borrar.hidden = !n;
+}
+// El primer pasaje sin leer, en el orden de la vista que se ve
+function seguirLeyendo(){
+  let b = [...$('sinCuerpo').querySelectorAll('.ss-leido')].find(b => !sinLeidos.has(b.dataset.leido));
+  if (!b && sinSoloFalta && sinLeidos.size < SIN_.length){
+    sinSoloFalta = false; pintarSin();
+    b = [...$('sinCuerpo').querySelectorAll('.ss-leido')].find(b => !sinLeidos.has(b.dataset.leido));
+  }
+  if (b) enfocar($('ss-' + b.dataset.leido));
+}
+function empezarDeNuevo(){
+  if (!confirm(`¿Quitar las marcas de «Leído» de los ${sinLeidos.size} pasajes que leíste?`)) return;
+  sinLeidos.clear(); guardarLeidos(); marcarLeidos();
+}
 const epoca = id => EPOCAS_.find(e => e.id === id);
 const chipEpoca = id => { const e = epoca(id); return e ? el('span', {className:'ss-ep' + (e.fut ? ' fut' : ''), textContent:e.c || e.n, title:e.n}) : null; };
 // Las épocas de un pasaje: todas, o (en la vista por épocas) desde la primera hasta la última
@@ -1321,9 +1383,9 @@ function tarjetaSin(p, corta){
     el('p', {className:'por', style:'color:var(--text)', textContent:p.por || 'Las publicaciones no explican lo que significa.'})));
   else if ((p.sinT || []).length) falta.push(el('div', {className:'ss-falta ss-rayas'}, el('b', {textContent:'🔒 Detalles que quedan sin traducir'}),
     el('ul', {}, p.sinT.map(x => el('li', {textContent:x}))), p.por ? el('p', {className:'por', textContent:p.por}) : null));
-  return el('article', {className:'ss-card ' + p.tipo, id:'ss-' + p.id},
+  return marcarPasaje(el('article', {className:'ss-card ' + p.tipo, id:'ss-' + p.id},
     el('div', {className:'ss-top'}, aRef(p.ref, p.de[0], p.de[1]), el('span', {className:'tipo', textContent:TIPOS_SIN[p.tipo].c}),
-      corta ? tramoEpocas(p) : (p.cu || []).map(chipEpoca), p.anio ? el('span', {className:'ss-anio', textContent:p.anio}) : null),
+      corta ? tramoEpocas(p) : (p.cu || []).map(chipEpoca), p.anio ? el('span', {className:'ss-anio', textContent:p.anio}) : null, btnLeido(p)),
     p.n ? el('h4', {textContent:p.n}) : null,
     el('p', {className:'ss-vis'}, el('b', {textContent:'📖 En el texto: '}), p.b),
     p.t ? el('p', {className:'ss-t'}, el('b', {textContent:p.tipo === 'int' ? '💡 Significa: ' : '📖 Dicho sin símbolos: '}), p.t) : null,
@@ -1331,7 +1393,7 @@ function tarjetaSin(p, corta){
     p.cambio ? el('div', {className:'cambio'}, el('b', {textContent:'Ajuste: '}), p.cambio) : null,
     (sims.length || p.f) ? el('div', {className:'ss-pie'},
       sims.map(s => el('button', {type:'button', className:'chip', textContent:s.n, title:'Ver el símbolo en el diccionario', onclick:() => verSimbolo(s.id)})),
-      p.f ? el('span', {}, 'Fuente: ', p.u ? el('a', {href:WOL(p.u), target:'_blank', rel:'noopener', textContent:p.f}) : p.f) : null) : null);
+      p.f ? el('span', {}, 'Fuente: ', p.u ? el('a', {href:WOL(p.u), target:'_blank', rel:'noopener', textContent:p.f}) : p.f) : null) : null), p.id);
 }
 function pintarSin(){
   const box = $('sinCuerpo');
@@ -1374,9 +1436,10 @@ function pintarSin(){
     const sinTr = p => p.tipo === 'sin' ? [p.b] : (p.sinT || []);
     cuerpo = [el('div', {className:'ss-leer'}, lista.flatMap((p, i, a) => [
       (!i || a[i - 1].de[0] !== p.de[0]) ? el('h3', {textContent:'Capítulo ' + p.de[0]}) : null,
-      p.l ? el('p', {id:'ss-' + p.id, textContent:p.l}) : null,
-      sinTr(p).length ? el('p', {className:'ss-nt', id:p.l ? null : 'ss-' + p.id},
-        el('b', {textContent:'🔒 Sin traducir: '}), sinTr(p).join('; ').replace(/[.;]?$/, '.')) : null]))];
+      // La marca de «Leído» va en el margen del primer párrafo del pasaje
+      p.l ? marcarPasaje(el('p', {id:'ss-' + p.id, className:'ss-lp'}, btnLeido(p, true), p.l), p.id) : null,
+      sinTr(p).length ? marcarPasaje(el('p', {className:'ss-nt' + (p.l ? '' : ' ss-lp'), id:p.l ? '' : 'ss-' + p.id}, p.l ? null : btnLeido(p, true),
+        el('b', {textContent:'🔒 Sin traducir: '}), sinTr(p).join('; ').replace(/[.;]?$/, '.')), p.id) : null]))];
   } else if (sinVista === 'libro'){
     // Un título por capítulo y, cada vez que empieza otra parte del libro, su nombre
     cuerpo = [];
@@ -1409,14 +1472,20 @@ function pintarSin(){
     el('p', {className:'sub', textContent:'El libro entero, pasaje por pasaje, dicho con lo que significan sus visiones según las publicaciones de los testigos de Jehová (sobre todo «Magnífica culminación», con los ajustes posteriores de La Atalaya). En cada pasaje va primero lo que dice el texto y después lo que significa, con su fuente. Todo lo que dice «Significa» es interpretación: no está en la Biblia.'}),
     el('div', {className:'ss-cob'},
       el('h3', {textContent:'¿Cuánto se tradujo? Los 404 versículos, del 1:1 al 22:21'}),
-      franja, caps, ley,
+      franja, el('div', {className:'ss-leidos', title:'En verde, los pasajes que ya leíste'}, SIN_.map(p => el('i', {style:`flex-grow:${p.nv}`}))), caps, ley,
       el('p', {className:'nota', style:'margin:6px 0 0; font-size:12.5px; color:var(--muted)', textContent:'Los rayados son lo que no se tradujo: en gris, pasajes que las publicaciones no explican; en naranja, pasajes que se explican pero tienen algún detalle que no. Cada tarjeta dice qué queda sin traducir. Toca la franja para ir a un pasaje.'})),
     el('div', {className:'ss-ctl'},
       el('div', {className:'seg', role:'group', ariaLabel:'Vista'}, btnVista('libro', 'En el orden del libro'), btnVista('cron', 'En el orden en que se cumple'), btnVista('leer', 'Solo la traducción')),
       sinVista === 'leer' ? null : el('label', {}, solo, 'Ver solo lo que queda sin traducir')),
+    el('div', {className:'ss-prog'},
+      el('span', {id:'ssProg', role:'status'}),
+      el('span', {className:'barra', ariaHidden:'true'}, el('i', {id:'ssBarra'})),
+      el('button', {type:'button', textContent:'▶ Seguir leyendo', title:'Ir al primer pasaje sin leer, en el orden de esta vista', onclick:seguirLeyendo}),
+      el('button', {type:'button', className:'sec', id:'ssBorrar', textContent:'Empezar de nuevo', onclick:empezarDeNuevo})),
     sinVista === 'cron' ? el('p', {className:'sub', style:'margin:0', textContent:'Cada pasaje va en la época en la que empieza a cumplirse, según las publicaciones; si sigue cumpliéndose después, su tarjeta dice hasta cuándo. La Biblia no da estas fechas.'}) : null,
     sinVista === 'leer' ? el('p', {className:'sub', style:'margin:0', textContent:'El libro de corrido, como si estuviera escrito sin símbolos: solo lo que significa, según las publicaciones. Lo que no se pudo traducir va debajo de su párrafo, rayado en gris. Las fechas de cada parte, las fuentes y el porqué están en las otras dos vistas.'}) : null,
     lista.length ? cuerpo : el('p', {className:'ss-vacio', textContent:'No hay pasajes sin traducir.'})));
+  marcarLeidos();
 }
 function irSin(id){
   if (sinSoloFalta && !$('ss-' + id)){ sinSoloFalta = false; pintarSin(); }
