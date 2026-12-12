@@ -575,6 +575,85 @@ mark.voc{color:inherit; background:none; text-decoration:underline dotted; text-
 mark.voc.on{background:color-mix(in srgb, var(--bib) 22%, transparent); text-decoration-style:solid; border-radius:3px}
 .esc-leer a{color:var(--bib); font-weight:600; text-underline-offset:2px}
 
+/* ---------- Pestaña «Sin símbolos» ----------
+   Cada pasaje según cómo se «tradujo»: lo explican las publicaciones (naranja), lo explica la propia
+   Biblia (verde azulado), no es un símbolo (azul) o queda sin traducir (gris rayado). */
+:root{ --ss-int:var(--int); --ss-bx:var(--bibx); --ss-lit:var(--bib); --ss-sin:var(--muted) }
+.ss-rayas{background:repeating-linear-gradient(135deg, color-mix(in srgb, var(--ss-sin) 30%, var(--surface)) 0 5px, var(--surface) 5px 10px)}
+.ss-cob{margin:14px 0 4px}
+.ss-cob h3{margin:0 0 6px; font-size:14px}
+.ss-franja{display:flex; height:26px; border-radius:6px; overflow:hidden; border:1px solid var(--line)}
+.ss-franja button{flex:1 1 0; min-width:0; padding:0; border:0; border-right:1px solid var(--surface); cursor:pointer}
+.ss-franja button:last-child{border-right:0}
+.ss-franja button:hover{filter:brightness(1.15); outline:2px solid var(--text); outline-offset:-2px}
+.ss-franja .int{background:var(--ss-int)} .ss-franja .bx{background:var(--ss-bx)} .ss-franja .lit{background:var(--ss-lit)}
+.ss-franja .det, .ss-ley i.det{background:repeating-linear-gradient(135deg, var(--ss-int) 0 4px, color-mix(in srgb, var(--ss-int) 35%, var(--surface)) 4px 8px)}
+.ss-caps{position:relative; height:16px; font-size:10.5px; color:var(--muted)}
+.ss-caps span{position:absolute; top:2px; transform:translateX(-1px); border-left:1px solid var(--axis); padding-left:2px; line-height:1}
+.ss-ley{display:flex; flex-wrap:wrap; gap:6px 16px; margin:8px 0 0; font-size:13px}
+.ss-ley span{display:inline-block}
+.ss-ley i{display:inline-block; width:20px; height:12px; margin-right:6px; vertical-align:-1px; border-radius:3px}
+.ss-ley i.int{background:var(--ss-int)} .ss-ley i.bx{background:var(--ss-bx)} .ss-ley i.lit{background:var(--ss-lit)} .ss-ley i.sin{border:1px solid var(--ss-sin)}
+.ss-ley b{font-weight:700}
+.ss-ctl{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin:16px 0 6px}
+.ss-ctl .seg{display:flex; gap:3px; padding:3px; background:var(--grid); border-radius:9px}
+.ss-ctl .seg button{font:inherit; font-size:13.5px; font-weight:600; padding:5px 12px; cursor:pointer; border:0; border-radius:7px; color:var(--muted); background:none}
+.ss-ctl .seg button[aria-pressed="true"]{color:var(--text); background:var(--surface); box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.ss-ctl label{font-size:14px; display:inline-flex; gap:6px; align-items:center}
+.ss-cap{margin:22px 0 8px; font-size:15px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted)}
+.ss-cap a{color:inherit; text-decoration:none}
+.ss-lista{display:grid; gap:10px}
+.ss-card{position:relative; background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--col); border-radius:10px; padding:9px 12px 10px;
+  scroll-margin-top:calc(var(--head, 56px) + 14px)}
+.ss-card.foco{animation:foco 1.6s}
+.ss-card.int{--col:var(--ss-int)} .ss-card.bx{--col:var(--ss-bx)} .ss-card.lit{--col:var(--ss-lit)} .ss-card.sin{--col:var(--ss-sin)}
+.ss-card.sin{border-left-style:dashed}
+.ss-top{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-size:12.5px}
+.ss-top .tipo{font-weight:700; color:var(--col)}
+.ss-card.sin .ss-top .tipo{color:var(--text)}
+.ss-ep{display:inline-block; padding:0 7px; border-radius:10px; font-size:11.5px; font-weight:700; white-space:nowrap;
+  color:var(--int); border:1px solid var(--int)}
+.ss-ep.fut{border-style:dashed}
+.ss-anio{font-size:12px; font-weight:800; color:var(--int)}
+.ss-card h4{margin:4px 0 2px; font-size:15.5px; line-height:1.25}
+.ss-vis{margin:4px 0 0; font-size:13.5px; color:var(--muted)}
+.ss-vis b{color:var(--bib); font-weight:700}
+.ss-t{margin:5px 0 0; font-size:15.5px; line-height:1.45}
+.ss-falta{margin:7px 0 0; padding:7px 9px; border-radius:7px; font-size:13.5px; border:1px dashed var(--ss-sin)}
+.ss-falta b{display:block; font-size:12px; text-transform:uppercase; letter-spacing:.4px}
+.ss-falta ul{margin:2px 0 0; padding-left:18px}
+.ss-falta .por{margin:4px 0 0; color:var(--muted)}
+.ss-card .cambio{margin-top:7px; padding:5px 8px; font-size:12.5px; border-radius:6px; background:color-mix(in srgb, var(--int) 10%, transparent)}
+.ss-pie{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; margin-top:7px; font-size:12px; color:var(--muted)}
+.ss-pie .chip{font-size:12px; padding:1px 8px}
+.ss-pie a{color:inherit; text-underline-offset:2px}
+/* Orden en que se cumple: un raíl con las épocas; lo que falta, punteado */
+.ss-crono{position:relative; margin-top:10px; padding-left:26px}
+.ss-era{position:relative; padding-bottom:16px}
+.ss-era::before{content:''; position:absolute; left:-18px; top:14px; bottom:-2px; border-left:3px solid var(--int)}
+.ss-era.fut::before{border-left-style:dashed}
+.ss-era:last-child::before{display:none}
+.ss-era > h3{position:relative; margin:0 0 8px; font-size:16px}
+.ss-era > h3::before{content:''; position:absolute; left:-25px; top:3px; width:13px; height:13px; border-radius:50%; background:var(--int); border:2px solid var(--bg)}
+.ss-era.fut > h3::before{background:var(--bg); border:2.5px dashed var(--int)}
+.ss-era > h3 small{font-size:12.5px; font-weight:400; color:var(--muted)}
+.ss-era .ss-lista{grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr))}
+.ss-sep{margin:4px 0 18px -26px; padding:7px 10px; font-size:13.5px; font-weight:600; border-radius:8px; color:var(--int);
+  background:color-mix(in srgb, var(--int) 10%, var(--surface))}
+.ss-vacio{margin:14px 0 0; color:var(--muted)}
+/* Solo la traducción: texto corrido, cómodo de leer */
+.ss-leer{max-width:68ch; margin:14px auto 0; padding:18px 26px 10px; background:var(--surface); border:1px solid var(--line); border-radius:12px;
+  font-family:Georgia, 'Times New Roman', serif; font-size:18px; line-height:1.7}
+.ss-leer h3{margin:22px 0 10px; font-family:inherit; font-size:15px; font-weight:700; text-align:center; letter-spacing:1px; text-transform:uppercase; color:var(--muted)}
+.ss-leer h3:first-child{margin-top:4px}
+.ss-leer p{margin:0 0 .85em; scroll-margin-top:calc(var(--head, 56px) + 14px)}
+.ss-leer p.foco{animation:foco 1.6s; border-radius:4px}
+.ss-leer p.ss-nt{margin:-.35em 0 1em; padding:4px 10px; font-family:system-ui, sans-serif; font-size:13.5px; line-height:1.45;
+  color:color-mix(in srgb, var(--text) 80%, var(--muted)); background:color-mix(in srgb, var(--ss-sin) 12%, var(--surface));
+  border-left:5px solid transparent; border-image:repeating-linear-gradient(135deg, var(--ss-sin) 0 3px, transparent 3px 6px) 5; border-radius:0 6px 6px 0}
+.ss-leer p.ss-nt b{color:var(--text); font-weight:700}
+@media (max-width: 559px){ .ss-leer{padding:12px 14px 4px; font-size:17px} }
+
 footer{max-width:1680px; margin:0 auto; padding:0 16px 28px; font-size:13px; color:var(--muted)}
 footer a{color:inherit; text-underline-offset:2px}
 @media (max-width: 559px){
@@ -594,6 +673,7 @@ footer a{color:inherit; text-underline-offset:2px}
     <button role="tab" id="tab-comparar" aria-selected="false" aria-controls="p-comparar">Comparar</button>
     <button role="tab" id="tab-simbolos" aria-selected="false" aria-controls="p-simbolos">Símbolos</button>
     <button role="tab" id="tab-cuando" aria-selected="false" aria-controls="p-cuando">Cuándo</button>
+    <button role="tab" id="tab-sin" aria-selected="false" aria-controls="p-sin">Sin símbolos</button>
     <button role="tab" id="tab-quien" aria-selected="false" aria-controls="p-quien">Quién<span class="tl"> aparece</span></button>
     <button role="tab" id="tab-conex" aria-selected="false" aria-controls="p-conex">Conexiones</button>
     <button role="tab" id="tab-escuchar" aria-selected="false" aria-controls="p-escuchar">Escuchar</button>
@@ -648,6 +728,11 @@ footer a{color:inherit; text-underline-offset:2px}
   <section id="p-cuando" role="tabpanel" aria-labelledby="tab-cuando" hidden>
     <div class="bloque" id="cuandoBib"></div>
     <div id="cumpl"></div>
+  </section>
+
+  <!-- Sin símbolos: el libro entero contado con lo que significa según las publicaciones (todo es interpretación) -->
+  <section id="p-sin" role="tabpanel" aria-labelledby="tab-sin" hidden>
+    <div id="sinCuerpo"></div>
   </section>
 
   <!-- Quién aparece: cuadrícula de personajes por capítulos (filas bíblicas; juntarlas es interpretación) -->
@@ -1199,6 +1284,143 @@ function verCumplimiento(id){
   verPestana('cuando');
   enfocar($('c-' + id));
   history.replaceState(null, '', `#c=${id}`);
+}
+
+/* ===================== SIN SÍMBOLOS =====================
+   El libro entero, pasaje por pasaje (SIN_SIMBOLOS), dicho sin símbolos: lo que significa según las
+   publicaciones. Todo es interpretación, así que solo se ve con «Mostrar lo que no está en la Biblia».
+   Lo que las publicaciones no explican se ve siempre, rayado en gris, para que quede claro qué no se
+   «tradujo». Dos vistas: en el orden del libro y en el orden en que se cumple (SIN_EPOCAS). */
+const SIN_ = typeof SIN_SIMBOLOS === 'undefined' ? [] : SIN_SIMBOLOS;
+const EPOCAS_ = typeof SIN_EPOCAS === 'undefined' ? [] : SIN_EPOCAS;
+const TIPOS_SIN = {
+  int:{n:'Lo explican las publicaciones', c:'💡 Lo explican las publicaciones'},
+  bx: {n:'Lo explica la propia Biblia', c:'📖 Lo explica la propia Biblia'},
+  lit:{n:'No es un símbolo: se entiende tal cual', c:'📖 Se entiende tal cual'},
+  sin:{n:'Sin traducir: las publicaciones no lo explican', c:'🔒 Sin traducir'},
+  det:{n:'Se explica, pero quedan detalles sin traducir'},
+};
+SIN_.forEach(p => { p.id = `${p.de[0]}-${p.de[1]}`; p.nv = pos(p.a) - pos(p.de) + 1; p.ref = txtRef(p.de, p.a); });
+const conFalta = p => p.tipo === 'sin' || (p.sinT || []).length > 0;
+const VISTAS_SIN = ['libro', 'cron', 'leer'];
+let sinVista = (() => { try { const v = localStorage.getItem('apSinVista'); return VISTAS_SIN.includes(v) ? v : 'libro'; } catch (e) { return 'libro'; } })();
+const hashSin = v => v === 'libro' ? '#sinsimbolos' : '#sinsimbolos=' + v;
+let sinSoloFalta = false;
+const epoca = id => EPOCAS_.find(e => e.id === id);
+const chipEpoca = id => { const e = epoca(id); return e ? el('span', {className:'ss-ep' + (e.fut ? ' fut' : ''), textContent:e.c || e.n, title:e.n}) : null; };
+// Las épocas de un pasaje: todas, o (en la vista por épocas) desde la primera hasta la última
+const tramoEpocas = p => {
+  const cu = p.cu || [];
+  if (cu.length < 2) return cu.map(chipEpoca);
+  return [chipEpoca(cu[0]), el('span', {textContent:'→'}), chipEpoca(cu[cu.length - 1])];
+};
+function tarjetaSin(p, corta){
+  const sims = SIMS.filter(s => s.tr.some(t => pos(t.de) >= pos(p.de) && pos(t.de) <= pos(p.a)));
+  const falta = [];
+  if (p.tipo === 'sin') falta.push(el('div', {className:'ss-falta ss-rayas'}, el('b', {textContent:'🔒 Queda sin traducir'}),
+    el('p', {className:'por', style:'color:var(--text)', textContent:p.por || 'Las publicaciones no explican lo que significa.'})));
+  else if ((p.sinT || []).length) falta.push(el('div', {className:'ss-falta ss-rayas'}, el('b', {textContent:'🔒 Detalles que quedan sin traducir'}),
+    el('ul', {}, p.sinT.map(x => el('li', {textContent:x}))), p.por ? el('p', {className:'por', textContent:p.por}) : null));
+  return el('article', {className:'ss-card ' + p.tipo, id:'ss-' + p.id},
+    el('div', {className:'ss-top'}, aRef(p.ref, p.de[0], p.de[1]), el('span', {className:'tipo', textContent:TIPOS_SIN[p.tipo].c}),
+      corta ? tramoEpocas(p) : (p.cu || []).map(chipEpoca), p.anio ? el('span', {className:'ss-anio', textContent:p.anio}) : null),
+    p.n ? el('h4', {textContent:p.n}) : null,
+    el('p', {className:'ss-vis'}, el('b', {textContent:'📖 En el texto: '}), p.b),
+    p.t ? el('p', {className:'ss-t'}, el('b', {textContent:p.tipo === 'int' ? '💡 Significa: ' : '📖 Dicho sin símbolos: '}), p.t) : null,
+    falta,
+    p.cambio ? el('div', {className:'cambio'}, el('b', {textContent:'Ajuste: '}), p.cambio) : null,
+    (sims.length || p.f) ? el('div', {className:'ss-pie'},
+      sims.map(s => el('button', {type:'button', className:'chip', textContent:s.n, title:'Ver el símbolo en el diccionario', onclick:() => verSimbolo(s.id)})),
+      p.f ? el('span', {}, 'Fuente: ', p.u ? el('a', {href:WOL(p.u), target:'_blank', rel:'noopener', textContent:p.f}) : p.f) : null) : null);
+}
+function pintarSin(){
+  const box = $('sinCuerpo');
+  if (!VER_INT){
+    box.replaceChildren(el('div', {className:'bloque'},
+      el('h2', {textContent:'💡 Apocalipsis sin símbolos'}),
+      el('p', {className:'sub', style:'margin-top:6px', textContent:'Aquí se cuenta el libro entero, pasaje por pasaje, con lo que significan sus visiones según las publicaciones de los testigos de Jehová: quién es cada figura, qué representa cada cosa y cuándo se cumple. Eso es interpretación: no está en la Biblia. También se marca lo que las publicaciones no explican y queda sin traducir.'}),
+      el('p', {className:'oculta', style:'margin:0'}, el('button', {type:'button', textContent:'Mostrar la interpretación', onclick:() => ponerInt(true)}), ' (activa «Mostrar lo que no está en la Biblia»).')));
+    return;
+  }
+  // Cuántos versículos de cada clase
+  const clase = p => p.tipo !== 'sin' && (p.sinT || []).length ? 'det' : p.tipo;
+  const cuenta = {int:0, det:0, bx:0, lit:0, sin:0}, pasajes = {int:0, det:0, bx:0, lit:0, sin:0};
+  SIN_.forEach(p => { cuenta[clase(p)] += p.nv; pasajes[clase(p)]++; });
+  const franja = el('div', {className:'ss-franja'},
+    SIN_.map(p => el('button', {type:'button', className:clase(p) === 'sin' ? 'ss-rayas' : clase(p), style:`flex-grow:${p.nv}`,
+      title:`${p.ref}: ${clase(p) === 'det' ? TIPOS_SIN.det.n : TIPOS_SIN[p.tipo].n}`, onclick:() => irSin(p.id)})));
+  franja.setAttribute('aria-label', 'Los 404 versículos, según cómo se tradujeron');
+  const caps = el('div', {className:'ss-caps', ariaHidden:'true'},
+    AP_CAPS.map((n, i) => el('span', {style:`left:${INICIO[i] / TOTAL * 100}%`, textContent:(innerWidth < 560 && i % 2) ? '' : i + 1})));
+  const pc = n => Math.round(n / TOTAL * 100);
+  const ley = el('div', {className:'ss-ley'},
+    ['int', 'det', 'bx', 'lit', 'sin'].map(t => el('span', {}, el('i', {className:t === 'sin' ? 'sin ss-rayas' : t}),
+      TIPOS_SIN[t].n, ': ', el('b', {textContent:`${cuenta[t]} versículos (${pc(cuenta[t])} %)`}),
+      pasajes[t] ? ` · ${pasajes[t]} ${pasajes[t] === 1 ? 'pasaje' : 'pasajes'}` : '')));
+  // Controles
+  const btnVista = (v, t) => {
+    const b = el('button', {type:'button', textContent:t,
+      onclick:() => { sinVista = v; try { localStorage.setItem('apSinVista', v); } catch (e) {} pintarSin(); history.replaceState(null, '', hashSin(v)); }});
+    b.setAttribute('aria-pressed', sinVista === v);
+    return b;
+  };
+  const solo = el('input', {type:'checkbox', checked:sinSoloFalta, onchange:e => { sinSoloFalta = e.target.checked; pintarSin(); }});
+  const lista = SIN_.filter(p => sinVista === 'leer' || !sinSoloFalta || conFalta(p));
+  let cuerpo;
+  if (sinVista === 'leer'){
+    // Solo la «traducción» (l), de corrido: un párrafo por pasaje y el número de cada capítulo.
+    // Lo que no se pudo traducir va debajo de su párrafo, en una línea rayada en gris; un pasaje que
+    // no se tradujo nada lleva solo esa línea, con lo que dice el texto.
+    const sinTr = p => p.tipo === 'sin' ? [p.b] : (p.sinT || []);
+    cuerpo = [el('div', {className:'ss-leer'}, lista.flatMap((p, i, a) => [
+      (!i || a[i - 1].de[0] !== p.de[0]) ? el('h3', {textContent:'Capítulo ' + p.de[0]}) : null,
+      p.l ? el('p', {id:'ss-' + p.id, textContent:p.l}) : null,
+      sinTr(p).length ? el('p', {className:'ss-nt', id:p.l ? null : 'ss-' + p.id},
+        el('b', {textContent:'🔒 Sin traducir: '}), sinTr(p).join('; ').replace(/[.;]?$/, '.')) : null]))];
+  } else if (sinVista === 'libro'){
+    // Un título por capítulo y, cada vez que empieza otra parte del libro, su nombre
+    cuerpo = [];
+    let cap = 0, vis = null, grupo = null;
+    for (const p of lista){
+      const v = visionDe(p.de);
+      if (p.de[0] !== cap || v !== vis){
+        if (p.de[0] !== cap) cuerpo.push(el('h3', {className:'ss-cap'}, aRef(`Capítulo ${p.de[0]}`, p.de[0])));
+        if (v !== vis) cuerpo.push(el('p', {className:'ss-vis', style:'margin:0 0 6px'}, el('b', {textContent:nombreVision(v) + (v.num ? ': ' : '')}), v.num ? v.n : ''));
+        cap = p.de[0]; vis = v;
+        cuerpo.push(grupo = el('div', {className:'ss-lista'}));
+      }
+      grupo.append(tarjetaSin(p));
+    }
+  } else {
+    // Cada pasaje va en la primera época en la que se cumple; los que no tienen fecha, aparte
+    const eras = EPOCAS_.map(e => ({...e, ps:lista.filter(p => (p.cu && p.cu.length ? p.cu[0] : 'siempre') === e.id)})).filter(e => e.ps.length);
+    let sep = false;
+    cuerpo = [el('div', {className:'ss-crono'}, eras.flatMap(e => {
+      const out = [];
+      if (e.fut && !sep){ sep = true; out.push(el('p', {className:'ss-sep', textContent:'▼ Lo que falta. Las publicaciones dan el orden, no las fechas.'})); }
+      out.push(el('section', {className:'ss-era' + (e.fut ? ' fut' : '')},
+        el('h3', {}, e.n, ' ', el('small', {textContent:`· ${e.ps.length} ${e.ps.length === 1 ? 'pasaje' : 'pasajes'}${e.d ? ' · ' + e.d : ''}`})),
+        el('div', {className:'ss-lista'}, e.ps.map(p => tarjetaSin(p, true)))));
+      return out;
+    }))];
+  }
+  box.replaceChildren(el('section', {className:'marco-int'},
+    el('h2', {textContent:'💡 Apocalipsis sin símbolos, según las publicaciones'}),
+    el('p', {className:'sub', textContent:'El libro entero, pasaje por pasaje, dicho con lo que significan sus visiones según las publicaciones de los testigos de Jehová (sobre todo «Magnífica culminación», con los ajustes posteriores de La Atalaya). En cada pasaje va primero lo que dice el texto y después lo que significa, con su fuente. Todo lo que dice «Significa» es interpretación: no está en la Biblia.'}),
+    el('div', {className:'ss-cob'},
+      el('h3', {textContent:'¿Cuánto se tradujo? Los 404 versículos, del 1:1 al 22:21'}),
+      franja, caps, ley,
+      el('p', {className:'nota', style:'margin:6px 0 0; font-size:12.5px; color:var(--muted)', textContent:'Los rayados son lo que no se tradujo: en gris, pasajes que las publicaciones no explican; en naranja, pasajes que se explican pero tienen algún detalle que no. Cada tarjeta dice qué queda sin traducir. Toca la franja para ir a un pasaje.'})),
+    el('div', {className:'ss-ctl'},
+      el('div', {className:'seg', role:'group', ariaLabel:'Vista'}, btnVista('libro', 'En el orden del libro'), btnVista('cron', 'En el orden en que se cumple'), btnVista('leer', 'Solo la traducción')),
+      sinVista === 'leer' ? null : el('label', {}, solo, 'Ver solo lo que queda sin traducir')),
+    sinVista === 'cron' ? el('p', {className:'sub', style:'margin:0', textContent:'Cada pasaje va en la época en la que empieza a cumplirse, según las publicaciones; si sigue cumpliéndose después, su tarjeta dice hasta cuándo. La Biblia no da estas fechas.'}) : null,
+    sinVista === 'leer' ? el('p', {className:'sub', style:'margin:0', textContent:'El libro de corrido, como si estuviera escrito sin símbolos: solo lo que significa, según las publicaciones. Lo que no se pudo traducir va debajo de su párrafo, rayado en gris. Las fechas de cada parte, las fuentes y el porqué están en las otras dos vistas.'}) : null,
+    lista.length ? cuerpo : el('p', {className:'ss-vacio', textContent:'No hay pasajes sin traducir.'})));
+}
+function irSin(id){
+  if (sinSoloFalta && !$('ss-' + id)){ sinSoloFalta = false; pintarSin(); }
+  enfocar($('ss-' + id));
 }
 
 /* ===================== QUIÉN APARECE =====================
@@ -2067,7 +2289,7 @@ function pintarEsc(){
 
 /* ===================== PESTAÑAS E INICIO ===================== */
 function verPestana(t){
-  for (const x of ['estructura', 'comparar', 'simbolos', 'cuando', 'quien', 'conex', 'escuchar']){
+  for (const x of ['estructura', 'comparar', 'simbolos', 'cuando', 'sin', 'quien', 'conex', 'escuchar']){
     $('tab-' + x).setAttribute('aria-selected', x === t);
     $('p-' + x).hidden = x !== t;
   }
@@ -2081,18 +2303,19 @@ $('tab-estructura').addEventListener('click', () => { verPestana('estructura'); 
 $('tab-comparar').addEventListener('click', () => { verPestana('comparar'); history.replaceState(null, '', '#comparar=' + selC); });
 $('tab-simbolos').addEventListener('click', () => { verPestana('simbolos'); history.replaceState(null, '', '#simbolos'); });
 $('tab-cuando').addEventListener('click', () => { verPestana('cuando'); history.replaceState(null, '', '#cuando'); });
+$('tab-sin').addEventListener('click', () => { verPestana('sin'); history.replaceState(null, '', hashSin(sinVista)); });
 $('tab-quien').addEventListener('click', () => { verPestana('quien'); history.replaceState(null, '', '#quien'); });
 $('tab-conex').addEventListener('click', () => { verPestana('conex'); history.replaceState(null, '', '#conexiones'); });
 $('tab-escuchar').addEventListener('click', () => { verPestana('escuchar'); history.replaceState(null, '', '#escuchar'); });
 
 function pintarTodo(){
-  pintarModo(); pintarLibro(); pintarFicha(); pintarSimbolos(); pintarCuando(); pintarQuien(); pintarConex(); pintarComparar();
+  pintarModo(); pintarLibro(); pintarFicha(); pintarSimbolos(); pintarCuando(); pintarSin(); pintarQuien(); pintarConex(); pintarComparar();
   if (!$('p-estructura').hidden) pintarDiagrama();
   if (!$('p-cuando').hidden) colocarLinea();
 }
 const ponerCab = () => document.documentElement.style.setProperty('--head', $('head').offsetHeight + 'px');
 let anchoPrevio = 0;
-addEventListener('resize', () => { ponerCab(); if (innerWidth !== anchoPrevio){ anchoPrevio = innerWidth; if (!$('p-estructura').hidden) pintarDiagrama(); if (!$('p-cuando').hidden) colocarLinea(); if (!$('p-conex').hidden) pintarConex(); } });
+addEventListener('resize', () => { ponerCab(); if (innerWidth !== anchoPrevio){ anchoPrevio = innerWidth; if (!$('p-estructura').hidden) pintarDiagrama(); if (!$('p-cuando').hidden) colocarLinea(); if (!$('p-conex').hidden) pintarConex(); if (!$('p-sin').hidden) pintarSin(); } });
 
 pintarFiltroVis();
 (function leerHash(){
@@ -2106,6 +2329,14 @@ pintarFiltroVis();
   else if (h.has('comparar')){ if (COMPARAR.some(c => c.id === h.get('comparar'))) selC = h.get('comparar'); verPestana('comparar'); }
   else if (h.get('c') && CUMPL.some(c => c.id === h.get('c'))) verCumplimiento(h.get('c'));
   else if (h.has('cuando')) verPestana('cuando');
+  else if (h.has('sinsimbolos') || h.get('ss')){
+    // #sinsimbolos, #sinsimbolos=cron (en el orden en que se cumple), #sinsimbolos=leer (solo la traducción)
+    // o #ss=13-1 (el pasaje que empieza en 13:1)
+    const v = h.get('sinsimbolos');
+    if (h.has('sinsimbolos')){ sinVista = VISTAS_SIN.includes(v) ? v : 'libro'; pintarSin(); }
+    verPestana('sin');
+    if (h.get('ss') && SIN_.some(p => p.id === h.get('ss'))) irSin(h.get('ss'));
+  }
   else if (h.has('escuchar')){
     // #escuchar=3:5 (o #escuchar=3): ese versículo, sin hacerlo sonar
     const m = (h.get('escuchar') || '').match(/^(\d+)(?::(\d+))?$/);

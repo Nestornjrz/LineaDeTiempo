@@ -17,8 +17,9 @@ return {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, QUIEN,
         CONEXIONES: typeof CONEXIONES === 'undefined' ? [] : CONEXIONES,
         JUEGO_SIMBOLOS: typeof JUEGO_SIMBOLOS === 'undefined' ? {} : JUEGO_SIMBOLOS,
         CUMPLIDO: typeof CUMPLIDO === 'undefined' ? [] : CUMPLIDO, FUTURO: typeof FUTURO === 'undefined' ? [] : FUTURO,
-        COMPARAR: typeof COMPARAR === 'undefined' ? [] : COMPARAR};`)();
-const {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, CUMPLIDO, FUTURO, QUIEN, QUIEN_GRUPOS, QUIEN_IP, LIBROS, CONEXIONES, JUEGO_SIMBOLOS, COMPARAR} = D;
+        COMPARAR: typeof COMPARAR === 'undefined' ? [] : COMPARAR,
+        SIN_SIMBOLOS: typeof SIN_SIMBOLOS === 'undefined' ? [] : SIN_SIMBOLOS, SIN_EPOCAS: typeof SIN_EPOCAS === 'undefined' ? [] : SIN_EPOCAS};`)();
+const {AP_CAPS, AP_LIBRO, VISIONES, SERIES, SIMBOLOS, AP_CUANDO, PLAZOS, CUMPLIDO, FUTURO, QUIEN, QUIEN_GRUPOS, QUIEN_IP, LIBROS, CONEXIONES, JUEGO_SIMBOLOS, COMPARAR, SIN_SIMBOLOS, SIN_EPOCAS} = D;
 const errores = [], avisos = [];
 const error = m => errores.push(m), aviso = m => avisos.push(m);
 
@@ -314,6 +315,51 @@ for (const [id, j] of Object.entries(JUEGO_SIMBOLOS)){
   }
   if (j.ic && !s.i) error(`${q}: tiene explicación de las publicaciones (ic), pero el símbolo no tiene «i»`);
   if (j.ig && !/^[a-z]+$/.test(j.ig)) error(`${q}: el grupo (ig) debe ir en minúsculas`);
+}
+
+// ---------- Sin símbolos: el libro entero dicho con su significado ----------
+// Los pasajes cubren de 1:1 a 22:21 sin huecos ni solapes; cada uno dice cómo se «tradujo» (tipo):
+// int (lo explican las publicaciones: lleva fuente), bx (lo explica la propia Biblia), lit (no es un
+// símbolo) o sin (las publicaciones no lo explican: sin texto t y con «por»). cu son épocas de SIN_EPOCAS.
+// l es el texto limpio de la vista «Solo la traducción».
+if (SIN_SIMBOLOS.length){
+  const TIPOS = ['int', 'bx', 'lit', 'sin'], EP = SIN_EPOCAS.map(e => e.id);
+  if (new Set(EP).size !== EP.length) error('SIN_EPOCAS: hay épocas repetidas');
+  let sig = 0;
+  for (const p of SIN_SIMBOLOS){
+    const q = `SIN_SIMBOLOS ${txt(p.de)}`;
+    if (!pasaje(p.de, p.a, q)) continue;
+    if (pos(p.de) !== sig) error(`${q}: debería empezar en el versículo siguiente al pasaje anterior (hay un hueco o un solape)`);
+    sig = pos(p.a) + 1;
+    if (!TIPOS.includes(p.tipo)) error(`${q}: tipo «${p.tipo}» desconocido (${TIPOS.join(', ')})`);
+    if (!p.b || !String(p.b).trim()) error(`${q}: falta lo que dice el texto (b)`);
+    else biblico(p.b, `${q} (b)`);
+    if (p.tipo === 'sin'){
+      if (p.t) error(`${q}: un pasaje sin traducir no lleva traducción (t)`);
+      if (!p.por) error(`${q}: falta por qué queda sin traducir (por)`);
+    } else if (!p.t) error(`${q}: falta la traducción (t)`);
+    if (p.tipo === 'int'){
+      if (!p.f) error(`${q}: la traducción no dice de qué publicación sale (f)`);
+      if (!p.u) error(`${q}: la traducción no tiene enlace a wol.jw.org (u)`);
+    }
+    if (p.u && /^https?:/.test(p.u) && !/^https:\/\/(wol\.jw\.org|www\.jw\.org)\//.test(p.u)) error(`${q}: la fuente debe ser jw.org o wol.jw.org (${p.u})`);
+    if (p.sinT && !Array.isArray(p.sinT)) error(`${q}: sinT debe ser una lista`);
+    if ((p.sinT || []).length && !p.por) aviso(`${q}: tiene detalles sin traducir (sinT) pero no dice por qué (por)`);
+    for (const e of p.cu || []) if (!EP.includes(e)) error(`${q}: época «${e}» desconocida`);
+    const idx = (p.cu || []).map(e => EP.indexOf(e));
+    if (idx.some((x, i) => i && x <= idx[i - 1])) error(`${q}: las épocas (cu) deben ir en orden y sin repetirse`);
+    if (p.cambio && !/\d{4}/.test(p.cambio)) aviso(`${q}: el ajuste (cambio) no dice desde qué año`);
+    // l: el texto para leer de corrido, sin paréntesis, referencias, comillas ni nombres de símbolos
+    if (p.tipo === 'sin'){ if (p.l) error(`${q}: un pasaje sin traducir no lleva texto para leer (l)`); }
+    else if (!p.l) error(`${q}: falta el texto para leer de corrido (l)`);
+    else {
+      if (/[()«»"“”]/.test(p.l)) error(`${q} (l): no lleva paréntesis ni comillas`);
+      if (/\d+:\d+/.test(p.l)) error(`${q} (l): no lleva referencias`);
+      const m = p.l.match(/\b(representa\w*|simboliza\w*|visión|visiones|publicaciones|Magnífica|La Atalaya)\b/i);
+      if (m) error(`${q} (l): «${m[0]}» es una acotación; el texto para leer dice solo lo que significa`);
+    }
+  }
+  if (sig !== total) error(`SIN_SIMBOLOS: los pasajes terminan antes de 22:21`);
 }
 
 // ---------- Resultado ----------

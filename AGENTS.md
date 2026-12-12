@@ -189,7 +189,20 @@ se marca como tal y no se mezcla con lo bíblico:
     la pestaña «Cuándo» muestra lo que dice el texto sobre el tiempo y sus plazos (`AP_CUANDO`,
     `PLAZOS`, bíblico) y, solo con «Mostrar lo que no está en la Biblia», el cumplimiento según las
     publicaciones: lo ya cumplido con su año (`CUMPLIDO`; desde 1914, en una línea) y lo que falta en
-    el orden de las publicaciones, sin fechas (`FUTURO`, por etapas). La pestaña «Quién aparece» es
+    el orden de las publicaciones, sin fechas (`FUTURO`, por etapas). La pestaña «Sin símbolos»
+    (`SIN_SIMBOLOS`, `SIN_EPOCAS`; `apocalipsis.html#sinsimbolos`) cuenta el libro entero, pasaje por
+    pasaje (seguidos de 1:1 a 22:21), con lo que significan sus visiones según las publicaciones: cada
+    pasaje lleva lo que se ve en el texto (`b`, con palabras propias; lo literal, entre «»), su
+    «traducción» (`t`), cómo se tradujo (`tipo`: `int` lo explican las publicaciones, `bx` la propia
+    Biblia, `lit` no es un símbolo, `sin` no lo explican), los detalles que quedan sin traducir (`sinT`,
+    con `por`), sus épocas (`cu`) y su fuente. Lo que no se tradujo se ve siempre, rayado, y una franja
+    de los 404 versículos dice cuánto se tradujo. Se ve en el orden del libro, en el orden en que se
+    cumple (una línea por épocas, como «Cuándo») o como «Solo la traducción» (`#sinsimbolos=leer`): el
+    libro de corrido, con el texto `l` de cada pasaje, que dice lo mismo que `t` pero sin paréntesis,
+    referencias, comillas, fuentes ni nombres de símbolos (no añade nada que no esté en `t`); lo que no
+    se pudo traducir (`sinT`) va debajo de su párrafo, en una línea gris con «Sin traducir». Todo es interpretación: solo se ve con «Mostrar lo
+    que no está en la Biblia». Usa la explicación actual: si el libro se ajustó después, va en `cambio`,
+    y debe coincidir con `SIMBOLOS`, `CUMPLIDO` y `FUTURO`. La pestaña «Quién aparece» es
     una cuadrícula de personajes por capítulos (`QUIEN`): cada fila lleva el nombre que da el texto y
     los versículos en los que aparece; dos figuras que el texto no identifica entre sí van en filas
     distintas, y juntarlas según las publicaciones (`QUIEN_IP`) es interpretación. La pestaña
