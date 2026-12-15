@@ -23,6 +23,12 @@
            max, a qué distancia de la cámara deja de verse; dentro, si está dentro de la tienda (no se
            ve con las cubiertas puestas; lo del Santo y el Santísimo, siempre).
    f es una clave de TB_FUENTES, con el párrafo si hace falta («it-tab#p10»).
+   TB_ZONAS: q es quién entraba en esa parte (bíblico; se ve al entrar en ella caminando).
+   TB_CAPAS: las cuatro capas que cubrían la tienda, de dentro hacia fuera (se quitan de una en una).
+   TB_RECORRIDO: el recorrido guiado, en el orden en que se entraba: del patio al Santísimo. Cada paso
+     lleva su pieza (id), su título (n), lo que dice la Biblia (b, con palabras propias) y, si hace falta,
+     quién entraba o servía allí (q: [título, texto]). Solo lo que dice la Biblia: lo que explican las
+     publicaciones no va aquí.
    TB_PLANO: dónde va cada cosa (x hacia el este, z hacia el sur; 0, 0 es el centro del patio).
    Después de cambiar este archivo, ejecuta node herramientas/validar-tabernaculo.cjs. */
 
@@ -42,10 +48,56 @@ const TB_FUENTES = {
 };
 
 const TB_ZONAS = [
-  {id:'patio', n:'El patio'},
+  {id:'patio', n:'El patio', q:'Los israelitas presentaban sus ofrendas delante de Jehová, a la entrada de la tienda de reunión (Le 1:3).'},
   {id:'tienda', n:'La tienda de reunión'},
-  {id:'santo', n:'El Santo'},
-  {id:'santisimo', n:'El Santísimo'},
+  {id:'santo', n:'El Santo', q:'Solo los sacerdotes entraban en el Santo, para realizar los servicios sagrados (Heb 9:6).'},
+  {id:'santisimo', n:'El Santísimo', q:'En el Santísimo solo entraba el sumo sacerdote, una vez al año (Heb 9:7; Le 16:2, 34).'},
+];
+
+// Las capas que cubrían la tienda, de dentro hacia fuera
+const TB_CAPAS = [
+  {id:'lino', c:'Lino', b:'Las telas de lino, con querubines bordados: la capa de dentro, que la TNM llama «el tabernáculo» (Éx 26:1).'},
+  {id:'pelo', c:'Pelo de cabra', b:'Las telas de pelo de cabra, encima de las de lino: la TNM llama a esta capa «la tienda» (Éx 26:7).'},
+  {id:'carnero', c:'Pieles de carnero', b:'La cubierta de pieles de carnero teñidas de rojo, encima de la tienda (Éx 26:14).'},
+  {id:'foca', c:'Pieles de foca', b:'La cubierta de pieles de foca, encima de la de pieles de carnero (Éx 26:14).'},
+];
+
+// El recorrido guiado: del patio al Santísimo, en el orden en que se entraba
+const TB_RECORRIDO = [
+  {id:'entrada-patio', n:'La entrada del patio',
+   b:['La entrada del patio estaba en el lado este, por donde sale el sol, y se cerraba con una cortina tejida de colores (Éx 27:13-16).',
+      'Enfrente del tabernáculo, al este, acampaban Moisés, Aarón y sus hijos, que cuidaban del santuario (Nú 3:38).',
+      'El israelita que quería presentar una ofrenda quemada la llevaba delante de Jehová, a la entrada de la tienda de reunión, y ponía la mano sobre la cabeza del animal (Le 1:3, 4).']},
+  {id:'altar', n:'El altar de la ofrenda quemada',
+   b:['Estaba delante de la entrada de la tienda de reunión (Éx 40:6, 29).',
+      'El animal se mataba delante de Jehová; los sacerdotes salpicaban su sangre en los lados del altar y hacían humear la ofrenda sobre él (Le 1:5, 9).',
+      'Cada día se ofrecían dos carneros de un año, uno por la mañana y otro al anochecer (Éx 29:38, 39). El fuego del altar se mantenía siempre encendido: no debía apagarse (Le 6:12, 13).'],
+   q:['Quién servía en el altar', 'Solo los sacerdotes, Aarón y sus hijos. Los demás levitas no podían acercarse al altar (Nú 18:3, 7).']},
+  {id:'fuente', n:'La fuente de cobre',
+   b:['Estaba entre la tienda de reunión y el altar, llena de agua para lavarse (Éx 40:30).',
+      'Antes de entrar en la tienda de reunión o de acercarse al altar para servir, los sacerdotes tenían que lavarse las manos y los pies; así no morirían (Éx 30:19-21; 40:31, 32).']},
+  {id:'entrada-tienda', n:'La entrada de la tienda',
+   b:['La tienda de reunión miraba al este. Su entrada se cerraba con una cortina tejida de colores, colgada de cinco columnas (Éx 26:36, 37).',
+      'Dentro estaba el primer compartimiento, el Santo, con el candelabro, la mesa y los panes (Heb 9:2).'],
+   q:['Quién podía entrar', 'Los sacerdotes entraban regularmente en el Santo para realizar los servicios sagrados (Heb 9:6). Los hijos de Cohat, los levitas que transportaban las cosas del lugar santo, no podían verlas: Aarón y sus hijos tenían que cubrirlas antes (Nú 4:15, 20).']},
+  {id:'mesa', n:'La mesa del pan de la presencia',
+   b:['Estaba en el lado norte del Santo (Éx 40:22). Sobre ella estaba siempre, delante de Jehová, el pan de la presencia (Éx 25:30).',
+      'Todos los sábados se colocaban los panes delante de Jehová. Eran para Aarón y sus hijos, que los comían en un lugar santo (Le 24:8, 9).']},
+  {id:'candelabro', n:'El candelabro',
+   b:['Estaba en el lado sur, enfrente de la mesa (Éx 40:24). Sus siete lámparas iluminaban la zona de enfrente (Éx 25:37).',
+      'Las lámparas se mantenían encendidas desde la tarde hasta la mañana, con aceite puro de oliva que llevaban los israelitas (Éx 27:20, 21; Le 24:2-4). Aarón preparaba las lámparas por la mañana y las encendía al anochecer (Éx 30:7, 8).']},
+  {id:'altar-incienso', n:'El altar del incienso',
+   b:['Estaba delante de la cortina (Éx 40:26).',
+      'Aarón quemaba en él incienso aromático cada mañana, mientras preparaba las lámparas, y al anochecer, cuando las encendía (Éx 30:7, 8).',
+      'Una vez al año se hacía expiación por el altar, poniendo sangre sobre sus cuernos (Éx 30:10).']},
+  {id:'cortina', n:'La cortina de separación',
+   b:['Separaba el Santo del Santísimo. Detrás de ella estaba el arca del Testimonio (Éx 26:33).',
+      'Aarón no podía entrar detrás de la cortina en cualquier momento, para que no muriera, porque Jehová aparecería en una nube encima de la cubierta del Arca (Le 16:2).'],
+   q:['Quién podía entrar', 'Solo el sumo sacerdote, una vez al año, y siempre con la sangre que ofrecía por sí mismo y por los pecados del pueblo (Heb 9:7).']},
+  {id:'arca', n:'El arca del Testimonio',
+   b:['En el Santísimo estaba el arca del Testimonio, con su cubierta encima (Éx 26:34; 40:20, 21).',
+      'El Día de Expiación, el día 10 del séptimo mes, el sumo sacerdote entraba con un braserillo de brasas y con incienso, para que la nube del incienso envolviera la cubierta. Después entraba con la sangre de un toro y la de un cabrito, y la salpicaba delante de la cubierta, en el lado este (Le 16:12-15; 23:27).',
+      'Desde encima de la cubierta, entre los dos querubines, Jehová le hablaba a Moisés (Éx 25:22; Nú 7:89).']},
 ];
 
 const TB_INICIO = {

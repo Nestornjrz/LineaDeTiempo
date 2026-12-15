@@ -60,6 +60,7 @@ header h1{margin:0; font-size:20px; font-weight:700; margin-right:auto}
   .tb{flex:1; min-height:0; grid-template-columns:minmax(0, 1fr) clamp(340px, 31vw, 460px)}
   .escena{position:relative; top:auto; height:auto; border-bottom:0; border-right:1px solid var(--line)}
   .panel{overflow-y:auto; overscroll-behavior:contain}
+  #ficha{scroll-margin-top:12px}
 }
 
 /* Sobre la escena (siempre de día: colores fijos, no los del modo oscuro) */
@@ -88,10 +89,41 @@ header h1{margin:0; font-size:20px; font-weight:700; margin-right:auto}
 .barra button[aria-pressed="true"]::before{background:currentColor; box-shadow:inset 0 0 0 1.5px #fff}
 .barra .rayas-m{display:inline-block; width:14px; height:10px; margin-right:6px; vertical-align:-1px; border-radius:2px;
   background:repeating-linear-gradient(135deg, #c9a447 0 3px, #6e5a26 3px 5px)}
+.barra button:disabled{opacity:.4; cursor:default}
+.barra button:disabled:hover{border-color:rgba(0,0,0,.16)}
+/* Las cubiertas: quitar (−) o poner (+) una capa */
+.capas{pointer-events:auto; display:inline-flex; align-items:center; color:#1f1d1a; background:rgba(255,255,255,.92);
+  border:1px solid rgba(0,0,0,.16); border-radius:8px; overflow:hidden}
+.barra .capas button{border:0; border-radius:0; background:transparent; padding:6px 10px; font-weight:700}
+.barra .capas button:hover:not(:disabled){background:rgba(138,90,31,.12)}
+.capas span{font-size:13px; padding:0 2px; white-space:nowrap}
+/* El recorrido, arriba de la escena */
+.rec3d{position:absolute; top:8px; left:8px; right:8px; display:flex; align-items:center; gap:6px; pointer-events:none}
+.rec3d > *{pointer-events:auto}
+.rec3d button{font:inherit; font-size:15px; line-height:1; padding:6px 11px; cursor:pointer;
+  color:#1f1d1a; background:rgba(255,255,255,.94); border:1px solid rgba(0,0,0,.16); border-radius:8px}
+.rec3d button:hover:not(:disabled){border-color:#8a5a1f}
+.rec3d button:disabled{opacity:.4; cursor:default}
+.rec3d span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; line-height:1.2; padding:6px 10px;
+  color:#1f1d1a; background:rgba(255,255,255,.94); border:1px solid rgba(0,0,0,.16); border-radius:8px}
+.rec3d .cerrar{margin-left:auto}
+/* Un aviso corto sobre la escena (las capas, quién entraba en cada parte) */
+.aviso3d{position:absolute; left:50%; top:46px; transform:translateX(-50%); width:max-content; max-width:min(92%, 520px); margin:0;
+  padding:7px 12px; font-size:13px; line-height:1.35; text-align:center; color:#fff; background:rgba(31,29,26,.86);
+  border-radius:9px; pointer-events:none; transition:opacity .6s}
+.aviso3d.fuera{opacity:0}
+/* La palanca para caminar con el dedo */
+.palanca{position:absolute; right:14px; bottom:calc(var(--barra, 44px) + 16px); width:108px; height:108px; border-radius:50%;
+  touch-action:none; cursor:pointer; background:rgba(255,255,255,.28); border:2px solid rgba(255,255,255,.85);
+  box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.palanca .pomo{position:absolute; left:50%; top:50%; width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%;
+  background:rgba(255,255,255,.94); box-shadow:0 1px 4px rgba(0,0,0,.3); pointer-events:none}
 .sin3d{position:absolute; inset:0; display:grid; place-items:center; padding:24px; text-align:center;
   color:#2b2a26; background:rgba(255,255,255,.6)}
 .sin3d p{max-width:42ch; margin:0}
 .cargando{position:absolute; inset:0; display:grid; place-items:center; color:#2b2a26; font-size:14px; pointer-events:none}
+.fundido{position:absolute; inset:0; background:#14110d; opacity:0; pointer-events:none; transition:opacity .3s}
+.fundido.ver{opacity:1}
 
 /* ---------- Panel: la lista de piezas y la ficha ---------- */
 .panel{padding:12px 16px 20px; background:var(--bg)}
@@ -142,6 +174,36 @@ ul.mat li + li{margin-top:2px}
 .caja .fuente{font-size:12.5px; color:var(--muted)}
 .caja .fuente a{color:inherit; text-underline-offset:2px}
 .caja button{font:inherit; font-size:13.5px; padding:0; color:var(--accent); background:none; border:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px}
+.caja.bib{background:color-mix(in srgb, var(--bib) 7%, var(--surface)); border:1.5px solid color-mix(in srgb, var(--bib) 40%, transparent)}
+.caja.bib h4{color:var(--bib)}
+
+/* El recorrido */
+.rec-btn{display:block; width:100%; margin:0 0 12px; font:inherit; font-size:14.5px; font-weight:600; padding:8px 12px; cursor:pointer; text-align:left;
+  color:var(--accent); background:var(--surface); border:1.5px solid var(--accent); border-radius:10px}
+.rec-btn:hover{background:color-mix(in srgb, var(--accent) 8%, var(--surface))}
+.rec-btn small{display:block; font-weight:400; font-size:12.5px; color:var(--muted)}
+.pasos{display:flex; gap:8px; margin:14px 0 0}
+.pasos button{flex:1; font:inherit; font-size:14px; padding:8px 10px; cursor:pointer; color:var(--text); background:var(--surface);
+  border:1px solid var(--line); border-radius:9px}
+.pasos .sig{color:var(--bg); background:var(--accent); border-color:var(--accent); font-weight:600}
+.pasos button:disabled{opacity:.45; cursor:default}
+.rec-lista{display:flex; flex-wrap:wrap; gap:4px; margin:12px 0 0; padding:0; list-style:none; counter-reset:paso}
+.rec-lista li{counter-increment:paso}
+.rec-lista button{font:inherit; font-size:12.5px; padding:3px 8px; cursor:pointer; color:var(--muted); background:none;
+  border:1px solid var(--line); border-radius:999px}
+.rec-lista button::before{content:counter(paso) '. '}
+.rec-lista button:hover{border-color:var(--accent)}
+.rec-lista button[aria-current="true"]{color:var(--bg); background:var(--accent); border-color:var(--accent)}
+#ficha .rec-mas{font-size:13.5px; margin-top:12px}
+.enlace{font:inherit; padding:0; color:var(--accent); background:none; border:0; cursor:pointer; text-decoration:underline; text-underline-offset:2px; text-align:left}
+#ficha .nota{font-size:13px; color:var(--muted)}
+/* Las capas de las cubiertas, en su ficha */
+ul.capas-l{display:grid; grid-template-columns:max-content 1fr; gap:7px 10px; align-items:baseline; margin:0; padding:0; list-style:none; font-size:14px}
+ul.capas-l li{display:contents}
+ul.capas-l button{font:inherit; font-size:12.5px; padding:2px 9px; cursor:pointer; text-align:left;
+  color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:999px}
+ul.capas-l button:hover:not(:disabled){border-color:var(--accent)}
+ul.capas-l button[aria-pressed="true"]{color:var(--bg); background:var(--accent); border-color:var(--accent)}
 .leyenda{display:grid; gap:4px; margin:6px 0 0; padding:0; list-style:none; font-size:13.5px}
 .leyenda li{display:flex; gap:8px; align-items:baseline}
 .leyenda .m{flex:none; width:14px; height:10px; border-radius:2px}
@@ -171,9 +233,22 @@ footer a{color:inherit; text-underline-offset:2px}
     <canvas id="lienzo" tabindex="0" aria-label="El tabernáculo en 3D. Usa las flechas para girar y las teclas más y menos para acercar; la lista de piezas está junto a la escena."></canvas>
     <div class="etiquetas" id="etiquetas"></div>
     <p class="ayuda3d" id="ayuda3d">Arrastra para girar · rueda o pellizca para acercar · clic derecho o dos dedos para mover · toca una pieza para ver su ficha</p>
+    <div class="rec3d" id="rec3d" hidden>
+      <button type="button" id="rec-ant" title="Paso anterior del recorrido" aria-label="Paso anterior">‹</button>
+      <span id="rec-t"></span>
+      <button type="button" id="rec-sig" title="Paso siguiente del recorrido" aria-label="Paso siguiente">›</button>
+      <button type="button" id="rec-fin" class="cerrar" title="Salir del recorrido" aria-label="Salir del recorrido">✕</button>
+    </div>
+    <p class="aviso3d fuera" id="aviso3d" role="status"></p>
+    <div class="palanca" id="palanca" hidden title="Arrastra hacia arriba para avanzar y hacia los lados para girar"><div class="pomo"></div></div>
     <div class="barra" id="barra">
       <button type="button" id="b-inicio" title="Volver a la vista de todo el patio">⟲ Vista inicial</button>
-      <button type="button" id="b-cubiertas" aria-pressed="true" title="Quitar o poner las cubiertas de la tienda, para ver lo que hay dentro">Cubiertas</button>
+      <span class="capas" role="group" aria-label="Las cubiertas de la tienda">
+        <button type="button" id="b-capa-menos" title="Quitar una capa de las cubiertas, para ver lo que hay debajo" aria-label="Quitar una capa">−</button>
+        <span id="capas-n">Cubiertas: 4</span>
+        <button type="button" id="b-capa-mas" title="Poner una capa de las cubiertas" aria-label="Poner una capa">+</button>
+      </span>
+      <button type="button" id="b-caminar" aria-pressed="false" title="Caminar por el tabernáculo, a la altura de los ojos de una persona">Caminar</button>
       <button type="button" id="b-nombres" aria-pressed="true" title="Mostrar u ocultar los nombres sobre la escena">Nombres</button>
       <button type="button" id="b-persona" aria-pressed="true" title="Una persona de 1,70 m, para comparar el tamaño">Persona</button>
       <button type="button" id="b-rayas" aria-pressed="true" title="Rayado: la forma o la medida no la da la Biblia (se deduce o es aproximada)"><span class="rayas-m" aria-hidden="true"></span>Rayado</button>
@@ -206,7 +281,13 @@ footer a{color:inherit; text-underline-offset:2px}
    - Lo que la Biblia no da (se deduce o lo eligió la app) se dibuja rayado (botón «Rayado»,
      localStorage «tbRayas»). Las deducciones de las publicaciones solo se explican con «Mostrar lo
      que no está en la Biblia» (localStorage «noBiblico», la misma preferencia que el resto de la app).
-   - tabernaculo.html#p=arca abre la ficha de una pieza. */
+   - Las cubiertas se quitan y se ponen de una en una (− y +), de fuera hacia dentro (TB_CAPAS).
+   - El recorrido (TB_RECORRIDO) va pieza por pieza, del patio al Santísimo, con «Anterior» y «Siguiente».
+   - «Caminar»: la cámara se pone a la altura de los ojos de una persona y se camina con las flechas o
+     W A S D (en el celular, con la palanca); no se atraviesan las paredes ni los muebles, sí las
+     cortinas de las entradas y la de separación. Al entrar en el patio, en el Santo o en el Santísimo,
+     un aviso dice quién podía entrar (TB_ZONAS).
+   - tabernaculo.html#p=arca abre la ficha de una pieza, y tabernaculo.html#r=3, un paso del recorrido. */
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.flat(9).filter(k => k != null && k !== false)); return e; };
 const poner = (nodo, ...kids) => nodo.replaceChildren(...kids.flat(9).filter(k => k != null && k !== false));
@@ -219,6 +300,10 @@ const PIEZA = Object.fromEntries(TB_PIEZAS.map(p => [p.id, p]));
 const ZONA = Object.fromEntries(TB_ZONAS.map(z => [z.id, z]));
 let sel = null;
 let vista = null;   // el modelo en 3D, cuando termina de cargarse
+let paso = null;    // el paso del recorrido que se ve (índice en TB_RECORRIDO), o null
+let ultimoPaso = null;   // al salir del recorrido para ver una ficha, para poder volver a él
+let capasN = TB_CAPAS.length;   // cuántas capas de las cubiertas se ven, de dentro hacia fuera
+let caminando = false;
 
 /* ---------- Números y medidas ---------- */
 const num = v => v.toLocaleString('es', {maximumFractionDigits:2});
@@ -269,9 +354,35 @@ function ponerInt(v){
 $('noBib').addEventListener('click', () => ponerInt(!VER_INT));
 $('noBib').setAttribute('aria-pressed', VER_INT);
 
+/* ---------- Un aviso corto sobre la escena ---------- */
+let avisoT = 0;
+function aviso(texto){
+  const a = $('aviso3d');
+  a.textContent = texto;
+  a.classList.remove('fuera');
+  clearTimeout(avisoT);
+  avisoT = setTimeout(() => a.classList.add('fuera'), 5500);
+}
+
+/* ---------- Las cubiertas, capa por capa ---------- */
+function ponerCapas(n, avisar){
+  capasN = Math.max(0, Math.min(TB_CAPAS.length, n));
+  $('capas-n').textContent = `Cubiertas: ${capasN}`;
+  $('b-capa-menos').disabled = capasN === 0;
+  $('b-capa-mas').disabled = capasN === TB_CAPAS.length;
+  if (vista) vista.capas(capasN);
+  if (sel === 'cubiertas' && paso === null) pintarFicha();
+  if (avisar) aviso(capasN ? TB_CAPAS[capasN - 1].b : 'Sin cubiertas: se ven los armazones y lo que hay dentro de la tienda.');
+}
+$('b-capa-menos').addEventListener('click', () => ponerCapas(capasN - 1, true));
+$('b-capa-mas').addEventListener('click', () => ponerCapas(capasN + 1, true));
+
 /* ---------- La lista de piezas, por zonas ---------- */
 function pintarLista(){
-  poner($('lista'), TB_ZONAS.map(z => el('section', {className:'zona'},
+  poner($('lista'),
+    el('button', {type:'button', className:'rec-btn', onclick:() => irPaso(0)}, '▶ Recorrido: del patio al Santísimo',
+      el('small', {textContent:`${TB_RECORRIDO.length} pasos, en el orden en que se entraba`})),
+    TB_ZONAS.map(z => el('section', {className:'zona'},
     el('h2', {textContent:z.n}),
     el('div', {}, TB_PIEZAS.filter(p => p.z === z.id).map(p => {
       const b = el('button', {type:'button', textContent:p.c || p.n, title:p.n, onclick:() => elegir(p.id, true)});
@@ -320,15 +431,32 @@ function notas(p){
     apx.length && el('div', {className:'caja apx'}, el('h4', {textContent:'En el dibujo'}), apx.map(t => el('p', {}, enlazar(t))))
   ];
 }
+// Las cubiertas, capa por capa: de fuera hacia dentro, y cuál se ve encima
+function listaCapas(){
+  const fila = (n, nombre, texto) => {
+    const b = el('button', {type:'button', textContent:nombre, disabled:!vista, onclick:() => ponerCapas(n, true),
+      title:n ? 'Quitar las capas de encima, para ver esta' : 'Quitar todas las capas'});
+    b.setAttribute('aria-pressed', capasN === n);
+    return el('li', {}, b, el('span', {}, enlazar(texto)));
+  };
+  return [el('h3', {textContent:'Capa por capa'}),
+    el('ul', {className:'capas-l'},
+      TB_CAPAS.map((c, i) => fila(i + 1, c.c, c.b)).reverse(),
+      fila(0, 'Sin cubiertas', 'Se ven los armazones y lo que hay dentro de la tienda.'))];
+}
 function pintarFicha(){
   const f = $('ficha');
+  if (paso !== null) return pintarPaso();
   if (!sel) return pintarInicio();
   const p = PIEZA[sel];
   poner(f,
-    el('button', {type:'button', className:'volver', textContent:'← El tabernáculo', onclick:() => elegir(null, true)}),
+    ultimoPaso !== null
+      ? el('button', {type:'button', className:'volver', textContent:`← Volver al recorrido (paso ${ultimoPaso + 1} de ${TB_RECORRIDO.length})`, onclick:() => irPaso(ultimoPaso)})
+      : el('button', {type:'button', className:'volver', textContent:'← El tabernáculo', onclick:() => elegir(null, true)}),
     el('p', {className:'sup', textContent:ZONA[p.z].n}),
     el('h2', {textContent:p.n}),
     p.b.map(t => el('p', {}, enlazar(t))),
+    p.id === 'cubiertas' && listaCapas(),
     p.m.length && [el('h3', {textContent:'Medidas'}), tablaMedidas(p)],
     p.mat && p.mat.length && [el('h3', {textContent:'Materiales'}),
       el('ul', {className:'mat'}, p.mat.map(([t, r]) => el('li', {}, t, r ? [' (', enlazar(r), ')'] : null)))],
@@ -351,39 +479,124 @@ function pintarInicio(){
         el('span', {textContent:'En naranja, lo que deducen las publicaciones (con «Mostrar lo que no está en la Biblia»).'}))),
     i.d && VER_INT && el('div', {className:'caja ded'}, el('h4', {textContent:'Lo que deducen las publicaciones (no lo dice la Biblia)'}),
       i.d.map(d => [el('p', {}, enlazar(d.t)), d.f && fuente(d.f)])),
+    el('h3', {textContent:'Cómo recorrerlo'}),
+    el('p', {}, el('button', {type:'button', className:'enlace', textContent:'Recorrido', onclick:() => irPaso(0)}),
+      `: pieza por pieza, del patio al Santísimo, en el orden en que se entraba (${TB_RECORRIDO.length} pasos).`),
+    el('p', {}, el('strong', {textContent:'Caminar'}),
+      ': en la escena, para verlo a la altura de los ojos de una persona. Se camina con las flechas o con W A S D (en el celular, con la palanca) y se mira alrededor arrastrando.'),
+    el('p', {}, el('strong', {textContent:'Cubiertas'}),
+      ': con − y + se quitan y se ponen de una en una las cuatro capas que cubrían la tienda.'),
     el('h3', {textContent:'En la Biblia'}),
     el('p', {className:'refs'}, '📖 ', enlazar(i.r, true)));
 }
 
+/* ---------- El recorrido ---------- */
+function pintarPaso(){
+  const s = TB_RECORRIDO[paso], n = TB_RECORRIDO.length, ultimo = paso === n - 1;
+  poner($('ficha'),
+    el('p', {className:'sup', textContent:`Recorrido · paso ${paso + 1} de ${n}`}),
+    el('h2', {textContent:s.n}),
+    s.b.map(t => el('p', {}, enlazar(t))),
+    s.q && el('div', {className:'caja bib'}, el('h4', {textContent:s.q[0]}), el('p', {}, enlazar(s.q[1]))),
+    el('div', {className:'pasos'},
+      el('button', {type:'button', textContent:'← Anterior', disabled:paso === 0, onclick:() => irPaso(paso - 1)}),
+      ultimo
+        ? el('button', {type:'button', className:'sig', textContent:'Terminar', onclick:() => { salirRecorrido(); elegir(null, true); }})
+        : el('button', {type:'button', className:'sig', textContent:'Siguiente →', onclick:() => irPaso(paso + 1)})),
+    el('ol', {className:'rec-lista', title:'Pasos del recorrido'}, TB_RECORRIDO.map((x, j) => {
+      const b = el('button', {type:'button', textContent:PIEZA[x.id].c, title:x.n, onclick:() => irPaso(j)});
+      b.setAttribute('aria-current', j === paso);
+      return el('li', {}, b);
+    })),
+    el('p', {className:'rec-mas'},
+      el('button', {type:'button', className:'enlace', textContent:`Medidas y materiales: «${PIEZA[s.id].c}»`, onclick:() => salirRecorrido(true)}),
+      ' · ',
+      el('button', {type:'button', className:'enlace', textContent:'Salir del recorrido', onclick:() => salirRecorrido()})),
+    vista && !caminando && el('p', {className:'nota', textContent:'Para verlo como lo veía quien entraba, toca «Caminar» en la escena.'}));
+}
+// En la escena: ‹ 2/9 · Altar › ✕
+function marcarRec(){
+  if (!vista) return;
+  const n = TB_RECORRIDO.length;
+  $('rec3d').hidden = paso === null;
+  $('ayuda3d').hidden = paso !== null;
+  if (paso === null) return;
+  $('rec-t').textContent = `${paso + 1}/${n} · ${PIEZA[TB_RECORRIDO[paso].id].c}`;
+  $('rec-ant').disabled = paso === 0;
+  $('rec-sig').disabled = paso === n - 1;
+}
+function irPaso(i){
+  if (!(i >= 0 && i < TB_RECORRIDO.length)) return;
+  paso = ultimoPaso = i;
+  sel = TB_RECORRIDO[i].id;
+  marcarLista();
+  pintarFicha();
+  marcarRec();
+  history.replaceState(null, '', '#r=' + (i + 1));
+  if (vista) vista.seleccionar(sel, true, true);
+  $('ficha').scrollIntoView({behavior:'smooth', block:'start'});   // el texto del paso, a la vista
+}
+// verFicha: para ver la ficha de la pieza y poder volver al recorrido
+function salirRecorrido(verFicha){
+  paso = null;
+  if (!verFicha) ultimoPaso = null;
+  marcarRec();
+  pintarFicha();
+  history.replaceState(null, '', sel ? '#p=' + sel : location.pathname + location.search);
+}
+$('rec-ant').addEventListener('click', () => irPaso(paso - 1));
+$('rec-sig').addEventListener('click', () => irPaso(paso + 1));
+$('rec-fin').addEventListener('click', () => salirRecorrido());
+
 /* ---------- Elegir una pieza ---------- */
 function elegir(id, volar){
   sel = id && PIEZA[id] ? id : null;
+  // Elegir otra pieza deja el recorrido (se puede volver a él desde la ficha)
+  if (paso !== null && sel !== TB_RECORRIDO[paso].id){ paso = null; marcarRec(); }
   marcarLista();
   pintarFicha();
-  history.replaceState(null, '', sel ? '#p=' + sel : location.pathname + location.search);
+  history.replaceState(null, '', paso !== null ? '#r=' + (paso + 1) : sel ? '#p=' + sel : location.pathname + location.search);
   if (vista) vista.seleccionar(sel, volar);
   // En el celular, al elegir en la lista, la ficha queda a la vista
   if (volar && sel && matchMedia('(max-width: 899px)').matches) $('ficha').scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 const idDeHash = () => { const m = location.hash.match(/^#p=([\w-]+)/); return m && PIEZA[m[1]] ? m[1] : null; };
-addEventListener('hashchange', () => { const id = idDeHash(); if (id !== sel) elegir(id, true); });
+const pasoDeHash = () => { const m = location.hash.match(/^#r=(\d+)/); return m && +m[1] >= 1 && +m[1] <= TB_RECORRIDO.length ? +m[1] - 1 : null; };
+addEventListener('hashchange', () => {
+  const r = pasoDeHash();
+  if (r !== null){ if (r !== paso) irPaso(r); return; }
+  const id = idDeHash();
+  if (id !== sel || paso !== null){ paso = null; marcarRec(); elegir(id, true); }
+});
 
 // El alto del encabezado, para que la escena quede justo debajo en el celular
 new ResizeObserver(() => document.documentElement.style.setProperty('--head', $('head').offsetHeight + 'px')).observe($('head'));
 
+// El alto de la barra de botones, para poner la palanca encima
+new ResizeObserver(() => document.documentElement.style.setProperty('--barra', $('barra').offsetHeight + 'px')).observe($('barra'));
+
 pintarLista();
-sel = idDeHash();
+paso = pasoDeHash();
+if (paso !== null) ultimoPaso = paso;
+sel = paso !== null ? TB_RECORRIDO[paso].id : idDeHash();
 marcarLista();
 pintarFicha();
+ponerCapas(capasN);
 
 /* ===================== LA ESCENA ===================== */
 import('./vendor/three.min.js')
-  .then(T => { vista = iniciar3D(T); if (vista) vista.seleccionar(sel, true); })
+  .then(T => {
+    vista = iniciar3D(T);
+    if (!vista) return;
+    marcarRec();
+    vista.seleccionar(sel, true, paso !== null);
+    if (sel === 'cubiertas' || paso !== null) pintarFicha();   // los botones de las capas, y la nota de «Caminar»
+  })
   .catch(e => { console.error(e); sin3D('No se pudo cargar el modelo en 3D. Revisa la conexión y vuelve a cargar la página.'); });
 
 function sin3D(texto){
   $('cargando').remove();
-  $('barra').hidden = $('ayuda3d').hidden = true;
+  $('barra').hidden = $('ayuda3d').hidden = $('rec3d').hidden = $('palanca').hidden = true;
   $('escena').append(el('div', {className:'sin3d'}, el('p', {textContent:texto + ' La lista y las fichas funcionan igual.'})));
 }
 
@@ -409,7 +622,7 @@ function iniciar3D(T){
   const camara = new T.PerspectiveCamera(40, 1, 0.3, 3000);
   const modelo = new T.Group();
   escena.add(modelo);
-  const GRUPO = {};
+  const GRUPO = {}, CAPA = {};
 
   /* ---------- Cielo, luz y suelo ---------- */
   function cielo(){
@@ -747,19 +960,22 @@ function iniciar3D(T){
       return p;
     };
     const fondo = (mat, x, z, y0, y1, tile) => { const l = tela(2 * z, y1 - y0, mat, tile); l.position.set(x, (y0 + y1) / 2, 0); l.rotation.y = Math.PI / 2; return l; };
+    // Cada capa, en su grupo (TB_CAPAS), para quitarlas de una en una
+    for (const c of TB_CAPAS){ CAPA[c.id] = new T.Group(); gk.add(CAPA[c.id]); }
     // Lino
-    gk.add(techo(MAT.bordado, H + 0.03, xa0, xE, z0, [2.5, 2.5]), caida(MAT.bordado, xa0, xE, z0, 1, H + 0.03, [2.5, 2.5]), fondo(MAT.bordado, xa0, z0, 0.05, H + 0.03, [2.5, 2.5]));
+    CAPA.lino.add(techo(MAT.bordado, H + 0.03, xa0, xE, z0, [2.5, 2.5]), caida(MAT.bordado, xa0, xE, z0, 1, H + 0.03, [2.5, 2.5]), fondo(MAT.bordado, xa0, z0, 0.05, H + 0.03, [2.5, 2.5]));
     // Pelo de cabra
     const z1 = z0 + 0.1, xa1 = xa0 - 0.1, xb1 = xE + 0.15, dz = M('cubiertas', 'doblez');
-    gk.add(techo(MAT.pelo, H + 0.1, xa1, xb1, z1, [3, 3]), caida(MAT.pelo, xa1, xb1, z1, 0.02, H + 0.1, [3, 3]), fondo(MAT.pelo, xa1, z1, 0.02, H + 0.1, [3, 3]));
-    gk.add(fondo(MAT.pelo, xb1, z1, H + 0.1 - dz, H + 0.1, [3, 3]));
+    CAPA.pelo.add(techo(MAT.pelo, H + 0.1, xa1, xb1, z1, [3, 3]), caida(MAT.pelo, xa1, xb1, z1, 0.02, H + 0.1, [3, 3]), fondo(MAT.pelo, xa1, z1, 0.02, H + 0.1, [3, 3]));
+    CAPA.pelo.add(fondo(MAT.pelo, xb1, z1, H + 0.1 - dz, H + 0.1, [3, 3]));
     // Pieles: un techo y una caída corta por los cuatro lados
     const pieles = (mat, y, d, c) => {
       const x0 = xa1 - d, x1 = xb1 + d, z = z1 + d, p = new T.Group();
       p.add(techo(mat, y, x0, x1, z, [4, 4]), caida(mat, x0, x1, z, y - c, y, [4, 4]), fondo(mat, x0, z, y - c, y, [4, 4]), fondo(mat, x1, z, y - c, y, [4, 4]));
       return rayar(p);
     };
-    gk.add(pieles(MAT.pielRoja, H + 0.2, 0.1, 1.6), pieles(MAT.pielFoca, H + 0.3, 0.2, 0.8));
+    CAPA.carnero.add(pieles(MAT.pielRoja, H + 0.2, 0.1, 1.6));
+    CAPA.foca.add(pieles(MAT.pielFoca, H + 0.3, 0.2, 0.8));
   }
 
   /* ---------- Los muebles ---------- */
@@ -911,6 +1127,12 @@ function iniciar3D(T){
     escena.add(persona);
   }
 
+  // La tienda: dónde empieza cada parte (para saber dónde está la cámara)
+  const TD = {xE:TB_PLANO.tienda, A:M('tienda', 'ancho'), H:M('tienda', 'alto')};
+  TD.xO = TD.xE - M('tienda', 'largo');
+  TD.xC = TD.xE - M('santo', 'largo');   // la cortina de separación
+  const dentroTienda = p => p.x > TD.xO && p.x < TD.xE && Math.abs(p.z) < TD.A / 2 && p.y < TD.H;
+
   /* ---------- Nombres sobre la escena ---------- */
   const ETQ = TB_PIEZAS.filter(p => p.etq).map(p => {
     const b = el('button', {type:'button', className:'etq', textContent:p.c || p.n, title:p.n, onclick:() => elegir(p.id, true)});
@@ -935,12 +1157,22 @@ function iniciar3D(T){
     const x = Math.max(mitad, Math.min(w - mitad, (v3.x + 1) / 2 * w)), y = Math.max(b.offsetHeight + 4, (1 - v3.y) / 2 * h);
     b.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
   }
+  // Lo de dentro de la tienda no lleva nombre si está tapado (con las cubiertas puestas y la cámara fuera).
+  // Caminando, tampoco lo que queda detrás de las cortinas del patio o de las paredes de la tienda.
+  function tapadoAlCaminar(p){
+    if (modo !== 'pie' || vuelo) return false;
+    const z = zonaDe(camara.position.x, camara.position.z);
+    if (z === null) return !['patio', 'entrada-patio', 'tienda'].includes(p.id);    // fuera del patio
+    if ((z === 'santo' || z === 'santisimo') && capasN > 0)
+      return !(p.z === z || p.id === 'cortina' || (z === 'santo' && p.id === 'entrada-tienda'));
+    return false;
+  }
   function ponerEtiquetas(){
-    const cubiertas = GRUPO.cubiertas.visible;
+    const camDentro = dentroTienda(camara.position), tapado = capasN > 0 && !camDentro;
     for (const e of ETQ){
       const dentro = e.p.z === 'santo' || e.p.z === 'santisimo' || e.p.etq.dentro;
       const cerca = camara.position.distanceTo(e.pos) < e.max;
-      ponerEtiqueta(e.b, e.pos, verNombres && cerca && !(dentro && cubiertas) && !(e.p.id === 'tienda' && !cubiertas));
+      ponerEtiqueta(e.b, e.pos, verNombres && cerca && !(dentro && tapado) && !(e.p.id === 'tienda' && (capasN === 0 || camDentro)) && !tapadoAlCaminar(e.p));
       e.b.classList.toggle('sel', e.p.id === sel);
     }
     ponerEtiqueta(etqPersona, posPersona, verNombres && persona.visible && camara.position.distanceTo(posPersona) < 120);
@@ -951,14 +1183,32 @@ function iniciar3D(T){
   marco.visible = false;
   escena.add(marco);
 
-  /* ---------- La cámara ---------- */
+  /* ---------- La cámara: desde fuera o caminando ----------
+     Desde fuera (modo «orbita»), la cámara gira alrededor de un punto (obj), a una distancia (d), con
+     un rumbo (th) y una altura (ph). Caminando (modo «pie»), está a la altura de los ojos de una
+     persona en yo.x, yo.z, mira con el mismo rumbo (hacia -sin th, -cos th) y sube o baja la vista
+     (cab). */
+  const FOV = 40, FOV_PIE = 58, OJOS = 1.6 / TB_CODO;   // los ojos de una persona de 1,70 m, a 1,6 m del suelo
   const INICIO = {obj:new T.Vector3(-4, 0, 3), th:0.72, ph:0.4, d:150};
-  const cam = {obj:INICIO.obj.clone(), th:INICIO.th, ph:INICIO.ph, d:INICIO.d};
+  const cam = {obj:INICIO.obj.clone(), th:INICIO.th, ph:INICIO.ph, d:INICIO.d, fov:FOV};
+  const yo = {x:0, z:0, th:0, cab:0};
+  let modo = 'orbita', antes = null, yaCamine = false;
   const lim = (v, a, b) => Math.max(a, Math.min(b, v));
+  const mira = new T.Vector3();
   function ponerCamara(){
-    const {obj, th, ph, d} = cam, c = Math.cos(ph);
-    camara.position.set(obj.x + d * c * Math.sin(th), obj.y + d * Math.sin(ph), obj.z + d * c * Math.cos(th));
-    camara.lookAt(obj);
+    let fov;
+    if (vuelo ? vuelo.tipo === 'pie' : modo === 'pie'){
+      const c = Math.cos(yo.cab);
+      camara.position.set(yo.x, OJOS, yo.z);
+      camara.lookAt(mira.set(yo.x - Math.sin(yo.th) * c, OJOS + Math.sin(yo.cab), yo.z - Math.cos(yo.th) * c));
+      fov = FOV_PIE;
+    } else {
+      const {obj, th, ph, d} = cam, c = Math.cos(ph);
+      camara.position.set(obj.x + d * c * Math.sin(th), obj.y + d * Math.sin(ph), obj.z + d * c * Math.cos(th));
+      camara.lookAt(obj);
+      fov = cam.fov;
+    }
+    if (camara.fov !== fov){ camara.fov = fov; camara.updateProjectionMatrix(); }
   }
   const girar = (dx, dy) => { cam.th -= dx * 0.0065; cam.ph = lim(cam.ph + dy * 0.005, 0.03, 1.53); };
   const acercar = f => { cam.d = lim(cam.d * f, 3, 420); };
@@ -969,29 +1219,187 @@ function iniciar3D(T){
     cam.obj.x = lim(cam.obj.x - dx * k * c - dy * k * s / Math.max(0.35, Math.sin(cam.ph + 0.3)), -170, 170);
     cam.obj.z = lim(cam.obj.z + dx * k * s - dy * k * c / Math.max(0.35, Math.sin(cam.ph + 0.3)), -140, 140);
   }
+  // Caminando: mirar alrededor (como si se arrastrara la escena)
+  const mirar = (dx, dy) => { yo.th += dx * 0.0045; yo.cab = lim(yo.cab + dy * 0.0045, -1.25, 1.25); };
+  // La vista de una persona, como una vista desde fuera (para volar de una a otra)
+  const comoOrbita = (p, d = 2) => {
+    const c = Math.cos(p.cab);
+    return {obj:new T.Vector3(p.x - Math.sin(p.th) * c * d, OJOS + Math.sin(p.cab) * d, p.z - Math.cos(p.th) * c * d), th:p.th, ph:-p.cab, d, fov:FOV_PIE};
+  };
+
+  /* ---------- Vuelos de la cámara ---------- */
   let vuelo = null;
-  function volar(a, dur = 850){
-    const de = {obj:cam.obj.clone(), th:cam.th, ph:cam.ph, d:cam.d};
-    let dth = (a.th - de.th) % (2 * Math.PI);
-    if (dth > Math.PI) dth -= 2 * Math.PI; else if (dth < -Math.PI) dth += 2 * Math.PI;
-    vuelo = {de, a:{...a, th:de.th + dth}, t0:performance.now(), dur};
+  const angulo = a => { a %= 2 * Math.PI; return a > Math.PI ? a - 2 * Math.PI : a < -Math.PI ? a + 2 * Math.PI : a; };
+  // Desde fuera, de una vista a otra; fin: lo que se hace al llegar
+  function volar(a, dur = 850, fin = null){
+    const de = {obj:cam.obj.clone(), th:cam.th, ph:cam.ph, d:cam.d, fov:cam.fov};
+    vuelo = {tipo:'orbita', de, a:{fov:FOV, ...a, th:de.th + angulo(a.th - de.th)}, t0:performance.now(), dur, fin};
+    pedir();
+  }
+  // ¿Se puede ir en línea recta de a a b sin atravesar nada?
+  function libre(a, b){
+    const n = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 0.25);
+    for (let i = 1; i < n; i++){
+      const x = a.x + (b.x - a.x) * i / n, z = a.z + (b.z - a.z) * i / n;
+      for (const [x0, x1, z0, z1] of OBST) if (x > x0 - 0.3 && x < x1 + 0.3 && z > z0 - 0.3 && z < z1 + 0.3) return false;
+    }
+    return true;
+  }
+  const fundido = el('div', {className:'fundido'});
+  $('etiquetas').after(fundido);
+  // Caminando, de un lugar a otro: un paseo de la cámara en línea recta; si hay algo en medio, un fundido
+  function andar(a, fin = null){
+    if (!libre(yo, a)){
+      vuelo = null;
+      fundido.classList.add('ver');
+      setTimeout(() => { Object.assign(yo, a); if (fin) fin(); pedir(); fundido.classList.remove('ver'); }, 300);
+      return;
+    }
+    const de = {...yo}, dist = Math.hypot(a.x - de.x, a.z - de.z);
+    vuelo = {tipo:'pie', de, a:{...a, th:de.th + angulo(a.th - de.th)}, t0:performance.now(), dur:lim(dist / 12 * 1000, 700, 2600), fin};
+    pedir();
+  }
+  // Al tocar la escena durante un vuelo, se para; si tenía algo que hacer al llegar, salta al final
+  function cortarVuelo(){
+    if (!vuelo) return;
+    const v = vuelo;
+    vuelo = null;
+    if (!v.fin) return;
+    if (v.tipo === 'pie') Object.assign(yo, v.a); else Object.assign(cam, v.a, {obj:v.a.obj.clone()});
+    v.fin();
+  }
+
+  /* ---------- Caminar: dónde se pone la persona para ver cada pieza ----------
+     [x, z] y, si hace falta, la altura del punto que mira (si no, el centro de la pieza). */
+  const LP = M('patio', 'largo'), AP = M('patio', 'ancho');
+  const PIE = {
+    patio:[LP / 2 - 6, AP / 2 - 6, OJOS],
+    'entrada-patio':[LP / 2 + 18, 2.5],
+    altar:[TB_PLANO.altar[0] + 7, TB_PLANO.altar[1] + 4.5],
+    fuente:[TB_PLANO.fuente[0] + 5, TB_PLANO.fuente[1] + 3.5],
+    tienda:[TD.xE + 16, 12], cubiertas:[TD.xE + 16, 12],
+    'entrada-tienda':[TD.xE + 11, 2.5, 5],
+    santo:[TD.xE - 1.5, 0.6, OJOS],
+    mesa:[TB_PLANO.mesa[0] + 1, TB_PLANO.mesa[1] + 3.4],
+    candelabro:[TB_PLANO.candelabro[0], TB_PLANO.candelabro[1] - 3.4],
+    'altar-incienso':[TB_PLANO['altar-incienso'][0] + 3.5, TB_PLANO['altar-incienso'][1]],
+    cortina:[TD.xC + 7.5, 0.6, OJOS + 1],   // desde atrás, con el altar del incienso delante
+    santisimo:[TD.xC - 1.6, 2.6, 2],
+    arca:[TB_PLANO.arca[0] + 3.4, TB_PLANO.arca[1]],
+  };
+  function poseDe(id){
+    const b = new T.Box3().setFromObject(GRUPO[id]), c = b.getCenter(new T.Vector3());
+    let [x, z, y] = PIE[id] || [b.max.x + 6, c.z];
+    if (y === undefined) y = c.y;
+    const dx = c.x - x, dz = c.z - z;
+    return {x, z, th:Math.atan2(-dx, -dz), cab:lim(Math.atan2(y - OJOS, Math.hypot(dx, dz)), -0.8, 0.6)};
+  }
+  // La primera vez, donde está la persona de 1,70 m, mirando hacia la tienda (al oeste)
+  const poseInicial = () => ({x:TB_PLANO.persona[0], z:TB_PLANO.persona[1], th:Math.PI / 2, cab:-0.05});
+
+  /* ---------- Caminar: lo que no se puede atravesar ----------
+     Rectángulos [x0, x1, z0, z1] en el suelo: las cortinas del patio, las paredes de la tienda, las
+     columnas y los muebles (con sus varas). Las cortinas de las entradas y la de separación, sí. La
+     persona es un círculo de RADIO codos. */
+  const OBST = [], RADIO = 0.6;
+  const bloque = (x0, x1, z0, z1) => OBST.push([Math.min(x0, x1), Math.max(x0, x1), Math.min(z0, z1), Math.max(z0, z1)]);
+  const alrededor = (x, z, m) => bloque(x - m, x + m, z - m, z + m);
+  {
+    const E = M('entrada-patio', 'largo'), cada = LP / M('patio', 'columnas-sur');
+    bloque(-LP / 2 - 0.6, LP / 2 + 0.6, AP / 2 - 0.45, AP / 2 + 0.6);
+    bloque(-LP / 2 - 0.6, LP / 2 + 0.6, -AP / 2 + 0.45, -AP / 2 - 0.6);
+    bloque(-LP / 2 - 0.6, -LP / 2 + 0.45, -AP / 2 - 0.6, AP / 2 + 0.6);
+    bloque(LP / 2 - 0.45, LP / 2 + 0.6, E / 2 - 0.4, AP / 2 + 0.6);
+    bloque(LP / 2 - 0.45, LP / 2 + 0.6, -E / 2 + 0.4, -AP / 2 - 0.6);
+    for (let z = -E / 2 + cada; z < E / 2 - 0.01; z += cada) alrededor(LP / 2, z, 0.4);   // las columnas de la entrada
+    const fuera = M('tienda', 'grueso-armazon') + 0.6;   // los armazones, las barras y las cubiertas
+    bloque(TD.xO - fuera, TD.xE + 0.2, TD.A / 2 - 0.02, TD.A / 2 + fuera);
+    bloque(TD.xO - fuera, TD.xE + 0.2, -TD.A / 2 + 0.02, -TD.A / 2 - fuera);
+    bloque(TD.xO - fuera, TD.xO + 0.02, -TD.A / 2 - fuera, TD.A / 2 + fuera);
+    const nc = M('entrada-tienda', 'columnas'), ncc = M('cortina', 'columnas');
+    for (let i = 0; i < nc; i++) alrededor(TD.xE + 0.3, -TD.A / 2 + i * TD.A / (nc - 1), 0.3);
+    for (let i = 0; i < ncc; i++) alrededor(TD.xC - 0.3, -TD.A / 2 + TD.A * (i + 0.5) / ncc, 0.3);
+    for (const id of ['altar', 'fuente', 'mesa', 'candelabro', 'altar-incienso', 'arca']){
+      const b = new T.Box3().setFromObject(GRUPO[id]);
+      bloque(b.min.x, b.max.x, b.min.z, b.max.z);
+    }
+  }
+  function chocar(p){
+    for (let n = 0; n < 4; n++){
+      let toco = false;
+      for (const [x0, x1, z0, z1] of OBST){
+        const qx = lim(p.x, x0, x1), qz = lim(p.z, z0, z1), dx = p.x - qx, dz = p.z - qz, d = Math.hypot(dx, dz);
+        if (d >= RADIO) continue;
+        toco = true;
+        if (d > 1e-6){ p.x = qx + dx / d * RADIO; p.z = qz + dz / d * RADIO; continue; }
+        // El centro quedó dentro: sale por el lado más cercano
+        const s = Math.min(p.x - x0, x1 - p.x, p.z - z0, z1 - p.z);
+        if (s === p.x - x0) p.x = x0 - RADIO; else if (s === x1 - p.x) p.x = x1 + RADIO;
+        else if (s === p.z - z0) p.z = z0 - RADIO; else p.z = z1 + RADIO;
+      }
+      if (!toco) break;
+    }
+    p.x = lim(p.x, -140, 140); p.z = lim(p.z, -120, 120);
+  }
+
+  /* ---------- Caminar: en qué parte se está (al entrar, un aviso dice quién podía entrar) ---------- */
+  function zonaDe(x, z){
+    if (Math.abs(z) < TD.A / 2 && x > TD.xO && x < TD.xE) return x > TD.xC ? 'santo' : 'santisimo';
+    if (Math.abs(x) < LP / 2 && Math.abs(z) < AP / 2) return 'patio';
+    return null;
+  }
+  let zonaYo = null;
+  function verZona(){
+    const z = zonaDe(yo.x, yo.z), de = zonaYo;
+    if (z === de) return;
+    zonaYo = z;
+    if (!z || !ZONA[z].q || paso !== null || (z === 'patio' && de)) return;   // al patio, solo al entrar desde fuera
+    aviso(ZONA[z].q);
+  }
+  // adel: hacia delante; lado: hacia la derecha (en codos)
+  function avanzar(adel, lado){
+    const s = Math.sin(yo.th), c = Math.cos(yo.th);
+    yo.x += -s * adel + c * lado;
+    yo.z += -c * adel - s * lado;
+    chocar(yo);
+    verZona();
+  }
+  // Con las teclas y la palanca, en cada cuadro
+  const teclas = new Set(), palanca = {x:0, y:0};
+  const VEL = 5.5, GIRO = 1.7;   // codos por segundo (unos 2,4 m/s) y radianes por segundo
+  let ultimo = 0;
+  function pasoDeCamino(ahora){
+    const t = k => teclas.has(k) ? 1 : 0;
+    const adel = lim(t('w') + t('arrowup') - t('s') - t('arrowdown') - palanca.y, -1, 1);
+    const lado = t('d') - t('a');
+    const giro = t('arrowleft') - t('arrowright') + t('q') - t('e') - palanca.x * 0.8;
+    if (!adel && !lado && !giro){ ultimo = 0; return; }
+    const dt = ultimo ? Math.min(0.05, (ahora - ultimo) / 1000) : 1 / 60;
+    ultimo = ahora;
+    const v = VEL * (t('shift') ? 2 : 1) * dt;
+    yo.th += giro * GIRO * dt;
+    avanzar(adel * v, lado * v);
     pedir();
   }
 
-  // Ratón, dedos y teclado
+  /* ---------- Ratón, dedos y teclado ---------- */
   const punteros = new Map();
   let toque = null;
   lienzo.addEventListener('pointerdown', e => {
     lienzo.setPointerCapture(e.pointerId);
     punteros.set(e.pointerId, {x:e.clientX, y:e.clientY});
     toque = punteros.size === 1 ? {x:e.clientX, y:e.clientY, t:performance.now(), mov:0, mover:e.button === 2 || e.shiftKey || e.ctrlKey} : null;
-    vuelo = null;
+    cortarVuelo();
   });
   lienzo.addEventListener('pointermove', e => {
     const p = punteros.get(e.pointerId);
     if (!p) return;
     const dx = e.clientX - p.x, dy = e.clientY - p.y;
-    if (punteros.size === 2){
+    if (modo === 'pie'){
+      // Caminando: un dedo (o el ratón) mira alrededor; dos dedos, nada
+      if (punteros.size === 1){ if (toque) toque.mov += Math.abs(dx) + Math.abs(dy); mirar(dx, dy); }
+      p.x = e.clientX; p.y = e.clientY;
+    } else if (punteros.size === 2){
       const [a, b] = [...punteros.values()];
       const d0 = Math.hypot(a.x - b.x, a.y - b.y), c0 = [(a.x + b.x) / 2, (a.y + b.y) / 2];
       p.x = e.clientX; p.y = e.clientY;
@@ -1014,15 +1422,53 @@ function iniciar3D(T){
   lienzo.addEventListener('pointerup', soltar);
   lienzo.addEventListener('pointercancel', soltar);
   lienzo.addEventListener('contextmenu', e => e.preventDefault());
-  lienzo.addEventListener('wheel', e => { e.preventDefault(); vuelo = null; acercar(Math.exp(e.deltaY * (e.deltaMode ? 0.05 : 0.0012))); pedir(); }, {passive:false});
+  lienzo.addEventListener('wheel', e => {
+    e.preventDefault();
+    cortarVuelo();
+    if (modo === 'pie') avanzar(lim(-e.deltaY * (e.deltaMode ? 0.3 : 0.01), -1, 1), 0);   // caminando, la rueda avanza
+    else acercar(Math.exp(e.deltaY * (e.deltaMode ? 0.05 : 0.0012)));
+    pedir();
+  }, {passive:false});
+  const TECLAS = new Set(['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd', 'q', 'e', 'shift']);
   lienzo.addEventListener('keydown', e => {
     const k = e.key;
+    if (modo === 'pie'){
+      if (!TECLAS.has(k.toLowerCase()) || e.ctrlKey || e.metaKey || e.altKey) return;
+      cortarVuelo();
+      teclas.add(k.toLowerCase());
+      e.preventDefault();
+      pedir();
+      return;
+    }
     if (k === 'ArrowLeft') girar(-25, 0); else if (k === 'ArrowRight') girar(25, 0);
     else if (k === 'ArrowUp') girar(0, 20); else if (k === 'ArrowDown') girar(0, -20);
     else if (k === '+' || k === '=') acercar(0.85); else if (k === '-' || k === '_') acercar(1 / 0.85);
     else return;
     e.preventDefault(); vuelo = null; pedir();
   });
+  lienzo.addEventListener('keyup', e => teclas.delete(e.key.toLowerCase()));
+  lienzo.addEventListener('blur', () => teclas.clear());
+
+  // La palanca (en las pantallas táctiles): hacia arriba avanza, hacia abajo retrocede, a los lados gira
+  {
+    const pl = $('palanca'), pomo = pl.firstElementChild;
+    let id = null;
+    const muerta = v => Math.abs(v) < 0.15 ? 0 : v;
+    function moverPalanca(e){
+      const r = pl.getBoundingClientRect(), R = r.width / 2;
+      let x = (e.clientX - r.left - R) / R, y = (e.clientY - r.top - R) / R;
+      const m = Math.hypot(x, y);
+      if (m > 1){ x /= m; y /= m; }
+      pomo.style.transform = `translate(${(x * R * 0.62).toFixed(1)}px, ${(y * R * 0.62).toFixed(1)}px)`;
+      palanca.x = muerta(x); palanca.y = muerta(y);
+      pedir();
+    }
+    pl.addEventListener('pointerdown', e => { id = e.pointerId; pl.setPointerCapture(id); cortarVuelo(); moverPalanca(e); e.preventDefault(); });
+    pl.addEventListener('pointermove', e => { if (e.pointerId === id) moverPalanca(e); });
+    const soltarPalanca = e => { if (e.pointerId !== id) return; id = null; palanca.x = palanca.y = 0; pomo.style.transform = ''; };
+    pl.addEventListener('pointerup', soltarPalanca);
+    pl.addEventListener('pointercancel', soltarPalanca);
+  }
 
   // Tocar una pieza
   const rc = new T.Raycaster(), ndc = new T.Vector2();
@@ -1040,37 +1486,80 @@ function iniciar3D(T){
   }
 
   /* ---------- Botones ---------- */
-  function cubiertas(v){
-    GRUPO.cubiertas.visible = v;
-    $('b-cubiertas').setAttribute('aria-pressed', v);
+  function capas(n){
+    TB_CAPAS.forEach((c, i) => { CAPA[c.id].visible = i < n; });
+    GRUPO.cubiertas.visible = n > 0;
     renderer.shadowMap.needsUpdate = true;
     pedir();
   }
-  $('b-inicio').addEventListener('click', () => volar(INICIO));
-  $('b-cubiertas').addEventListener('click', () => cubiertas(!GRUPO.cubiertas.visible));
-  const bNombres = $('b-nombres'), bPersona = $('b-persona'), bRayas = $('b-rayas');
+  const bNombres = $('b-nombres'), bPersona = $('b-persona'), bRayas = $('b-rayas'), bCaminar = $('b-caminar');
+  const tactil = matchMedia('(any-pointer: coarse)').matches;
+  const AYUDA = $('ayuda3d').textContent;
+  const AYUDA_PIE = (tactil ? 'Usa la palanca para caminar' : 'Flechas o W A S D para caminar (Mayús para correr)') +
+    ' · arrastra para mirar alrededor · toca una pieza para ver su ficha';
+  let verPersona = leer('tbPersona') !== '0';
+  // Caminar (si) o volver a la vista desde fuera; aDonde: adónde ir (si no, a la pieza elegida)
+  function caminar(si, aDonde){
+    if (si === (modo === 'pie')) return;
+    cortarVuelo();
+    teclas.clear();
+    modo = si ? 'pie' : 'orbita';
+    caminando = si;
+    bCaminar.setAttribute('aria-pressed', si);
+    bPersona.hidden = si;
+    persona.visible = verPersona && !si;   // caminando, la persona es uno mismo
+    $('palanca').hidden = !si || !tactil;
+    $('ayuda3d').textContent = si ? AYUDA_PIE : AYUDA;
+    if (si){
+      antes = {obj:cam.obj.clone(), th:cam.th, ph:cam.ph, d:cam.d};
+      const p = aDonde || (sel ? poseDe(sel) : yaCamine ? {...yo} : poseInicial());
+      yaCamine = true;
+      zonaYo = zonaDe(p.x, p.z);
+      volar(comoOrbita(p), 1400, () => Object.assign(yo, p));
+      lienzo.focus({preventScroll:true});
+    } else {
+      Object.assign(cam, comoOrbita(yo));
+      volar(aDonde || antes || INICIO, 1100);
+    }
+    renderer.shadowMap.needsUpdate = true;
+    if (paso !== null) pintarFicha();
+  }
+  $('b-inicio').addEventListener('click', () => { if (modo === 'pie') caminar(false, INICIO); else volar(INICIO); });
+  bCaminar.addEventListener('click', () => caminar(modo !== 'pie'));
   bNombres.setAttribute('aria-pressed', verNombres);
   bNombres.addEventListener('click', () => { verNombres = !verNombres; guardar('tbNombres', verNombres ? '1' : '0'); bNombres.setAttribute('aria-pressed', verNombres); pedir(); });
-  persona.visible = leer('tbPersona') !== '0';
-  bPersona.setAttribute('aria-pressed', persona.visible);
-  bPersona.addEventListener('click', () => { persona.visible = !persona.visible; guardar('tbPersona', persona.visible ? '1' : '0'); bPersona.setAttribute('aria-pressed', persona.visible); renderer.shadowMap.needsUpdate = true; pedir(); });
+  persona.visible = verPersona;
+  bPersona.setAttribute('aria-pressed', verPersona);
+  bPersona.addEventListener('click', () => {
+    verPersona = !verPersona;
+    persona.visible = verPersona && modo !== 'pie';
+    guardar('tbPersona', verPersona ? '1' : '0');
+    bPersona.setAttribute('aria-pressed', verPersona);
+    renderer.shadowMap.needsUpdate = true;
+    pedir();
+  });
   bRayas.setAttribute('aria-pressed', RAYAS);
   bRayas.addEventListener('click', () => { RAYAS = !RAYAS; RAYAS_U.value = RAYAS ? 1 : 0; guardar('tbRayas', RAYAS ? '1' : '0'); bRayas.setAttribute('aria-pressed', RAYAS); pedir(); });
 
-  /* ---------- Elegir: el recuadro y la cámara ---------- */
-  function seleccionar(id, irA){
-    if (!id){ marco.visible = false; if (irA) volar(INICIO); pedir(); return; }
+  /* ---------- Elegir: el recuadro y la cámara ----------
+     rec: es un paso del recorrido (desde fuera, se mira hacia el oeste, como quien entra). */
+  function seleccionar(id, irA, rec){
+    if (!id){ marco.visible = false; if (irA && modo === 'orbita') volar(INICIO); pedir(); return; }
     const p = PIEZA[id];
     const dentro = p.z === 'santo' || p.z === 'santisimo';
-    if (dentro && GRUPO.cubiertas.visible) cubiertas(false);
-    if (id === 'cubiertas' && !GRUPO.cubiertas.visible) cubiertas(true);
+    // Desde fuera, para ver lo de dentro se quitan las cubiertas; caminando se ve desde dentro
+    if (dentro && capasN > 0 && modo === 'orbita') ponerCapas(0);
+    if (id === 'cubiertas' && capasN === 0) ponerCapas(TB_CAPAS.length);
     const b = new T.Box3().setFromObject(GRUPO[id]);
     marco.box.copy(b).expandByScalar(0.15);
     marco.visible = true;
     if (irA){
-      const c = b.getCenter(new T.Vector3()), r = b.getSize(new T.Vector3()).length() / 2;
-      c.y = Math.min(c.y, 3);
-      volar({obj:c, th:cam.th, ph:dentro ? 1.05 : lim(cam.ph, 0.35, 0.8), d:lim(r * 2.6, dentro ? 9 : 10, 230)});
+      if (modo === 'pie') andar(poseDe(id), () => { zonaYo = zonaDe(yo.x, yo.z); });
+      else {
+        const c = b.getCenter(new T.Vector3()), r = b.getSize(new T.Vector3()).length() / 2;
+        c.y = Math.min(c.y, 3);
+        volar({obj:c, th:rec ? 1.15 : cam.th, ph:dentro ? 1.05 : lim(cam.ph, 0.35, 0.8), d:lim(r * 2.6, dentro ? 9 : 10, 230)});
+      }
     }
     pedir();
   }
@@ -1083,12 +1572,20 @@ function iniciar3D(T){
     pedido = false;
     if (vuelo){
       const k = Math.min(1, (ahora - vuelo.t0) / vuelo.dur), e = suave(k), {de, a} = vuelo;
-      cam.obj.lerpVectors(de.obj, a.obj, e);
-      cam.th = de.th + (a.th - de.th) * e;
-      cam.ph = de.ph + (a.ph - de.ph) * e;
-      cam.d = de.d + (a.d - de.d) * e;
-      if (k < 1) pedir(); else vuelo = null;
-    }
+      if (vuelo.tipo === 'pie'){
+        yo.x = de.x + (a.x - de.x) * e;
+        yo.z = de.z + (a.z - de.z) * e;
+        yo.th = de.th + (a.th - de.th) * e;
+        yo.cab = de.cab + (a.cab - de.cab) * e;
+      } else {
+        cam.obj.lerpVectors(de.obj, a.obj, e);
+        cam.th = de.th + (a.th - de.th) * e;
+        cam.ph = de.ph + (a.ph - de.ph) * e;
+        cam.d = de.d + (a.d - de.d) * e;
+        cam.fov = de.fov + (a.fov - de.fov) * e;
+      }
+      if (k < 1) pedir(); else { const fin = vuelo.fin; vuelo = null; if (fin) fin(); }
+    } else if (modo === 'pie') pasoDeCamino(ahora);
     ponerCamara();
     renderer.render(escena, camara);
     ponerEtiquetas();
@@ -1103,10 +1600,11 @@ function iniciar3D(T){
   }
   new ResizeObserver(medir).observe(cont);
   medir();
+  capas(capasN);
   renderer.shadowMap.needsUpdate = true;
   $('cargando').remove();
   pedir();
-  return {seleccionar};
+  return {seleccionar, capas};
 }
 </script>
 <script nomodule>

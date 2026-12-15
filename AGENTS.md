@@ -406,10 +406,20 @@ se marca como tal y no se mezcla con lo bíblico:
     *Perspicacia* («pedestales», «palangana», «pan de la proposición»). No se dibuja a Jehová, y los
     querubines son solo una forma (la Biblia no dice cómo eran). Dónde va cada cosa (`TB_PLANO`): la tienda,
     el altar y la fuente, más o menos como en el plano de *Perspicacia* (vol. 1, pág. 538); los muebles de
-    dentro, donde dice la Biblia. La página no copia versículos: es pública. Después de cambiar
+    dentro, donde dice la Biblia. Las cuatro capas que cubrían la tienda (`TB_CAPAS`: lino, pelo de cabra,
+    pieles de carnero y pieles de foca) se quitan y se ponen de una en una (− y + en la escena, y «Capa por
+    capa» en la ficha de las cubiertas). El recorrido (`TB_RECORRIDO`, `tabernaculo.html#r=3`) va pieza por
+    pieza, del patio al Santísimo, en el orden en que se entraba, con «Anterior» y «Siguiente»: cada paso
+    lleva lo que dice la Biblia (`b`, con palabras propias y sus textos) y, si hace falta, quién entraba o
+    servía allí (`q`); lo que explican las publicaciones no va en el recorrido. «Caminar» pone la cámara a
+    la altura de los ojos de una persona de 1,70 m (flechas o W A S D en la PC; una palanca en las pantallas
+    táctiles): no se atraviesan las cortinas del patio, las paredes de la tienda, las columnas ni los muebles
+    (sí las cortinas de las entradas y la de separación), y al entrar en el patio, el Santo o el Santísimo un
+    aviso dice quién podía entrar (`q` de `TB_ZONAS`). Dónde se pone la persona para ver cada pieza está en
+    `PIE`, en `tabernaculo.html`. La página no copia versículos: es pública. Después de cambiar
     `tabernaculo.js` (o las medidas que usa el dibujo), ejecuta `node herramientas/validar-tabernaculo.cjs`:
-    comprueba las referencias, las fuentes y que las cuentas cuadren (las 60 columnas, los 30 codos, las 100
-    bases…).
+    comprueba las referencias, las fuentes, que las cuentas cuadren (las 60 columnas, los 30 codos, las 100
+    bases…) y que el recorrido vaya en orden, del este al oeste.
   - `datos.js`: los datos que comparten las secciones (`CATS`, `GRUPOS`,
     `PEOPLE`, `JUICIO`, `EVENTS` y `JW`). Cada entrada de `PEOPLE` tiene un `id`
     estable (minúsculas, sin acentos ni artículos, p. ej. `abrahan`,

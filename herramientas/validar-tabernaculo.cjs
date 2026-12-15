@@ -8,13 +8,15 @@
 //   las 100 bases de plata, el Santo y el Santísimo, las telas de lino;
 // - que cada mueble esté donde dice la Biblia (la mesa al norte, el candelabro al sur, la fuente entre
 //   la tienda y el altar…) y dentro de su zona;
+// - las capas de las cubiertas (TB_CAPAS), el recorrido (TB_RECORRIDO: sus piezas, en el orden en que
+//   se entraba) y lo que dice cada zona de quién entraba (TB_ZONAS.q): textos con sus referencias;
 // - que las medidas que usa el dibujo (M('pieza', 'clave') en tabernaculo.html) existan.
 // Termina con código 1 si encuentra errores.
 const fs = require('fs');
 const path = require('path');
 
 const leer = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const D = new Function(leer('tabernaculo.js') + '\nreturn {TB_CODO, TB_LIBROS, TB_FUENTES, TB_ZONAS, TB_INICIO, TB_PIEZAS, TB_PLANO};')();
+const D = new Function(leer('tabernaculo.js') + '\nreturn {TB_CODO, TB_LIBROS, TB_FUENTES, TB_ZONAS, TB_CAPAS, TB_RECORRIDO, TB_INICIO, TB_PIEZAS, TB_PLANO};')();
 const {LIBROS} = new Function(leer('apocalipsis.js') + '\nreturn {LIBROS};')();
 const HTML = leer('tabernaculo.html');
 const errores = [];
@@ -136,6 +138,57 @@ igual(V('arca', 'ancho-cubierta'), V('arca', 'ancho'), 'el ancho de la cubierta 
 igual(V('mesa', 'panes'), 12, 'las roscas de pan');
 igual(V('candelabro', 'lamparas'), V('candelabro', 'brazos') + 1, 'las lámparas (6 brazos y el eje)');
 
+/* ---------- Las zonas, las capas y el recorrido ---------- */
+for (const z of D.TB_ZONAS){
+  if (!z.id || !z.n) error('TB_ZONAS: falta el id o el nombre');
+  if (z.q !== undefined){ frase(z.q, `TB_ZONAS.${z.id}.q`); referencias(z.q, `TB_ZONAS.${z.id}.q`, true); }
+}
+{
+  const ids = new Set();
+  for (const c of D.TB_CAPAS){
+    const q = `TB_CAPAS.${c.id || '(sin id)'}`;
+    if (!/^[a-z]+$/.test(c.id || '')) error(`${q}: el id debe ir en minúsculas`);
+    if (ids.has(c.id)) error(`${q}: id repetido`);
+    ids.add(c.id);
+    if (!c.c) error(`${q}: falta el nombre corto (c)`);
+    frase(c.b, `${q}.b`); referencias(c.b, `${q}.b`, true);
+  }
+  if (D.TB_CAPAS.length !== 4) error(`TB_CAPAS: son 4 capas (Éx 26:1, 7, 14), no ${D.TB_CAPAS.length}`);
+  // El dibujo pone cada capa en CAPA[id]
+  for (const c of D.TB_CAPAS) if (!HTML.includes(`CAPA.${c.id}.add(`)) error(`TB_CAPAS.${c.id}: tabernaculo.html no la dibuja (falta CAPA.${c.id}.add)`);
+}
+{
+  const orden = ['patio', 'santo', 'santisimo'];
+  let antes = -1;
+  const vistos = new Set();
+  D.TB_RECORRIDO.forEach((s, j) => {
+    const q = `TB_RECORRIDO[${j}] (${s.id})`;
+    const p = PIEZA.get(s.id);
+    if (!p) return error(`${q}: no es una pieza`);
+    if (vistos.has(s.id)) error(`${q}: la pieza se repite`);
+    vistos.add(s.id);
+    if (!s.n) error(`${q}: falta el título (n)`);
+    if (!Array.isArray(s.b) || !s.b.length) error(`${q}: falta lo que dice la Biblia (b)`);
+    (s.b || []).forEach((t, k) => { frase(t, `${q}.b[${k}]`); referencias(t, `${q}.b[${k}]`, true); });
+    if (s.q !== undefined){
+      if (!Array.isArray(s.q) || s.q.length !== 2 || !s.q[0]) error(`${q}: q debe ser [título, texto]`);
+      else { frase(s.q[1], `${q}.q`); referencias(s.q[1], `${q}.q`, true); }
+    }
+    // En el orden en que se entraba: del patio al Santo y al Santísimo (las piezas de la tienda, como
+    // las entradas y la cortina, se comprueban abajo por dónde están)
+    const i = orden.indexOf(p.z);
+    if (i < 0) return;
+    if (i < antes) error(`${q}: va antes en el recorrido (está en ${p.z}, después de ${orden[antes]})`);
+    antes = Math.max(antes, i);
+  });
+  // Del este al oeste: cada paso, más al fondo que el anterior (o en la misma parte)
+  const xDe = id => id === 'entrada-patio' ? V('patio', 'largo') / 2 : id === 'entrada-tienda' ? D.TB_PLANO.tienda : id === 'cortina' ? D.TB_PLANO.tienda - V('santo', 'largo') : D.TB_PLANO[id] ? D.TB_PLANO[id][0] : null;
+  for (let j = 1; j < D.TB_RECORRIDO.length; j++){
+    const a = xDe(D.TB_RECORRIDO[j - 1].id), b = xDe(D.TB_RECORRIDO[j].id);
+    if (a !== null && b !== null && b > a + 1e-9 && PIEZA.get(D.TB_RECORRIDO[j].id).z !== PIEZA.get(D.TB_RECORRIDO[j - 1].id).z) error(`TB_RECORRIDO: «${D.TB_RECORRIDO[j].id}» está más cerca de la entrada que «${D.TB_RECORRIDO[j - 1].id}»`);
+  }
+}
+
 /* ---------- Dónde va cada cosa ---------- */
 {
   const P = D.TB_PLANO, xE = P.tienda, xO = xE - V('tienda', 'largo'), xC = xE - V('santo', 'largo'), A = V('tienda', 'ancho');
@@ -170,4 +223,4 @@ if (errores.length){
   for (const e of errores) console.log(' - ' + e);
   process.exit(1);
 }
-console.log(`tabernaculo.js: bien (${D.TB_PIEZAS.length} piezas, ${D.TB_PIEZAS.reduce((n, p) => n + p.m.length, 0)} medidas).`);
+console.log(`tabernaculo.js: bien (${D.TB_PIEZAS.length} piezas, ${D.TB_PIEZAS.reduce((n, p) => n + p.m.length, 0)} medidas, ${D.TB_CAPAS.length} capas, ${D.TB_RECORRIDO.length} pasos del recorrido).`);
