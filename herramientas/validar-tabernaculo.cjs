@@ -1,0 +1,173 @@
+// Comprueba los datos de tabernaculo.js (el tabernáculo en 3D de tabernaculo.html).
+// Uso: node herramientas/validar-tabernaculo.cjs        (desde la carpeta del proyecto)
+// Comprueba:
+// - las piezas (ids únicos, zona, nombres, textos) y sus medidas: cada una con su texto bíblico (r), o
+//   deducida por las publicaciones (ded, con su fuente f), o elegida por la app (apx), y solo una;
+// - las referencias bíblicas (libros de TB_LIBROS, capítulos que existen) y las fuentes (TB_FUENTES);
+// - que las cuentas cuadren: las 60 columnas del patio, los 30 codos de la tienda (20 armazones de 1,5),
+//   las 100 bases de plata, el Santo y el Santísimo, las telas de lino;
+// - que cada mueble esté donde dice la Biblia (la mesa al norte, el candelabro al sur, la fuente entre
+//   la tienda y el altar…) y dentro de su zona;
+// - que las medidas que usa el dibujo (M('pieza', 'clave') en tabernaculo.html) existan.
+// Termina con código 1 si encuentra errores.
+const fs = require('fs');
+const path = require('path');
+
+const leer = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+const D = new Function(leer('tabernaculo.js') + '\nreturn {TB_CODO, TB_LIBROS, TB_FUENTES, TB_ZONAS, TB_INICIO, TB_PIEZAS, TB_PLANO};')();
+const {LIBROS} = new Function(leer('apocalipsis.js') + '\nreturn {LIBROS};')();
+const HTML = leer('tabernaculo.html');
+const errores = [];
+const error = m => errores.push(m);
+
+const CAPS = new Map(LIBROS.map(([nombre, , caps]) => [nombre, caps]));
+const ZONAS = new Set(D.TB_ZONAS.map(z => z.id));
+const PIEZA = new Map();
+
+/* ---------- Referencias y fuentes ---------- */
+const ABREV = Object.keys(D.TB_LIBROS).sort((a, b) => b.length - a.length).join('|');
+// «Éx 25:10», «Éx 26:22, 23», «Éx 25:10-22; 37:1-9»: tras «; », un capítulo sin libro sigue con el mismo libro
+const RE_REF = new RegExp(`(?<![\\p{L}\\d])(?:(${ABREV}) )?(\\d+):(\\d+)(?:[-–]\\d+)?(?:, \\d+(?:[-–]\\d+)?)*`, 'gu');
+for (const [abr, [n, nombre]] of Object.entries(D.TB_LIBROS)){
+  if (!CAPS.has(nombre)) error(`TB_LIBROS: «${nombre}» no está en LIBROS (apocalipsis.js)`);
+  else if (LIBROS.findIndex(([x]) => x === nombre) + 1 !== n) error(`TB_LIBROS: «${abr}» debería ser el libro ${LIBROS.findIndex(([x]) => x === nombre) + 1}, no ${n}`);
+}
+function referencias(s, quien, obligatoria){
+  if (typeof s !== 'string') return;
+  let libro = null, fin = -1, hay = 0;
+  for (const m of s.matchAll(RE_REF)){
+    if (m[1]) libro = m[1];
+    else if (!libro || fin < 0 || !/^; ?$/.test(s.slice(fin, m.index))) { error(`${quien}: «${m[0]}» sin libro en «${s}»`); continue; }
+    hay++;
+    const caps = CAPS.get(D.TB_LIBROS[libro][1]);
+    if (+m[2] < 1 || +m[2] > caps) error(`${quien}: ${libro} no tiene capítulo ${m[2]} («${s}»)`);
+    fin = m.index + m[0].length;
+  }
+  // Abreviaturas que no están en TB_LIBROS («Dt 4:2») no se enlazan: avisar
+  for (const m of s.matchAll(/(?<![\p{L}\d])(\d?\p{Lu}\p{Ll}{0,3}) \d+:\d+/gu)) if (!D.TB_LIBROS[m[1]]) error(`${quien}: el libro «${m[1]}» no está en TB_LIBROS («${s}»)`);
+  if (obligatoria && !hay) error(`${quien}: no tiene ninguna referencia bíblica («${s}»)`);
+}
+function fuenteValida(f, quien){
+  if (!f) return error(`${quien}: falta la fuente (f)`);
+  const [clave, p] = f.split('#');
+  if (!D.TB_FUENTES[clave]) error(`${quien}: la fuente «${clave}» no está en TB_FUENTES`);
+  if (p !== undefined && !/^p\d+$/.test(p)) error(`${quien}: «#${p}» no es un párrafo (#p10)`);
+}
+for (const [k, [t, u]] of Object.entries(D.TB_FUENTES)){
+  if (!t || !/^https:\/\/wol\.jw\.org\/es\//.test(u)) error(`TB_FUENTES.${k}: falta el título o la dirección no es de wol.jw.org en español`);
+}
+const frase = (s, quien) => { if (typeof s !== 'string' || !s.trim()) error(`${quien}: vacío`); else if (!/[.)»]$/.test(s.trim())) error(`${quien}: no termina en punto: «${s.slice(-40)}»`); };
+
+/* ---------- La portada ---------- */
+{
+  const i = D.TB_INICIO;
+  if (!i.n) error('TB_INICIO: falta el nombre');
+  (i.b || []).forEach((t, j) => { frase(t, `TB_INICIO.b[${j}]`); referencias(t, 'TB_INICIO.b'); });
+  (i.d || []).forEach((d, j) => { frase(d.t, `TB_INICIO.d[${j}]`); referencias(d.t, 'TB_INICIO.d'); fuenteValida(d.f, `TB_INICIO.d[${j}]`); });
+  referencias(i.r, 'TB_INICIO.r', true);
+}
+
+/* ---------- Las piezas ---------- */
+for (const p of D.TB_PIEZAS){
+  const q = p.id || '(sin id)';
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.id || '')) error(`${q}: el id debe ir en minúsculas, sin acentos y con guiones`);
+  if (PIEZA.has(p.id)) error(`${q}: id repetido`);
+  PIEZA.set(p.id, p);
+  if (!ZONAS.has(p.z)) error(`${q}: la zona «${p.z}» no está en TB_ZONAS`);
+  if (!p.n || !p.c) error(`${q}: falta el nombre (n) o el nombre corto (c)`);
+  if (!Array.isArray(p.b) || !p.b.length) error(`${q}: falta lo que dice la Biblia (b)`);
+  (p.b || []).forEach((t, j) => { frase(t, `${q}.b[${j}]`); referencias(t, `${q}.b`, true); });
+  referencias(p.r, `${q}.r`, true);
+  if (!Array.isArray(p.m)) error(`${q}: falta la lista de medidas (m)`);
+  const claves = new Set();
+  for (const x of p.m || []){
+    const qm = `${q}.${x.k}`;
+    if (!x.k || !x.t) error(`${qm}: falta la clave (k) o el título (t)`);
+    if (claves.has(x.k)) error(`${qm}: clave repetida`);
+    claves.add(x.k);
+    if (typeof x.v !== 'number' || !(x.v > 0)) error(`${qm}: el valor (v) debe ser un número mayor que 0`);
+    if ('u' in x && x.u !== '') error(`${qm}: u solo puede ser '' (un número de cosas)`);
+    const tipos = ['r', 'ded', 'apx'].filter(c => x[c]);
+    if (tipos.length !== 1) { error(`${qm}: debe tener una sola de r, ded o apx (tiene ${tipos.join(', ') || 'ninguna'})`); continue; }
+    if (x.r) referencias(x.r, qm, true);
+    if (x.ded){ frase(x.ded, `${qm}.ded`); referencias(x.ded, `${qm}.ded`); fuenteValida(x.f, qm); if (!x.bt) error(`${qm}: una medida deducida necesita bt (lo que dice la Biblia, sin la opción)`); }
+    if (x.apx) frase(x.apx, `${qm}.apx`);
+    if (x.bt){ frase(x.bt, `${qm}.bt`); referencias(x.bt, `${qm}.bt`); if (!/^La Biblia /.test(x.bt)) error(`${qm}: bt debe empezar con «La Biblia»`); }
+  }
+  for (const [t, r] of p.mat || []){ if (!t) error(`${q}.mat: material vacío`); referencias(r, `${q}.mat «${t}»`, true); }
+  (p.ded || []).forEach((d, j) => {
+    frase(d.t, `${q}.ded[${j}]`); referencias(d.t, `${q}.ded[${j}]`); fuenteValida(d.f, `${q}.ded[${j}]`);
+    if (d.bt){ frase(d.bt, `${q}.ded[${j}].bt`); referencias(d.bt, `${q}.ded[${j}].bt`); if (!/^(La Biblia |De las )/.test(d.bt)) error(`${q}.ded[${j}]: bt debe decir lo que dice (o no dice) la Biblia`); }
+  });
+  (p.apx || []).forEach((t, j) => { frase(t, `${q}.apx[${j}]`); referencias(t, `${q}.apx[${j}]`); });
+  if (p.etq !== null && (typeof p.etq !== 'object' || p.etq === undefined)) error(`${q}: etq debe ser null o un objeto`);
+}
+
+/* ---------- Las cuentas ---------- */
+const V = (id, k) => {
+  const x = PIEZA.get(id) && PIEZA.get(id).m.find(m => m.k === k);
+  if (!x) { error(`falta la medida ${id}.${k}`); return NaN; }
+  return x.v;
+};
+const igual = (a, b, que) => { if (!(Math.abs(a - b) < 1e-9)) error(`${que}: ${a} ≠ ${b}`); };
+// El patio: 60 columnas cada 5 codos alrededor (100 + 50 + 100 + 50 = 300 codos)
+const cada = V('patio', 'largo') / V('patio', 'columnas-sur');
+igual(V('patio', 'columnas-sur'), V('patio', 'columnas-norte'), 'columnas del sur y del norte');
+igual(V('patio', 'ancho') / V('patio', 'columnas-oeste'), cada, 'separación de las columnas del oeste');
+igual(V('patio', 'ancho') / V('patio', 'columnas-este'), cada, 'separación de las columnas del este');
+igual(2 * (V('patio', 'largo') + V('patio', 'ancho')) / cada, V('patio', 'columnas-sur') + V('patio', 'columnas-norte') + V('patio', 'columnas-oeste') + V('patio', 'columnas-este'), 'las columnas alrededor del patio');
+igual(2 * V('patio', 'lado-entrada') + V('entrada-patio', 'largo'), V('patio', 'ancho'), 'el lado este (15 + 20 + 15)');
+igual(2 * V('patio', 'lado-entrada') / cada + V('entrada-patio', 'columnas'), V('patio', 'columnas-este'), 'las columnas del este (3 + 4 + 3)');
+igual(V('entrada-patio', 'alto'), V('patio', 'alto'), 'el alto de la entrada del patio');
+// La tienda
+igual(V('tienda', 'armazones-sur') * V('tienda', 'ancho-armazon'), V('tienda', 'largo'), 'el largo de la tienda (20 armazones de 1,5 codos)');
+igual(V('tienda', 'armazones-sur'), V('tienda', 'armazones-norte'), 'armazones del sur y del norte');
+igual(2 * (V('tienda', 'armazones-sur') + V('tienda', 'armazones-norte') + V('tienda', 'armazones-oeste') + V('tienda', 'armazones-esquina')) + V('cortina', 'columnas'), V('tienda', 'bases'), 'las bases de plata (2 por armazón y 4 de la cortina)');
+igual(V('santo', 'largo') + V('santisimo', 'largo'), V('tienda', 'largo'), 'el Santo y el Santísimo');
+for (const id of ['santo', 'santisimo']){ igual(V(id, 'ancho'), V('tienda', 'ancho'), `el ancho de ${id}`); igual(V(id, 'alto'), V('tienda', 'alto'), `el alto de ${id}`); }
+igual(V('santo', 'largo'), 2 * V('santo', 'ancho'), 'el Santo, el doble de largo que de ancho');
+// Las telas de lino: dos series de 20 codos; una llega de la entrada a la cortina
+igual(V('cubiertas', 'telas-lino') / 2 * V('cubiertas', 'ancho-lino'), V('santo', 'largo'), 'una serie de telas de lino (5 × 4 codos) y el Santo');
+igual(V('cubiertas', 'telas-lino') * V('cubiertas', 'ancho-lino'), V('tienda', 'largo') + V('tienda', 'alto'), 'las telas de lino: el techo y la parte de atrás');
+// Las medidas de la Biblia
+igual(V('altar', 'rejilla'), V('altar', 'alto') / 2, 'la rejilla, a media altura del altar');
+igual(V('arca', 'largo-cubierta'), V('arca', 'largo'), 'el largo de la cubierta y del arca');
+igual(V('arca', 'ancho-cubierta'), V('arca', 'ancho'), 'el ancho de la cubierta y del arca');
+igual(V('mesa', 'panes'), 12, 'las roscas de pan');
+igual(V('candelabro', 'lamparas'), V('candelabro', 'brazos') + 1, 'las lámparas (6 brazos y el eje)');
+
+/* ---------- Dónde va cada cosa ---------- */
+{
+  const P = D.TB_PLANO, xE = P.tienda, xO = xE - V('tienda', 'largo'), xC = xE - V('santo', 'largo'), A = V('tienda', 'ancho');
+  const L = V('patio', 'largo'), AP = V('patio', 'ancho');
+  for (const id of Object.keys(P)) if (id !== 'tienda' && id !== 'persona' && !PIEZA.has(id)) error(`TB_PLANO.${id}: no es una pieza`);
+  for (const p of D.TB_PIEZAS){
+    if (!P[p.id]) continue;
+    const [x, z] = P[p.id];
+    if (p.z === 'santo' && !(x > xC && x < xE && Math.abs(z) < A / 2)) error(`TB_PLANO.${p.id}: no está dentro del Santo`);
+    if (p.z === 'santisimo' && !(x > xO && x < xC && Math.abs(z) < A / 2)) error(`TB_PLANO.${p.id}: no está dentro del Santísimo`);
+    if (p.z === 'patio' && !(x > xE && x < L / 2 && Math.abs(z) < AP / 2)) error(`TB_PLANO.${p.id}: no está en el patio, delante de la tienda`);
+  }
+  if (!(xO > -L / 2)) error('TB_PLANO.tienda: la tienda se sale del patio');
+  if (P.mesa && !(P.mesa[1] < 0)) error('TB_PLANO.mesa: la mesa va en el lado norte (z < 0; Éx 26:35)');
+  if (P.candelabro && !(P.candelabro[1] > 0)) error('TB_PLANO.candelabro: el candelabro va en el lado sur (z > 0; Éx 26:35)');
+  if (P.fuente && P.altar && !(P.fuente[0] > xE && P.fuente[0] < P.altar[0])) error('TB_PLANO.fuente: la fuente va entre la tienda y el altar (Éx 30:18)');
+  if (P['altar-incienso'] && P.mesa && !(P['altar-incienso'][0] < P.mesa[0])) error('TB_PLANO.altar-incienso: el altar del incienso va delante de la cortina, más al fondo que la mesa');
+}
+
+/* ---------- Lo que usa el dibujo ---------- */
+for (const m of HTML.matchAll(/\bM\('([\w-]+)', '([\w-]+)'\)/g)){
+  if (!PIEZA.has(m[1])) error(`tabernaculo.html usa M('${m[1]}', …): no existe la pieza`);
+  else if (!PIEZA.get(m[1]).m.some(x => x.k === m[2])) error(`tabernaculo.html usa M('${m[1]}', '${m[2]}'): no existe la medida`);
+}
+for (const m of HTML.matchAll(/\bgrupo\('([\w-]+)'/g)) if (!PIEZA.has(m[1])) error(`tabernaculo.html: grupo('${m[1]}') no es una pieza`);
+// Cada pieza tiene su grupo en el dibujo: grupo('id') o, el Santo y el Santísimo, piso('id', …)
+for (const p of D.TB_PIEZAS) if (!HTML.includes(`grupo('${p.id}'`) && !HTML.includes(`piso('${p.id}'`)) error(`${p.id}: tabernaculo.html no la dibuja (falta grupo('${p.id}'))`);
+for (const m of HTML.matchAll(/TB_PLANO\[?'?\.?([\w-]+)'?\]?/g)) if (m[1] !== 'TB_PLANO' && !(m[1] in D.TB_PLANO) && !['id', 'persona'].includes(m[1])) error(`tabernaculo.html usa TB_PLANO.${m[1]}: no existe`);
+
+if (errores.length){
+  console.log(`${errores.length} error(es) en tabernaculo.js:`);
+  for (const e of errores) console.log(' - ' + e);
+  process.exit(1);
+}
+console.log(`tabernaculo.js: bien (${D.TB_PIEZAS.length} piezas, ${D.TB_PIEZAS.reduce((n, p) => n + p.m.length, 0)} medidas).`);

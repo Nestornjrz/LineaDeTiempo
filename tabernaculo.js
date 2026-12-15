@@ -1,0 +1,307 @@
+/* ===================== EL TABERNÁCULO =====================
+   Datos del modelo en 3D de tabernaculo.html: el patio, la tienda de reunión y sus muebles.
+   Todo se mide en codos. Los nombres son los de la Traducción del Nuevo Mundo de 2019 («armazones»,
+   «barras», «bases», «fuente», «hilo rojo escarlata», «pan de la presencia»), no los de la TNM antigua
+   que usa Perspicacia («pedestales», «palangana», «pan de la proposición»…). Lo que la Biblia no dice
+   sale de Perspicacia para comprender las Escrituras, sobre todo del artículo «Tabernáculo».
+
+   TB_PIEZAS: una entrada por pieza (id estable; no lo cambies).
+     z     zona (TB_ZONAS); n: nombre; c: nombre corto (en la lista y sobre la escena).
+     b     lo que dice la Biblia, con palabras propias y con sus textos (párrafos).
+     m     medidas. Cada una tiene una clave (k, la que usa el dibujo), un título (t) y su valor en
+           codos (v). u:'' si es un número de cosas y no una medida; vt: cómo se dice (p. ej. «un palmo
+           menor»). Y una de estas tres:
+             r    la da la Biblia (el texto);
+             ded  la deducen las publicaciones (la explicación, que solo se ve con «Mostrar lo que no
+                  está en la Biblia»; f: la fuente; bt: lo que sí dice la Biblia, que se ve sin la opción);
+             apx  no la da nadie: la eligió la app para poder dibujarlo (se ve siempre).
+     mat   materiales: [texto, textos bíblicos].
+     ded   otras deducciones de las publicaciones: {t, f, bt} (como en las medidas).
+     apx   otras cosas que eligió la app para dibujarlo (se ven siempre).
+     r     los textos bíblicos de la pieza.
+     etq   si lleva su nombre sobre la escena: d, cuánto se mueve [x, y, z] desde lo alto del centro;
+           max, a qué distancia de la cámara deja de verse; dentro, si está dentro de la tienda (no se
+           ve con las cubiertas puestas; lo del Santo y el Santísimo, siempre).
+   f es una clave de TB_FUENTES, con el párrafo si hace falta («it-tab#p10»).
+   TB_PLANO: dónde va cada cosa (x hacia el este, z hacia el sur; 0, 0 es el centro del patio).
+   Después de cambiar este archivo, ejecuta node herramientas/validar-tabernaculo.cjs. */
+
+const TB_CODO = 0.445;   // metros por codo (nota de la TNM en Éx 25:10 y apéndice B14)
+
+const TB_LIBROS = {'Éx':[2, 'Éxodo'], 'Le':[3, 'Levítico'], 'Nú':[4, 'Números'], '1Re':[11, '1 Reyes'], '2Cr':[14, '2 Crónicas'], 'Eze':[26, 'Ezequiel'], 'Heb':[58, 'Hebreos']};
+
+const TB_WOL = 'https://wol.jw.org/es/wol/d/r4/lp-s/';
+const TB_FUENTES = {
+  'it-tab':        ['Perspicacia, «Tabernáculo»', TB_WOL + '1200004295'],
+  'it-plano':      ['Perspicacia, vol. 1, págs. 538 y 539 (plano del tabernáculo)', TB_WOL + '1200001066'],
+  'it-arca':       ['Perspicacia, «Arca del pacto»', TB_WOL + '1200000369'],
+  'it-cubierta':   ['Perspicacia, «Cubierta propiciatoria»', TB_WOL + '1200003564'],
+  'it-candelabro': ['Perspicacia, «Candelabro»', TB_WOL + '1200002677'],
+  'it-altar':      ['Perspicacia, «Altar»', TB_WOL + '1200000210'],
+  'b14':           ['Traducción del Nuevo Mundo, apéndice B14', TB_WOL + '1001070235'],
+};
+
+const TB_ZONAS = [
+  {id:'patio', n:'El patio'},
+  {id:'tienda', n:'La tienda de reunión'},
+  {id:'santo', n:'El Santo'},
+  {id:'santisimo', n:'El Santísimo'},
+];
+
+const TB_INICIO = {
+  n:'El tabernáculo',
+  b:[
+    'Jehová le mostró a Moisés el modelo del tabernáculo, y los israelitas lo hicieron en el desierto: un santuario que se podía desarmar y llevar de un lugar a otro, la tienda de reunión (Éx 25:8, 9, 40; 40:2).',
+    'Se montó el primer día del primer mes del segundo año después de la salida de Egipto (Éx 40:17). Según la cronología de las publicaciones, fue en 1512 a.e.c.',
+    'Tenía un patio cerrado por cortinas de lino. En el patio estaban el altar y la fuente y, al fondo, la tienda, dividida por una cortina en dos partes: el Santo y el Santísimo (Éx 26:33; 40:6-8, 33).',
+    'Las medidas de la Biblia están en codos. Para pasarlas a metros, la app usa los 44,5 cm que da la nota de la Traducción del Nuevo Mundo (Éx 25:10).',
+  ],
+  d:[{t:'Perspicacia hace sus cálculos con el codo de 44,5 cm, pero dice que es posible que se usara el codo largo, de unos 51,8 cm (compárese con 2Cr 3:3; Eze 40:5).', f:'it-tab#p6'}],
+  r:'Éx 25:8, 9, 40; 26:33; 40:1-38',
+};
+
+const TB_PIEZAS = [
+  /* ---------- El patio ---------- */
+  {id:'patio', z:'patio', n:'El patio', c:'El patio',
+   b:['Alrededor del tabernáculo y del altar había un patio, cerrado por cortinas de lino fino retorcido colgadas de columnas (Éx 27:9-18; 40:33).',
+      'La entrada estaba en el lado este, por donde sale el sol, con 15 codos de cortinas a cada lado (Éx 27:13-15).'],
+   m:[
+     {k:'largo', t:'Largo (lados norte y sur)', v:100, r:'Éx 27:9, 11, 18'},
+     {k:'ancho', t:'Ancho (lados oeste y este)', v:50, r:'Éx 27:12, 13, 18'},
+     {k:'alto', t:'Alto de las cortinas', v:5, r:'Éx 27:18'},
+     {k:'columnas-sur', t:'Columnas del sur', v:20, u:'', r:'Éx 27:10'},
+     {k:'columnas-norte', t:'Columnas del norte', v:20, u:'', r:'Éx 27:11'},
+     {k:'columnas-oeste', t:'Columnas del oeste', v:10, u:'', r:'Éx 27:12'},
+     {k:'columnas-este', t:'Columnas del este (3, las 4 de la entrada y 3)', v:10, u:'', r:'Éx 27:14-16'},
+     {k:'lado-entrada', t:'Cortinas a cada lado de la entrada', v:15, r:'Éx 27:14, 15'},
+   ],
+   mat:[['Cortinas de lino fino retorcido', 'Éx 27:9, 18'], ['Bases de cobre', 'Éx 27:10, 17, 18'], ['Ganchos y abrazaderas de plata', 'Éx 27:10, 17'], ['Partes superiores de las columnas revestidas de plata', 'Éx 38:17'], ['Estacas de cobre', 'Éx 27:19']],
+   ded:[{t:'Las columnas del patio eran de cobre.', f:'it-tab#p16',
+         bt:'De las 4 columnas de la entrada, la Biblia dice que eran de cobre (Éx 38:19); de las demás dice «20 columnas y 20 bases hechas de cobre» (Éx 27:10), que puede referirse a las dos cosas o solo a las bases. Aquí son de cobre.'}],
+   apx:['La Biblia no da la separación entre las columnas ni cómo se repartían en las esquinas. Aquí van cada 5 codos alrededor del patio (así salen justas las 60), con una sola columna en cada esquina.',
+        'Tampoco da el grosor ni el alto de las columnas: aquí, el alto de las cortinas. No se dibujan las estacas ni las cuerdas (Éx 27:19; 35:18).'],
+   r:'Éx 27:9-19; 38:9-20',
+   etq:{d:[22, 0, 25], max:400}},
+
+  {id:'entrada-patio', z:'patio', n:'La cortina de la entrada del patio', c:'Entrada del patio',
+   b:['La entrada del patio, en el lado este, se cerraba con una cortina tejida de hilo azul, lana púrpura, hilo rojo escarlata y lino fino retorcido, del mismo alto que las cortinas del patio (Éx 27:16; 38:18).'],
+   m:[
+     {k:'largo', t:'Largo', v:20, r:'Éx 27:16; 38:18'},
+     {k:'alto', t:'Alto', v:5, r:'Éx 38:18'},
+     {k:'columnas', t:'Columnas', v:4, u:'', r:'Éx 27:16'},
+   ],
+   mat:[['Hilo azul, lana púrpura, hilo rojo escarlata y lino fino retorcido', 'Éx 27:16'], ['Columnas y bases de cobre', 'Éx 38:19'], ['Ganchos y abrazaderas de plata', 'Éx 38:19']],
+   apx:['La Biblia dice de qué estaba tejida, pero no cómo era el dibujo: aquí, franjas de los cuatro colores.'],
+   r:'Éx 27:16; 38:18, 19',
+   etq:{d:[2, 0, 0], max:400}},
+
+  {id:'altar', z:'patio', n:'El altar de la ofrenda quemada', c:'Altar',
+   b:['Era cuadrado, de madera de acacia revestida de cobre, con un cuerno en cada esquina, de una sola pieza con el altar. Era como una caja hueca, hecha de tablones (Éx 27:1, 2, 8).',
+      'Dentro tenía una rejilla, una red de cobre, a media altura. A la altura de la rejilla había cuatro anillos, en las esquinas, para meter las varas con las que se llevaba (Éx 27:4-7; 38:4, 5).',
+      'Estaba delante de la entrada de la tienda de reunión (Éx 40:6, 29). También se le llama el altar de cobre (Éx 38:30).'],
+   m:[
+     {k:'largo', t:'Largo', v:5, r:'Éx 27:1'},
+     {k:'ancho', t:'Ancho', v:5, r:'Éx 27:1'},
+     {k:'alto', t:'Alto', v:3, r:'Éx 27:1'},
+     {k:'rejilla', t:'Altura de la rejilla (a media altura)', v:1.5, r:'Éx 27:5'},
+   ],
+   mat:[['Madera de acacia revestida de cobre', 'Éx 27:1, 2'], ['Rejilla y anillos de cobre', 'Éx 27:4'], ['Varas de acacia revestidas de cobre', 'Éx 27:6'], ['Baldes, palas, tazones, tenedores y braserillos de cobre', 'Éx 27:3']],
+   ded:[
+     {t:'Al parecer no tenía tapa ni fondo (aquí, así).', f:'it-altar#p6', bt:'La Biblia dice que era como una caja hueca (Éx 27:8), pero no si tenía tapa o fondo.'},
+     {t:'Como el altar tenía poca altura, es posible que alrededor se levantara un poco el suelo o que tuviera una rampa (no se dibuja).', f:'it-altar#p7', bt:'La Biblia no dice cómo se subía al altar.'},
+     {t:'En el plano de Perspicacia, el altar está en la mitad este del patio, y la fuente, entre el altar y la tienda; aquí van más o menos así.', f:'it-plano', bt:'La Biblia no dice a qué distancia de la tienda estaba el altar: solo que estaba delante de su entrada (Éx 40:6, 29).'},
+   ],
+   apx:['La Biblia no da el largo de las varas ni dice en qué lados iban.'],
+   r:'Éx 27:1-8; 38:1-7; 40:6, 29',
+   etq:{max:200}},
+
+  {id:'fuente', z:'patio', n:'La fuente de cobre', c:'Fuente',
+   b:['Era una fuente para lavarse, de cobre, con su base de cobre. Tenía agua para que Aarón y sus hijos se lavaran las manos y los pies antes de entrar en la tienda de reunión o de acercarse al altar (Éx 30:18-21).',
+      'Se hizo con los espejos de las mujeres que servían a la entrada de la tienda de reunión (Éx 38:8). Estaba entre la tienda y el altar (Éx 30:18; 40:7, 30).'],
+   m:[],
+   mat:[['Cobre: la fuente y su base', 'Éx 30:18; 38:8']],
+   apx:['La Biblia no da su forma, sus medidas ni su peso: el dibujo es solo aproximado.'],
+   r:'Éx 30:17-21; 38:8; 40:7, 30-32',
+   etq:{max:150}},
+
+  /* ---------- La tienda ---------- */
+  {id:'tienda', z:'tienda', n:'La tienda de reunión', c:'La tienda',
+   b:['Sus paredes eran armazones rectangulares de madera de acacia revestidos de oro, colocados de pie: 20 en el lado sur, 20 en el norte y 6 en la parte de atrás, la del oeste, más 2 que hacían de esquinas (Éx 26:15-25).',
+      'Cada armazón tenía dos espigas y se apoyaba en dos bases de plata. Los armazones de cada lado se sujetaban con cinco barras; la barra central, a media altura, pasaba de un extremo al otro (Éx 26:17-19, 26-29).',
+      'La entrada miraba al este (Éx 26:22; Nú 3:38).'],
+   m:[
+     {k:'largo', t:'Largo (20 armazones de 1,5 codos)', v:30, r:'Éx 26:16, 18'},
+     {k:'alto', t:'Alto (el largo de un armazón)', v:10, r:'Éx 26:16'},
+     {k:'ancho', t:'Ancho', v:10, ded:'los 6 armazones del oeste suman 9 codos, y cada armazón de esquina añadía medio codo por dentro: 10 codos.', f:'it-tab#p10',
+      bt:'La Biblia no da el ancho de la tienda: dice que al oeste había 6 armazones y 2 más que hacían de esquinas (Éx 26:22-24).'},
+     {k:'ancho-armazon', t:'Ancho de un armazón', v:1.5, r:'Éx 26:16'},
+     {k:'grueso-armazon', t:'Grueso de un armazón', v:0.4, apx:'no lo dice la Biblia. Aquí, 0,4 codos.'},
+     {k:'armazones-sur', t:'Armazones del sur', v:20, u:'', r:'Éx 26:18'},
+     {k:'armazones-norte', t:'Armazones del norte', v:20, u:'', r:'Éx 26:20'},
+     {k:'armazones-oeste', t:'Armazones del oeste', v:6, u:'', r:'Éx 26:22'},
+     {k:'armazones-esquina', t:'Armazones de las esquinas', v:2, u:'', r:'Éx 26:23'},
+     {k:'bases', t:'Bases de plata (2 por armazón y 4 de la cortina)', v:100, u:'', r:'Éx 26:19-25, 32; 38:27'},
+     {k:'barras', t:'Barras en cada lado', v:5, u:'', r:'Éx 26:26, 27'},
+   ],
+   mat:[['Armazones y barras de acacia revestidos de oro', 'Éx 26:15, 26, 29'], ['Anillos de oro para las barras', 'Éx 26:29'], ['Bases de plata, de un talento cada una (34,2 kg)', 'Éx 26:19; 38:27']],
+   ded:[
+     {t:'Las paredes no eran tablas macizas, sino armazones parecidos a marcos de ventanas: unas tablas de ese tamaño habrían pesado demasiado y habrían tapado los querubines bordados de las telas de lino (aquí, así).', f:'it-tab#p12', bt:'La Biblia no dice cómo eran los armazones por dentro.'},
+     {t:'Al parecer, los 30 codos de largo y los 10 de alto eran las medidas de dentro.', f:'it-tab#p10'},
+     {t:'Las barras iban en tres filas: la de arriba y la de abajo, de dos barras cada una, porque solo de la central se dice que pasaba de un extremo al otro (aquí, así).', f:'it-tab#p14', bt:'La Biblia no dice cómo iban las cuatro barras que no son la central.'},
+     {t:'Por el peso de la plata, las bases no serían gruesas, sino placas pesadas.', f:'it-tab#p15', bt:'La Biblia no da la forma de las bases.'},
+     {t:'En el plano de Perspicacia, la tienda está en la mitad oeste del patio, centrada de norte a sur; aquí va así, a 20 codos de las cortinas del oeste.', f:'it-plano', bt:'La Biblia no dice en qué lugar del patio estaba la tienda.'},
+   ],
+   apx:['La Biblia no da la forma de los armazones de las esquinas (aquí cierran la esquina) ni dice si las barras iban por dentro o por fuera (aquí, por fuera).'],
+   r:'Éx 26:15-30; 36:20-34',
+   etq:{d:[0, 0.4, 0], max:400}},
+
+  {id:'cubiertas', z:'tienda', n:'Las telas y las cubiertas', c:'Telas y cubiertas',
+   b:['Sobre los armazones iban cuatro capas. La TNM llama «tabernáculo» a la de dentro, la de lino; «tienda», a la de pelo de cabra, y «cubierta», a las de pieles (Éx 26:1, 7, 14; 40:19).',
+      'La de dentro eran 10 telas de lino fino retorcido, hilo azul, lana púrpura e hilo rojo escarlata, con querubines bordados, unidas en dos series de cinco con presillas de hilo azul y broches de oro (Éx 26:1-6).',
+      'Encima iban 11 telas de pelo de cabra, unidas con broches de cobre: la sexta se doblaba en el frente, y lo que sobraba colgaba por detrás y por los lados (Éx 26:7-13). Y encima, una cubierta de pieles de carnero teñidas de rojo y otra de pieles de foca (Éx 26:14).'],
+   m:[
+     {k:'telas-lino', t:'Telas de lino', v:10, u:'', r:'Éx 26:1'},
+     {k:'largo-lino', t:'Largo de cada tela de lino', v:28, r:'Éx 26:2'},
+     {k:'ancho-lino', t:'Ancho de cada tela de lino', v:4, r:'Éx 26:2'},
+     {k:'broches', t:'Broches de oro (y de cobre, en las de pelo de cabra)', v:50, u:'', r:'Éx 26:6, 11'},
+     {k:'telas-pelo', t:'Telas de pelo de cabra', v:11, u:'', r:'Éx 26:7'},
+     {k:'largo-pelo', t:'Largo de cada tela de pelo de cabra', v:30, r:'Éx 26:8'},
+     {k:'ancho-pelo', t:'Ancho de cada tela de pelo de cabra', v:4, r:'Éx 26:8'},
+     {k:'doblez', t:'Lo que cuelga al frente (la sexta tela, doblada)', v:2, apx:'la Biblia no dice cuánto se doblaba (Éx 26:9). Aquí, la mitad de su ancho.'},
+   ],
+   mat:[['Lino fino retorcido, hilo azul, lana púrpura e hilo rojo escarlata, con querubines bordados', 'Éx 26:1'], ['Presillas de hilo azul y broches de oro', 'Éx 26:4-6'], ['Pelo de cabra, con presillas y broches de cobre', 'Éx 26:7, 10, 11'], ['Pieles de carnero teñidas de rojo y pieles de foca', 'Éx 26:14']],
+   ded:[
+     {t:'Las telas de lino iban sobre el techo y colgaban por los lados, pero no llegaban al suelo: les faltaba por lo menos un codo (aquí, así).', f:'it-tab#p7', bt:'La Biblia no dice hasta dónde colgaban las telas de lino.'},
+     {t:'La cubierta de pieles de foca al parecer llegaba hasta el suelo y se sujetaba a tierra con cuerdas y estacas.', f:'it-tab#p8', bt:'La Biblia no da las medidas de las cubiertas de pieles.'},
+   ],
+   apx:['Aquí las cubiertas de pieles se ven más cortas, para que se vean las capas.',
+        'La Biblia no dice si el techo era plano (aquí, plano), ni de qué color eran el pelo de cabra y las pieles de foca (aquí, oscuro y gris), ni cómo eran los querubines bordados (aquí, un adorno de rombos).'],
+   r:'Éx 26:1-14; 36:8-19; 40:19',
+   etq:null},
+
+  {id:'entrada-tienda', z:'tienda', n:'La cortina de la entrada de la tienda', c:'Entrada de la tienda',
+   b:['La entrada de la tienda se cerraba con una cortina tejida de hilo azul, lana púrpura, hilo rojo escarlata y lino fino retorcido, colgada con ganchos de oro de cinco columnas de acacia revestidas de oro, sobre bases de cobre fundido (Éx 26:36, 37).',
+      'Las partes superiores de las columnas y sus abrazaderas estaban revestidas de oro (Éx 36:38).'],
+   m:[
+     {k:'columnas', t:'Columnas', v:5, u:'', r:'Éx 26:37'},
+     {k:'alto', t:'Alto', v:10, apx:'no lo dice la Biblia. Aquí, el alto de los armazones.'},
+   ],
+   mat:[['Hilo azul, lana púrpura, hilo rojo escarlata y lino fino retorcido', 'Éx 26:36'], ['Columnas de acacia revestidas de oro, con ganchos de oro', 'Éx 26:37'], ['Bases de cobre fundido', 'Éx 26:37']],
+   apx:['La Biblia no da el grosor de las columnas ni dice cómo era el dibujo del tejido: aquí, franjas de los cuatro colores.'],
+   r:'Éx 26:36, 37; 36:37, 38',
+   etq:{d:[1.5, 0, 0], max:120}},
+
+  {id:'cortina', z:'tienda', n:'La cortina de separación', c:'Cortina',
+   b:['Una cortina de hilo azul, lana púrpura, hilo rojo escarlata y lino fino retorcido, con querubines bordados, separaba el Santo del Santísimo. Colgaba con ganchos de oro de cuatro columnas de acacia revestidas de oro, sobre cuatro bases de plata (Éx 26:31-33).',
+      'Se colgaba debajo de los broches que unían las dos series de telas de lino (Éx 26:33).'],
+   m:[
+     {k:'columnas', t:'Columnas', v:4, u:'', r:'Éx 26:32'},
+   ],
+   mat:[['Hilo azul, lana púrpura, hilo rojo escarlata y lino fino retorcido, con querubines bordados', 'Éx 26:31'], ['Columnas de acacia revestidas de oro, con ganchos de oro', 'Éx 26:32'], ['Bases de plata', 'Éx 26:32']],
+   ded:[{t:'Cada serie de telas de lino medía 20 codos: una cubría desde la entrada hasta los broches, y la otra, el techo del Santísimo y la parte de atrás. Así, la cortina quedaba a 20 codos de la entrada, justo debajo de la unión (aquí, así).', f:'it-tab#p11',
+         bt:'La Biblia no dice a cuántos codos de la entrada estaba la cortina.'}],
+   apx:['La Biblia no dice cómo eran los querubines bordados: aquí, un adorno de rombos.'],
+   r:'Éx 26:31-33; 36:35, 36; 40:21',
+   etq:{d:[0, 0.4, 0], max:90, dentro:true}},
+
+  /* ---------- El Santo ---------- */
+  {id:'santo', z:'santo', n:'El Santo', c:'El Santo',
+   b:['La primera parte de la tienda, entre la entrada y la cortina. En ella estaban la mesa, en el lado norte; el candelabro, en el lado sur, y el altar del incienso, delante de la cortina (Éx 26:33-35; 40:22-27).'],
+   m:[
+     {k:'largo', t:'Largo', v:20, ded:'el Santo medía el doble de largo que de ancho.', f:'it-tab#p11', bt:'La Biblia no da las medidas del Santo: dice que la cortina se colgaba debajo de los broches de las telas de lino (Éx 26:33).'},
+     {k:'ancho', t:'Ancho', v:10, ded:'el ancho de la tienda.', f:'it-tab#p10', bt:'La Biblia no da el ancho de la tienda.'},
+     {k:'alto', t:'Alto', v:10, ded:'el alto de la tienda.', f:'it-tab#p10', bt:'La Biblia no da el alto de la tienda: da el largo de los armazones, 10 codos (Éx 26:16).'},
+   ],
+   r:'Éx 26:33-35; 40:22-27; Heb 9:2',
+   etq:null},
+
+  {id:'mesa', z:'santo', n:'La mesa del pan de la presencia', c:'Mesa',
+   b:['Era de madera de acacia revestida de oro puro, con un borde de oro alrededor. Tenía una franja de un palmo menor de ancho, con su borde de oro, y cuatro anillos de oro en las esquinas, cerca de la franja, para las varas con las que se llevaba (Éx 25:23-28).',
+      'Sobre la mesa se ponía siempre el pan de la presencia: 12 roscas de pan, en dos montones de seis (Éx 25:30; Le 24:5, 6).',
+      'Estaba en el lado norte del Santo (Éx 26:35; 40:22).'],
+   m:[
+     {k:'largo', t:'Largo', v:2, r:'Éx 25:23'},
+     {k:'ancho', t:'Ancho', v:1, r:'Éx 25:23'},
+     {k:'alto', t:'Alto', v:1.5, r:'Éx 25:23'},
+     {k:'franja', t:'Ancho de la franja', v:1 / 6, vt:'un palmo menor', r:'Éx 25:25'},
+     {k:'panes', t:'Roscas de pan', v:12, u:'', r:'Le 24:5'},
+   ],
+   mat:[['Madera de acacia revestida de oro puro', 'Éx 25:23, 24'], ['Anillos de oro y varas de acacia revestidas de oro', 'Éx 25:26-28'], ['Platos, copas, jarras y tazones de oro puro', 'Éx 25:29']],
+   apx:['La Biblia no da el tamaño de las roscas de pan ni dice hacia dónde iban las varas: el dibujo es aproximado. No se dibujan los utensilios.'],
+   r:'Éx 25:23-30; 37:10-16; 40:22, 23; Le 24:5-9',
+   etq:{max:70}},
+
+  {id:'candelabro', z:'santo', n:'El candelabro', c:'Candelabro',
+   b:['Era de oro puro, labrado a martillo, de una sola pieza: una base, un eje central y seis brazos, tres de cada lado, con copas en forma de flor de almendro, globos y flores. Tenía siete lámparas, que alumbraban la zona de enfrente (Éx 25:31-37).',
+      'Se hizo con un talento de oro puro, contando sus utensilios (Éx 25:39). Estaba en el lado sur del Santo, enfrente de la mesa (Éx 26:35; 40:24).'],
+   m:[
+     {k:'brazos', t:'Brazos', v:6, u:'', r:'Éx 25:32'},
+     {k:'lamparas', t:'Lámparas', v:7, u:'', r:'Éx 25:37'},
+     {k:'oro', t:'Oro, con sus utensilios', v:1, u:'', vt:'un talento (34,2 kg)', r:'Éx 25:39'},
+   ],
+   mat:[['Oro puro, labrado a martillo', 'Éx 25:31, 36'], ['Despabiladeras y braserillos de oro puro', 'Éx 25:38']],
+   ded:[
+     {t:'Los brazos salían del eje y se doblaban hacia arriba (aquí, en arco). No se sabe qué flores eran.', f:'it-candelabro#p4', bt:'La Biblia no da la forma de los brazos.'},
+     {t:'Es probable que estuviera puesto a lo largo del lado sur de la tienda (aquí, así).', f:'it-candelabro#p6', bt:'La Biblia dice que estaba en el lado sur, enfrente de la mesa (Éx 40:24), pero no hacia dónde miraba.'},
+   ],
+   apx:['La Biblia no da sus medidas: aquí mide 2,6 codos de alto. No se dibujan las copas, los globos ni las flores.'],
+   r:'Éx 25:31-40; 37:17-24; 40:24, 25',
+   etq:{max:70}},
+
+  {id:'altar-incienso', z:'santo', n:'El altar del incienso', c:'Altar del incienso',
+   b:['Era cuadrado, de madera de acacia, de una sola pieza con sus cuernos, revestido de oro puro por arriba, por los lados y en los cuernos, con un borde de oro alrededor. Debajo del borde, en dos lados opuestos, tenía anillos de oro para las varas (Éx 30:1-5).',
+      'Estaba delante de la cortina, cerca del arca del Testimonio (Éx 30:6; 40:26). Aarón quemaba incienso en él cada mañana y al anochecer (Éx 30:7, 8). También se le llama el altar de oro (Éx 40:26).'],
+   m:[
+     {k:'largo', t:'Largo', v:1, r:'Éx 30:2'},
+     {k:'ancho', t:'Ancho', v:1, r:'Éx 30:2'},
+     {k:'alto', t:'Alto', v:2, r:'Éx 30:2'},
+   ],
+   mat:[['Madera de acacia revestida de oro puro', 'Éx 30:1, 3'], ['Anillos de oro y varas de acacia revestidas de oro', 'Éx 30:4, 5']],
+   apx:['La Biblia no da el largo de las varas.'],
+   r:'Éx 30:1-10; 37:25-28; 40:26, 27',
+   etq:{max:70}},
+
+  /* ---------- El Santísimo ---------- */
+  {id:'santisimo', z:'santisimo', n:'El Santísimo', c:'El Santísimo',
+   b:['La parte del fondo de la tienda, detrás de la cortina. En él estaba el arca del Testimonio (Éx 26:33, 34; 40:20, 21).'],
+   m:[
+     {k:'largo', t:'Largo', v:10, ded:'probablemente era un cubo de 10 codos de lado, como era un cubo el Santísimo del templo de Salomón (1Re 6:20).', f:'it-tab#p11', bt:'La Biblia no da las medidas del Santísimo.'},
+     {k:'ancho', t:'Ancho', v:10, ded:'el ancho de la tienda.', f:'it-tab#p10', bt:'La Biblia no da el ancho de la tienda.'},
+     {k:'alto', t:'Alto', v:10, ded:'el alto de la tienda.', f:'it-tab#p10', bt:'La Biblia no da el alto de la tienda: da el largo de los armazones, 10 codos (Éx 26:16).'},
+   ],
+   r:'Éx 26:33, 34; 40:20, 21; Heb 9:3-5',
+   etq:null},
+
+  {id:'arca', z:'santisimo', n:'El arca del Testimonio', c:'Arca',
+   b:['Era un cofre de madera de acacia revestido de oro puro por dentro y por fuera, con un borde de oro alrededor. Tenía cuatro anillos de oro sobre sus cuatro patas, dos de un lado y dos del otro, para las varas con las que se llevaba; las varas no se sacaban de los anillos (Éx 25:10-15).',
+      'Su tapa, la cubierta, era de oro puro. En sus dos extremos había dos querubines de oro labrado a martillo, uno frente al otro, con las alas extendidas hacia arriba cubriendo la cubierta y la cara mirando hacia ella (Éx 25:17-20).',
+      'Dentro se guardaron las tablas del Testimonio (Éx 25:16; 40:20).'],
+   m:[
+     {k:'largo', t:'Largo', v:2.5, r:'Éx 25:10'},
+     {k:'ancho', t:'Ancho', v:1.5, r:'Éx 25:10'},
+     {k:'alto', t:'Alto', v:1.5, r:'Éx 25:10'},
+     {k:'largo-cubierta', t:'Largo de la cubierta', v:2.5, r:'Éx 25:17'},
+     {k:'ancho-cubierta', t:'Ancho de la cubierta', v:1.5, r:'Éx 25:17'},
+   ],
+   mat:[['Madera de acacia revestida de oro puro', 'Éx 25:10, 11'], ['Cubierta y querubines de oro puro', 'Éx 25:17, 18'], ['Anillos de oro y varas de acacia revestidas de oro', 'Éx 25:12, 13']],
+   ded:[
+     {t:'La cubierta era de oro macizo, no de madera revestida.', f:'it-arca', bt:'La Biblia dice que la cubierta era de oro puro (Éx 25:17), pero no si era maciza.'},
+     {t:'No se sabe qué altura tenían las patas.', f:'it-arca#p5'},
+     {t:'El frente del arca miraba al este (aquí, así).', f:'it-cubierta#p5', bt:'La Biblia no dice hacia dónde miraba el arca.'},
+   ],
+   apx:['La Biblia no dice cómo eran los querubines: aquí son solo una forma con las alas hacia arriba.',
+        'Tampoco dice el largo de las varas ni en qué lados iban: aquí, en los lados cortos, de este a oeste, con el frente hacia el este.'],
+   r:'Éx 25:10-22; 37:1-9; 40:20, 21',
+   etq:{max:70}},
+];
+
+// Dónde va cada cosa en el modelo (en codos; x hacia el este, z hacia el sur; 0, 0 es el centro del
+// patio). La Biblia no da estas distancias: la tienda, el altar y la fuente van más o menos como en el
+// plano de Perspicacia (las fichas lo dicen) y los muebles de dentro, donde dice la Biblia.
+const TB_PLANO = {
+  tienda:0,                 // la entrada de la tienda (el fondo queda 30 codos al oeste)
+  altar:[25, 0], fuente:[10, 0],
+  mesa:[-12, -2.6], candelabro:[-12, 2.6], 'altar-incienso':[-18, 0],
+  arca:[-25, 0],
+  persona:[33, 7],
+};

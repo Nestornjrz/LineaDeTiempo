@@ -75,6 +75,9 @@ a.option:hover .go{text-decoration:underline; text-underline-offset:3px}
 /* «Daniel en gráficos»: la estatua (con sus materiales) y el cuadro */
 .dn-oro{fill:#d4a326} .dn-plata{fill:#aab2bd} .dn-cobre{fill:#b8733d} .dn-hierro{fill:#59626e} .dn-barro{fill:#a5784e}
 .dn-c{fill:var(--c-potencia)} .dn-v{fill:none; stroke:var(--axis); stroke-dasharray:2 2}
+/* «El tabernáculo»: el plano del patio, la tienda, el arca, la fuente, el altar y la entrada */
+.tb-patio{fill:var(--surface); stroke:var(--axis); stroke-width:1.5}
+.tb-azul{fill:#28479a} .tb-purpura{fill:#6b2c76} .tb-escarlata{fill:#b3262d} .tb-arca{fill:#9a7212}
 
 footer{
   width:100%; max-width:860px; margin:0 auto; padding:8px 16px 28px;
@@ -167,6 +170,27 @@ footer a{color:inherit; text-underline-offset:2px}
       <div class="txt">
         <h2>Árbol genealógico</h2>
         <p>Desde Adán y Eva: de quién es hijo cada personaje, con las mujeres que menciona la Biblia y las dos genealogías de Jesús.</p>
+        <span class="go">Abrir →</span>
+      </div>
+    </a>
+
+    <a class="option" href="tabernaculo.html">
+      <div class="pic" aria-hidden="true">
+        <svg viewBox="0 0 240 104">
+          <rect class="tb-patio" x="20" y="3" width="200" height="98"/>
+          <rect class="dn-oro" x="60" y="41" width="60" height="22" rx="1"/>
+          <rect class="tb-azul" x="79" y="41" width="2.5" height="22"/>
+          <rect class="tb-arca" x="67" y="47" width="6" height="10" rx="1"/>
+          <circle class="dn-cobre" cx="140" cy="52" r="4"/>
+          <rect class="dn-cobre" x="164" y="46" width="12" height="12" rx="1"/>
+          <rect class="tb-azul" x="217.5" y="32" width="5" height="13.3"/>
+          <rect class="tb-purpura" x="217.5" y="45.3" width="5" height="13.4"/>
+          <rect class="tb-escarlata" x="217.5" y="58.7" width="5" height="13.3"/>
+        </svg>
+      </div>
+      <div class="txt">
+        <h2>El tabernáculo</h2>
+        <p>El tabernáculo de los días de Moisés en 3D: el patio, la tienda de reunión, el arca y los demás muebles, con las medidas que da la Biblia. Gíralo, quítale las cubiertas y toca cada pieza para ver lo que dice Éxodo; lo que la Biblia no dice va marcado aparte.</p>
         <span class="go">Abrir →</span>
       </div>
     </a>

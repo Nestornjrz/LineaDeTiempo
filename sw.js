@@ -1,11 +1,12 @@
 /* Service worker: permite instalar la app y usarla sin conexión.
-   - Las páginas (index.html, linea.html, arbol.html, juegos.html, viaje.html, corre.html, apocalipsis.html, nueva-luz.html, daniel.html, senal.html), los datos y el código
-     compartido (datos.js, parentesco.js, apocalipsis.js, referencias-tnm.js, audio-biblia.js, vocabulario.js, partes-biblia.js, emojis.js, nueva-luz.js, daniel.js, senal.js, analitica.js, oculto.js) y los estilos (comun.css) se piden
+   - Las páginas (index.html, linea.html, arbol.html, juegos.html, viaje.html, corre.html, apocalipsis.html, nueva-luz.html, daniel.html, senal.html, tabernaculo.html), los datos y el código
+     compartido (datos.js, parentesco.js, apocalipsis.js, referencias-tnm.js, audio-biblia.js, vocabulario.js, partes-biblia.js, emojis.js, nueva-luz.js, daniel.js, senal.js, tabernaculo.js, analitica.js, oculto.js) y los estilos (comun.css) se piden
      primero a la red, para recibir siempre la última versión, y si no hay conexión se usa la
      copia guardada.
-   - Los iconos y las imágenes se sirven desde la caché.
+   - Los iconos, las imágenes y las bibliotecas de vendor/ (Three.js, que no cambia salvo que se
+     cambie de versión) se sirven desde la caché.
    Si cambias los iconos o el manifiesto, o añades archivos a ASSETS, sube el número de versión de CACHE. */
-const CACHE = 'linea-biblica-v18';
+const CACHE = 'linea-biblica-v19';
 const ASSETS = [
   './',
   './index.html',
@@ -18,6 +19,7 @@ const ASSETS = [
   './nueva-luz.html',
   './daniel.html',
   './senal.html',
+  './tabernaculo.html',
   './datos.js',
   './parentesco.js',
   './apocalipsis.js',
@@ -29,6 +31,8 @@ const ASSETS = [
   './nueva-luz.js',
   './daniel.js',
   './senal.js',
+  './tabernaculo.js',
+  './vendor/three.min.js',
   './oculto.js',
   './analitica.js',
   './comun.css',
@@ -52,8 +56,11 @@ self.addEventListener('activate', e => {
   );
 });
 
-// Páginas, datos y estilos: red primero (cambian con cada versión del proyecto)
-const redPrimero = req => req.mode === 'navigate' || /\.(html|js|css|webmanifest)$/.test(new URL(req.url).pathname);
+// Páginas, datos y estilos: red primero (cambian con cada versión del proyecto); vendor/, no
+const redPrimero = req => {
+  const ruta = new URL(req.url).pathname;
+  return req.mode === 'navigate' || (/\.(html|js|css|webmanifest)$/.test(ruta) && !ruta.includes('/vendor/'));
+};
 
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -74,7 +81,7 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Resto (iconos e imágenes): caché primero
+  // Resto (iconos, imágenes y vendor/): caché primero
   e.respondWith(
     caches.match(req).then(hit => hit || fetch(req).then(res => {
       if (res.ok){ const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }

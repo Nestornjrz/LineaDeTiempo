@@ -53,7 +53,7 @@ se marca como tal y no se mezcla con lo bíblico:
 
 - Es una PWA sin compilación (HTML, CSS y JavaScript sueltos):
   - `index.html`: portada, el menú de inicio con las secciones de la app
-    (línea de tiempo, árbol genealógico, Apocalipsis en gráficos, Daniel en gráficos, Nueva luz, la señal de
+    (línea de tiempo, árbol genealógico, el tabernáculo, Apocalipsis en gráficos, Daniel en gráficos, Nueva luz, la señal de
     los últimos días y juegos).
   - `oculto.js` (lo cargan todas las páginas en el `<head>`, después de `analitica.js`): Apocalipsis en
     gráficos, Daniel en gráficos, «Nueva luz», «La señal de los últimos días», sus juegos, la capa «Reyes del norte y del sur» de la línea
@@ -389,6 +389,27 @@ se marca como tal y no se mezcla con lo bíblico:
     publicaciones (que la señal se cumple desde 1914) y la línea de 1914 de los gráficos solo se ven con
     «Mostrar lo que no está en la Biblia». Como copia versículos de la TNM y frases de las publicaciones,
     está oculta (`data-oculta`, `oculto.js`).
+  - `tabernaculo.html` y `tabernaculo.js`: «El tabernáculo», el de los días de Moisés en 3D: el patio, la
+    tienda de reunión y sus muebles (`tabernaculo.html#p=arca` abre la ficha de una pieza). Se dibuja con
+    Three.js (`vendor/three.min.js`: la versión r187, MIT, en un solo archivo, minificado con esbuild a partir
+    de `build/three.module.js` del paquete de npm; se carga con `import()`, así que si falla, la lista y las
+    fichas funcionan igual), con controles de cámara propios (sin `importmap`, para los celulares viejos).
+    Todo se mide en codos (x hacia el este, z hacia el sur) y el dibujo toma las medidas de los datos
+    (`M('pieza', 'clave')`). Cada pieza (`TB_PIEZAS`) lleva lo que dice la Biblia (`b`, con palabras propias),
+    sus medidas (`m`: cada una con su texto bíblico `r`, o deducida por las publicaciones `ded`, con su
+    fuente `f` y lo que sí dice la Biblia `bt`, o elegida por la app `apx`), sus materiales y lo que la app
+    tuvo que elegir para dibujarla (`apx`). Las deducciones (de *Perspicacia*, «Tabernáculo» y otros
+    artículos, con su párrafo) solo se explican con «Mostrar lo que no está en la Biblia»; sin la opción se ve
+    lo que la Biblia no dice. En la escena, lo que la Biblia no da (la forma o la medida) se dibuja rayado
+    (botón «Rayado»). Los nombres son los de la TNM 2019 («armazones», «barras», «bases», «fuente», «hilo
+    rojo escarlata», «pan de la presencia», «cortina de separación»), no los de la TNM antigua que usa
+    *Perspicacia* («pedestales», «palangana», «pan de la proposición»). No se dibuja a Jehová, y los
+    querubines son solo una forma (la Biblia no dice cómo eran). Dónde va cada cosa (`TB_PLANO`): la tienda,
+    el altar y la fuente, más o menos como en el plano de *Perspicacia* (vol. 1, pág. 538); los muebles de
+    dentro, donde dice la Biblia. La página no copia versículos: es pública. Después de cambiar
+    `tabernaculo.js` (o las medidas que usa el dibujo), ejecuta `node herramientas/validar-tabernaculo.cjs`:
+    comprueba las referencias, las fuentes y que las cuentas cuadren (las 60 columnas, los 30 codos, las 100
+    bases…).
   - `datos.js`: los datos que comparten las secciones (`CATS`, `GRUPOS`,
     `PEOPLE`, `JUICIO`, `EVENTS` y `JW`). Cada entrada de `PEOPLE` tiene un `id`
     estable (minúsculas, sin acentos ni artículos, p. ej. `abrahan`,
