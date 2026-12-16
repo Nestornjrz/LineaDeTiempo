@@ -309,7 +309,8 @@ footer a{color:inherit; text-underline-offset:2px}
       Las medidas y los materiales son los que da la Biblia (Traducción del Nuevo Mundo, sobre todo Éxodo 25 a 27, 30
       y 36 a 40). Lo que la Biblia no dice y deducen las publicaciones de los testigos de Jehová
       (<a href="https://wol.jw.org/es/" target="_blank" rel="noopener">wol.jw.org</a>) se marca como deducción, y lo
-      que la app tuvo que elegir para poder dibujarlo se dice en cada ficha. El dibujo es propio.
+      que la app tuvo que elegir para poder dibujarlo se dice en cada ficha. Lo que representaba según las publicaciones
+      solo se ve con «Mostrar lo que no está en la Biblia». El dibujo es propio.
     </footer>
   </aside>
 </main>
@@ -354,6 +355,7 @@ let capasN = TB_CAPAS.length;   // cuántas capas de las cubiertas se ven, de de
 let caminando = false;
 let camp = false;   // se ve el campamento de las tribus (y su ficha)
 let vest = false;   // se ve la ficha de las vestiduras del sumo sacerdote
+let sig = false;    // se ve la ficha de lo que representaba el tabernáculo
 let vPaso = TB_VESTIDURAS.pasos.length - 1, vSel = null;   // hasta qué paso está vestido y la prenda elegida
 
 /* ---------- Números y medidas ---------- */
@@ -438,6 +440,8 @@ function pintarLista(){
       el('small', {textContent:'Dónde acampaba cada tribu, alrededor del tabernáculo'})),
     el('button', {type:'button', className:'rec-btn', id:'l-vest', onclick:() => verVestiduras(!vest, true)}, '✦ Las vestiduras del sumo sacerdote',
       el('small', {textContent:'Cómo se vestía, prenda por prenda'})),
+    el('button', {type:'button', className:'rec-btn', id:'l-sig', onclick:() => verSignificado(!sig, true)}, '✦ Lo que representaba',
+      el('small', {textContent:'Una sombra de cosas celestiales (Hebreos 8 a 10)'})),
     TB_ZONAS.map(z => el('section', {className:'zona'},
     el('h2', {textContent:z.n}),
     el('div', {}, TB_PIEZAS.filter(p => p.z === z.id).map(p => {
@@ -452,6 +456,7 @@ function marcarLista(){
   for (const b of $('lista').querySelectorAll('.zona button')) b.setAttribute('aria-current', b.dataset.id === sel);
   $('l-camp').setAttribute('aria-pressed', camp);
   $('l-vest').setAttribute('aria-pressed', vest);
+  $('l-sig').setAttribute('aria-pressed', sig);
   $('b-camp').setAttribute('aria-pressed', camp);
 }
 
@@ -507,6 +512,7 @@ function pintarFicha(){
   const f = $('ficha');
   if (camp) return pintarCampamento();
   if (vest) return pintarVestiduras();
+  if (sig) return pintarSignificado();
   if (paso !== null) return pintarPaso();
   if (!sel) return pintarInicio();
   const p = PIEZA[sel];
@@ -522,6 +528,7 @@ function pintarFicha(){
     p.mat && p.mat.length > 0 && [el('h3', {textContent:'Materiales'}),
       el('ul', {className:'mat'}, p.mat.map(([t, r]) => el('li', {}, t, r ? [' (', enlazar(r), ')'] : null)))],
     notas(p),
+    significado(p.id),
     el('h3', {textContent:'En la Biblia'}),
     el('p', {className:'refs'}, '📖 ', enlazar(p.r, true)));
 }
@@ -551,6 +558,8 @@ function pintarInicio(){
       ': las tiendas de las doce tribus y de los levitas, alrededor del tabernáculo.'),
     el('p', {}, el('button', {type:'button', className:'enlace', textContent:'Las vestiduras del sumo sacerdote', onclick:() => verVestiduras(true, true)}),
       ': cómo se vestía, prenda por prenda.'),
+    el('p', {}, el('button', {type:'button', className:'enlace', textContent:'Lo que representaba', onclick:() => verSignificado(true, true)}),
+      ': lo que dice la carta a los Hebreos y, con «Mostrar lo que no está en la Biblia», lo que explican las publicaciones.'),
     el('h3', {textContent:'En la Biblia'}),
     el('p', {className:'refs'}, '📖 ', enlazar(i.r, true)));
 }
@@ -593,7 +602,7 @@ function pintarCampamento(){
 // Ver el campamento (o dejar de verlo); lado: ir a la parte de la ficha de ese lado
 function verCampamento(si, lado, aLaFicha){
   const cambia = si !== camp;
-  if (si){ paso = ultimoPaso = null; sel = null; vest = false; marcarRec(); }
+  if (si){ paso = ultimoPaso = null; sel = null; vest = sig = false; marcarRec(); }
   camp = si;
   marcarLista();
   pintarFicha();
@@ -603,7 +612,7 @@ function verCampamento(si, lado, aLaFicha){
 }
 // Al elegir una pieza o un paso del recorrido, se deja el campamento
 function dejarCampamento(){
-  vest = false;
+  vest = sig = false;
   if (!camp) return;
   camp = false;
   if (vista) vista.campamento(false, false);
@@ -705,6 +714,8 @@ function pintarVestiduras(){
     el('table', {className:'piedras'}, el('tbody', {}, V.piedras.map(fila => el('tr', {}, fila.map(pi =>
       el('td', {}, el('i', {className:pi.c ? '' : 'nose', style:pi.c ? `background:${pi.c}` : ''}), pi.n)))))),
     el('p', {className:'nota'}, 'Cuatro filas de tres piedras (', enlazar(V.rPiedras), '). ', enlazar(V.notaPiedras)),
+    el('h3', {textContent:'Lo que representaba'}),
+    el('div', {className:'caja bib'}, el('h4', {textContent:'Lo que explica la propia Biblia'}), el('p', {}, enlazar(TB_SIGNIFICADO.sumo.bx))),
     el('h3', {textContent:'Los demás sacerdotes'}),
     el('p', {}, enlazar(V.sacerdotes)),
     el('h3', {textContent:'El Día de Expiación'}),
@@ -716,7 +727,7 @@ function pintarVestiduras(){
 }
 function verVestiduras(si, aLaFicha){
   if (si){
-    paso = ultimoPaso = null; sel = null; marcarRec();
+    paso = ultimoPaso = null; sel = null; sig = false; marcarRec();
     if (camp){ camp = false; if (vista) vista.campamento(false, true); }
     else if (vista) vista.seleccionar(null, false);
   }
@@ -724,6 +735,55 @@ function verVestiduras(si, aLaFicha){
   marcarLista();
   pintarFicha();
   history.replaceState(null, '', si ? '#vestiduras' : location.pathname + location.search);
+  if (si && aLaFicha) $('ficha').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ---------- Lo que representaba (Hebreos y las publicaciones) ---------- */
+const masInt = texto => el('div', {className:'caja apx'}, el('p', {}, texto + ' ',
+  el('button', {type:'button', textContent:'Mostrar lo que no está en la Biblia', onclick:() => ponerInt(true)})));
+const cajaInt = (t, f) => el('div', {className:'caja ded'}, el('h4', {textContent:'Lo que explican las publicaciones (no lo dice la Biblia)'}),
+  (Array.isArray(t) ? t : [{t, f}]).map(x => [el('p', {}, enlazar(x.t)), fuente(x.f)]));
+// En la ficha de una pieza
+function significado(id){
+  const s = TB_SIGNIFICADO.piezas.find(x => x.id === id);
+  if (!s) return null;
+  return [el('h3', {textContent:'Lo que representaba'}),
+    s.bx && el('div', {className:'caja bib'}, el('h4', {textContent:'Lo que explica la propia Biblia'}), el('p', {}, enlazar(s.bx))),
+    VER_INT ? cajaInt(s.i, s.f) : masInt(s.bx ? 'Las publicaciones explican algo más.' : 'Las publicaciones explican lo que representaba.'),
+    el('p', {className:'nota'}, el('button', {type:'button', className:'enlace', textContent:'Lo que representaba el tabernáculo', onclick:() => verSignificado(true, true)}))];
+}
+function pintarSignificado(){
+  const S = TB_SIGNIFICADO;
+  poner($('ficha'),
+    el('button', {type:'button', className:'volver', textContent:'← El tabernáculo', onclick:() => verSignificado(false)}),
+    el('p', {className:'sup', textContent:'Una sombra de cosas celestiales'}),
+    el('h2', {textContent:'Lo que representaba'}),
+    S.b.map(t => el('p', {}, enlazar(t))),
+    VER_INT
+      ? [cajaInt(S.i),
+         el('div', {className:'caja apx'}, el('h4', {textContent:'Lo que se pensaba antes'}), el('p', {}, enlazar(S.cambio.t)), fuente(S.cambio.f),
+           el('p', {className:'fuente solo-privado'}, el('a', {href:'nueva-luz.html#t=' + S.cambio.nl, textContent:'Ver este cambio en «Nueva luz»'})))]
+      : masInt('Las publicaciones explican qué representaban el tabernáculo y sus partes.'),
+    el('h3', {textContent:'Parte por parte'}),
+    [{id:'sumo', n:'El sumo sacerdote', bx:S.sumo.bx}, ...S.piezas.map(x => ({...x, n:PIEZA[x.id].n}))].map(x => (x.bx || VER_INT) && el('section', {},
+      el('h3', {}, x.id === 'sumo'
+        ? el('button', {type:'button', className:'enlace', textContent:x.n, onclick:() => verVestiduras(true, true)})
+        : el('button', {type:'button', className:'enlace', textContent:x.n, onclick:() => elegir(x.id, true)})),
+      x.bx && el('div', {className:'caja bib'}, el('h4', {textContent:'Lo que explica la propia Biblia'}), el('p', {}, enlazar(x.bx))),
+      VER_INT && x.i && cajaInt(x.i, x.f))),
+    el('h3', {textContent:'En la Biblia'}),
+    el('p', {className:'refs'}, '📖 ', enlazar(S.r, true)));
+}
+function verSignificado(si, aLaFicha){
+  if (si){
+    paso = ultimoPaso = null; sel = null; vest = false; marcarRec();
+    if (camp){ camp = false; if (vista) vista.campamento(false, true); }
+    else if (vista) vista.seleccionar(null, false);
+  }
+  sig = si;
+  marcarLista();
+  pintarFicha();
+  history.replaceState(null, '', si ? '#significado' : location.pathname + location.search);
   if (si && aLaFicha) $('ficha').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
@@ -804,6 +864,7 @@ const pasoDeHash = () => { const m = location.hash.match(/^#r=(\d+)/); return m 
 addEventListener('hashchange', () => {
   if (location.hash === '#campamento'){ if (!camp) verCampamento(true); return; }
   if (location.hash === '#vestiduras'){ if (!vest) verVestiduras(true); return; }
+  if (location.hash === '#significado'){ if (!sig) verSignificado(true); return; }
   const r = pasoDeHash();
   if (r !== null){ if (r !== paso) irPaso(r); return; }
   const id = idDeHash();
@@ -822,6 +883,7 @@ if (paso !== null) ultimoPaso = paso;
 sel = paso !== null ? TB_RECORRIDO[paso].id : idDeHash();
 camp = paso === null && !sel && location.hash === '#campamento';
 vest = paso === null && !sel && location.hash === '#vestiduras';
+sig = paso === null && !sel && location.hash === '#significado';
 marcarLista();
 pintarFicha();
 ponerCapas(capasN);
@@ -1889,7 +1951,7 @@ function iniciar3D(T){
   function seleccionar(id, irA, rec){
     if (!id){ marco.visible = false; if (irA && modo === 'orbita') volar(INICIO); pedir(); return; }
     const p = PIEZA[id];
-    const dentro = p.z === 'santo' || p.z === 'santisimo';
+    const dentro = p.z === 'santo' || p.z === 'santisimo' || !!(p.etq && p.etq.dentro);   // la cortina, también
     // Desde fuera, para ver lo de dentro se quitan las cubiertas; caminando se ve desde dentro
     if (dentro && capasN > 0 && modo === 'orbita') ponerCapas(0);
     if (id === 'cubiertas' && capasN === 0) ponerCapas(TB_CAPAS.length);

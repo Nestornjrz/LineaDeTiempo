@@ -34,7 +34,8 @@
 
 const TB_CODO = 0.445;   // metros por codo (nota de la TNM en Éx 25:10 y apéndice B14)
 
-const TB_LIBROS = {'Éx':[2, 'Éxodo'], 'Le':[3, 'Levítico'], 'Nú':[4, 'Números'], '1Re':[11, '1 Reyes'], '2Cr':[14, '2 Crónicas'], 'Eze':[26, 'Ezequiel'], 'Heb':[58, 'Hebreos']};
+const TB_LIBROS = {'Éx':[2, 'Éxodo'], 'Le':[3, 'Levítico'], 'Nú':[4, 'Números'], '1Re':[11, '1 Reyes'], '2Cr':[14, '2 Crónicas'], 'Eze':[26, 'Ezequiel'],
+  'Hch':[44, 'Hechos'], 'Ro':[45, 'Romanos'], '1Co':[46, '1 Corintios'], 'Ef':[49, 'Efesios'], 'Heb':[58, 'Hebreos'], 'Ap':[66, 'Apocalipsis']};
 
 const TB_WOL = 'https://wol.jw.org/es/wol/d/r4/lp-s/';
 const TB_FUENTES = {
@@ -49,6 +50,8 @@ const TB_FUENTES = {
   'it-efod':       ['Perspicacia, «Efod, I»', TB_WOL + '1200001389'],
   'it-pectoral':   ['Perspicacia, «Pectoral»', TB_WOL + '1200000818'],
   'it-urim':       ['Perspicacia, «Urim y Tumim»', TB_WOL + '1200004524'],
+  'w23-10':        ['La Atalaya, octubre de 2023, «Aprecie el honor de adorar a Jehová en su templo espiritual»', TB_WOL + '2023606'],
+  'w10-7':         ['La Atalaya, 15 de julio de 2010, recuadro «El espíritu revela el significado del templo espiritual»', TB_WOL + '2010524'],
 };
 
 const TB_ZONAS = [
@@ -236,6 +239,39 @@ const TB_VESTIDURAS = {
        'Tampoco dice cómo eran los cuadros de la túnica ni los dibujos del efod y de la banda: aquí, cuadros y franjas de los colores de sus materiales.',
        'Los colores de las piedras son los de las piedras que hoy tienen esos nombres; no se sabe con seguridad cuáles eran ni qué nombre llevaba cada una. No se dibujan los nombres grabados.'],
   r:'Éx 28:1-43; 39:1-31; Le 8:6-9; 16:4, 23, 24',
+};
+
+// Lo que representaba el tabernáculo. b: lo que dice la Biblia (la carta a los Hebreos), que se ve
+// siempre. i: lo que explican las publicaciones (solo con «Mostrar lo que no está en la Biblia»), con su
+// fuente; cambio: la explicación anterior. piezas: lo de cada pieza (id de TB_PIEZAS), con lo que explica
+// la propia Biblia (bx, se ve siempre) y lo que explican las publicaciones (i, con su fuente f). sumo: el
+// sumo sacerdote (en la ficha de las vestiduras). Es la explicación de La Atalaya de octubre de 2023.
+const TB_SIGNIFICADO = {
+  b:['La Biblia dice que el servicio de los sacerdotes era «un reflejo y una sombra de cosas celestiales»; por eso Moisés tenía que hacerlo todo según el modelo que se le mostró en la montaña (Heb 8:5).',
+     'Dice que la tienda es una representación simbólica para nuestros tiempos (Heb 9:9), y que Jesús es el sumo sacerdote que sirve en el lugar santo y en la tienda verdadera, la que levantó Jehová y no el hombre (Heb 8:1, 2).',
+     'Cristo, como sumo sacerdote, entró en la tienda más importante y más perfecta, que no fue hecha por manos humanas. Entró una vez y para siempre, no con la sangre de cabras y de toros, sino con su propia sangre (Heb 9:11, 12).'],
+  i:[{t:'El tabernáculo representaba el gran templo espiritual de Jehová. No es un edificio: es el sistema que Jehová estableció para que se le adore como él quiere, basado en el rescate, el sacrificio de Jesús.', f:'w23-10#p7'},
+     {t:'Llegó a existir en el año 29, cuando Jesús se bautizó, fue ungido con espíritu santo y empezó a servir como sumo sacerdote (Heb 4:14; Hch 10:37, 38).', f:'w23-10#p13'}],
+  cambio:{t:'Durante décadas se pensó que el gran templo espiritual era el templo de Ef 2:20-22: estaba en construcción, y los ungidos eran «piedras» que se preparaban en la Tierra para formar parte de él. Alrededor de 1971 se entendió que no está en construcción y que los ungidos sirven en el patio y en el Santo del templo espiritual.', f:'w10-7#p51', nl:'templo'},
+  piezas:[
+    {id:'altar',
+     bx:'Jesús dijo que había venido a hacer la voluntad de Dios, y por esa voluntad los cristianos han sido santificados mediante su cuerpo, que fue ofrecido una vez y para siempre (Heb 10:5-10).',
+     i:'Los sacrificios de animales representaban el sacrificio de Jesús, que limpia del pecado por completo. Al bautizarse, Jesús se presentó para hacer la voluntad de Dios, como si se ofreciera en un altar: el altar representa esa voluntad de Dios, que su Hijo diera su vida humana perfecta.', f:'w23-10#p19'},
+    {id:'fuente',
+     i:'La fuente les recuerda a los ungidos, y a todos los cristianos, que es importante mantenerse limpios en sentido moral y espiritual.', f:'w23-10#p26'},
+    {id:'patio',
+     i:'Los ungidos que todavía viven en la Tierra sirven en el patio interior del templo espiritual, y la gran muchedumbre adora a Jehová en la Tierra, en el patio exterior (Ap 7:9, 13-15). El tabernáculo tenía un solo patio; los templos que se construyeron después también tenían un patio exterior.', f:'w23-10#p26'},
+    {id:'santo',
+     i:'El Santo representa la relación especial con Jehová de los 144.000 cristianos ungidos, a los que Dios adopta como hijos mientras están en la Tierra (Ro 8:15-17; Ap 14:1).', f:'w23-10#p22'},
+    {id:'cortina',
+     bx:'Jesús abrió un camino nuevo al lugar santo a través de la cortina, «es decir, su carne» (Heb 10:19, 20).',
+     i:'La cortina representa el cuerpo humano de Jesús, que le impedía entrar en el cielo. Al darlo en sacrificio, abrió el camino a la vida en el cielo para los ungidos, que también tienen que dejar su cuerpo de carne (1Co 15:50).', f:'w23-10#p22'},
+    {id:'santisimo',
+     bx:'Cristo no entró en un lugar santo hecho por manos humanas, que es una copia de la realidad, sino en el mismísimo cielo, para presentarse delante de Dios a favor nuestro (Heb 9:24).',
+     i:'El Santísimo representa el cielo, donde vive Jehová. Allí entró Jesús después de resucitar, y allí se reúnen con él, con el tiempo, todos los cristianos ungidos.', f:'w23-10#p22'},
+  ],
+  sumo:{bx:'Jesús es un gran sumo sacerdote, que ha entrado en los cielos (Heb 4:14). Los sumos sacerdotes de Israel morían, y tenían que ofrecer sacrificios primero por sus propios pecados; él vive para siempre y se ofreció a sí mismo una vez y para siempre (Heb 7:23-27).'},
+  r:'Heb 8:1-5; 9:1-28; 10:1-22',
 };
 
 const TB_INICIO = {

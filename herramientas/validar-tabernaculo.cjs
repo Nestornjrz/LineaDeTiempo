@@ -15,13 +15,15 @@
 //   genealógico (id) sean personas de datos.js;
 // - las vestiduras (TB_VESTIDURAS): cada prenda en un solo paso, con su dibujo (data-p) en
 //   tabernaculo.html, las 12 piedras del pectoral y los textos con sus referencias;
+// - lo que representaba (TB_SIGNIFICADO): las piezas existen, lo bíblico (b, bx) con sus referencias, lo de
+//   las publicaciones (i) con su fuente, y que el tema de «Nueva luz» (cambio.nl) exista;
 // - que las medidas que usa el dibujo (M('pieza', 'clave') en tabernaculo.html) existan.
 // Termina con código 1 si encuentra errores.
 const fs = require('fs');
 const path = require('path');
 
 const leer = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const D = new Function(leer('tabernaculo.js') + '\nreturn {TB_CODO, TB_LIBROS, TB_FUENTES, TB_ZONAS, TB_CAPAS, TB_RECORRIDO, TB_CAMPAMENTO, TB_VESTIDURAS, TB_INICIO, TB_PIEZAS, TB_PLANO};')();
+const D = new Function(leer('tabernaculo.js') + '\nreturn {TB_CODO, TB_LIBROS, TB_FUENTES, TB_ZONAS, TB_CAPAS, TB_RECORRIDO, TB_CAMPAMENTO, TB_VESTIDURAS, TB_SIGNIFICADO, TB_INICIO, TB_PIEZAS, TB_PLANO};')();
 const IDS_DATOS = new Set([...leer('datos.js').matchAll(/\{id:'([\w-]+)'/g)].map(m => m[1]));
 const {LIBROS} = new Function(leer('apocalipsis.js') + '\nreturn {LIBROS};')();
 const HTML = leer('tabernaculo.html');
@@ -277,6 +279,27 @@ for (const z of D.TB_ZONAS){
   for (const k of ['notaPiedras', 'sacerdotes', 'expiacion']){ frase(V[k], `${q}.${k}`); referencias(V[k], `${q}.${k}`, true); }
   (V.apx || []).forEach((t, j) => frase(t, `${q}.apx[${j}]`));
   referencias(V.r, `${q}.r`, true);
+}
+
+/* ---------- Lo que representaba ---------- */
+{
+  const S = D.TB_SIGNIFICADO, q = 'TB_SIGNIFICADO';
+  S.b.forEach((t, j) => { frase(t, `${q}.b[${j}]`); referencias(t, `${q}.b[${j}]`, true); });
+  S.i.forEach((x, j) => { frase(x.t, `${q}.i[${j}]`); referencias(x.t, `${q}.i[${j}]`); fuenteValida(x.f, `${q}.i[${j}]`); });
+  frase(S.cambio.t, `${q}.cambio`); referencias(S.cambio.t, `${q}.cambio`); fuenteValida(S.cambio.f, `${q}.cambio`);
+  if (!new RegExp(`\\{id:'${S.cambio.nl}'`).test(leer('nueva-luz.js'))) error(`${q}.cambio.nl: el tema «${S.cambio.nl}» no está en nueva-luz.js`);
+  const vistos = new Set();
+  for (const x of S.piezas){
+    const qx = `${q}.${x.id}`;
+    if (!PIEZA.has(x.id)) error(`${qx}: no es una pieza`);
+    if (vistos.has(x.id)) error(`${qx}: repetida`);
+    vistos.add(x.id);
+    if (x.bx){ frase(x.bx, `${qx}.bx`); referencias(x.bx, `${qx}.bx`, true); }
+    if (!x.i) error(`${qx}: falta lo que explican las publicaciones (i)`);
+    else { frase(x.i, `${qx}.i`); referencias(x.i, `${qx}.i`); fuenteValida(x.f, qx); }
+  }
+  frase(S.sumo.bx, `${q}.sumo.bx`); referencias(S.sumo.bx, `${q}.sumo.bx`, true);
+  referencias(S.r, `${q}.r`, true);
 }
 
 /* ---------- Dónde va cada cosa ---------- */
