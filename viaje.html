@@ -238,6 +238,8 @@ function armar(i){
   });
   // Acontecimientos: puntos de control (y el último, la meta)
   const eventos = EVENTS.filter(ev => ev.y >= E.s && ev.y <= E.e).map(ev => ({x:X(ev.y), ev}));
+  // Si dos banderas quedan muy cerca (el Éxodo y el tabernáculo, un año después), el cartel de la segunda va más arriba
+  eventos.forEach((e, j) => { const a = eventos[j - 1]; e.fila = a && e.x - a.x < 260 ? 1 - a.fila : 0; });
   // Puertas de pregunta: cuatro por época, donde no estorban
   const puertas = [];
   const pool = PEOPLE.filter(p => !esCapa(p) && !esExtra(p) && p.s !== undefined && p.s <= E.e && p.e >= E.s - 400);
@@ -548,8 +550,10 @@ function bandera(e){
   ctx.font = '700 12px system-ui, sans-serif'; ctx.textAlign = 'left';
   const txt = `${e.ev.n} · ${e.ev.t || fmtY(e.ev.y)}`;
   const w = ctx.measureText(txt).width;
-  ctx.fillStyle = 'rgba(22,20,15,.72)'; redondo(x + 6, SUELO - 146, w + 12, 20, 6); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.fillText(txt, x + 12, SUELO - 132);
+  const dy = (e.fila || 0) * 24;
+  if (dy){ ctx.fillStyle = '#5a4a36'; ctx.fillRect(x - 2, SUELO - 120 - dy, 4, dy); }
+  ctx.fillStyle = 'rgba(22,20,15,.72)'; redondo(x + 6, SUELO - 146 - dy, w + 12, 20, 6); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.fillText(txt, x + 12, SUELO - 132 - dy);
 }
 function puerta(g){
   // Cartel con la pregunta, antes de la puerta

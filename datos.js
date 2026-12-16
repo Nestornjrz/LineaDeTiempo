@@ -916,6 +916,7 @@ const EVENTS = [
   {y:-2370, n:'Diluvio'},
   {y:-1943, n:'Pacto con Abrahán'},
   {y:-1513, n:'Éxodo de Egipto'},
+  {y:-1512, n:'Se monta el tabernáculo', d:'El primer día del primer mes del segundo año después de la salida de Egipto (Éxodo 40:17)'},
   {y:-1473, n:'Entrada en Canaán'},
   {y:-1117, n:'Saúl, rey'},
   {y:-1027, n:'Templo terminado'},
