@@ -173,14 +173,15 @@ const TB_CAMPAMENTO = {
 // Las vestiduras del sumo sacerdote (Éxodo 28 y 39; Levítico 8). Cada prenda (partes) tiene un id
 // estable, que es también el de su dibujo en tabernaculo.html (data-p), lo que dice la Biblia (b, con
 // palabras propias) y, si las hay, las deducciones de las publicaciones (ded); dentro: no se ve, va dentro
-// de otra prenda (el Urim y el Tumim, en el pectoral). pasos: el orden en que
+// de otra prenda (el Urim y el Tumim, en el pectoral); d: dónde iba, si lo dice la Biblia (lo usa el juego
+// «¿Dónde va cada cosa?»; cada d es distinto). pasos: el orden en que
 // Moisés vistió a Aarón (Le 8:6-9), con las prendas que se ponen en cada paso. piedras: las del pectoral,
 // fila por fila, con un color aproximado (c) para el dibujo.
 const TB_VESTIDURAS = {
   b:['Jehová mandó hacer prendas de vestir santas para Aarón, el sumo sacerdote, para darle gloria y esplendor. Las hicieron personas hábiles, a las que Jehová les había dado sabiduría (Éx 28:2-4).',
      'Se hicieron con oro, hilo azul, lana púrpura, hilo rojo escarlata y lino fino (Éx 28:5; 39:1).'],
   partes:[
-    {id:'calzoncillos', n:'Los calzoncillos de lino', c:'Calzoncillos',
+    {id:'calzoncillos', n:'Los calzoncillos de lino', c:'Calzoncillos', d:'De las caderas a los muslos (Éx 28:42).',
      b:['Eran de lino fino retorcido y cubrían de las caderas a los muslos. Aarón y sus hijos tenían que llevarlos cuando entraban en la tienda de reunión o se acercaban al altar, para no ser culpables ni morir (Éx 28:42, 43; 39:28).']},
     {id:'tunica', n:'La túnica de lino', c:'Túnica',
      b:['Una túnica de lino fino tejida a cuadros, hecha por un tejedor (Éx 28:39; 39:27).']},
@@ -188,32 +189,32 @@ const TB_VESTIDURAS = {
      b:['Una banda tejida con lino fino retorcido, hilo azul, lana púrpura e hilo rojo escarlata (Éx 28:39; 39:29).']},
     {id:'tunica-azul', n:'La túnica sin mangas del efod', c:'Túnica sin mangas',
      b:['Era toda de hilo azul, tejida por un tejedor. Tenía una abertura arriba en el centro, como la de una coraza, con un borde alrededor para que no se rasgara (Éx 28:31, 32; 39:22, 23).']},
-    {id:'granadas', n:'Las granadas y las campanillas', c:'Granadas y campanillas',
+    {id:'granadas', n:'Las granadas y las campanillas', c:'Granadas y campanillas', d:'En todo el dobladillo de la túnica sin mangas (Éx 28:33).',
      b:['En todo el dobladillo de la túnica sin mangas se alternaban granadas de hilo azul, lana púrpura e hilo rojo escarlata y campanillas de oro puro: una campanilla, una granada, una campanilla, una granada (Éx 28:33, 34; 39:24-26).',
         'Su sonido tenía que oírse cuando Aarón entraba en el santuario delante de Jehová y cuando salía, para que no muriera (Éx 28:35).']},
     {id:'efod', n:'El efod', c:'Efod',
      b:['Se hizo con oro, hilo azul, lana púrpura, hilo rojo escarlata y lino fino retorcido, y estaba bordado. El oro se batía en láminas finas y se cortaba en hilos para tejerlos con los demás (Éx 28:6; 39:2, 3).',
         'Tenía dos piezas en los hombros, unidas a sus dos extremos superiores (Éx 28:7; 39:4).'],
      ded:[{t:'Al parecer era una especie de delantal, de dos partes, una delante y otra detrás, unidas por los hombros. Cubría un poco más abajo de la cintura, aunque tal vez no llegaba a las rodillas (aquí, así).', f:'it-efod#p3', bt:'La Biblia no dice qué forma tenía el efod ni hasta dónde llegaba.'}]},
-    {id:'cinturon', n:'El cinturón del efod', c:'Cinturón',
+    {id:'cinturon', n:'El cinturón del efod', c:'Cinturón', d:'Unido al efod, para sujetarlo en su sitio (Éx 28:8).',
      b:['Un cinturón tejido, unido al efod, que lo mantenía sujeto en su sitio. Se hizo con los mismos materiales que el efod (Éx 28:8; 39:5).']},
-    {id:'onice', n:'Las piedras de ónice', c:'Piedras de ónice',
+    {id:'onice', n:'Las piedras de ónice', c:'Piedras de ónice', d:'Sobre las piezas de los hombros del efod (Éx 28:12).',
      b:['En las piezas de los hombros del efod iban dos piedras de ónice en monturas de oro. Un artesano grabó en ellas los nombres de los hijos de Israel, como se graba un sello: seis en cada piedra, en el orden en que nacieron (Éx 28:9-11; 39:6).',
         'Así Aarón llevaba sus nombres sobre los hombros delante de Jehová, como recordatorio (Éx 28:12; 39:7).']},
-    {id:'pectoral', n:'El pectoral de juicio', c:'Pectoral',
+    {id:'pectoral', n:'El pectoral de juicio', c:'Pectoral', d:'Sobre el corazón, unido al efod (Éx 28:28, 29).',
      b:['Lo hizo un bordador con los mismos materiales que el efod. Doblado, formaba un cuadrado de un palmo de largo y un palmo de ancho (Éx 28:15, 16; 39:8, 9).',
         'Tenía 12 piedras en monturas de oro, en cuatro filas de tres. Cada piedra llevaba grabado como un sello el nombre de uno de los 12 hijos de Israel, por las 12 tribus (Éx 28:17-21; 39:10-14).',
         'Colgaba de las monturas de las piedras de ónice con dos cordones de oro puro, que pasaban por dos anillos en sus esquinas de arriba. Abajo, un cordón azul unía otros dos anillos del pectoral a dos anillos del efod, encima del cinturón, para que no se moviera (Éx 28:22-28; 39:15-21).',
         'Cuando Aarón entraba en el Santo, llevaba sobre su corazón los nombres de los hijos de Israel, como recordatorio constante delante de Jehová (Éx 28:29).'],
      ded:[{t:'La tela medía un codo de largo y un palmo de ancho: doblada, formaba una bolsa cuadrada en la que se ponían el Urim y el Tumim.', f:'it-pectoral#p4', bt:'La Biblia dice que, al doblarse, formaba un cuadrado de un palmo (Éx 28:16), pero no cuánto medía la tela.'},
           {t:'Es posible que las piedras de cada fila se leyeran de derecha a izquierda, como se lee el hebreo, pero no puede saberse con certeza qué piedra correspondía a cada tribu.', f:'it-pectoral#p4', bt:'La Biblia no dice qué nombre llevaba cada piedra.'}]},
-    {id:'urim', n:'El Urim y el Tumim', c:'Urim y Tumim', dentro:'pectoral',
+    {id:'urim', n:'El Urim y el Tumim', c:'Urim y Tumim', d:'Dentro del pectoral (Éx 28:30).', dentro:'pectoral',
      b:['Se ponían dentro del pectoral, sobre el corazón de Aarón cuando entraba delante de Jehová: eran los instrumentos para dictar los juicios de los israelitas (Éx 28:30; Le 8:8).'],
      ded:[{t:'No eran las piedras del pectoral ni las de ónice: Moisés le puso a Aarón el pectoral ya con sus piedras, y después puso en él el Urim y el Tumim.', f:'it-urim#p3', bt:'La Biblia no dice cómo eran el Urim y el Tumim.'},
           {t:'Se usaban cuando hacía falta una respuesta de Jehová en asuntos importantes para la nación. Puede que fueran suertes: las preguntas parecen hechas para responder «sí» o «no».', f:'it-urim#p6', bt:'La Biblia no dice cómo se usaban.'}]},
-    {id:'turbante', n:'El turbante especial', c:'Turbante',
+    {id:'turbante', n:'El turbante especial', c:'Turbante', d:'En la cabeza (Le 8:9).',
      b:['Un turbante especial de lino fino (Éx 28:39; 39:28).']},
-    {id:'placa', n:'La placa brillante de oro', c:'Placa de oro',
+    {id:'placa', n:'La placa brillante de oro', c:'Placa de oro', d:'En la parte delantera del turbante, sobre la frente (Éx 28:37, 38).',
      b:['Una placa de oro puro, la santa señal de dedicación, en la que se grabó como un sello: «La santidad le pertenece a Jehová». Iba atada con un cordón azul en la parte delantera del turbante, sobre la frente de Aarón (Éx 28:36-38; 39:30, 31; Le 8:9).']},
   ],
   pasos:[

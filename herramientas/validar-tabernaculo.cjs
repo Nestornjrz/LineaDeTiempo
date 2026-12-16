@@ -266,6 +266,10 @@ for (const z of D.TB_ZONAS){
       frase(d.t, `${qp}.ded[${j}]`); referencias(d.t, `${qp}.ded[${j}]`); fuenteValida(d.f, `${qp}.ded[${j}]`);
       if (!d.bt || !/^La Biblia /.test(d.bt)) error(`${qp}.ded[${j}]: falta bt (lo que no dice la Biblia)`); else { frase(d.bt, `${qp}.ded[${j}].bt`); referencias(d.bt, `${qp}.ded[${j}].bt`); }
     });
+    if (p.d !== undefined){
+      frase(p.d, `${qp}.d`); referencias(p.d, `${qp}.d`, true);
+      if (V.partes.some(x => x !== p && x.d && x.d.replace(/ \(.*/, '') === p.d.replace(/ \(.*/, ''))) error(`${qp}.d: otra prenda dice lo mismo (el juego necesita una respuesta para cada una)`);
+    }
     if (p.dentro !== undefined && !V.partes.some(x => x.id === p.dentro)) error(`${qp}: dentro («${p.dentro}») no es una prenda`);
     if (p.dentro === undefined && !HTML.includes(`g('${p.id}',`)) error(`${qp}: tabernaculo.html no la dibuja (falta g('${p.id}', …) en svgSacerdote)`);
   }

@@ -340,6 +340,58 @@ a.juego-op{text-decoration:none}
 .btn:not(:disabled):hover{filter:brightness(1.08)}
 .btn:not(:disabled):active{transform:scale(.97)}
 
+/* ---------- Juego 14: ¿Dónde va cada cosa? (el tabernáculo) ---------- */
+.colocar{display:grid; gap:12px}
+.tb-bandeja{display:flex; flex-wrap:wrap; gap:8px; min-height:48px; padding:8px; border:1.5px dashed var(--line); border-radius:12px}
+.tb-bandeja.vacia::before{content:'Toca una ficha colocada para quitarla.'; color:var(--muted); font-size:13px; align-self:center}
+.tb-ficha{
+  display:inline-flex; align-items:center; gap:6px; padding:8px 12px; font:inherit; font-size:14.5px; font-weight:600; line-height:1.2;
+  color:var(--text); background:var(--surface); border:1.5px solid var(--line); border-left:5px solid var(--accent); border-radius:10px;
+  cursor:grab; user-select:none; touch-action:none; transition:border-color .2s, background .2s, box-shadow .2s, opacity .2s;
+}
+.tb-ficha.entra{animation:entraCarta .4s both}
+.tb-ficha .corto{display:none}
+.tb-ficha.sel{border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent)}
+.tb-ficha.fantasma{position:fixed; z-index:60; pointer-events:none; opacity:.9; box-shadow:var(--shadow); animation:none; translate:-50% -50%}
+.tb-ficha.levantada{opacity:.35}
+.tb-ficha.fijo{cursor:default; opacity:.55; border-style:dashed; border-left-color:var(--axis)}
+.tb-ficha.bien{border-color:var(--good); background:color-mix(in srgb, var(--good) 13%, var(--surface))}
+.tb-ficha.mal{border-color:var(--bad); background:color-mix(in srgb, var(--bad) 13%, var(--surface)); animation:sacude .45s}
+.tb-sol{display:inline-block; padding:3px 7px; font-size:12px; font-weight:700; color:var(--good); border:1.5px dashed var(--good); border-radius:8px; animation:entra .4s both}
+/* El plano: no está a escala */
+.tb-plano{position:relative; aspect-ratio:2/1; border-radius:12px; background:var(--grid)}
+.tb-plano svg{position:absolute; inset:0; width:100%; height:100%}
+.tb-plano svg .muro{fill:var(--surface); stroke:var(--axis); stroke-width:.8}
+.tb-plano svg .tienda{fill:color-mix(in srgb, var(--accent) 10%, var(--surface)); stroke:var(--axis); stroke-width:.8}
+.tb-plano svg .cortina{stroke:var(--accent); stroke-width:1.2; stroke-dasharray:2 1.5}
+.tb-plano svg text{fill:var(--muted); font-size:5.2px; font-weight:700; font-family:inherit}
+.tb-sitio{
+  position:absolute; translate:-50% -50%; width:clamp(58px, 14%, 100px); min-height:40px; padding:3px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:3px; border:2px dashed var(--axis); border-radius:12px; background:color-mix(in srgb, var(--surface) 70%, transparent);
+  cursor:pointer; transition:border-color .2s, background .2s;
+}
+.tb-sitio:hover, .tb-zona:hover{border-color:var(--accent)}
+.tb-sitio .tb-ficha{padding:4px 5px; font-size:11.5px; border-left:1.5px solid var(--line); text-align:center; justify-content:center; width:100%}
+.tb-sitio .tb-ficha .largo{display:none}
+@media (max-width:520px){.tb-sitio .tb-ficha{font-size:10px; padding:3px 2px}}
+.tb-sitio .tb-ficha .corto{display:inline}
+.tb-sitio .tb-sol{font-size:10.5px; padding:2px 4px; text-align:center}
+/* El campamento */
+.tb-camp{display:grid; grid-template-columns:1fr minmax(70px, .7fr) 1fr; grid-template-rows:auto minmax(70px, auto) auto; gap:8px}
+.tb-zona{
+  display:flex; flex-direction:column; gap:6px; min-height:84px; padding:8px; border:2px dashed var(--axis); border-radius:12px;
+  background:color-mix(in srgb, var(--surface) 70%, transparent); cursor:pointer; transition:border-color .2s;
+}
+.tb-zona > b{font-size:12px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted)}
+.tb-zona .dentro{display:flex; flex-wrap:wrap; gap:6px}
+.tb-zona .tb-ficha{padding:6px 9px; font-size:13.5px}
+.tb-zona.norte{grid-area:1/1/2/4}
+.tb-zona.oeste{grid-area:2/1/3/2}
+.tb-zona.este{grid-area:2/3/3/4}
+.tb-zona.sur{grid-area:3/1/4/4}
+.tb-centro{grid-area:2/2/3/3; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font-size:11.5px; font-weight:700; color:var(--muted); text-align:center}
+.tb-centro i{display:block; width:100%; max-width:90px; height:34px; border:2px solid var(--axis); border-right:3px dashed var(--accent); border-radius:4px; background:var(--grid)}
+
 /* ---------- Fin de la partida ---------- */
 #fin{text-align:center; padding-top:20px}
 #fin .trofeo{font-size:64px; line-height:1; animation:bote 1s both}
@@ -381,7 +433,7 @@ a.juego-op{text-decoration:none}
 <main>
   <!-- Menú: nivel y juego -->
   <section id="menu">
-    <p class="intro">Las preguntas salen de los datos de la línea de tiempo<span class="solo-publico"> y</span><span class="solo-privado">,</span> del árbol genealógico<span class="solo-privado">, de «Apocalipsis en gráficos» y de «Daniel en gráficos»</span>. Al responder verás la explicación, con los textos bíblicos.</p>
+    <p class="intro">Las preguntas salen de los datos de la línea de tiempo, del árbol genealógico<span class="solo-publico"> y</span><span class="solo-privado">,</span> del tabernáculo<span class="solo-privado">, de «Apocalipsis en gráficos» y de «Daniel en gráficos»</span>. Al responder verás la explicación, con los textos bíblicos.</p>
     <div class="niveles" id="niveles" role="group" aria-label="Nivel"></div>
     <p class="nivel-desc" id="nivelDesc"></p>
     <div class="juegos">
@@ -425,6 +477,12 @@ a.juego-op{text-decoration:none}
         <span class="ico" aria-hidden="true">🐟</span>
         <h2>¿Quién es por los dibujos?</h2>
         <p>Adivina el personaje o la parábola por su historia contada con emojis, con los menos dibujos posibles.</p>
+        <span class="rec"></span>
+      </button>
+      <button class="juego-op" data-juego="tabernaculo">
+        <span class="ico" aria-hidden="true">⛺</span>
+        <h2>¿Dónde va cada cosa?</h2>
+        <p>El tabernáculo: pon cada mueble en su sitio, cada tribu en su lado del campamento y cada prenda del sumo sacerdote donde iba y en su orden.</p>
         <span class="rec"></span>
       </button>
       <a class="juego-op" href="viaje.html">
@@ -528,6 +586,7 @@ a.juego-op{text-decoration:none}
 <script src="audio-biblia.js"></script>
 <script src="vocabulario.js"></script>
 <script src="partes-biblia.js"></script>
+<script src="tabernaculo.js"></script>
 <script>
 /* Juegos. Las preguntas se generan con los datos de datos.js (fechas de PEOPLE y EVENTS, y los
    miembros de los pueblos y las potencias) y con el cálculo de parentesco de parentesco.js, así que
@@ -544,7 +603,8 @@ const NIVELES = {
 const JUEGOS = {orden:{n:'¿Quién vino primero?', rondas:8}, parentesco:{n:'¿Qué parentesco tienen?', rondas:5}, quien:{n:'¿Quién soy?', rondas:8},
   pueblos:{n:'¿De qué pueblo era?', rondas:6}, sopa:{n:'Sopa de letras', rondas:3}, rueda:{n:'La rueda de los nombres', rondas:3}, emojis:{n:'¿Quién es por los dibujos?', rondas:8}, apOrden:{n:'Ordena el Apocalipsis', rondas:8}, apSimbolos:{n:'Los símbolos de Apocalipsis', rondas:6},
   dnOrden:{n:'Ordena las profecías de Daniel', rondas:6}, daniel:{n:'Los símbolos de Daniel', rondas:6},
-  vocab:{n:'Vocabulario de Apocalipsis', rondas:6}, dictado:{n:'Dictado de Apocalipsis', rondas:6}};
+  vocab:{n:'Vocabulario de Apocalipsis', rondas:6}, dictado:{n:'Dictado de Apocalipsis', rondas:6},
+  tabernaculo:{n:'¿Dónde va cada cosa?', rondas:8}};
 const BONO = 2;   // puntos extra por una ronda perfecta
 
 // Preferencias del dispositivo (con try: en modo privado puede fallar el almacenamiento)
@@ -2733,13 +2793,306 @@ function preguntaDictado(){
   dicAudio.addEventListener('error', () => { if (dicReloj){ dicParar(); dicPintar(false, 'No se pudo cargar el audio. Revisa la conexión a internet.'); } });
 })();
 
+/* ===================== JUEGO 14: ¿DÓNDE VA CADA COSA? (EL TABERNÁCULO) =====================
+   Sale de tabernaculo.js. Hay cuatro clases de ronda, una detrás de otra:
+   - «El plano»: los muebles (TB_SITIOS) se ponen en su sitio en un plano del tabernáculo visto desde
+     arriba. El plano no está a escala (la tienda se agranda para que se pueda tocar): dice dónde
+     estaba cada mueble respecto de los demás, como lo dice la Biblia (la primera frase de cada paso de
+     TB_RECORRIDO). En fácil y medio, los muebles que no se preguntan ya están en su sitio; en difícil
+     queda un sitio vacío.
+   - «El campamento»: cada tribu en su lado del campamento (Nú 2). En fácil, solo las tribus que
+     encabezaban las divisiones; en difícil, también los levitas (Nú 3).
+   - «Las vestiduras»: se une cada prenda del sumo sacerdote con dónde iba (d de TB_VESTIDURAS.partes).
+   - «Vestir al sumo sacerdote»: las prendas, en el orden en que Moisés vistió a Aarón (Le 8:7-9; los
+     pasos de TB_VESTIDURAS, sin el primero, que no es de Levítico 8).
+   Todo es lo que dice la Biblia: no depende de «Mostrar lo que no está en la Biblia». */
+const TB_K = {facil:3, medio:4, dificil:5};
+const TB_TIPOS = ['plano', 'campamento', 'prendas', 'vestir'];
+// Dónde va cada mueble en el plano (en % del ancho y del alto): el oeste a la izquierda y el norte arriba
+const TB_SITIOS = {arca:[12, 50], 'altar-incienso':[30, 50], mesa:[45, 27], candelabro:[45, 73], fuente:[70, 50], altar:[87, 50]};
+const TB_PIEZA = new Map(typeof TB_PIEZAS === 'undefined' ? [] : TB_PIEZAS.map(p => [p.id, p]));
+const tbSinArt = t => mayus(t.replace(/^(El|La|Los|Las) /, ''));
+// La primera frase (con su texto) de lo que dice el recorrido de una pieza: dónde estaba
+const tbDonde = id => TB_RECORRIDO.find(x => x.id === id).b[0].match(/^.*?\)\./)[0];
+// Enlace a la TNM en el primer texto de una frase («(Éx 40:22)» → Éxodo 40:22)
+function tbTexto(t, ...mas){
+  const p = tbEnlaces(t, ...mas);
+  p.prepend(t, ' ');
+  return p;
+}
+// Solo los enlaces: al primer texto de t y los demás (mas)
+function tbEnlaces(t, ...mas){
+  const p = el('p', 'camino'), m = t.match(/\((\S+) (\d+):(\d+)/);
+  const kids = [...(m && TB_LIBROS[m[1]] ? [enlace('Leerlo en la Biblia', TNMB(TB_LIBROS[m[1]][0], +m[2], +m[3]))] : []), ...mas];
+  kids.forEach((k, i) => p.append(...(i ? [' · '] : []), k));
+  return p;
+}
+const tbVer = (txt, hash) => enlace(txt, 'tabernaculo.html#' + hash);
+// Una ficha que se arrastra: su nombre largo (en la bandeja) y el corto (en el plano)
+function tbFicha(it){
+  const b = el('button', 'tb-ficha');
+  b.type = 'button';
+  b.append(el('span', 'largo', it.n), el('span', 'corto', it.c || it.n));
+  b.title = it.n;
+  return b;
+}
+
+/* Poner fichas en zonas. m: pregunta, ayuda, tablero (el elemento), zonas (Map: id → elemento en el que
+   se ponen las fichas), uno (una sola ficha por zona), items ({n, c, z}; fijo: ya está en su sitio y no
+   cuenta) y explicar(item). Se arrastra la ficha o se toca la ficha y después la zona; tocando la
+   bandeja se quita la ficha elegida. */
+function preguntaColocar(m){
+  $('pregunta').textContent = m.pregunta;
+  $('ayuda').textContent = m.ayuda;
+  const bandeja = el('div', 'tb-bandeja'), wrap = el('div', 'colocar');
+  wrap.append(m.tablero, bandeja);
+  $('tablero').replaceChildren(wrap);
+  const items = m.items.filter(it => !it.fijo), puesto = new Map(), fichas = new Map();
+  let sel = null, bloqueado = false;
+  for (const it of m.items.filter(it => it.fijo)){
+    const b = tbFicha(it);
+    b.classList.add('fijo'); b.disabled = true;
+    m.zonas.get(it.z).append(b);
+  }
+  const pintar = () => {
+    for (const [it, b] of fichas){
+      const destino = puesto.has(it) ? m.zonas.get(puesto.get(it)) : bandeja;
+      if (b.parentNode !== destino) destino.append(b);
+      b.classList.toggle('sel', it === sel);
+    }
+    bandeja.classList.toggle('vacia', puesto.size === items.length);
+    $('accion').disabled = puesto.size !== items.length;
+  };
+  const poner = (it, z) => {
+    if (m.uno) for (const [o, oz] of puesto) if (oz === z && o !== it) puesto.delete(o);
+    puesto.set(it, z);
+    sel = null;
+    vibrar(15);
+    pintar();
+  };
+  const quitar = it => { puesto.delete(it); sel = null; pintar(); };
+  barajar(items).forEach((it, i) => {
+    const b = tbFicha(it);
+    // La animación de entrada, solo la primera vez (si no, se repetiría al mover la ficha)
+    b.classList.add('entra');
+    b.style.animationDelay = i * 60 + 'ms';
+    b.addEventListener('animationend', () => b.classList.remove('entra'), {once:true});
+    fichas.set(it, b);
+    b.addEventListener('pointerdown', ev => {
+      if (bloqueado || ev.button > 0) return;
+      ev.preventDefault();
+      const x0 = ev.clientX, y0 = ev.clientY;
+      let fantasma = null;
+      const mueve = mv => {
+        if (!fantasma && Math.hypot(mv.clientX - x0, mv.clientY - y0) > 8){
+          fantasma = b.cloneNode(true);
+          fantasma.classList.add('fantasma');
+          fantasma.classList.remove('sel');
+          document.body.append(fantasma);
+          b.classList.add('levantada');
+        }
+        if (fantasma){ fantasma.style.left = mv.clientX + 'px'; fantasma.style.top = mv.clientY + 'px'; }
+      };
+      const suelta = up => {
+        removeEventListener('pointermove', mueve);
+        removeEventListener('pointerup', suelta);
+        removeEventListener('pointercancel', suelta);
+        if (fantasma){
+          fantasma.remove();
+          b.classList.remove('levantada');
+          const debajo = document.elementFromPoint(up.clientX, up.clientY);
+          const zona = debajo && debajo.closest('[data-z]');
+          if (zona && up.type === 'pointerup') poner(it, zona.dataset.z);
+          else if (debajo && debajo.closest('.tb-bandeja')) quitar(it);
+          else pintar();
+        } else { sel = sel === it ? null : it; pintar(); }
+      };
+      addEventListener('pointermove', mueve);
+      addEventListener('pointerup', suelta);
+      addEventListener('pointercancel', suelta);
+    });
+  });
+  // Tocar una zona (no una ficha) pone en ella la ficha elegida; tocar la bandeja la quita
+  m.zonas.forEach((caja, z) => caja.closest('[data-z]').addEventListener('click', ev => {
+    if (bloqueado || !sel || ev.target.closest('.tb-ficha')) return;
+    poner(sel, z);
+  }));
+  bandeja.addEventListener('click', ev => { if (!bloqueado && sel && !ev.target.closest('.tb-ficha') && puesto.has(sel)) quitar(sel); });
+  pintar();
+
+  return () => {
+    bloqueado = true;
+    sel = null;
+    pintar();
+    let aciertos = 0;
+    for (const it of items){
+      const b = fichas.get(it), ok = puesto.get(it) === it.z;
+      if (ok) aciertos++;
+      b.disabled = true;
+      b.classList.add(ok ? 'bien' : 'mal');
+      b.style.cursor = 'default';
+      if (!ok) m.zonas.get(it.z).append(el('span', 'tb-sol', '✓ ' + (m.uno ? it.c || it.n : it.n)));
+    }
+    const perfecta = aciertos === items.length;
+    const r = $('resultado');
+    r.replaceChildren(el('span', 'titulo ' + (perfecta ? 'bien' : 'mal'), perfecta ? '¡Perfecto! Todo en su sitio.' : `${aciertos} de ${items.length} en su sitio. En verde y con línea de puntos, el sitio correcto.`));
+    const ul = el('ul');
+    for (const it of items){
+      const ok = puesto.get(it) === it.z, li = el('li');
+      li.append(el('span', 'm ' + (ok ? 'bien' : 'mal'), ok ? '✓' : '✗'), m.explicar(it));
+      ul.append(li);
+    }
+    r.append(ul);
+    if (m.fin) m.fin(r);
+    return {puntos:aciertos + (perfecta ? BONO : 0), perfecta};
+  };
+}
+
+// El plano del tabernáculo visto desde arriba (viewBox de 200 × 100; los sitios van en %)
+function tbPlano(){
+  const caja = el('div', 'tb-plano'), zonas = new Map();
+  caja.innerHTML = `<svg viewBox="0 0 200 100" aria-hidden="true">
+    <path class="muro" d="M196 30V5H4v90h192V70"/>
+    <line class="cortina" x1="196" y1="30" x2="196" y2="70"/>
+    <rect class="tienda" x="8" y="14" width="108" height="72"/>
+    <line class="cortina" x1="44" y1="14" x2="44" y2="86"/>
+    <line class="cortina" x1="116" y1="14" x2="116" y2="86"/>
+    <text x="26" y="12" text-anchor="middle">Santísimo</text>
+    <text x="80" y="12" text-anchor="middle">Santo</text>
+    <text x="156" y="91" text-anchor="middle">Patio</text>
+    <text x="188" y="50" text-anchor="middle" transform="rotate(90 188 50)">Entrada</text>
+    <text x="184" y="12" text-anchor="end">N ↑</text>
+  </svg>`;
+  caja.setAttribute('role', 'group');
+  caja.setAttribute('aria-label', 'Plano del tabernáculo visto desde arriba: el oeste a la izquierda, la entrada al este, a la derecha');
+  for (const [id, [x, y]] of Object.entries(TB_SITIOS)){
+    const s = el('div', 'tb-sitio');
+    s.dataset.z = id;
+    s.style.left = x + '%'; s.style.top = y + '%';
+    caja.append(s);
+    zonas.set(id, s);
+  }
+  return {caja, zonas};
+}
+function tbRondaPlano(){
+  const k = TB_K[nivel], ids = barajar(Object.keys(TB_SITIOS));
+  const items = ids.map((id, i) => { const p = TB_PIEZA.get(id); return {id, n:tbSinArt(p.n), c:p.c, z:id, fijo:i >= k && nivel !== 'dificil'}; })
+    .filter((it, i) => i < k || it.fijo);
+  const {caja, zonas} = tbPlano();
+  return preguntaColocar({
+    pregunta: '¿Dónde estaba cada mueble?',
+    ayuda: 'Pon cada mueble en su sitio en el plano del tabernáculo, visto desde arriba: arrastra la ficha hasta un recuadro (o tócala y después toca el recuadro). La entrada está al este, a la derecha. El plano no está a escala.' +
+      (nivel === 'dificil' ? ' Un recuadro se queda vacío.' : ''),
+    tablero: caja, zonas, uno: true, items,
+    explicar(it){
+      const d = el('div'), p = el('p');
+      p.append(el('b', '', it.n));
+      d.append(p, tbTexto(tbDonde(it.id), tbVer('Verlo en «El tabernáculo»', 'p=' + it.id)));
+      return d;
+    },
+  });
+}
+
+// El campamento: los cuatro lados alrededor del tabernáculo
+function tbRondaCampamento(){
+  const k = TB_K[nivel], C = TB_CAMPAMENTO;
+  const tribus = C.lados.flatMap(l => l.tribus.map((t, i) => ({n:t.t, z:l.id, t, l, prin:i === 0})));
+  const levitas = C.levitas.map(v => ({n:v.c, z:v.lado, v}));
+  let items;
+  if (nivel === 'facil') items = barajar(tribus.filter(x => x.prin)).slice(0, k);
+  else if (nivel === 'medio') items = barajar(tribus).slice(0, k);
+  else items = [...barajar(levitas).slice(0, 1), ...barajar(tribus).slice(0, k - 1)];
+  const tablero = el('div', 'tb-camp'), zonas = new Map();
+  tablero.setAttribute('role', 'group');
+  tablero.setAttribute('aria-label', 'El campamento: el norte arriba y el este a la derecha');
+  for (const l of C.lados){
+    const z = el('div', 'tb-zona ' + l.id), dentro = el('div', 'dentro');
+    z.dataset.z = l.id;
+    z.append(el('b', '', l.n), dentro);
+    tablero.append(z);
+    zonas.set(l.id, dentro);
+  }
+  const centro = el('div', 'tb-centro');
+  centro.append(el('i'), 'Tabernáculo', el('small', '', 'entrada al este'));
+  tablero.append(centro);
+  const lado = id => C.lados.find(l => l.id === id).n.toLowerCase();
+  const verso = r => r.match(/:(\d+)/)[1];
+  return preguntaColocar({
+    pregunta: '¿Dónde acampaba cada uno?',
+    ayuda: 'Pon cada ' + (nivel === 'dificil' ? 'tribu o grupo de levitas' : 'tribu') + ' en el lado del campamento en el que acampaba, alrededor del tabernáculo: arrastra la ficha (o tócala y después toca el lado).' +
+      (nivel === 'facil' ? ' Son tribus que encabezaban una división de tres tribus.' : nivel === 'dificil' ? ' Los levitas acampaban entre las tribus y el tabernáculo.' : ''),
+    tablero, zonas, items,
+    explicar(it){
+      const d = el('div'), p = el('p');
+      if (it.v){
+        const v = it.v;
+        p.append(el('b', '', v.t), ` acampaban ${lado(v.lado)} del tabernáculo y ${v.b}`);
+        d.append(p, tbEnlaces(v.b, tbVer('Ver el campamento', 'campamento')));
+      } else {
+        const {t, l, prin} = it, r = prin ? `Nú 2:${verso(t.r)}` : `Nú 2:${verso(l.tribus[0].r)}, ${verso(t.r)}`;
+        p.append(el('b', '', t.t), prin ? ` acampaba ${lado(l.id)} y encabezaba la división de tres tribus que llevaba su nombre (${r}).`
+          : ` acampaba ${lado(l.id)}, en la división de tres tribus de ${l.div} (${r}).`);
+        d.append(p, tbEnlaces(`(${r})`, tbVer('Ver el campamento', 'campamento')));
+      }
+      return d;
+    },
+  });
+}
+
+// Dónde iba cada prenda del sumo sacerdote (unir)
+function tbRondaPrendas(){
+  const partes = barajar(TB_VESTIDURAS.partes.filter(p => p.d)).slice(0, TB_K[nivel]);
+  const sinRef = d => d.replace(/ \(.*$/, '');
+  return preguntaUnir({
+    qs: partes.map(p => ({p, t:sinRef(p.d)})),
+    clase: 'textos',
+    pregunta: '¿Dónde iba cada prenda del sumo sacerdote?',
+    ayuda: 'Une cada parte de las vestiduras del sumo sacerdote con el sitio en el que iba: arrastra desde el punto de una hasta un sitio (o toca una y después el otro).',
+    izq: q => el('span', 'q', q.p.n),
+    der: t => t,
+    explicar(q){
+      const d = el('div'), p = el('p');
+      p.append(el('b', '', q.p.n), ': ' + q.p.d.charAt(0).toLowerCase() + q.p.d.slice(1));
+      d.append(p, tbEnlaces(q.p.d, tbVer('Ver las vestiduras', 'vestiduras')));
+      return d;
+    },
+  });
+}
+
+// El orden en que Moisés vistió a Aarón (Le 8:7-9)
+function tbRondaVestir(){
+  const V = TB_VESTIDURAS, parte = id => V.partes.find(p => p.id === id);
+  const pasos = V.pasos.slice(1).map((x, i) => ({n:tbSinArt(parte(x.p[0]).n), y:i + 1, x, col:'var(--accent)', etq:'Prenda', etqFin:x.t.match(/\(([^)]*)\)/)[1]}));
+  return preguntaOrden({
+    ronda(){
+      for (;;){
+        const els = barajar(pasos).slice(0, TB_K[nivel]);
+        if (els.some((e, i) => i && e.y < els[i - 1].y)) return els;
+      }
+    },
+    pregunta: '¿En qué orden se vestía el sumo sacerdote?',
+    ayuda: 'Cuando Moisés vistió a Aarón, le puso las prendas en un orden. Ordena las tarjetas, de la primera prenda (arriba) a la última (abajo).',
+    dato: e => `${e.y}.º`,
+    hueco: () => 'después',
+    fin(r, correcto){
+      const ul = el('ul');
+      correcto.forEach((e, i) => { const li = el('li'); li.append(el('span', 'm', `${i + 1}.`), el('span', '', e.x.t)); ul.append(li); });
+      r.append(ul, tbTexto('Moisés vistió a Aarón como Jehová le había mandado (Le 8:7-9).', tbVer('Ver las vestiduras', 'vestiduras')));
+    },
+  });
+}
+function preguntaTabernaculo(){
+  const tipo = TB_TIPOS[(ronda - 1) % TB_TIPOS.length];
+  return tipo === 'plano' ? tbRondaPlano() : tipo === 'campamento' ? tbRondaCampamento() : tipo === 'prendas' ? tbRondaPrendas() : tbRondaVestir();
+}
+
 /* ===================== PARTIDA ===================== */
 let juego = null, ronda = 0, puntos = 0, racha = 0, perfectas = 0, comprobar = null, respondida = false;
 const GENERADORES = {orden:() => preguntaOrden(MODO_LINEA), parentesco:preguntaParentesco, quien:preguntaQuien, pueblos:preguntaPueblos,
-  sopa:preguntaSopa, rueda:preguntaRueda, emojis:preguntaEmojis, apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos, dnOrden:preguntaDnOrden, daniel:preguntaDaniel, vocab:preguntaVocab, dictado:preguntaDictado};
+  sopa:preguntaSopa, rueda:preguntaRueda, emojis:preguntaEmojis, apOrden:preguntaApOrden, apSimbolos:preguntaSimbolos, dnOrden:preguntaDnOrden, daniel:preguntaDaniel, vocab:preguntaVocab, dictado:preguntaDictado, tabernaculo:preguntaTabernaculo};
 // Puntos máximos de una partida: cada tarjeta o unión vale 1, y cada ronda perfecta suma el bono
 const POR_RONDA = {orden:() => ORDEN[nivel].k, parentesco:() => PARENT[nivel].pares, quien:() => QUIEN_PISTAS, pueblos:() => PUEBLO_PARES[nivel],
-  sopa:() => SOPA[nivel].n, rueda:() => RUEDA[nivel].n, emojis:() => EMO_PUNTOS, apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel], dnOrden:() => DN_ORDEN_K[nivel], daniel:() => DN_PARES[nivel], vocab:() => VOC_PARES[nivel], dictado:() => DIC[nivel].k};
+  sopa:() => SOPA[nivel].n, rueda:() => RUEDA[nivel].n, emojis:() => EMO_PUNTOS, apOrden:() => AP_ORDEN[nivel].k, apSimbolos:() => SIM_PARES[nivel], dnOrden:() => DN_ORDEN_K[nivel], daniel:() => DN_PARES[nivel], vocab:() => VOC_PARES[nivel], dictado:() => DIC[nivel].k, tabernaculo:() => TB_K[nivel]};
 const maximo = j => JUEGOS[j].rondas * (POR_RONDA[j]() + BONO);
 
 function empezar(j){
@@ -2837,6 +3190,8 @@ noBib.addEventListener('change', () => {
   location.reload();
 });
 pintarMenu();
+// Desde tabernaculo.html: juegos.html#tabernaculo
+if (location.hash === '#tabernaculo'){ history.replaceState(null, '', location.pathname + location.search); empezar('tabernaculo'); }
 // Desde la pestaña «Escuchar» de apocalipsis.html: juegos.html#vocab=3 o juegos.html#dictado=3
 (function desdeEscuchar(){
   const m = location.hash.match(/^#(vocab|dictado)=(\d+)$/);

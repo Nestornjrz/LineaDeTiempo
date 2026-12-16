@@ -126,7 +126,7 @@ se marca como tal y no se mezcla con lo bíblico:
     «¿Qué parentesco tienen?» (`parentesco`, `sangre`, `termino`…). Lo usan el árbol y los
     juegos; se carga después de `datos.js`.
   - `juegos.html`: los juegos («¿Quién vino primero?», «¿Qué parentesco tienen?», «¿Quién soy?»,
-    «¿De qué pueblo era?», «Sopa de letras», «La rueda de los nombres», «¿Quién es por los dibujos?», con Apocalipsis, «Ordena el Apocalipsis», «Los símbolos de Apocalipsis», «Vocabulario de Apocalipsis» y «Dictado de Apocalipsis» y, con Daniel, «Ordena las profecías de Daniel» y «Los símbolos de Daniel»),
+    «¿De qué pueblo era?», «Sopa de letras», «La rueda de los nombres», «¿Quién es por los dibujos?», «¿Dónde va cada cosa?», con Apocalipsis, «Ordena el Apocalipsis», «Los símbolos de Apocalipsis», «Vocabulario de Apocalipsis» y «Dictado de Apocalipsis» y, con Daniel, «Ordena las profecías de Daniel» y «Los símbolos de Daniel»),
     con niveles fácil, medio y difícil. Las
     preguntas se generan con los datos (fechas de PEOPLE y EVENTS, el parentesco de FAMILIA, los
     miembros `mi` de los pueblos y las potencias mundiales, y las
@@ -148,7 +148,12 @@ se marca como tal y no se mezcla con lo bíblico:
     solo los de la línea de tiempo). Los nombres que caben en la rueda pero no están en el crucigrama
     cuentan como «extra». La pista dice quién es una persona que falta (`ruedaPista`) y destapa una letra;
     si varias personas tienen el nombre, se toma la más conocida (de la línea de tiempo, de
-    `FAMOSOS_LINEA` y sin aclaración entre paréntesis).
+    `FAMOSOS_LINEA` y sin aclaración entre paréntesis). «¿Dónde va cada cosa?» (`juegos.html#tabernaculo`)
+    sale de `tabernaculo.js` y tiene cuatro clases de ronda: los muebles en un plano del tabernáculo visto
+    desde arriba (`TB_SITIOS`; no está a escala, y la explicación es la primera frase de cada paso de
+    `TB_RECORRIDO`), las tribus en su lado del campamento (en difícil, también los levitas), dónde iba
+    cada prenda del sumo sacerdote (`d` de `TB_VESTIDURAS`) y el orden en que Moisés vistió a Aarón
+    (Le 8:7-9). Las fichas se arrastran a su sitio o se tocan y luego se toca el sitio (`preguntaColocar`).
   - `emojis.js`: los datos de «¿Quién es por los dibujos?» (juegos.html), los únicos de los juegos
     que se escriben a mano. Cada personaje (`EMOJIS`, con el `id` de PEOPLE o FAMILIA, en orden
     cronológico) y cada parábola (`EMOJI_PARABOLAS`, en las rondas 4 y 8) cuenta su historia con
@@ -416,10 +421,22 @@ se marca como tal y no se mezcla con lo bíblico:
     táctiles): no se atraviesan las cortinas del patio, las paredes de la tienda, las columnas ni los muebles
     (sí las cortinas de las entradas y la de separación), y al entrar en el patio, el Santo o el Santísimo un
     aviso dice quién podía entrar (`q` de `TB_ZONAS`). Dónde se pone la persona para ver cada pieza está en
-    `PIE`, en `tabernaculo.html`. La página no copia versículos: es pública. Después de cambiar
+    `PIE`, en `tabernaculo.html`. El campamento (`TB_CAMPAMENTO`, `tabernaculo.html#campamento` y el botón
+    «Campamento» de la escena): las 12 tribus por lados, en el orden de Números 2 (la que encabeza la
+    división, la que acampaba «a su lado» y la que acampaba «al otro lado»), con sus jefes y cuántos se
+    registraron, los levitas alrededor del tabernáculo (Números 3) y el orden de marcha (Números 10); de
+    qué lado de la tribu principal iba cada una, o cómo eran los estandartes, no lo dice la Biblia (`apx`).
+    Las vestiduras del sumo sacerdote (`TB_VESTIDURAS`, `#vestiduras`): un dibujo en SVG (`svgSacerdote`,
+    con un `g('id', …)` por prenda) que se viste paso a paso, en el orden de Le 8:6-9, con lo que dice la
+    Biblia de cada prenda, dónde iba (`d`) y las 12 piedras del pectoral. Lo que representaba
+    (`TB_SIGNIFICADO`, `#significado`, y en la ficha de algunas piezas): lo que dice Hebreos (`b`, `bx`) se
+    ve siempre, y la explicación de *La Atalaya* de octubre de 2023 (`i`), solo con «Mostrar lo que no
+    está en la Biblia»; la explicación anterior va en `cambio`, con el tema de `nueva-luz.js` (`nl`). La
+    página no copia versículos: es pública. Después de cambiar
     `tabernaculo.js` (o las medidas que usa el dibujo), ejecuta `node herramientas/validar-tabernaculo.cjs`:
     comprueba las referencias, las fuentes, que las cuentas cuadren (las 60 columnas, los 30 codos, las 100
-    bases…) y que el recorrido vaya en orden, del este al oeste.
+    bases…, y en el campamento, las sumas de cada lado y el total), que el recorrido vaya en orden, del este
+    al oeste, y que cada prenda esté en un solo paso y tenga su dibujo.
   - `datos.js`: los datos que comparten las secciones (`CATS`, `GRUPOS`,
     `PEOPLE`, `JUICIO`, `EVENTS` y `JW`). Cada entrada de `PEOPLE` tiene un `id`
     estable (minúsculas, sin acentos ni artículos, p. ej. `abrahan`,
