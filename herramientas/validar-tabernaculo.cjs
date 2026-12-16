@@ -10,13 +10,17 @@
 //   la tienda y el altar…) y dentro de su zona;
 // - las capas de las cubiertas (TB_CAPAS), el recorrido (TB_RECORRIDO: sus piezas, en el orden en que
 //   se entraba) y lo que dice cada zona de quién entraba (TB_ZONAS.q): textos con sus referencias;
+// - el campamento (TB_CAMPAMENTO): un lado por punto cardinal, tres tribus en cada uno, que las sumas
+//   cuadren (cada división, los 603.550), el orden de salida, los levitas y que los enlaces al árbol
+//   genealógico (id) sean personas de datos.js;
 // - que las medidas que usa el dibujo (M('pieza', 'clave') en tabernaculo.html) existan.
 // Termina con código 1 si encuentra errores.
 const fs = require('fs');
 const path = require('path');
 
 const leer = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const D = new Function(leer('tabernaculo.js') + '\nreturn {TB_CODO, TB_LIBROS, TB_FUENTES, TB_ZONAS, TB_CAPAS, TB_RECORRIDO, TB_INICIO, TB_PIEZAS, TB_PLANO};')();
+const D = new Function(leer('tabernaculo.js') + '\nreturn {TB_CODO, TB_LIBROS, TB_FUENTES, TB_ZONAS, TB_CAPAS, TB_RECORRIDO, TB_CAMPAMENTO, TB_INICIO, TB_PIEZAS, TB_PLANO};')();
+const IDS_DATOS = new Set([...leer('datos.js').matchAll(/\{id:'([\w-]+)'/g)].map(m => m[1]));
 const {LIBROS} = new Function(leer('apocalipsis.js') + '\nreturn {LIBROS};')();
 const HTML = leer('tabernaculo.html');
 const errores = [];
@@ -189,6 +193,58 @@ for (const z of D.TB_ZONAS){
   }
 }
 
+/* ---------- El campamento ---------- */
+{
+  const C = D.TB_CAMPAMENTO, q = 'TB_CAMPAMENTO';
+  (C.b || []).forEach((t, j) => { frase(t, `${q}.b[${j}]`); referencias(t, `${q}.b[${j}]`, true); });
+  const lados = C.lados.map(l => l.id).join(' ');
+  if (lados !== 'este sur oeste norte') error(`${q}.lados: deben ser este, sur, oeste y norte, en ese orden (Nú 2), no «${lados}»`);
+  const sal = C.lados.map(l => l.sal).sort().join('');
+  if (sal !== '1234') error(`${q}.lados: el orden de salida (sal) debe ser 1, 2, 3 y 4`);
+  let total = 0;
+  for (const l of C.lados){
+    const ql = `${q}.${l.id}`;
+    if (!l.n || !l.div) error(`${ql}: falta el nombre (n) o la división (div)`);
+    referencias(l.rt, `${ql}.rt`, true);
+    if (l.tribus.length !== 3) error(`${ql}: debe tener 3 tribus`);
+    if (l.tribus[0] && l.tribus[0].t !== l.div) error(`${ql}: la primera tribu debe ser la que da nombre a la división (${l.div})`);
+    const suma = l.tribus.reduce((n, t) => n + t.n, 0);
+    if (suma !== l.tot) error(`${ql}: las tribus suman ${suma}, no ${l.tot}`);
+    total += l.tot;
+    for (const t of l.tribus){
+      const qt = `${ql}.${t.t}`;
+      if (!t.t || !t.jefe || !(t.n > 0)) error(`${qt}: falta el nombre, el jefe o el número`);
+      referencias(t.r, `${qt}.r`, true);
+      if (t.nota){ frase(t.nota, `${qt}.nota`); referencias(t.nota, `${qt}.nota`, true); }
+      if (!IDS_DATOS.has(t.id)) error(`${qt}: «${t.id}» no es una persona de datos.js`);
+    }
+  }
+  if (total !== C.total) error(`${q}: las divisiones suman ${total}, no ${C.total}`);
+  referencias(C.rtotal, `${q}.rtotal`, true);
+  const ladosLev = C.levitas.map(v => v.lado).sort().join(' ');
+  if (ladosLev !== 'este norte oeste sur') error(`${q}.levitas: debe haber uno en cada lado (Nú 3:23, 29, 35, 38)`);
+  for (const v of C.levitas){
+    const qv = `${q}.levitas.${v.id}`;
+    if (!v.t || !v.c) error(`${qv}: falta el nombre (t) o el nombre corto (c)`);
+    frase(v.b, `${qv}.b`); referencias(v.b, `${qv}.b`, true);
+    if (v.n !== undefined){ if (!v.jefe) error(`${qv}: falta el jefe`); referencias(v.rn, `${qv}.rn`, true); }
+    if (v.pid && !IDS_DATOS.has(v.pid)) error(`${qv}: «${v.pid}» no es una persona de datos.js`);
+    if (v.pid && !v.q) error(`${qv}: falta q (el nombre de la persona del enlace)`);
+  }
+  referencias(C.rLevitas, `${q}.rLevitas`, true);
+  frase(C.notaLevitas, `${q}.notaLevitas`); referencias(C.notaLevitas, `${q}.notaLevitas`, true);
+  const sumaLev = C.levitas.reduce((n, v) => n + (v.n || 0), 0);
+  if (!C.notaLevitas.includes(String(sumaLev).replace(/\B(?=(\d{3})+(?!\d))/g, '.')))
+    error(`${q}.notaLevitas: debe decir la suma de las familias (${sumaLev})`);
+  for (const [t, r] of C.marcha){ frase(t, `${q}.marcha «${t}»`); referencias(r, `${q}.marcha «${t}»`, true); }
+  (C.ded || []).forEach((d, j) => {
+    frase(d.t, `${q}.ded[${j}]`); referencias(d.t, `${q}.ded[${j}]`); fuenteValida(d.f, `${q}.ded[${j}]`);
+    if (!d.bt || !/^La Biblia /.test(d.bt)) error(`${q}.ded[${j}]: falta bt (lo que no dice la Biblia)`); else frase(d.bt, `${q}.ded[${j}].bt`);
+  });
+  (C.apx || []).forEach((t, j) => frase(t, `${q}.apx[${j}]`));
+  referencias(C.r, `${q}.r`, true);
+}
+
 /* ---------- Dónde va cada cosa ---------- */
 {
   const P = D.TB_PLANO, xE = P.tienda, xO = xE - V('tienda', 'largo'), xC = xE - V('santo', 'largo'), A = V('tienda', 'ancho');
@@ -223,4 +279,4 @@ if (errores.length){
   for (const e of errores) console.log(' - ' + e);
   process.exit(1);
 }
-console.log(`tabernaculo.js: bien (${D.TB_PIEZAS.length} piezas, ${D.TB_PIEZAS.reduce((n, p) => n + p.m.length, 0)} medidas, ${D.TB_CAPAS.length} capas, ${D.TB_RECORRIDO.length} pasos del recorrido).`);
+console.log(`tabernaculo.js: bien (${D.TB_PIEZAS.length} piezas, ${D.TB_PIEZAS.reduce((n, p) => n + p.m.length, 0)} medidas, ${D.TB_CAPAS.length} capas, ${D.TB_RECORRIDO.length} pasos del recorrido, ${D.TB_CAMPAMENTO.lados.length * 3} tribus en el campamento).`);

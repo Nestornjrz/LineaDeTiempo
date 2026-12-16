@@ -45,6 +45,7 @@ const TB_FUENTES = {
   'it-candelabro': ['Perspicacia, «Candelabro»', TB_WOL + '1200002677'],
   'it-altar':      ['Perspicacia, «Altar»', TB_WOL + '1200000210'],
   'b14':           ['Traducción del Nuevo Mundo, apéndice B14', TB_WOL + '1001070235'],
+  'it-campamento': ['Perspicacia, «Campamento»', TB_WOL + '1200000872'],
 };
 
 const TB_ZONAS = [
@@ -99,6 +100,69 @@ const TB_RECORRIDO = [
       'El Día de Expiación, el día 10 del séptimo mes, el sumo sacerdote entraba con un braserillo de brasas y con incienso, para que la nube del incienso envolviera la cubierta. Después entraba con la sangre de un toro y la de un cabrito, y la salpicaba delante de la cubierta, en el lado este (Le 16:12-15; 23:27).',
       'Desde encima de la cubierta, entre los dos querubines, Jehová le hablaba a Moisés (Éx 25:22; Nú 7:89).']},
 ];
+
+// El campamento de las tribus alrededor del tabernáculo (Números 1 a 3 y 10)
+const TB_CAMPAMENTO = {
+  b:['Cada israelita acampaba con su división de tres tribus, al lado del estandarte de su casa paterna, alrededor de la tienda de reunión y mirando hacia ella (Nú 2:2).',
+     'En cada lado acampaba una división de tres tribus, que llevaba el nombre de la tribu que la encabezaba: las otras dos acampaban a un lado y al otro de ella (Nú 2:3-31).',
+     'Entre las tribus y el tabernáculo acampaban los levitas, para que no hubiera indignación contra el pueblo de Israel: ellos cuidaban del tabernáculo y lo transportaban (Nú 1:50, 53).',
+     'Se registraron por tribus los varones de 20 años o más que podían servir en el ejército: en total, 603.550. Los levitas no se registraron con ellos (Nú 1:3; 2:32, 33).'],
+  // Las tribus, en el orden en que las nombra la Biblia: la que encabeza la división, la que acampaba a su
+  // lado y la que acampaba al otro lado. sal: en qué lugar salía la división al ponerse en marcha.
+  // id: la persona en datos.js (para el enlace al árbol genealógico).
+  lados:[
+    {id:'este', n:'Al este', div:'Judá', sal:1, tot:186400, rt:'Nú 2:9', tribus:[
+      {t:'Judá', id:'juda', jefe:'Nahsón hijo de Aminadab', n:74600, r:'Nú 2:3, 4'},
+      {t:'Isacar', id:'isacar', jefe:'Netanel hijo de Zuar', n:54400, r:'Nú 2:5, 6'},
+      {t:'Zabulón', id:'zabulon', jefe:'Eliab hijo de Helón', n:57400, r:'Nú 2:7, 8'}]},
+    {id:'sur', n:'Al sur', div:'Rubén', sal:2, tot:151450, rt:'Nú 2:16', tribus:[
+      {t:'Rubén', id:'ruben', jefe:'Elizur hijo de Sedeur', n:46500, r:'Nú 2:10, 11'},
+      {t:'Simeón', id:'simeon', jefe:'Selumiel hijo de Zurisadái', n:59300, r:'Nú 2:12, 13'},
+      {t:'Gad', id:'gad-jacob', jefe:'Eliasaf hijo de Reuel', n:45650, r:'Nú 2:14, 15',
+       nota:'En Nú 2:14 se le llama Eliasaf hijo de Reuel, y en Nú 1:14 y en Nú 10:20, Eliasaf hijo de Deuel.'}]},
+    {id:'oeste', n:'Al oeste', div:'Efraín', sal:3, tot:108100, rt:'Nú 2:24', tribus:[
+      {t:'Efraín', id:'efrain', jefe:'Elisamá hijo de Amihud', n:40500, r:'Nú 2:18, 19'},
+      {t:'Manasés', id:'manases-jose', jefe:'Gamaliel hijo de Pedahzur', n:32200, r:'Nú 2:20, 21'},
+      {t:'Benjamín', id:'benjamin', jefe:'Abidán hijo de Guideoní', n:35400, r:'Nú 2:22, 23'}]},
+    {id:'norte', n:'Al norte', div:'Dan', sal:4, tot:157600, rt:'Nú 2:31', tribus:[
+      {t:'Dan', id:'dan', jefe:'Ahiézer hijo de Amisadái', n:62700, r:'Nú 2:25, 26'},
+      {t:'Aser', id:'aser', jefe:'Paguiel hijo de Ocrán', n:41500, r:'Nú 2:27, 28'},
+      {t:'Neftalí', id:'neftali', jefe:'Ahirá hijo de Enán', n:53400, r:'Nú 2:29, 30'}]},
+  ],
+  total:603550, rtotal:'Nú 1:46; 2:32',
+  // Los levitas, alrededor del tabernáculo: n son los varones de un mes de edad o más
+  levitas:[
+    {id:'sacerdotes', lado:'este', t:'Moisés y Aarón y sus hijos', c:'Moisés y Aarón', b:'cuidaban del santuario a favor de los israelitas (Nú 3:38).'},
+    {id:'guersonitas', lado:'oeste', t:'Los guersonitas', c:'Guersonitas', pid:'guerson', q:'Guersón', jefe:'Eliasaf hijo de Lael', n:7500, rn:'Nú 3:22',
+     b:'cuidaban del tabernáculo y la tienda, su cubierta, la cortina de la entrada, las cortinas del patio y la cortina de su entrada, y sus cuerdas (Nú 3:23-26).'},
+    {id:'cohatitas', lado:'sur', t:'Los cohatitas', c:'Cohatitas', pid:'cohat', q:'Cohat', jefe:'Elizafán hijo de Uziel', n:8600, rn:'Nú 3:28',
+     b:'cuidaban del Arca, la mesa, el candelabro, los altares, los utensilios del lugar santo y la cortina de separación (Nú 3:29-31).'},
+    {id:'meraritas', lado:'norte', t:'Los meraritas', c:'Meraritas', pid:'merari', q:'Merarí', jefe:'Zuriel hijo de Abihail', n:6200, rn:'Nú 3:34',
+     b:'cuidaban de los armazones del tabernáculo, sus barras, columnas y bases, y de las columnas del patio con sus bases, estacas y cuerdas (Nú 3:35-37).'},
+  ],
+  totalLevitas:22000, rLevitas:'Nú 3:39',
+  notaLevitas:'Las tres familias suman 22.300, pero la Biblia da un total de 22.000 (Nú 3:22, 28, 34, 39) y no explica la diferencia.',
+  // Al ponerse en marcha (Números 10)
+  marcha:[
+    ['El arca del pacto iba delante de ellos, buscando un sitio donde descansar.', 'Nú 10:33'],
+    ['Primero salía la división de Judá.', 'Nú 10:14-16'],
+    ['Se desmontaba el tabernáculo y salían los guersonitas y los meraritas, que lo transportaban.', 'Nú 10:17'],
+    ['Después, la división de Rubén.', 'Nú 10:18-20'],
+    ['Luego, los cohatitas, con los artículos del santuario; el tabernáculo tenía que estar montado para cuando llegaran.', 'Nú 10:21'],
+    ['Después, la división de Efraín.', 'Nú 10:22-24'],
+    ['Por último, la división de Dan, en la retaguardia de todos los campamentos.', 'Nú 10:25-27'],
+  ],
+  ded:[
+    {t:'El pueblo, al parecer, acampaba a una distancia considerable del tabernáculo.', f:'it-campamento#p5', bt:'La Biblia no dice a qué distancia del tabernáculo acampaban las tribus.'},
+    {t:'Con las mujeres, los niños, los ancianos, los levitas y la «vasta compañía mixta» de extranjeros, quizás eran más de 3.000.000 de personas. No se sabe qué superficie ocupaba el campamento.', f:'it-campamento#p6', bt:'La Biblia no dice cuántas personas había en total ni cuánto espacio ocupaba el campamento.'},
+    {t:'Por lo general se piensa que el campamento era rectangular o cuadrado.', f:'it-campamento#p7', bt:'La Biblia no da la forma del campamento.'},
+    {t:'La Biblia no dice cuántas señales o estandartes había ni cómo eran; es posible que hubiera unos para cada tribu y otros para las familias.', f:'it-campamento#p8', bt:'La Biblia no dice cómo eran los estandartes.'},
+  ],
+  apx:['La Biblia no da medidas ni distancias. Aquí cada tribu ocupa un espacio según el número de sus varones registrados, y todo está mucho más cerca del tabernáculo y más apretado de lo que estaría: cada tienda dibujada representa a muchas familias.',
+       'Tampoco dice de qué lado de la tribu principal acampaba cada una de las otras dos: aquí, la que acampaba «a su lado» va a la izquierda, mirando desde el tabernáculo.',
+       'Ni cómo eran los estandartes ni las tiendas: aquí, una tela clara en un palo y tiendas sencillas.'],
+  r:'Nú 1:47-54; 2:1-34; 3:14-39; 10:11-28',
+};
 
 const TB_INICIO = {
   n:'El tabernáculo',

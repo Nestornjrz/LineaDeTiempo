@@ -182,6 +182,8 @@ ul.mat li + li{margin-top:2px}
   color:var(--accent); background:var(--surface); border:1.5px solid var(--accent); border-radius:10px}
 .rec-btn:hover{background:color-mix(in srgb, var(--accent) 8%, var(--surface))}
 .rec-btn small{display:block; font-weight:400; font-size:12.5px; color:var(--muted)}
+.rec-btn[aria-pressed="true"]{color:var(--bg); background:var(--accent)}
+.rec-btn[aria-pressed="true"] small{color:inherit; opacity:.85}
 .pasos{display:flex; gap:8px; margin:14px 0 0}
 .pasos button{flex:1; font:inherit; font-size:14px; padding:8px 10px; cursor:pointer; color:var(--text); background:var(--surface);
   border:1px solid var(--line); border-radius:9px}
@@ -207,6 +209,28 @@ ul.capas-l button[aria-pressed="true"]{color:var(--bg); background:var(--accent)
 .leyenda{display:grid; gap:4px; margin:6px 0 0; padding:0; list-style:none; font-size:13.5px}
 .leyenda li{display:flex; gap:8px; align-items:baseline}
 .leyenda .m{flex:none; width:14px; height:10px; border-radius:2px}
+
+/* El campamento de las tribus */
+.camp-sec{scroll-margin-top:calc(var(--head, 56px) + min(44dvh, 460px) + 10px)}
+@media (min-width: 900px){ .camp-sec{scroll-margin-top:12px} }
+table.camp{width:100%; border-collapse:collapse; font-size:14px; margin-top:4px}
+.camp th, .camp td{padding:5px 6px; text-align:left; vertical-align:top; border-top:1px solid var(--line)}
+.camp thead th{font-size:12px; font-weight:600; color:var(--muted); border-top:0}
+.camp .n{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+.camp small{display:block; font-size:12px; color:var(--muted)}
+.camp tfoot th, .camp tfoot td{font-weight:700}
+.camp tbody th{font-weight:600}
+.camp tbody th a{color:inherit; text-underline-offset:2px}
+#ficha .sal{margin:2px 0 0; font-size:13px; color:var(--muted)}
+ul.lev{margin:0; padding-left:18px; font-size:14px}
+ul.lev li + li{margin-top:6px}
+ul.lev a{color:inherit; text-underline-offset:2px}
+ol.marcha{margin:0; padding-left:22px; font-size:14px}
+ol.marcha li + li{margin-top:3px}
+.etq.camp{background:rgba(255,247,228,.93)}
+.etq.camp.prin{font-weight:700}
+.etq.rumbo{cursor:default; font-weight:700; letter-spacing:.5px; text-transform:uppercase; font-size:11px; color:#fff; background:rgba(60,45,25,.55); border-color:transparent; box-shadow:none}
+.etq.camp.lev{color:#4a3b22; font-size:11.5px; background:rgba(255,255,255,.8)}
 
 footer{padding:16px 2px 0; font-size:12.5px; color:var(--muted)}
 footer a{color:inherit; text-underline-offset:2px}
@@ -248,6 +272,7 @@ footer a{color:inherit; text-underline-offset:2px}
         <span id="capas-n">Cubiertas: 4</span>
         <button type="button" id="b-capa-mas" title="Poner una capa de las cubiertas" aria-label="Poner una capa">+</button>
       </span>
+      <button type="button" id="b-camp" aria-pressed="false" title="El campamento de las tribus alrededor del tabernáculo (Números 2 y 3)">Campamento</button>
       <button type="button" id="b-caminar" aria-pressed="false" title="Caminar por el tabernáculo, a la altura de los ojos de una persona">Caminar</button>
       <button type="button" id="b-nombres" aria-pressed="true" title="Mostrar u ocultar los nombres sobre la escena">Nombres</button>
       <button type="button" id="b-persona" aria-pressed="true" title="Una persona de 1,70 m, para comparar el tamaño">Persona</button>
@@ -287,6 +312,8 @@ footer a{color:inherit; text-underline-offset:2px}
      W A S D (en el celular, con la palanca); no se atraviesan las paredes ni los muebles, sí las
      cortinas de las entradas y la de separación. Al entrar en el patio, en el Santo o en el Santísimo,
      un aviso dice quién podía entrar (TB_ZONAS).
+   - «Campamento» (TB_CAMPAMENTO) muestra las tiendas de las tribus y de los levitas alrededor del
+     tabernáculo, desde lejos, y su ficha (tabernaculo.html#campamento).
    - tabernaculo.html#p=arca abre la ficha de una pieza, y tabernaculo.html#r=3, un paso del recorrido. */
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.flat(9).filter(k => k != null && k !== false)); return e; };
@@ -304,12 +331,14 @@ let paso = null;    // el paso del recorrido que se ve (índice en TB_RECORRIDO)
 let ultimoPaso = null;   // al salir del recorrido para ver una ficha, para poder volver a él
 let capasN = TB_CAPAS.length;   // cuántas capas de las cubiertas se ven, de dentro hacia fuera
 let caminando = false;
+let camp = false;   // se ve el campamento de las tribus (y su ficha)
 
 /* ---------- Números y medidas ---------- */
 const num = v => v.toLocaleString('es', {maximumFractionDigits:2});
 const metros = c => { const m = c * TB_CODO; return m < 1 ? num(Math.round(m * 1000) / 10) + ' cm' : num(Math.round(m * 100) / 100) + ' m'; };
 const conUnidad = x => x.vt || (x.u === '' ? num(x.v) : `${num(x.v)} ${x.v === 1 ? 'codo' : 'codos'}`);
 const enMetros = x => x.u === '' ? null : el('small', {textContent:metros(x.v)});
+const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');   // 7500 → «7.500», como la TNM
 // Una medida: M('arca', 'largo') → 2.5
 function M(id, k){
   const x = PIEZA[id] && PIEZA[id].m.find(m => m.k === k);
@@ -382,6 +411,8 @@ function pintarLista(){
   poner($('lista'),
     el('button', {type:'button', className:'rec-btn', onclick:() => irPaso(0)}, '▶ Recorrido: del patio al Santísimo',
       el('small', {textContent:`${TB_RECORRIDO.length} pasos, en el orden en que se entraba`})),
+    el('button', {type:'button', className:'rec-btn', id:'l-camp', onclick:() => verCampamento(!camp, null, true)}, '⛺ El campamento de las tribus',
+      el('small', {textContent:'Dónde acampaba cada tribu, alrededor del tabernáculo'})),
     TB_ZONAS.map(z => el('section', {className:'zona'},
     el('h2', {textContent:z.n}),
     el('div', {}, TB_PIEZAS.filter(p => p.z === z.id).map(p => {
@@ -393,7 +424,9 @@ function pintarLista(){
   marcarLista();
 }
 function marcarLista(){
-  for (const b of $('lista').querySelectorAll('button')) b.setAttribute('aria-current', b.dataset.id === sel);
+  for (const b of $('lista').querySelectorAll('.zona button')) b.setAttribute('aria-current', b.dataset.id === sel);
+  $('l-camp').setAttribute('aria-pressed', camp);
+  $('b-camp').setAttribute('aria-pressed', camp);
 }
 
 /* ---------- La ficha ---------- */
@@ -446,6 +479,7 @@ function listaCapas(){
 }
 function pintarFicha(){
   const f = $('ficha');
+  if (camp) return pintarCampamento();
   if (paso !== null) return pintarPaso();
   if (!sel) return pintarInicio();
   const p = PIEZA[sel];
@@ -486,9 +520,65 @@ function pintarInicio(){
       ': en la escena, para verlo a la altura de los ojos de una persona. Se camina con las flechas o con W A S D (en el celular, con la palanca) y se mira alrededor arrastrando.'),
     el('p', {}, el('strong', {textContent:'Cubiertas'}),
       ': con − y + se quitan y se ponen de una en una las cuatro capas que cubrían la tienda.'),
+    el('p', {}, el('button', {type:'button', className:'enlace', textContent:'Campamento', onclick:() => verCampamento(true, null, true)}),
+      ': las tiendas de las doce tribus y de los levitas, alrededor del tabernáculo.'),
     el('h3', {textContent:'En la Biblia'}),
     el('p', {className:'refs'}, '📖 ', enlazar(i.r, true)));
 }
+
+/* ---------- El campamento de las tribus ---------- */
+const SALIA = ['', 'Salía en primer lugar', 'Salía en segundo lugar', 'Salía en tercer lugar', 'Salía en último lugar'];
+const LADO = {este:'Al este', sur:'Al sur', oeste:'Al oeste', norte:'Al norte'};
+function pintarCampamento(){
+  const C = TB_CAMPAMENTO;
+  const arbol = (id, t, quien = t) => el('a', {href:'arbol.html#p=' + id, textContent:t, title:`Ver a ${quien} en el árbol genealógico`});
+  poner($('ficha'),
+    el('button', {type:'button', className:'volver', textContent:'← El tabernáculo', onclick:() => verCampamento(false)}),
+    el('p', {className:'sup', textContent:'Alrededor del tabernáculo'}),
+    el('h2', {textContent:'El campamento de las tribus'}),
+    C.b.map(t => el('p', {}, enlazar(t))),
+    C.lados.map(l => el('section', {className:'camp-sec', id:'camp-' + l.id},
+      el('h3', {textContent:`${l.n}: la división de ${l.div}`}),
+      el('p', {className:'sal'}, `${SALIA[l.sal]} (`, enlazar(l.rt), ')'),
+      el('table', {className:'camp'},
+        el('thead', {}, el('tr', {}, el('th', {textContent:'Tribu'}), el('th', {textContent:'Jefe'}), el('th', {className:'n', textContent:'Varones'}))),
+        el('tbody', {}, l.tribus.map(t => el('tr', {},
+          el('th', {}, arbol(t.id, t.t)),
+          el('td', {}, t.jefe, el('small', {}, enlazar(t.r)), t.nota && el('small', {}, enlazar(t.nota))),
+          el('td', {className:'n', textContent:miles(t.n)})))),
+        el('tfoot', {}, el('tr', {}, el('th', {colSpan:2, textContent:'Total de la división'}), el('td', {className:'n', textContent:miles(l.tot)})))))),
+    el('p', {}, `Total de los varones registrados: ${miles(C.total)} (`, enlazar(C.rtotal), ').'),
+    el('section', {className:'camp-sec', id:'camp-levitas'},
+      el('h3', {textContent:'Los levitas, alrededor del tabernáculo'}),
+      el('ul', {className:'lev'}, C.levitas.map(v => el('li', {},
+        el('strong', {textContent:`${LADO[v.lado]}, `}), v.pid ? arbol(v.pid, v.t.replace(/^Los /, 'los '), v.q) : v.t,
+        v.jefe ? [` (su jefe era ${v.jefe}; ${miles(v.n)} varones de un mes o más, `, enlazar(v.rn), ')'] : null,
+        ': ', enlazar(v.b)))),
+      el('p', {}, `En total, ${miles(C.totalLevitas)} levitas (`, enlazar(C.rLevitas), '). ', enlazar(C.notaLevitas))),
+    el('h3', {textContent:'Al ponerse en marcha'}),
+    el('ol', {className:'marcha'}, C.marcha.map(([t, r]) => el('li', {}, t, ' (', enlazar(r), ')'))),
+    notas({m:[], ded:C.ded, apx:C.apx}),
+    el('h3', {textContent:'En la Biblia'}),
+    el('p', {className:'refs'}, '📖 ', enlazar(C.r, true)));
+}
+// Ver el campamento (o dejar de verlo); lado: ir a la parte de la ficha de ese lado
+function verCampamento(si, lado, aLaFicha){
+  const cambia = si !== camp;
+  if (si){ paso = ultimoPaso = null; sel = null; marcarRec(); }
+  camp = si;
+  marcarLista();
+  pintarFicha();
+  history.replaceState(null, '', si ? '#campamento' : location.pathname + location.search);
+  if (vista && cambia) vista.campamento(si, true);
+  if (si && (lado || aLaFicha)) (lado && $('camp-' + lado) || $('ficha')).scrollIntoView({behavior:'smooth', block:'start'});
+}
+// Al elegir una pieza o un paso del recorrido, se deja el campamento
+function dejarCampamento(){
+  if (!camp) return;
+  camp = false;
+  if (vista) vista.campamento(false, false);
+}
+$('b-camp').addEventListener('click', () => verCampamento(!camp, null, true));
 
 /* ---------- El recorrido ---------- */
 function pintarPaso(){
@@ -527,6 +617,7 @@ function marcarRec(){
 }
 function irPaso(i){
   if (!(i >= 0 && i < TB_RECORRIDO.length)) return;
+  dejarCampamento();
   paso = ultimoPaso = i;
   sel = TB_RECORRIDO[i].id;
   marcarLista();
@@ -551,6 +642,7 @@ $('rec-fin').addEventListener('click', () => salirRecorrido());
 /* ---------- Elegir una pieza ---------- */
 function elegir(id, volar){
   sel = id && PIEZA[id] ? id : null;
+  dejarCampamento();
   // Elegir otra pieza deja el recorrido (se puede volver a él desde la ficha)
   if (paso !== null && sel !== TB_RECORRIDO[paso].id){ paso = null; marcarRec(); }
   marcarLista();
@@ -563,6 +655,7 @@ function elegir(id, volar){
 const idDeHash = () => { const m = location.hash.match(/^#p=([\w-]+)/); return m && PIEZA[m[1]] ? m[1] : null; };
 const pasoDeHash = () => { const m = location.hash.match(/^#r=(\d+)/); return m && +m[1] >= 1 && +m[1] <= TB_RECORRIDO.length ? +m[1] - 1 : null; };
 addEventListener('hashchange', () => {
+  if (location.hash === '#campamento'){ if (!camp) verCampamento(true); return; }
   const r = pasoDeHash();
   if (r !== null){ if (r !== paso) irPaso(r); return; }
   const id = idDeHash();
@@ -579,6 +672,7 @@ pintarLista();
 paso = pasoDeHash();
 if (paso !== null) ultimoPaso = paso;
 sel = paso !== null ? TB_RECORRIDO[paso].id : idDeHash();
+camp = paso === null && !sel && location.hash === '#campamento';
 marcarLista();
 pintarFicha();
 ponerCapas(capasN);
@@ -589,7 +683,7 @@ import('./vendor/three.min.js')
     vista = iniciar3D(T);
     if (!vista) return;
     marcarRec();
-    vista.seleccionar(sel, true, paso !== null);
+    if (camp) vista.campamento(true, true); else vista.seleccionar(sel, true, paso !== null);
     if (sel === 'cubiertas' || paso !== null) pintarFicha();   // los botones de las capas, y la nota de «Caminar»
   })
   .catch(e => { console.error(e); sin3D('No se pudo cargar el modelo en 3D. Revisa la conexión y vuelve a cargar la página.'); });
@@ -1127,6 +1221,98 @@ function iniciar3D(T){
     escena.add(persona);
   }
 
+  /* ---------- El campamento de las tribus ----------
+     Se hace la primera vez que se pide, y solo se ve en la vista del campamento. La Biblia no da medidas ni
+     distancias (lo dice TB_CAMPAMENTO.apx): cada tribu ocupa un rectángulo de CAMPO.ancho codos de frente
+     y de fondo según sus varones (uno por cada CAMPO.porCodo), y todo va mucho más cerca y más apretado. */
+  let CAMP = null;
+  const ETQ_CAMP = [];
+  const CAMPO = {
+    lev:{este:[60, 78, -24, 24], oeste:[-82, -62, -46, 46], sur:[-50, 50, 37, 55], norte:[-50, 50, -55, -37]},   // [x0, x1, z0, z1]
+    ancho:70, hueco:6, desdeX:120, desdeZ:80, porCodo:1000,
+  };
+  // La tribu que acampaba «a su lado» va a la izquierda, mirando desde el tabernáculo: hacia dónde queda
+  const IZQ = {este:-1, sur:1, oeste:1, norte:-1};
+  function rectTribu(lado, i, n){
+    const d = n / CAMPO.porCodo, w = CAMPO.ancho / 2, c = [0, IZQ[lado], -IZQ[lado]][i] * (CAMPO.ancho + CAMPO.hueco);
+    if (lado === 'este') return [CAMPO.desdeX, CAMPO.desdeX + d, c - w, c + w];
+    if (lado === 'oeste') return [-CAMPO.desdeX - d, -CAMPO.desdeX, c - w, c + w];
+    if (lado === 'sur') return [c - w, c + w, CAMPO.desdeZ, CAMPO.desdeZ + d];
+    return [c - w, c + w, -CAMPO.desdeZ - d, -CAMPO.desdeZ];
+  }
+  function etqCamp(texto, title, lado, pos, clase){
+    const b = el('button', {type:'button', className:'etq camp' + clase, textContent:texto, title, hidden:true, onclick:() => verCampamento(true, lado)});
+    $('etiquetas').append(b);
+    ETQ_CAMP.push({b, pos});
+  }
+  function hacerCampamento(){
+    CAMP = new T.Group();
+    CAMP.visible = false;
+    escena.add(CAMP);
+    // Tiendas sencillas (la Biblia no dice cómo eran), de colores oscuros y las de los levitas, más claras
+    const geo = new T.ConeGeometry(1.9, 2.6, 4, 1);
+    geo.rotateY(Math.PI / 4);
+    geo.translate(0, 1.3, 0);
+    const mat = std({color:'#ffffff', roughness:1});
+    const OSCURAS = ['#4a3f36', '#5b4d40', '#3f3631', '#6a5a49', '#544538'].map(c => new T.Color(c));
+    const CLARAS = ['#8a7560', '#7d6a55', '#97826a'].map(c => new T.Color(c));
+    const m = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), v = new T.Vector3(), k = new T.Vector3();
+    const tiendas = (padre, [x0, x1, z0, z1], tonos) => {
+      const P = 6, ps = [];
+      for (let x = x0 + P / 2; x < x1 - 1; x += P) for (let z = z0 + P / 2; z < z1 - 1; z += P) ps.push([x + (azar() - 0.5) * 2, z + (azar() - 0.5) * 2]);
+      const im = new T.InstancedMesh(geo, mat, ps.length);
+      ps.forEach(([x, z], i) => {
+        const t = 0.85 + azar() * 0.3;
+        im.setMatrixAt(i, m.compose(v.set(x, 0, z), q.setFromEuler(e.set(0, (azar() - 0.5) * 0.5, 0)), k.set(t, t, t)));
+        im.setColorAt(i, tonos[Math.floor(azar() * tonos.length)]);
+      });
+      im.computeBoundingBox(); im.computeBoundingSphere();
+      im.receiveShadow = true;
+      padre.add(im);
+    };
+    const de = (lado, padre) => { const g = new T.Group(); g.userData.lado = lado; (padre || CAMP).add(g); return g; };
+    for (const L of TB_CAMPAMENTO.lados){
+      const g = de(L.id);
+      L.tribus.forEach((t, i) => {
+        const r = rectTribu(L.id, i, t.n);
+        tiendas(g, r, OSCURAS);
+        // El estandarte, en el borde que da al tabernáculo (la Biblia no dice cómo era)
+        const cx = (r[0] + r[1]) / 2, cz = (r[2] + r[3]) / 2, ew = L.id === 'este' || L.id === 'oeste';
+        const [fx, fz] = L.id === 'este' ? [r[0] - 2.5, cz] : L.id === 'oeste' ? [r[1] + 2.5, cz] : L.id === 'sur' ? [cx, r[2] - 2.5] : [cx, r[3] + 2.5];
+        g.add(cil(0.25, 11, MAT.madera, fx, 0, fz, 8));
+        const b = tela(4.5, 3, MAT.lino);
+        b.position.set(fx + (ew ? 0 : 2.4), 9.4, fz + (ew ? 2.4 : 0));
+        if (ew) b.rotation.y = Math.PI / 2;
+        g.add(b);
+        etqCamp(t.t, `${t.t}: ${miles(t.n)} varones (${t.r})`, L.id, new T.Vector3(fx, 13, fz), i ? '' : ' prin');
+      });
+    }
+    for (const lv of TB_CAMPAMENTO.levitas){
+      const r = CAMPO.lev[lv.lado];
+      tiendas(de('levitas'), r, CLARAS);
+      etqCamp(lv.c, lv.t, 'levitas', new T.Vector3((r[0] + r[1]) / 2, 5, (r[2] + r[3]) / 2), ' lev');
+    }
+    // Los puntos cardinales, más allá de las tribus
+    const fondo = l => Math.max(...TB_CAMPAMENTO.lados.find(x => x.id === l).tribus.map(t => t.n)) / CAMPO.porCodo + 22;
+    for (const [t, x, z] of [['Este', CAMPO.desdeX + fondo('este'), 0], ['Oeste', -CAMPO.desdeX - fondo('oeste'), 0], ['Sur', 0, CAMPO.desdeZ + fondo('sur')], ['Norte', 0, -CAMPO.desdeZ - fondo('norte')]]){
+      const b = el('span', {className:'etq rumbo', textContent:t, hidden:true});
+      $('etiquetas').append(b);
+      ETQ_CAMP.push({b, pos:new T.Vector3(x, 0, z)});
+    }
+  }
+  const VISTA_CAMP = {obj:new T.Vector3(0, 0, 0), th:0.72, ph:0.95, d:580};
+  const enCamp = () => !!(CAMP && CAMP.visible);
+  // Ver el campamento (si) o dejar de verlo; irA: llevar la cámara (al campamento o a la vista inicial)
+  function campamento(si, irA){
+    if (si && !CAMP) hacerCampamento();
+    if (!CAMP) return;
+    if (si && modo === 'pie') caminar(false);
+    CAMP.visible = si;
+    if (si) marco.visible = false;
+    if (irA) volar(si ? VISTA_CAMP : INICIO, 1300);
+    pedir();
+  }
+
   // La tienda: dónde empieza cada parte (para saber dónde está la cámara)
   const TD = {xE:TB_PLANO.tienda, A:M('tienda', 'ancho'), H:M('tienda', 'alto')};
   TD.xO = TD.xE - M('tienda', 'largo');
@@ -1176,6 +1362,7 @@ function iniciar3D(T){
       e.b.classList.toggle('sel', e.p.id === sel);
     }
     ponerEtiqueta(etqPersona, posPersona, verNombres && persona.visible && camara.position.distanceTo(posPersona) < 120);
+    for (const e of ETQ_CAMP) ponerEtiqueta(e.b, e.pos, verNombres && enCamp());
   }
 
   /* ---------- La pieza elegida: un recuadro alrededor ---------- */
@@ -1197,6 +1384,9 @@ function iniciar3D(T){
   const mira = new T.Vector3();
   function ponerCamara(){
     let fov;
+    // La niebla empieza más lejos cuanto más lejos está la cámara (para ver el campamento entero)
+    const cerca = (vuelo ? vuelo.tipo === 'pie' : modo === 'pie') ? 320 : Math.max(320, cam.d * 1.15);
+    escena.fog.near = cerca; escena.fog.far = cerca + 680;
     if (vuelo ? vuelo.tipo === 'pie' : modo === 'pie'){
       const c = Math.cos(yo.cab);
       camara.position.set(yo.x, OJOS, yo.z);
@@ -1211,13 +1401,14 @@ function iniciar3D(T){
     if (camara.fov !== fov){ camara.fov = fov; camara.updateProjectionMatrix(); }
   }
   const girar = (dx, dy) => { cam.th -= dx * 0.0065; cam.ph = lim(cam.ph + dy * 0.005, 0.03, 1.53); };
-  const acercar = f => { cam.d = lim(cam.d * f, 3, 420); };
+  const acercar = f => { cam.d = lim(cam.d * f, 3, enCamp() ? 1100 : 420); };
   function mover(dx, dy){
     const k = 2 * cam.d * Math.tan(camara.fov * Math.PI / 360) / Math.max(1, lienzo.clientHeight);
     const s = Math.sin(cam.th), c = Math.cos(cam.th);
     // a la derecha de la pantalla: (c, 0, -s); hacia el fondo: (-s, 0, -c)
-    cam.obj.x = lim(cam.obj.x - dx * k * c - dy * k * s / Math.max(0.35, Math.sin(cam.ph + 0.3)), -170, 170);
-    cam.obj.z = lim(cam.obj.z + dx * k * s - dy * k * c / Math.max(0.35, Math.sin(cam.ph + 0.3)), -140, 140);
+    const mx = enCamp() ? 330 : 170, mz = enCamp() ? 330 : 140;
+    cam.obj.x = lim(cam.obj.x - dx * k * c - dy * k * s / Math.max(0.35, Math.sin(cam.ph + 0.3)), -mx, mx);
+    cam.obj.z = lim(cam.obj.z + dx * k * s - dy * k * c / Math.max(0.35, Math.sin(cam.ph + 0.3)), -mz, mz);
   }
   // Caminando: mirar alrededor (como si se arrastrara la escena)
   const mirar = (dx, dy) => { yo.th += dx * 0.0045; yo.cab = lim(yo.cab + dy * 0.0045, -1.25, 1.25); };
@@ -1478,8 +1669,11 @@ function iniciar3D(T){
     const r = lienzo.getBoundingClientRect();
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
     rc.setFromCamera(ndc, camara);
-    for (const h of rc.intersectObject(modelo, true)){
+    for (const h of rc.intersectObjects(CAMP ? [modelo, CAMP] : [modelo], true)){
       if (!seVe(h.object)) continue;
+      let o = h.object;
+      while (o && !o.userData.lado) o = o.parent;
+      if (o) { verCampamento(true, o.userData.lado); return; }   // una tienda del campamento
       const id = piezaDe(h.object);
       if (id) { elegir(id, false); return; }
     }
@@ -1524,8 +1718,8 @@ function iniciar3D(T){
     renderer.shadowMap.needsUpdate = true;
     if (paso !== null) pintarFicha();
   }
-  $('b-inicio').addEventListener('click', () => { if (modo === 'pie') caminar(false, INICIO); else volar(INICIO); });
-  bCaminar.addEventListener('click', () => caminar(modo !== 'pie'));
+  $('b-inicio').addEventListener('click', () => { if (camp) verCampamento(false); else if (modo === 'pie') caminar(false, INICIO); else volar(INICIO); });
+  bCaminar.addEventListener('click', () => { if (camp) verCampamento(false); caminar(modo !== 'pie'); });
   bNombres.setAttribute('aria-pressed', verNombres);
   bNombres.addEventListener('click', () => { verNombres = !verNombres; guardar('tbNombres', verNombres ? '1' : '0'); bNombres.setAttribute('aria-pressed', verNombres); pedir(); });
   persona.visible = verPersona;
@@ -1604,7 +1798,7 @@ function iniciar3D(T){
   renderer.shadowMap.needsUpdate = true;
   $('cargando').remove();
   pedir();
-  return {seleccionar, capas};
+  return {seleccionar, capas, campamento};
 }
 </script>
 <script nomodule>
