@@ -13,13 +13,15 @@
 // - el campamento (TB_CAMPAMENTO): un lado por punto cardinal, tres tribus en cada uno, que las sumas
 //   cuadren (cada división, los 603.550), el orden de salida, los levitas y que los enlaces al árbol
 //   genealógico (id) sean personas de datos.js;
+// - las vestiduras (TB_VESTIDURAS): cada prenda en un solo paso, con su dibujo (data-p) en
+//   tabernaculo.html, las 12 piedras del pectoral y los textos con sus referencias;
 // - que las medidas que usa el dibujo (M('pieza', 'clave') en tabernaculo.html) existan.
 // Termina con código 1 si encuentra errores.
 const fs = require('fs');
 const path = require('path');
 
 const leer = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const D = new Function(leer('tabernaculo.js') + '\nreturn {TB_CODO, TB_LIBROS, TB_FUENTES, TB_ZONAS, TB_CAPAS, TB_RECORRIDO, TB_CAMPAMENTO, TB_INICIO, TB_PIEZAS, TB_PLANO};')();
+const D = new Function(leer('tabernaculo.js') + '\nreturn {TB_CODO, TB_LIBROS, TB_FUENTES, TB_ZONAS, TB_CAPAS, TB_RECORRIDO, TB_CAMPAMENTO, TB_VESTIDURAS, TB_INICIO, TB_PIEZAS, TB_PLANO};')();
 const IDS_DATOS = new Set([...leer('datos.js').matchAll(/\{id:'([\w-]+)'/g)].map(m => m[1]));
 const {LIBROS} = new Function(leer('apocalipsis.js') + '\nreturn {LIBROS};')();
 const HTML = leer('tabernaculo.html');
@@ -245,6 +247,38 @@ for (const z of D.TB_ZONAS){
   referencias(C.r, `${q}.r`, true);
 }
 
+/* ---------- Las vestiduras ---------- */
+{
+  const V = D.TB_VESTIDURAS, q = 'TB_VESTIDURAS';
+  (V.b || []).forEach((t, j) => { frase(t, `${q}.b[${j}]`); referencias(t, `${q}.b[${j}]`, true); });
+  const ids = new Set();
+  for (const p of V.partes){
+    const qp = `${q}.${p.id || '(sin id)'}`;
+    if (!/^[a-z]+(-[a-z]+)*$/.test(p.id || '')) error(`${qp}: el id debe ir en minúsculas, sin acentos y con guiones`);
+    if (ids.has(p.id)) error(`${qp}: id repetido`);
+    ids.add(p.id);
+    if (!p.n || !p.c) error(`${qp}: falta el nombre (n) o el nombre corto (c)`);
+    if (!Array.isArray(p.b) || !p.b.length) error(`${qp}: falta lo que dice la Biblia (b)`);
+    (p.b || []).forEach((t, j) => { frase(t, `${qp}.b[${j}]`); referencias(t, `${qp}.b[${j}]`, true); });
+    (p.ded || []).forEach((d, j) => {
+      frase(d.t, `${qp}.ded[${j}]`); referencias(d.t, `${qp}.ded[${j}]`); fuenteValida(d.f, `${qp}.ded[${j}]`);
+      if (!d.bt || !/^La Biblia /.test(d.bt)) error(`${qp}.ded[${j}]: falta bt (lo que no dice la Biblia)`); else { frase(d.bt, `${qp}.ded[${j}].bt`); referencias(d.bt, `${qp}.ded[${j}].bt`); }
+    });
+    if (p.dentro !== undefined && !V.partes.some(x => x.id === p.dentro)) error(`${qp}: dentro («${p.dentro}») no es una prenda`);
+    if (p.dentro === undefined && !HTML.includes(`g('${p.id}',`)) error(`${qp}: tabernaculo.html no la dibuja (falta g('${p.id}', …) en svgSacerdote)`);
+  }
+  const enPasos = V.pasos.flatMap(x => x.p);
+  for (const id of ids) if (enPasos.filter(x => x === id).length !== 1) error(`${q}.pasos: «${id}» debe estar en un solo paso`);
+  for (const id of enPasos) if (!ids.has(id)) error(`${q}.pasos: «${id}» no es una prenda`);
+  V.pasos.forEach((x, j) => { frase(x.t, `${q}.pasos[${j}]`); referencias(x.t, `${q}.pasos[${j}]`, true); });
+  if (V.piedras.length !== 4 || V.piedras.some(f => f.length !== 3)) error(`${q}.piedras: deben ser 4 filas de 3 (Éx 28:17-20)`);
+  for (const pi of V.piedras.flat()) if (!pi.n || (pi.c !== null && !/^#[0-9a-f]{6}$/.test(pi.c))) error(`${q}.piedras: «${pi.n}» sin nombre o con un color que no es #rrggbb ni null`);
+  referencias(V.rPiedras, `${q}.rPiedras`, true);
+  for (const k of ['notaPiedras', 'sacerdotes', 'expiacion']){ frase(V[k], `${q}.${k}`); referencias(V[k], `${q}.${k}`, true); }
+  (V.apx || []).forEach((t, j) => frase(t, `${q}.apx[${j}]`));
+  referencias(V.r, `${q}.r`, true);
+}
+
 /* ---------- Dónde va cada cosa ---------- */
 {
   const P = D.TB_PLANO, xE = P.tienda, xO = xE - V('tienda', 'largo'), xC = xE - V('santo', 'largo'), A = V('tienda', 'ancho');
@@ -279,4 +313,4 @@ if (errores.length){
   for (const e of errores) console.log(' - ' + e);
   process.exit(1);
 }
-console.log(`tabernaculo.js: bien (${D.TB_PIEZAS.length} piezas, ${D.TB_PIEZAS.reduce((n, p) => n + p.m.length, 0)} medidas, ${D.TB_CAPAS.length} capas, ${D.TB_RECORRIDO.length} pasos del recorrido, ${D.TB_CAMPAMENTO.lados.length * 3} tribus en el campamento).`);
+console.log(`tabernaculo.js: bien (${D.TB_PIEZAS.length} piezas, ${D.TB_PIEZAS.reduce((n, p) => n + p.m.length, 0)} medidas, ${D.TB_CAPAS.length} capas, ${D.TB_RECORRIDO.length} pasos del recorrido, ${D.TB_CAMPAMENTO.lados.length * 3} tribus en el campamento, ${D.TB_VESTIDURAS.partes.length} prendas del sumo sacerdote).`);

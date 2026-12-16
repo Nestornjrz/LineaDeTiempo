@@ -232,6 +232,27 @@ ol.marcha li + li{margin-top:3px}
 .etq.rumbo{cursor:default; font-weight:700; letter-spacing:.5px; text-transform:uppercase; font-size:11px; color:#fff; background:rgba(60,45,25,.55); border-color:transparent; box-shadow:none}
 .etq.camp.lev{color:#4a3b22; font-size:11.5px; background:rgba(255,255,255,.8)}
 
+/* Las vestiduras del sumo sacerdote */
+.vest{display:grid; justify-items:center; gap:8px; margin:12px 0 0; padding:12px 10px; border-radius:12px; background:#efe9dc; color:#1f1d1a}
+.vest svg{width:100%; max-width:250px; height:auto; display:block}
+.vest .vp{cursor:pointer}
+.vest .vp:hover{filter:brightness(1.12)}
+.vest .vp.sel{filter:drop-shadow(0 0 2px #ffcf4a) drop-shadow(0 0 4px #ffcf4a)}
+.vest .vp.dentro{filter:drop-shadow(0 0 2px #ffcf4a)}
+.vest .vpaso{margin:0; font-size:14px; text-align:center}
+.vest .vpaso b{display:block; font-size:12px; text-transform:uppercase; letter-spacing:.4px; color:#6b5c45}
+.vest .pasos{width:100%; margin:0}
+.vest .pasos button{background:#fff; color:#1f1d1a; border-color:#cfc5b2}
+.vest .pasos .sig{background:#8a5a1f; border-color:#8a5a1f; color:#fff}
+.vchips{display:flex; flex-wrap:wrap; gap:5px; justify-content:center}
+.vchips button{font:inherit; font-size:12.5px; padding:3px 9px; cursor:pointer; color:#1f1d1a; background:#fff; border:1px solid #cfc5b2; border-radius:999px}
+.vchips button.nove{opacity:.5}
+.vchips button[aria-current="true"]{color:#fff; background:#8a5a1f; border-color:#8a5a1f; opacity:1}
+table.piedras{border-collapse:separate; border-spacing:6px; margin:0 auto; font-size:13.5px}
+.piedras td{padding:4px 8px 4px 4px; border:1px solid var(--line); border-radius:8px; white-space:nowrap}
+.piedras i{display:inline-block; width:14px; height:11px; margin-right:6px; vertical-align:-1px; border-radius:3px; border:1px solid rgba(0,0,0,.25)}
+.piedras i.nose{background:repeating-linear-gradient(135deg, #bbb 0 2px, #777 2px 4px)}
+
 footer{padding:16px 2px 0; font-size:12.5px; color:var(--muted)}
 footer a{color:inherit; text-underline-offset:2px}
 @media (max-width: 559px){
@@ -332,6 +353,8 @@ let ultimoPaso = null;   // al salir del recorrido para ver una ficha, para pode
 let capasN = TB_CAPAS.length;   // cuántas capas de las cubiertas se ven, de dentro hacia fuera
 let caminando = false;
 let camp = false;   // se ve el campamento de las tribus (y su ficha)
+let vest = false;   // se ve la ficha de las vestiduras del sumo sacerdote
+let vPaso = TB_VESTIDURAS.pasos.length - 1, vSel = null;   // hasta qué paso está vestido y la prenda elegida
 
 /* ---------- Números y medidas ---------- */
 const num = v => v.toLocaleString('es', {maximumFractionDigits:2});
@@ -413,6 +436,8 @@ function pintarLista(){
       el('small', {textContent:`${TB_RECORRIDO.length} pasos, en el orden en que se entraba`})),
     el('button', {type:'button', className:'rec-btn', id:'l-camp', onclick:() => verCampamento(!camp, null, true)}, '⛺ El campamento de las tribus',
       el('small', {textContent:'Dónde acampaba cada tribu, alrededor del tabernáculo'})),
+    el('button', {type:'button', className:'rec-btn', id:'l-vest', onclick:() => verVestiduras(!vest, true)}, '✦ Las vestiduras del sumo sacerdote',
+      el('small', {textContent:'Cómo se vestía, prenda por prenda'})),
     TB_ZONAS.map(z => el('section', {className:'zona'},
     el('h2', {textContent:z.n}),
     el('div', {}, TB_PIEZAS.filter(p => p.z === z.id).map(p => {
@@ -426,6 +451,7 @@ function pintarLista(){
 function marcarLista(){
   for (const b of $('lista').querySelectorAll('.zona button')) b.setAttribute('aria-current', b.dataset.id === sel);
   $('l-camp').setAttribute('aria-pressed', camp);
+  $('l-vest').setAttribute('aria-pressed', vest);
   $('b-camp').setAttribute('aria-pressed', camp);
 }
 
@@ -454,14 +480,14 @@ function notas(p){
   const apx = [...p.m.filter(x => x.apx).map(x => `${x.t}: ${x.apx}`), ...(p.apx || [])];
   const bib = [...new Set(ded.map(d => d.bt).filter(Boolean))];
   return [
-    ded.length && (VER_INT
+    ded.length > 0 && (VER_INT
       ? el('div', {className:'caja ded'}, el('h4', {textContent:'Lo que deducen las publicaciones (no lo dice la Biblia)'}),
           ded.map(d => [el('p', {}, enlazar(d.t)), d.f && fuente(d.f)]))
       : el('div', {className:'caja apx'}, el('h4', {textContent:'Lo que la Biblia no dice'}),
           bib.map(t => el('p', {}, enlazar(t))),
           el('p', {}, 'Las publicaciones explican algo de lo que falta. ',
             el('button', {type:'button', textContent:'Mostrar lo que no está en la Biblia', onclick:() => ponerInt(true)})))),
-    apx.length && el('div', {className:'caja apx'}, el('h4', {textContent:'En el dibujo'}), apx.map(t => el('p', {}, enlazar(t))))
+    apx.length > 0 && el('div', {className:'caja apx'}, el('h4', {textContent:'En el dibujo'}), apx.map(t => el('p', {}, enlazar(t))))
   ];
 }
 // Las cubiertas, capa por capa: de fuera hacia dentro, y cuál se ve encima
@@ -480,6 +506,7 @@ function listaCapas(){
 function pintarFicha(){
   const f = $('ficha');
   if (camp) return pintarCampamento();
+  if (vest) return pintarVestiduras();
   if (paso !== null) return pintarPaso();
   if (!sel) return pintarInicio();
   const p = PIEZA[sel];
@@ -491,8 +518,8 @@ function pintarFicha(){
     el('h2', {textContent:p.n}),
     p.b.map(t => el('p', {}, enlazar(t))),
     p.id === 'cubiertas' && listaCapas(),
-    p.m.length && [el('h3', {textContent:'Medidas'}), tablaMedidas(p)],
-    p.mat && p.mat.length && [el('h3', {textContent:'Materiales'}),
+    p.m.length > 0 && [el('h3', {textContent:'Medidas'}), tablaMedidas(p)],
+    p.mat && p.mat.length > 0 && [el('h3', {textContent:'Materiales'}),
       el('ul', {className:'mat'}, p.mat.map(([t, r]) => el('li', {}, t, r ? [' (', enlazar(r), ')'] : null)))],
     notas(p),
     el('h3', {textContent:'En la Biblia'}),
@@ -522,6 +549,8 @@ function pintarInicio(){
       ': con − y + se quitan y se ponen de una en una las cuatro capas que cubrían la tienda.'),
     el('p', {}, el('button', {type:'button', className:'enlace', textContent:'Campamento', onclick:() => verCampamento(true, null, true)}),
       ': las tiendas de las doce tribus y de los levitas, alrededor del tabernáculo.'),
+    el('p', {}, el('button', {type:'button', className:'enlace', textContent:'Las vestiduras del sumo sacerdote', onclick:() => verVestiduras(true, true)}),
+      ': cómo se vestía, prenda por prenda.'),
     el('h3', {textContent:'En la Biblia'}),
     el('p', {className:'refs'}, '📖 ', enlazar(i.r, true)));
 }
@@ -564,7 +593,7 @@ function pintarCampamento(){
 // Ver el campamento (o dejar de verlo); lado: ir a la parte de la ficha de ese lado
 function verCampamento(si, lado, aLaFicha){
   const cambia = si !== camp;
-  if (si){ paso = ultimoPaso = null; sel = null; marcarRec(); }
+  if (si){ paso = ultimoPaso = null; sel = null; vest = false; marcarRec(); }
   camp = si;
   marcarLista();
   pintarFicha();
@@ -574,11 +603,129 @@ function verCampamento(si, lado, aLaFicha){
 }
 // Al elegir una pieza o un paso del recorrido, se deja el campamento
 function dejarCampamento(){
+  vest = false;
   if (!camp) return;
   camp = false;
   if (vista) vista.campamento(false, false);
 }
 $('b-camp').addEventListener('click', () => verCampamento(!camp, null, true));
+
+/* ---------- Las vestiduras del sumo sacerdote ----------
+   Un dibujo propio (SVG), de frente, con una capa por prenda (data-p = el id de TB_VESTIDURAS.partes),
+   en el orden en que se ponían. «Anterior» y «Siguiente» lo visten paso a paso (Le 8:6-9). Medidas: una
+   persona de 1,70 m mide unos 385 px, así que un palmo (22,2 cm) son unos 50 px. */
+const VP = Object.fromEntries(TB_VESTIDURAS.partes.map(p => [p.id, p]));
+function svgSacerdote(){
+  const visto = new Set(TB_VESTIDURAS.pasos.slice(0, vPaso + 1).flatMap(x => x.p));
+  const elegida = vSel && VP[vSel].dentro ? VP[vSel].dentro : vSel;
+  const g = (id, cosas) => visto.has(id) ? `<g class="vp${id === elegida ? (vSel === id ? ' sel' : ' dentro') : ''}" data-p="${id}"><title>${VP[id].n}</title>${cosas}</g>` : '';
+  const ORO = '#e0b54e', AZUL = '#28479a', CORDON = '#2b55c8';
+  // Las granadas y las campanillas, alternadas en el dobladillo
+  let gr = '';
+  for (let i = 0, x = 77; x <= 163; i++, x += 6.2){
+    gr += i % 2 ? `<path d="M${x - 2.6},${361.5} Q${x},${352} ${x + 2.6},${361.5} Z" fill="${ORO}" stroke="#8a6a1a" stroke-width=".5"/>`
+                : `<circle cx="${x}" cy="${358}" r="3.1" fill="${i % 4 ? '#6b2c76' : '#b3262d'}"/><path d="M${x - 1.2},${354.6} l1.2,-1.6 l1.2,1.6" stroke="#3b1c40" stroke-width=".8" fill="none"/>`;
+  }
+  // Las piedras del pectoral (x 96–144, y 124–172)
+  let pd = '';
+  TB_VESTIDURAS.piedras.forEach((fila, i) => fila.forEach((pi, j) => {
+    const x = 96 + 48 * (j + 0.5) / 3, y = 124 + 48 * (i + 0.5) / 4;
+    pd += `<rect x="${x - 6}" y="${y - 4.6}" width="12" height="9.2" rx="2.4" fill="${pi.c || '#9a9a9a'}" stroke="${ORO}" stroke-width="1.6"/>` +
+      (pi.c ? '' : `<text x="${x}" y="${y + 3}" font-size="7.5" text-anchor="middle" fill="#fff" font-weight="700">?</text>`);
+  }));
+  return `<svg viewBox="0 0 240 430" role="img" aria-label="El sumo sacerdote con sus vestiduras (dibujo aproximado)">
+  <defs>
+    <pattern id="vCuadros" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#f4efe3"/><path d="M0 0H3V3H0ZM3 3H6V6H3Z" fill="#e2d9c4"/></pattern>
+    <pattern id="vFranjas" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="${AZUL}"/><rect x="2" width="2" height="10" fill="#6b2c76"/><rect x="4" width="2" height="10" fill="#b3262d"/><rect x="6" width="2.4" height="10" fill="#eee7d6"/><rect x="8.4" width="1.6" height="10" fill="${ORO}"/></pattern>
+    <pattern id="vBanda" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#eee7d6"/><rect width="10" height="2.5" fill="${AZUL}"/><rect y="3.3" width="10" height="2.5" fill="#6b2c76"/><rect y="6.6" width="10" height="2.5" fill="#b3262d"/></pattern>
+  </defs>
+  <g fill="#cdbfa9" stroke="#8f826d" stroke-width="1">
+    <path d="M84,90 L70,98 L62,226 L74,228 L86,122 Z"/><path d="M156,90 L170,98 L178,226 L166,228 L154,122 Z"/>
+    <rect x="96" y="220" width="22" height="184"/><rect x="122" y="220" width="22" height="184"/>
+    <path d="M84,88 Q120,80 156,88 L152,200 L148,226 L92,226 L88,200 Z"/>
+    <rect x="113" y="66" width="14" height="18"/><circle cx="120" cy="48" r="21"/>
+    <circle cx="68" cy="234" r="7"/><circle cx="172" cy="234" r="7"/>
+    <ellipse cx="106" cy="409" rx="13" ry="6"/><ellipse cx="134" cy="409" rx="13" ry="6"/>
+  </g>
+  ${g('calzoncillos', `<path d="M89,196 L151,196 L153,264 L123,264 L120,238 L117,264 L87,264 Z" fill="#f4efe3" stroke="#a99d86"/>`)}
+  ${g('tunica', `<path d="M104,80 L136,80 L158,90 L176,226 L163,229 L152,132 L160,402 L80,402 L88,132 L77,229 L64,226 L82,90 Z" fill="url(#vCuadros)" stroke="#a99d86"/>`)}
+  ${g('banda', `<rect x="87" y="196" width="66" height="13" fill="url(#vBanda)" stroke="#5d4a2a" stroke-width=".6"/><path d="M137,209 L146,209 L151,284 L140,284 Z" fill="url(#vBanda)" stroke="#5d4a2a" stroke-width=".6"/>`)}
+  ${g('tunica-azul', `<path d="M104,80 L136,80 L156,90 L160,210 L167,355 L73,355 L80,210 L84,90 Z" fill="${AZUL}" stroke="#16295c"/><ellipse cx="120" cy="83" rx="15" ry="6" fill="#cdbfa9" stroke="#16295c" stroke-width="3"/>`)}
+  ${g('granadas', gr)}
+  ${g('efod', `<path d="M92,118 L148,118 L151,264 L89,264 Z" fill="url(#vFranjas)" stroke="#7a5a12"/><rect x="92" y="86" width="13" height="34" fill="url(#vFranjas)" stroke="#7a5a12"/><rect x="135" y="86" width="13" height="34" fill="url(#vFranjas)" stroke="#7a5a12"/>`)}
+  ${g('cinturon', `<rect x="87" y="198" width="66" height="12" fill="url(#vFranjas)" stroke="${ORO}" stroke-width="1.4"/>`)}
+  ${g('onice', `<circle cx="98.5" cy="98" r="6" fill="#2b2626" stroke="${ORO}" stroke-width="2.4"/><circle cx="141.5" cy="98" r="6" fill="#2b2626" stroke="${ORO}" stroke-width="2.4"/>`)}
+  ${g('pectoral', `<path d="M97,125 L98.5,104 M143,125 L141.5,104" stroke="${ORO}" stroke-width="1.7" stroke-dasharray="2 1"/><path d="M98,171 L94,197 M142,171 L146,197" stroke="${CORDON}" stroke-width="1.6"/><rect x="96" y="124" width="48" height="48" rx="2" fill="url(#vFranjas)" stroke="${ORO}" stroke-width="2"/>${pd}`)}
+  ${g('turbante', `<path d="M97,44 Q97,21 120,19 Q143,21 143,44 Q132,51 120,51 Q108,51 97,44 Z" fill="#f1ebdc" stroke="#b9ae96"/><path d="M99,36 Q120,28 141,36 M98,42 Q120,35 142,42" stroke="#d3c8b0" fill="none"/>`)}
+  ${g('placa', `<path d="M97,42 Q120,49 143,42" stroke="${CORDON}" stroke-width="1.3" fill="none"/><rect x="111" y="38" width="18" height="7" rx="1" fill="${ORO}" stroke="#a17a1e"/>`)}
+</svg>`;
+}
+function pintarVest(){
+  const V = TB_VESTIDURAS, n = V.pasos.length, ps = V.pasos[vPaso], visto = new Set(V.pasos.slice(0, vPaso + 1).flatMap(x => x.p));
+  const dibujo = el('div', {innerHTML:svgSacerdote()}).firstElementChild;
+  dibujo.addEventListener('click', e => { const g = e.target.closest('.vp'); if (g) elegirPrenda(g.dataset.p); });
+  const p = vSel && VP[vSel];
+  poner($('vest'),
+    dibujo,
+    el('p', {className:'vpaso'}, el('b', {textContent:`Vestirlo paso a paso · ${vPaso + 1} de ${n}`}), enlazar(ps.t)),
+    el('div', {className:'pasos'},
+      el('button', {type:'button', textContent:'← Anterior', disabled:vPaso === 0, onclick:() => irPrenda(vPaso - 1)}),
+      vPaso < n - 1
+        ? el('button', {type:'button', className:'sig', textContent:'Siguiente →', onclick:() => irPrenda(vPaso + 1)})
+        : el('button', {type:'button', className:'sig', textContent:'Desde el principio', onclick:() => irPrenda(0)})),
+    el('div', {className:'vchips', title:'Las prendas'}, V.partes.map(x => {
+      const b = el('button', {type:'button', textContent:x.c, title:x.n, className:visto.has(x.id) ? '' : 'nove', onclick:() => elegirPrenda(x.id)});
+      b.setAttribute('aria-current', x.id === vSel);
+      return b;
+    })));
+  poner($('vest-ficha'), p
+    ? el('div', {className:'caja bib'}, el('h4', {textContent:p.n}), p.b.map(t => el('p', {}, enlazar(t))),
+        p.dentro && el('p', {className:'nota', textContent:`No se ve: va dentro de ${VP[p.dentro].n.toLowerCase()}.`}))
+    : el('p', {className:'nota', textContent:'Toca una prenda del dibujo, o su nombre, para ver lo que dice la Biblia.'}),
+    p && p.ded && notas({m:[], ded:p.ded}));
+}
+// Ir a un paso: se elige la primera prenda que se pone en él
+function irPrenda(i){ vPaso = i; vSel = TB_VESTIDURAS.pasos[i].p[0]; pintarVest(); }
+// Elegir una prenda: si todavía no está puesta, se viste hasta el paso en que se pone
+function elegirPrenda(id){
+  vSel = vSel === id ? null : id;
+  if (vSel){ const i = TB_VESTIDURAS.pasos.findIndex(x => x.p.includes(id)); if (i > vPaso) vPaso = i; }
+  pintarVest();
+}
+function pintarVestiduras(){
+  const V = TB_VESTIDURAS;
+  poner($('ficha'),
+    el('button', {type:'button', className:'volver', textContent:'← El tabernáculo', onclick:() => verVestiduras(false)}),
+    el('p', {className:'sup', textContent:'Los que servían en el tabernáculo'}),
+    el('h2', {textContent:'Las vestiduras del sumo sacerdote'}),
+    V.b.map(t => el('p', {}, enlazar(t))),
+    el('div', {className:'vest', id:'vest'}),
+    el('div', {id:'vest-ficha'}),
+    el('h3', {textContent:'Las piedras del pectoral'}),
+    el('table', {className:'piedras'}, el('tbody', {}, V.piedras.map(fila => el('tr', {}, fila.map(pi =>
+      el('td', {}, el('i', {className:pi.c ? '' : 'nose', style:pi.c ? `background:${pi.c}` : ''}), pi.n)))))),
+    el('p', {className:'nota'}, 'Cuatro filas de tres piedras (', enlazar(V.rPiedras), '). ', enlazar(V.notaPiedras)),
+    el('h3', {textContent:'Los demás sacerdotes'}),
+    el('p', {}, enlazar(V.sacerdotes)),
+    el('h3', {textContent:'El Día de Expiación'}),
+    el('p', {}, enlazar(V.expiacion)),
+    notas({m:[], apx:V.apx}),
+    el('h3', {textContent:'En la Biblia'}),
+    el('p', {className:'refs'}, '📖 ', enlazar(V.r, true)));
+  pintarVest();
+}
+function verVestiduras(si, aLaFicha){
+  if (si){
+    paso = ultimoPaso = null; sel = null; marcarRec();
+    if (camp){ camp = false; if (vista) vista.campamento(false, true); }
+    else if (vista) vista.seleccionar(null, false);
+  }
+  vest = si;
+  marcarLista();
+  pintarFicha();
+  history.replaceState(null, '', si ? '#vestiduras' : location.pathname + location.search);
+  if (si && aLaFicha) $('ficha').scrollIntoView({behavior:'smooth', block:'start'});
+}
 
 /* ---------- El recorrido ---------- */
 function pintarPaso(){
@@ -656,6 +803,7 @@ const idDeHash = () => { const m = location.hash.match(/^#p=([\w-]+)/); return m
 const pasoDeHash = () => { const m = location.hash.match(/^#r=(\d+)/); return m && +m[1] >= 1 && +m[1] <= TB_RECORRIDO.length ? +m[1] - 1 : null; };
 addEventListener('hashchange', () => {
   if (location.hash === '#campamento'){ if (!camp) verCampamento(true); return; }
+  if (location.hash === '#vestiduras'){ if (!vest) verVestiduras(true); return; }
   const r = pasoDeHash();
   if (r !== null){ if (r !== paso) irPaso(r); return; }
   const id = idDeHash();
@@ -673,6 +821,7 @@ paso = pasoDeHash();
 if (paso !== null) ultimoPaso = paso;
 sel = paso !== null ? TB_RECORRIDO[paso].id : idDeHash();
 camp = paso === null && !sel && location.hash === '#campamento';
+vest = paso === null && !sel && location.hash === '#vestiduras';
 marcarLista();
 pintarFicha();
 ponerCapas(capasN);
