@@ -6,7 +6,7 @@
    - Los iconos, las imágenes y las bibliotecas de vendor/ (Three.js, que no cambia salvo que se
      cambie de versión) se sirven desde la caché.
    Si cambias los iconos o el manifiesto, o añades archivos a ASSETS, sube el número de versión de CACHE. */
-const CACHE = 'linea-biblica-v19';
+const CACHE = 'linea-biblica-v21';
 const ASSETS = [
   './',
   './index.html',
@@ -16,6 +16,8 @@ const ASSETS = [
   './viaje.html',
   './corre.html',
   './apocalipsis.html',
+  './imagenes/apocalipsis-vision-1.webp',
+  './imagenes/apocalipsis-vision-2.webp',
   './nueva-luz.html',
   './daniel.html',
   './senal.html',

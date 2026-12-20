@@ -188,6 +188,15 @@ svg .cadena-t{fill:var(--accent); font-size:10.5px; font-weight:700}
 }
 #ficha .sup{margin:0; font-size:12.5px; color:var(--muted)}
 #ficha h2{margin:2px 0 4px; font-size:19px; line-height:1.25}
+.ficha-tabs{display:flex; gap:4px; width:fit-content; max-width:100%; margin:0 0 12px; padding:3px; background:var(--grid); border-radius:10px}
+.ficha-tabs button{font:inherit; font-size:14px; font-weight:600; padding:7px 14px; cursor:pointer; border:0; border-radius:8px; color:var(--muted); background:none}
+.ficha-tabs button[aria-selected="true"]{color:var(--text); background:var(--surface); box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.ficha-tabs button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.ilustracion-vision{margin-top:12px}
+.ilustracion-vision figure{margin:0}
+.ilustracion-vision a{display:block; color:var(--accent); font-size:13px; text-underline-offset:2px}
+.ilustracion-vision img{display:block; width:100%; height:auto; border-radius:7px; margin-bottom:7px}
+.ilustracion-vision figcaption{margin-top:8px; font-size:12.5px; color:var(--muted); line-height:1.45}
 #ficha h3{margin:14px 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted)}
 .chips{display:flex; flex-wrap:wrap; gap:6px}
 .chip{
@@ -1035,6 +1044,27 @@ function pintarDiagrama(){
 const itemPorId = id => { const [s, k] = id.split('-'); const serie = SERIES.find(x => x.id === s); return {serie, it:serie.items.find(i => i.k === +k)}; };
 const enRango = (v, de, a) => pos(de) <= pos(v.a) && pos(a) >= pos(v.de);
 
+// Las ilustraciones son recreaciones artísticas, separadas de los recuadros del texto bíblico.
+const ILUSTRACIONES_VISION = {
+  v1:{src:'imagenes/apocalipsis-vision-1.webp', width:1536, height:1024, ref:'1:12-16', cap:1, vers:12,
+    alt:'Recreación de Jesús glorificado entre siete candelabros de oro, con siete estrellas en la mano derecha y una espada frente a su boca.',
+    nota:'La forma de los candelabros, la complexión, el tejido y la empuñadura son elecciones artísticas; el pasaje no describe esos detalles.'},
+  v2:{src:'imagenes/apocalipsis-vision-2.webp', width:1672, height:941, ref:'4:2-8', cap:4, vers:2,
+    alt:'Recreación del entorno del trono: 24 ancianos, siete lámparas y cuatro seres vivientes con seis alas cada uno, ante un mar parecido al cristal y un arcoíris verde. No se dibuja a Jehová.',
+    nota:'Esta escena muestra el entorno del trono en el capítulo 4, antes de la aparición del Cordero. No se dibuja a Jehová. La distribución de los ancianos, el diseño de los tronos, la anatomía no descrita y la postura de las alas que cubren los cuerpos son elecciones artísticas, no detalles expresos del pasaje.'},
+};
+function ilustracionVision(v){
+  const ilustracion = ILUSTRACIONES_VISION[v.id];
+  if (!ilustracion) return null;
+  const {src, width, height, alt, ref, cap, vers, nota} = ilustracion;
+  return el('div', {className:'ilustracion-vision'},
+    el('figure', {},
+      el('a', {href:src, target:'_blank', rel:'noopener', title:'Ampliar la ilustración'},
+        el('img', {src, width, height, decoding:'async', alt}),
+        'Ampliar imagen ↗'),
+      el('figcaption', {}, 'Recreación artística generada con IA a partir de ', aRef(`Apocalipsis ${ref}`, cap, vers),
+        '. No es una ilustración oficial de jw.org. ' + nota)));
+}
 function fichaVision(v){
   const i = VISIONES.indexOf(v);
   const items = SERIES.flatMap(s => s.items.filter(it => enRango(v, it.de, it.a)).map(it => ({s, it})));
@@ -1053,6 +1083,7 @@ function fichaVision(v){
     sims.length ? el('div', {className:'grupo'}, el('h3', {textContent:'Símbolos'}),
       el('div', {className:'chips'}, sims.map(s => el('button', {type:'button', className:'chip', textContent:s.n, onclick:() => verSimbolo(s.id)})))) : null,
     cajaInt(interp),
+    ilustracionVision(v),
     el('div', {className:'navv'},
       el('button', {type:'button', disabled:i === 0, textContent:'← Anterior', onclick:() => elegir('vision', VISIONES[i - 1].id)}),
       el('button', {type:'button', disabled:i === VISIONES.length - 1, textContent:'Siguiente →', onclick:() => elegir('vision', VISIONES[i + 1].id)})),
@@ -1077,6 +1108,7 @@ function fichaItem(id){
       el('button', {type:'button', disabled:idx === 6, textContent:'Siguiente →', onclick:() => elegir('item', `${serie.id}-${it.k + 1}`)})),
   ];
 }
+let vistaFicha = 'info';
 function pintarFicha(){
   const f = $('ficha');
   let col, cont;
@@ -1088,12 +1120,43 @@ function pintarFicha(){
   const partes = cont.flat(2).filter(Boolean), es = (n, c) => n.classList.contains(c);
   const cab = partes.filter(n => es(n, 'sup') || n.tagName === 'H2'), pie = partes.filter(n => es(n, 'navv'));
   const int = partes.find(n => es(n, 'int')), oculta = partes.filter(n => es(n, 'oculta'));
-  const bib = partes.filter(n => !cab.includes(n) && !pie.includes(n) && n !== int && !oculta.includes(n));
-  f.replaceChildren(el('button', {type:'button', className:'cerrar', 'aria-label':'Cerrar', textContent:'✕', onclick:() => f.classList.remove('open')}), ...cab,
-    el('div', {className:'cuerpo' + (int ? ' dos' : '')}, el('div', {className:'col-bib'}, ...bib), int ? el('div', {className:'col-int'}, int) : null),
-    ...oculta, ...pie);
+  const ilustraciones = partes.filter(n => es(n, 'ilustracion-vision'));
+  const bib = partes.filter(n => !cab.includes(n) && !pie.includes(n) && n !== int && !oculta.includes(n) && !ilustraciones.includes(n));
+  const info = el('div', {id:'ficha-info'},
+    el('div', {className:'cuerpo' + (int ? ' dos' : '')}, el('div', {className:'col-bib'}, ...bib), int ? el('div', {className:'col-int'}, int) : null), ...oculta);
+  let tabs = null, imagen = null;
+  if (ilustraciones.length){
+    imagen = el('div', {id:'ficha-imagen'}, ...ilustraciones);
+    const paneles = [info, imagen], claves = ['info', 'imagen'];
+    const activar = k => {
+      vistaFicha = k;
+      paneles.forEach((p, i) => { p.hidden = claves[i] !== k; });
+      botones.forEach((b, i) => {
+        const activo = claves[i] === k;
+        b.setAttribute('aria-selected', String(activo)); b.tabIndex = activo ? 0 : -1;
+      });
+    };
+    const botones = ['Información', 'Imagen'].map((texto, i) => {
+      const b = el('button', {type:'button', id:`ficha-tab-${claves[i]}`, textContent:texto, onclick:() => activar(claves[i])});
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', paneles[i].id);
+      paneles[i].setAttribute('role', 'tabpanel'); paneles[i].setAttribute('aria-labelledby', b.id); paneles[i].tabIndex = 0;
+      b.onkeydown = e => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault();
+        const j = e.key === 'Home' ? 0 : e.key === 'End' ? 1 : 1 - i;
+        activar(claves[j]); botones[j].focus();
+      };
+      return b;
+    });
+    tabs = el('div', {className:'ficha-tabs'}, botones);
+    tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Contenido de la visión');
+    activar(vistaFicha);
+  }
+  f.replaceChildren(el('button', {type:'button', className:'cerrar', 'aria-label':'Cerrar', textContent:'✕', onclick:() => f.classList.remove('open')}),
+    ...(tabs ? [tabs] : []), ...cab, info, ...(imagen ? [imagen] : []), ...pie);
 }
 function elegir(tipo, id, abrir = true){
+  if (sel.tipo !== tipo || sel.id !== id) vistaFicha = 'info';
   sel = {tipo, id};
   pintarDiagrama(); pintarFicha();
   if (abrir) $('ficha').classList.add('open');
